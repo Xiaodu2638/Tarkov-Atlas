@@ -246,8 +246,10 @@ EXTRACT_ZH = {
     "ex_customs_pmc_crossroads": "十字路口",
     "RUAF Roadblock": "RUAF 路障",
     "RUAF Roadblock_scav": "RUAF 路障",
-    "ex_customs_pmc_rail_milbase": "通往军事基地的铁路",
-    "ex_customs_scav_rail_milbase": "通往军事基地的铁路",
+    # The API ids say "milbase" (the old, pre-rework Customs layout), but the
+    # in-game string, and the map the exit actually leads to, is 储备站.
+    "ex_customs_pmc_rail_milbase": "通往储备站的铁路",
+    "ex_customs_scav_rail_milbase": "通往储备站的铁路",
     "ex_customs_pmc_zb1011": "ZB-1011",
     "ex_customs_pmc_zb1013": "ZB-1013",
     # woods

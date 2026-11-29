@@ -431,6 +431,14 @@ internal static class DataChecks
                     b.Faction == "scav" && a.Name == b.Name &&
                     Math.Sqrt((a.X - b.X) * (a.X - b.X) + (a.Z - b.Z) * (a.Z - b.Z)) <= 8.0)))
                 .Select(m => m.Key)));
+        // The API ids still say "rail_milbase" (pre-rework layout), but the exit
+        // leads to 储备站 and that is the string the game shows.
+        var customsRail = customsExtracts
+            .Where(e => e.En is "ex_customs_pmc_rail_milbase" or "ex_customs_scav_rail_milbase")
+            .ToList();
+        Check("customs rail exit reads 通往储备站的铁路",
+            customsRail.Count > 0 && customsRail.All(e => e.Name == "通往储备站的铁路"),
+            string.Join(",", customsRail.Select(e => e.En + ":" + e.Name)));
         Check("retired PMC RUAF exit is gone",
             customsExtracts.All(e => !(e.En == "RUAF Roadblock" && e.Faction == "pmc")),
             string.Join(",", customsExtracts.Where(e => e.En.StartsWith("RUAF")).Select(e => e.Faction + ":" + e.Name)));

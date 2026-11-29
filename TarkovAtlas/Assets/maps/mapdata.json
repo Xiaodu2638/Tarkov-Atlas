@@ -3509,7 +3509,7 @@
      "z": -174.53
     },
     {
-     "name": "通往军事基地的铁路",
+     "name": "通往储备站的铁路",
      "en": "ex_customs_pmc_rail_milbase",
      "faction": "scav",
      "x": 489.06,
@@ -3579,7 +3579,7 @@
      "z": -307.0000000000001
     },
     {
-     "name": "通往军事基地的铁路",
+     "name": "通往储备站的铁路",
      "en": "ex_customs_scav_rail_milbase",
      "faction": "scav",
      "x": 489.06,
