@@ -109,7 +109,9 @@ public partial class OverlayWindow : Window, IOverlayState
         ShowExtracts = settings.ShowExtracts,
         ExtractFilter = settings.ExtractFilter,
         ShowBosses = settings.ShowBosses,
-        ShowSpawns = false,
+        // 出生点和其它点位同一策略：跟随主图开关，而不是写死关掉。
+        // 之前写死 false，导致主图勾了「PMC 出生点」小地图上依然一片空白。
+        ShowSpawns = settings.ShowSpawns,
         ShowTransits = settings.ShowTransits,
         ShowCaches = settings.ShowCaches,
         ShowQuestMarkers = settings.ShowQuestMarkers,

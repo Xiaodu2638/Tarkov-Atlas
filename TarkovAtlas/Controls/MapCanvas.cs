@@ -851,6 +851,9 @@ public sealed class MapCanvas : Control
         // as noise at a glance. Shrink the dots and thin the ring so a dense
         // group blends into a soft texture instead of a row of bright circles;
         // the legend swatch stays the reference colour.
+        // No CompactShrink here on purpose: these dots are already 2–3.4 px, and
+        // the overlay's semi-transparent 120–600 px cut-out needs the full size
+        // to show them at all.
         var r = Math.Clamp(2.2 * Math.Sqrt(_zoom), 2.0, 3.4);
         foreach (var sp in _map.Spawns)
         {
