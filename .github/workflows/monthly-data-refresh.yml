@@ -201,6 +201,23 @@ jobs:
         shell: pwsh
         run: powershell -NoProfile -ExecutionPolicy Bypass -File ./build.ps1
 
+      # build.ps1 在 AOT 失败时会静默回退到自包含并**仍然 exit 0**（见其
+      # NativeAOT failed, retrying… 分支），发布步骤对此毫无察觉，会把一个
+      # 依赖 .NET 运行时的大包当成原生包发出去。
+      #
+      # 必须在这里显式拦截：成功的 AOT 产物不含 coreclr.dll，出现了就说明
+      # 走的是回退路径。宁可这次月度发布失败等人工处理，也不要发错包。
+      - name: Assert NativeAOT (reject silent fallback)
+        shell: pwsh
+        run: |
+          $dir = 'dist/TarkovAtlas-win-x64'
+          if (-not (Test-Path $dir)) { throw "missing $dir" }
+          if (Test-Path "$dir/coreclr.dll") {
+            throw ('AOT silently fell back to self-contained (coreclr.dll present); ' +
+                   'refusing to publish. Check the Build step log for the ILCompiler/MSVC failure.')
+          }
+          'verified: native AOT output (no coreclr.dll)'
+
       - name: Publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
