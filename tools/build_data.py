@@ -35,6 +35,11 @@ ASSETS = ROOT / "TarkovAtlas" / "Assets"
 MAPS = ASSETS / "maps"
 TRADERS = ASSETS / "traders"
 
+# tarkov.dev coordinates and site marker pixels are independent measurements.
+# 30 m covers ~94% of the validated pairs; farther than that, attaching a card's
+# pictures would be a guess, so those points keep no page mapping.
+GUIDE_MATCH_METERS = 30.0
+
 # pyext holds the working Pillow build; pylibs only contains an empty stub.
 sys.path.insert(0, str(ROOT / "tools" / "pyext"))
 sys.path.insert(0, str(ROOT / "tools" / "pylibs"))
@@ -743,10 +748,56 @@ def main() -> None:
     pxa = json.loads(pxa_path.read_text(encoding="utf-8"))["maps"] if pxa_path.is_file() else {}
     map_bounds = {m["key"]: m.get("bounds") for m in out_maps}
 
-    def site_points(eq: dict) -> dict[int, list]:
-        """{objective index (1-based card obj): [(mapKey, x, z)]} from the task's
-        site location cards, filtered to maps/floors with a validated transform
-        and points inside the map bounds."""
+    def local_guide_pages(quest_id: str, site_count: int) -> set[int]:
+        """Page numbers safe to attach to this quest's location cards.
+
+        The site gallery order is the on-disk page order. If the local folder
+        has a different count or a non-numeric name, the two can no longer be
+        matched positionally; return empty so the app falls back to the whole
+        gallery rather than showing the wrong location picture. This guards the
+        handful of quests whose local dump is newer/larger than the site.
+        """
+        if site_count <= 0:
+            return set()
+        folder = ASSETS / "guides" / quest_id
+        if not folder.is_dir():
+            return set()
+        stems: list[int] = []
+        for f in folder.glob("*.webp"):
+            if not f.stem.isdigit():
+                return set()
+            stems.append(int(f.stem))
+        if len(stems) != site_count or sorted(stems) != list(range(site_count)):
+            return set()
+        return set(range(site_count))
+
+    def card_affines(card: dict) -> list[dict]:
+        """Transforms that can place this card's pixels in game space.
+
+        For coordinates only a transform validated for this exact floor is
+        trusted (see site_calibrate.py): an unknown floor yields no pin rather
+        than a guessed one. For *page matching* the same map's other transforms
+        are allowed as candidates, because the site relabels decks over time -
+        Streets' current cards say floor 1 while only "2" was ever fitted, yet
+        they land within ~1.5 m of the validated tarkov.dev pins.
+        """
+        entry = pxa.get(id_to_key.get(card.get("map", ""), "") or "")
+        if not entry:
+            return []
+        exact = entry.get(str(card.get("floor"))) or entry.get("*")
+        if exact:
+            return [exact]
+        return [aff for key, aff in entry.items() if key != "stats"]
+
+    def project(aff: dict, card: dict) -> tuple[float, float]:
+        return (aff["a"] * card["x"] + aff["b"] * card["y"] + aff["c"],
+                aff["d"] * card["x"] + aff["e"] * card["y"] + aff["f"])
+
+    def site_points(eq: dict, allowed_pages: set[int]) -> dict[int, list]:
+        """{objective index (1-based card obj): [(mapKey, x, z, pages)]} from the
+        task's site location cards, filtered to maps/floors with a validated
+        transform and points inside the map bounds. pages are the card's own
+        guide-image indexes, already checked against the local bundle."""
         pts: dict[int, list] = {}
         for card in eq.get("locations") or []:
             mkey = id_to_key.get(card.get("map", ""))
@@ -756,14 +807,41 @@ def main() -> None:
             aff = entry.get(str(card.get("floor"))) or entry.get("*")
             if not aff:
                 continue
-            gx = aff["a"] * card["x"] + aff["b"] * card["y"] + aff["c"]
-            gz = aff["d"] * card["x"] + aff["e"] * card["y"] + aff["f"]
+            gx, gz = project(aff, card)
             b = map_bounds.get(mkey)
             if b and not (b[0] - 40 <= gx <= b[2] + 40 and b[1] - 40 <= gz <= b[3] + 40):
                 continue
+            pages = tuple(sorted({
+                int(p) for p in card.get("images") or []
+                if isinstance(p, int) and p in allowed_pages
+            }))
             pts.setdefault(int(card.get("obj", 1)), []).append(
-                (mkey, round(gx, 2), round(gz, 2)))
+                (mkey, round(gx, 2), round(gz, 2), pages))
         return pts
+
+    def guide_cards(eq: dict, allowed_pages: set[int]) -> list[tuple]:
+        """[(mapKey, [(x, z) candidate], pages)] for page matching only.
+
+        Kept apart from site_points so a card whose floor never got a
+        validated transform can still lend its pictures without inventing a
+        coordinate that the map would then draw.
+        """
+        cards = []
+        if not allowed_pages:
+            return cards
+        for card in eq.get("locations") or []:
+            mkey = id_to_key.get(card.get("map", ""))
+            affs = card_affines(card)
+            if not mkey or not affs:
+                continue
+            pages = tuple(sorted({
+                int(p) for p in card.get("images") or []
+                if isinstance(p, int) and p in allowed_pages
+            }))
+            if not pages:
+                continue
+            cards.append((mkey, [project(aff, card) for aff in affs], pages))
+        return cards
 
     out_tasks = []
     for eq in ef_tasks:
@@ -778,20 +856,48 @@ def main() -> None:
         maps_touched: list[str] = []
         used_td: set[int] = set()
 
-        def add_zones(pts, otype, text, keyed=False):
+        def add_zones(pts, otype, text, keyed=False, match_pages=False):
             zs = []
-            for mkey_or_id, x, z in pts:
+            for pt in pts:
+                if len(pt) >= 4:
+                    mkey_or_id, x, z, pages = pt
+                else:
+                    mkey_or_id, x, z = pt
+                    pages = ()
                 mkey = mkey_or_id if keyed else id_to_key.get(mkey_or_id)
                 if not mkey:
                     continue
-                zs.append({"map": mkey, "x": x, "z": z})
+                if match_pages:
+                    pages = nearest_site_pages(mkey, x, z)
+                zone = {"map": mkey, "x": x, "z": z}
+                if pages:
+                    zone["guidePages"] = list(pages)
+                zs.append(zone)
                 if mkey not in maps_touched:
                     maps_touched.append(mkey)
             if zs:
                 objectives.append({"text": text, "type": otype, "zones": zs})
             return bool(zs)
 
-        site = site_points(eq)
+        allowed_pages = local_guide_pages(eq["id"], len(eq.get("guideImages") or []))
+        site = site_points(eq, allowed_pages)
+        guide = guide_cards(eq, allowed_pages)
+
+        def nearest_site_pages(mkey, x, z):
+            """Pages of the closest same-map card, if it is within tolerance."""
+            best = None
+            best_d2 = GUIDE_MATCH_METERS * GUIDE_MATCH_METERS
+            for card_mkey, points, pages in guide:
+                if card_mkey != mkey:
+                    continue
+                for cx, cz in points:
+                    dx = cx - x
+                    dz = cz - z
+                    d2 = dx * dx + dz * dz
+                    if d2 < best_d2:
+                        best_d2 = d2
+                        best = pages
+            return best or ()
 
         for i, text in enumerate(eq["objectives"]):
             # Only objectives with coordinates become pins. tarkov.dev first
@@ -800,7 +906,8 @@ def main() -> None:
             j = match_index.get(i)
             if j is not None and td_points(td_objs[j]):
                 used_td.add(j)
-                add_zones(td_points(td_objs[j]), td_objs[j].get("type", ""), text)
+                add_zones(td_points(td_objs[j]), td_objs[j].get("type", ""), text,
+                          match_pages=True)
                 continue
             sp = site.get(i + 1)      # site cards are 1-based
             if sp:
@@ -811,7 +918,7 @@ def main() -> None:
         for j, td in enumerate(td_objs):
             if j in used_td or not td_points(td):
                 continue
-            add_zones(td_points(td), td.get("type", ""), td_descs[j])
+            add_zones(td_points(td), td.get("type", ""), td_descs[j], match_pages=True)
 
         map_keys = list(maps_touched)
         for zh_name in eq.get("maps") or []:
@@ -832,6 +939,26 @@ def main() -> None:
                               if p.get("status") in ("complete", "active")],
             "objectives": objectives,
         })
+
+    guide_zones = 0
+    total_zones = 0
+    guide_tasks = 0
+    for task in out_tasks:
+        task_has_pages = False
+        for objective in task["objectives"]:
+            for zone in objective["zones"]:
+                total_zones += 1
+                if zone.get("guidePages"):
+                    guide_zones += 1
+                    task_has_pages = True
+        if task_has_pages:
+            guide_tasks += 1
+    print(f"[build_data] guide pages: {guide_zones}/{total_zones} zones, "
+          f"{guide_tasks}/{len(out_tasks)} tasks", flush=True)
+    if guide_zones == 0:
+        raise SystemExit("no zone carries guidePages - refresh tasks.json "
+                         "(per-card images missing?)")
+
     # 与 fetch_eftarkov 同理：站点有同名任务（「新起点」有 11 个），只按 name
     # 排序时并列项顺序由上游输入顺序决定，重跑会产生纯顺序抖动。用 id 做次级键。
     out_tasks.sort(key=lambda t: (t["name"], t.get("id", "")))

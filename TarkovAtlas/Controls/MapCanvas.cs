@@ -1501,6 +1501,12 @@ public sealed class MapCanvas : Control
         e.Handled = true;
     }
 
+    /// <summary>
+    /// Public hit test for hosts that forward pointer input to this canvas (the
+    /// overlay's canvas is hit-test-invisible, so its window does the lookup).
+    /// </summary>
+    public QuestMarker? HitTestQuestMarker(Point screen) => HitTestMarker(screen);
+
     private QuestMarker? HitTestMarker(Point screen)
     {
         foreach (var (marker, box) in _markerHits)

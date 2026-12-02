@@ -15,7 +15,9 @@
   <!-- Borderless square cut-out centred on the player position. The window
        follows the newest screenshot automatically; drag with the left mouse
        button to pan the map, right-drag to move the window, wheel to zoom,
-       Ctrl+Alt+L toggles click-through. -->
+       Ctrl+Alt+L toggles click-through. Clicking a task pin (unlocked) opens
+       that coordinate's guide pictures; the click is tested by the window
+       because this canvas is hit-test-invisible. -->
   <Grid x:Name="Root" Background="Transparent">
     <controls:MapCanvas x:Name="OverlayMap" Compact="True" IsHitTestVisible="False" />
     <TextBlock x:Name="HintText" Text=""

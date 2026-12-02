@@ -330,6 +330,21 @@ public partial class OverlayWindow : Window, IOverlayState
         var left = point.Properties.IsLeftButtonPressed;
         if (!left && !point.Properties.IsRightButtonPressed) return;
 
+        // A task pin on the mini-map opens the same coordinate-scoped guide as
+        // the main map. Do this before starting a pan; the canvas itself is
+        // hit-test-invisible, so its public hit test is the only way in.
+        // ClickCount guards a double click from spawning two viewers.
+        if (left && e.ClickCount == 1)
+        {
+            var marker = OverlayMap.HitTestQuestMarker(e.GetPosition(OverlayMap));
+            if (marker is not null)
+            {
+                _owner.OpenMarkerGuide(marker, topmost: true);
+                e.Handled = true;
+                return;
+            }
+        }
+
         _dragging = true;
         _dragIsPan = left;
         if (left)

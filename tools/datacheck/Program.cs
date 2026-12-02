@@ -242,6 +242,39 @@ internal static class DataChecks
         }
         Check("quest zones inside their maps", zoneErrors == 0, zoneErrors.ToString());
 
+        // Coordinate-scoped guide pictures: a marker click opens only the pages
+        // owned by that location card. Every referenced page must exist on disk,
+        // otherwise the click either lands on the wrong picture or falls back to
+        // the whole gallery (the mismatch guard in build_data would silently
+        // stop delivering per-spot pages at all).
+        var zonesWithPages = 0;
+        var badPageIndexes = new List<string>();
+        var missingPageFiles = new List<string>();
+        foreach (var q in quests.Quests)
+        {
+            foreach (var zone in q.Objectives.SelectMany(o => o.Zones))
+            {
+                if (zone.GuidePages.Count == 0) continue;
+                zonesWithPages++;
+                foreach (var page in zone.GuidePages)
+                {
+                    if (page < 0)
+                    {
+                        badPageIndexes.Add($"{q.Id}:{page}");
+                        continue;
+                    }
+                    var file = Path.Combine(assets, "guides", q.Id, page + ".webp");
+                    if (!File.Exists(file)) missingPageFiles.Add($"{q.Id}/{page}");
+                }
+            }
+        }
+
+        Check("quest zones carry guide pages", zonesWithPages > 200, zonesWithPages.ToString());
+        Check("guide page indexes valid", badPageIndexes.Count == 0,
+            string.Join(",", badPageIndexes.Take(5)));
+        Check("guide page files bundled", missingPageFiles.Count == 0,
+            string.Join(",", missingPageFiles.Take(5)));
+
         // Trader avatars referenced by quests should exist on disk.
         var traderBySlug = manifest.Traders.ToDictionary(t => t.Id, t => t.Slug, StringComparer.OrdinalIgnoreCase);
         var missingAvatar = new HashSet<string>();

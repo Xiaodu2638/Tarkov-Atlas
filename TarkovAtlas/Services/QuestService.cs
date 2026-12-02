@@ -374,6 +374,7 @@ public sealed class QuestService
                         X = zone.X,
                         Z = zone.Z,
                         ObjectiveText = objective.Text,
+                        GuidePages = zone.GuidePages,
                     });
                 }
             }

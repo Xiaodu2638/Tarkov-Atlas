@@ -1837,7 +1837,7 @@ public partial class MainWindow : Window
         ShowToast("这个任务没有本地地点图");
     }
 
-    /// <summary>Clicking a quest marker opens that task's guide pictures.</summary>
+    /// <summary>Clicking a quest marker selects the task and opens its guide pictures.</summary>
     private void OnMarkerClicked(object? sender, QuestMarker marker)
     {
         if (marker is null || string.IsNullOrWhiteSpace(marker.QuestId)) return;
@@ -1850,15 +1850,41 @@ public partial class MainWindow : Window
         QuestDetailMeta.Text = $"{quest.Trader}  ·  {quest.LevelText}  ·  {quest.MapsText}";
         SetQuestMapButtonState(quest);
 
-        // Local guides only — same policy as the task-detail button.
-        var local = _localGuides.GetLocalImages(quest.Id);
+        OpenMarkerGuide(marker);
+    }
+
+    /// <summary>
+    /// Open the guide pictures owned by one map marker. The marker's page list
+    /// is coordinate-scoped; if it is empty, or if none of those files exist,
+    /// fall back to the whole gallery so a click never goes nowhere. Shared by
+    /// the main map and the floating mini-map.
+    /// </summary>
+    internal void OpenMarkerGuide(QuestMarker marker, bool topmost = false)
+    {
+        if (marker is null || string.IsNullOrWhiteSpace(marker.QuestId)) return;
+
+        var quest = _quests.FindById(marker.QuestId);
+        if (quest is null) return;
+
+        var local = marker.GuidePages is { Count: > 0 }
+            ? _localGuides.GetLocalImages(quest.Id, marker.GuidePages)
+            : _localGuides.GetLocalImages(quest.Id);
+
+        // A build can point at pages that were later pruned from the bundle.
+        // Fall back rather than swallowing the click.
+        if (local.Count == 0 && marker.GuidePages is { Count: > 0 })
+            local = _localGuides.GetLocalImages(quest.Id);
+
         if (local.Count == 0)
         {
             ShowToast("这个任务没有本地地点图");
             return;
         }
 
-        var viewer = new ImageViewerWindow("任务地点图 · " + quest.Title, local);
+        var viewer = new ImageViewerWindow("任务地点图 · " + quest.Title, local)
+        {
+            Topmost = topmost,
+        };
         viewer.Show(this);
     }
 

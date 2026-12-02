@@ -6,8 +6,8 @@ namespace TarkovAtlas.Services;
 /// <summary>
 /// Local task-guide images bundled under Assets/guides/{questId}/{n}.webp.
 /// Sourced from the local toolbox asset dump (hand-annotated location maps);
-/// page order matches the toolbox numbering. Falls back to the remote wiki
-/// scraper when a quest has no bundled images.
+/// page order matches the toolbox numbering. A quest's pages can be filtered
+/// down to the ones owned by one location card.
 /// </summary>
 public sealed class LocalGuideService
 {
@@ -49,15 +49,25 @@ public sealed class LocalGuideService
 
     /// <summary>Bundled guide pages for a quest, absolute paths in page order.</summary>
     public IReadOnlyList<string> GetLocalImages(string questId)
+        => GetLocalImages(questId, null);
+
+    /// <summary>
+    /// Bundled guide pages for a quest, optionally limited to the given page
+    /// numbers. A null/empty filter returns every page, which is the fallback
+    /// for old data and for locations the build could not map.
+    /// </summary>
+    public IReadOnlyList<string> GetLocalImages(string questId, IReadOnlyList<int>? pages)
     {
         var result = new List<string>();
         if (string.IsNullOrWhiteSpace(questId)) return result;
         var dir = Path.Combine(Root, questId);
         if (!Directory.Exists(dir)) return result;
 
+        var filter = pages is { Count: > 0 } ? new HashSet<int>(pages) : null;
         try
         {
             result.AddRange(Directory.EnumerateFiles(dir, "*.webp")
+                .Where(f => filter is null || filter.Contains(PageIndex(Path.GetFileName(f))))
                 .OrderBy(f => PageIndex(Path.GetFileName(f)))
                 .Select(f => Path.GetFullPath(f)));
         }

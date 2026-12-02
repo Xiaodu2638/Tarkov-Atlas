@@ -250,6 +250,13 @@ public sealed class ObjectiveZone
     public string Map { get; set; } = "";
     public double X { get; set; }
     public double Z { get; set; }
+
+    /// <summary>
+    /// Guide-image page numbers that belong to this exact spot (0-based indexes
+    /// into the quest's local Assets/guides folder). Empty means the build could
+    /// not associate a card, so callers fall back to the quest's whole gallery.
+    /// </summary>
+    public List<int> GuidePages { get; set; } = new();
 }
 
 /// <summary>
@@ -392,5 +399,9 @@ public sealed class QuestMarker
     public double X { get; init; }
     public double Z { get; init; }
     public string ObjectiveText { get; init; } = "";
+
+    /// <summary>Coordinate-scoped guide pages; empty opens the whole gallery.</summary>
+    public IReadOnlyList<int> GuidePages { get; init; } = Array.Empty<int>();
+
     public string Tooltip => $"{QuestName}\n{TraderName}\n{ObjectiveText}";
 }

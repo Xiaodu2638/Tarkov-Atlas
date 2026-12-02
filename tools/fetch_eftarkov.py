@@ -222,6 +222,10 @@ def parse_task(tid: str, html: str) -> dict:
             if src not in imgs:
                 imgs.append(src)
     rec["guideImages"] = imgs
+    # Global image order is also the on-disk page number (Assets/guides/<id>/<n>.webp),
+    # so a location card can point at its own pictures by index without copying or
+    # renaming anything. Keep this mapping stable: downstream build_data relies on it.
+    img_pos = {src: i for i, src in enumerate(imgs)}
     rec["cover"] = f"{BASE}/uploads/task/{tid}.webp"
 
     # Per-objective location cards: the site draws each objective's position on
@@ -244,12 +248,31 @@ def parse_task(tid: str, html: str) -> dict:
         if not idx or not link:
             continue
         map_id = link.group(1)
+
+        # This card's own guide pictures. A card may contain several markers, but
+        # they all belong to the same location description, so they share the set.
+        # If even one image is not in the global gallery, keep the whole card
+        # unmapped: a partial set would be worse than today's all-pages fallback.
+        card_images: list[int] = []
+        for src in re.findall(r'<img[^>]+src="([^"]+)"', c):
+            if "/uploads/infoImg/" not in src:
+                continue
+            if src.startswith("/"):
+                src = BASE + src
+            pos = img_pos.get(src)
+            if pos is None:
+                card_images = []
+                break
+            if pos not in card_images:
+                card_images.append(pos)
+        card_images.sort()
+
         for stage in re.finditer(
                 r'data-floor-key="([^"]*)"[^>]*'
                 r'data-map-width="([\d.]+)"[^>]*data-map-height="([\d.]+)"([\s\S]*?)(?=data-floor-key=|<button|$)', c):
             for m in re.finditer(r'data-marker-x="([\d.\-]+)"\s+data-marker-y="([\d.\-]+)"',
                                  stage.group(4)):
-                locs.append({
+                loc = {
                     "obj": int(idx.group(1)),
                     "map": map_id,
                     "floor": stage.group(1),
@@ -257,7 +280,10 @@ def parse_task(tid: str, html: str) -> dict:
                     "h": float(stage.group(3)),
                     "x": float(m.group(1)),
                     "y": float(m.group(2)),
-                })
+                }
+                if card_images:
+                    loc["images"] = card_images
+                locs.append(loc)
     rec["locations"] = locs
 
     m = re.search(r'<p class="text-stone-300 leading-relaxed[^"]*">([\s\S]*?)</p>', html)

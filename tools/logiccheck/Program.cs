@@ -99,6 +99,65 @@ internal static class LogicChecks
         Check("markers generated for tracked tasks", markerCount > 10, markerCount.ToString());
         Check("markers have trader avatars", missingAvatar.Count == 0, string.Join(",", missingAvatar.Distinct()));
 
+        // 5b. Coordinate-scoped guide pages: a marker click must open only the
+        //     pictures owned by that location card, so the zone list has to
+        //     survive into the marker and the service has to honour it.
+        var guides = new LocalGuideService();
+        // Pick a quest whose card genuinely owns a SUBSET of its gallery - that
+        // is the case the feature exists for. Many cards own every page, which
+        // proves nothing about filtering.
+        (Quest Quest, ObjectiveZone Zone)? scoped = null;
+        foreach (var q in db.Quests.Where(q => QuestModes.Matches(q, QuestModes.Pvp)))
+        {
+            if (!guides.HasLocalImages(q.Id)) continue;
+            var total = guides.GetLocalImages(q.Id).Count;
+            var hit = q.Objectives.SelectMany(o => o.Zones)
+                .FirstOrDefault(z => z.GuidePages.Count > 0 && z.GuidePages.Count < total);
+            if (hit is null) continue;
+            scoped = (q, hit);
+            break;
+        }
+        Check("a quest carries coordinate guide pages", scoped is not null);
+
+        if (scoped is { } pick)
+        {
+            var (scopedQuest, zone) = pick;
+            var subset = guides.GetLocalImages(scopedQuest.Id, zone.GuidePages);
+            var whole = guides.GetLocalImages(scopedQuest.Id);
+            Check("guide page filter narrows the gallery",
+                subset.Count == zone.GuidePages.Count && subset.Count < whole.Count,
+                $"{subset.Count} of {whole.Count} for {scopedQuest.Name}");
+            Check("guide page filter keeps page order",
+                subset.Select(p => Path.GetFileNameWithoutExtension(p))
+                    .SequenceEqual(zone.GuidePages.OrderBy(p => p).Select(p => p.ToString())));
+            Check("empty filter returns the whole gallery",
+                guides.GetLocalImages(scopedQuest.Id, Array.Empty<int>()).Count == whole.Count);
+
+            // Marker generation must copy the zone's pages, not drop them: the
+            // click handler reads QuestMarker.GuidePages.
+            var markerService = new QuestService();
+            markerService.Load();
+            markerService.SetTracked(scopedQuest.Id, true);
+            try
+            {
+                var markers = markerService.BuildMarkers(zone.Map)
+                    .Where(m => m.QuestId == scopedQuest.Id).ToList();
+                var withPages = markers.Where(m => m.GuidePages.Count > 0).ToList();
+                Check("markers carry their zone guide pages", withPages.Count > 0,
+                    $"{withPages.Count}/{markers.Count} on {zone.Map}");
+                var zoning = scopedQuest.Objectives.SelectMany(o => o.Zones)
+                    .Where(z => z.Map == zone.Map).ToList();
+                Check("marker pages match their coordinate",
+                    withPages.All(m => zoning.Any(z =>
+                        Math.Abs(z.X - m.X) < 1e-6 && Math.Abs(z.Z - m.Z) < 1e-6
+                        && z.GuidePages.SequenceEqual(m.GuidePages))));
+            }
+            finally
+            {
+                markerService.SetTracked(scopedQuest.Id, false);
+            }
+        }
+
         // 6. Search should be able to reach tasks from other maps.
         var searchable = db.Quests.Count(q => q.Name.Length > 1);
         Check("all tasks searchable", searchable == db.Quests.Count, searchable.ToString());
