@@ -196,7 +196,13 @@ jobs:
           "next tag: $next"
           "next=$next" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
 
-      # NativeAOT 优先、失败回退自包含；产物落 dist/ 并打 zip。
+      # 发布前必须过门禁：产物要带的是通过的代码，而不是「本地跑过」的记忆。
+      # refresh 作业只在数据 PR 分支上跑过 check.ps1，合并进 main 后的这次构建
+      # 之前是不跑任何自检的——手工改动一旦跟着数据 PR 一起合入就直接发布。
+      - name: Run gates
+        shell: pwsh
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File ./tools/check.ps1
+
       - name: Build
         shell: pwsh
         run: powershell -NoProfile -ExecutionPolicy Bypass -File ./build.ps1
