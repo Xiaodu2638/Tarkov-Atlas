@@ -1785,6 +1785,7 @@ public partial class MainWindow : Window
     private async Task<MapDefinition?> PickMapAsync(Quest quest, IReadOnlyList<MapDefinition> maps)
     {
         var dialog = new MapPickWindow(quest.Name, maps);
+        WindowChrome.Attach(dialog);
         return await dialog.ShowDialog<MapDefinition?>(this);
     }
 
@@ -1830,6 +1831,7 @@ public partial class MainWindow : Window
         if (local.Count > 0)
         {
             var viewer = new ImageViewerWindow("任务地点图 · " + caption, local);
+            WindowChrome.Attach(viewer);
             viewer.Show(this);
             return;
         }
@@ -1885,6 +1887,7 @@ public partial class MainWindow : Window
         {
             Topmost = topmost,
         };
+        WindowChrome.Attach(viewer);
         viewer.Show(this);
     }
 
@@ -1906,6 +1909,7 @@ public partial class MainWindow : Window
     private async void SettingsButton_Click(object? sender, RoutedEventArgs e)
     {
         var window = new SettingsWindow(_settings.Clone(), _hotkeys.LastError);
+        WindowChrome.Attach(window);
         var saved = await window.ShowDialog<bool>(this);
         if (!saved) return;
         _settings = window.Settings;
