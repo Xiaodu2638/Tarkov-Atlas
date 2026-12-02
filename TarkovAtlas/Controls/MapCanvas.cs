@@ -124,6 +124,8 @@ public sealed class MapCanvas : Control
     private readonly Dictionary<(string Text, double Size, IBrush Brush), FormattedText> _textCache = new();
     private readonly Dictionary<(IBrush Brush, double Width), Pen> _penCache = new();
     private readonly Dictionary<int, Geometry> _diamondCache = new();
+    /// <summary>Reused kind→icon map for <see cref="DrawLoot"/> (cleared per frame).</summary>
+    private readonly Dictionary<string, Bitmap?> _lootIconCache = new(StringComparer.OrdinalIgnoreCase);
 
     private Bitmap? _bitmap;
     private MapDefinition? _map;
@@ -160,8 +162,18 @@ public sealed class MapCanvas : Control
     public MapDefinition? Map => _map;
     public double Zoom => _zoom;
     public bool Compact { get; set; }
-    /// <summary>POI kinds currently toggled off in the legend.</summary>
-    public IReadOnlyCollection<string> PoiKindsHidden { get; set; } = Array.Empty<string>();
+    /// <summary>
+    /// POI kinds currently toggled off in the legend. Forwards to
+    /// <see cref="MapDisplayOptions.PoiKindsHidden"/> so there is exactly one
+    /// source of truth: the drawer used to write this property while
+    /// <see cref="DrawPois"/> read the option's copy, so a hidden puzzle item
+    /// stayed visible on whichever canvas was not updated by hand.
+    /// </summary>
+    public IReadOnlyCollection<string> PoiKindsHidden
+    {
+        get => Options.PoiKindsHidden;
+        set => Options.PoiKindsHidden = value;
+    }
     public IReadOnlyList<FloorLayerView> Layers { get; set; } = Array.Empty<FloorLayerView>();
     public IReadOnlyList<HazardZone> Hazards { get; set; } = Array.Empty<HazardZone>();
     public MapDisplayOptions Options { get; set; } = new();
@@ -220,6 +232,17 @@ public sealed class MapCanvas : Control
             _mipFailed = null;
             _zoom = 1;
             _pan = default;
+            // Raw portraits/icons are native surfaces too: clearing the map
+            // without disposing them leaked one texture set per map switch.
+            // Circle thumbnails derived from these are dealt with below; the
+            // shared-raw case (rasterisation failure) is skipped there so the
+            // same bitmap is never disposed twice.
+            var rawSeen = new HashSet<Bitmap>();
+            foreach (var b in _avatarCache.Values)
+            {
+                if (b is null || !rawSeen.Add(b)) continue;
+                try { b.Dispose(); } catch { }
+            }
             _avatarCache.Clear();
             // LoadCircle caches RenderTargetBitmaps (native surfaces). Only
             // dispose those: on the rasterisation-failure path the cached
@@ -690,6 +713,11 @@ public sealed class MapCanvas : Control
         // circle is the roam range covering all raw points. A carpet of the
         // same portrait told nothing the circle doesn't show better.
         var placed = new List<Rect>();
+        // Per-frame, not a field: a boss name must be drawn on every frame it
+        // qualifies for, not only on the first one after the zoom crossed the
+        // label gate (the old field set was never cleared, so the caption
+        // vanished for the rest of the session).
+        var labelled = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var boss in _map.Bosses)
         {
             var pts = boss.Points;
@@ -732,19 +760,30 @@ public sealed class MapCanvas : Control
             var showLabel = labelled.Add(boss.Mob);
             if (!showLabel) continue;
             var size = _zoom >= 1.7 ? 10.5 : 9;
-            var txt = Text(boss.Name, size, BossBrush);
+            var txt = Text(BossLabel(boss), size, BossBrush);
             var pos = new Point(centre.X + rangePx + 4, centre.Y - txt.Height / 2);
             var box = new Rect(pos.X, pos.Y, txt.Width + 2, txt.Height + 2);
             var guard = 0;
             while (guard++ < 12 && placed.Any(b => b.Intersects(box)))
                 box = box.Translate(new Vector(0, box.Height + 1));
             placed.Add(box);
-            context.DrawText(Text(boss.Name, size, LabelShadow), new Point(box.X + 1, box.Y + 1));
+            var shadow = Text(BossLabel(boss), size, LabelShadow);
+            context.DrawText(shadow, new Point(box.X + 1, box.Y + 1));
             context.DrawText(txt, new Point(box.X, box.Y));
         }
     }
 
-    private readonly HashSet<string> labelled = new(StringComparer.OrdinalIgnoreCase);
+    /// <summary>
+    /// Boss caption: name plus the upstream spawn chance when the snapshot
+    /// carries one (markers.json ships "chance" for every boss). The chance is
+    /// the whole point of a spawn marker, so it rides on the label instead of
+    /// hiding in a tooltip the canvas cannot show.
+    /// </summary>
+    private static string BossLabel(BossSpawn boss)
+    {
+        if (boss.Chance is <= 0 or > 1) return boss.Name;
+        return $"{boss.Name} {boss.Chance * 100:0}%";
+    }
 
     private static readonly IBrush CanvasBackground = Palette.Brush(Palette.HazardGlyph);
     private static readonly IBrush CompactBackground = Palette.Brush(Palette.CompactBg);
@@ -954,8 +993,11 @@ public sealed class MapCanvas : Control
         var iconSide = Math.Clamp(16.0 * Math.Sqrt(_zoom), 13, 22);
         var hidden = Options.LootKindsHidden;
 
-        // Kind→bitmap resolved once per frame (6082 markers share ~20 kinds).
-        var iconCache = new Dictionary<string, Bitmap?>(StringComparer.OrdinalIgnoreCase);
+        // Kind→bitmap resolved once per frame through a reusable field: Streets
+        // alone carries 6000+ containers over ~20 kinds, and allocating (plus
+        // growing) a fresh dictionary on every pan frame was pure GC churn.
+        var iconCache = _lootIconCache;
+        iconCache.Clear();
         foreach (var item in _map.Loot)
         {
             if (hidden.Count > 0 && hidden.Contains(item.Kind)) continue;
@@ -1076,7 +1118,7 @@ public sealed class MapCanvas : Control
 
         foreach (var p in _map.Pois)
         {
-            if (PoiKindsHidden.Contains(p.Kind)) continue;
+            if (Options.PoiKindsHidden.Contains(p.Kind)) continue;
             var s = Project(p.X, p.Z);
             if (!OnScreen(s, 30)) continue;
 

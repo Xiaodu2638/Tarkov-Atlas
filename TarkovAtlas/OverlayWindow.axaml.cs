@@ -171,8 +171,74 @@ public partial class OverlayWindow : Window, IOverlayState
     /// <summary>Show the same building level the main window picked.</summary>
     public void SetFloor(FloorLayerView? layer)
     {
+        _floorName = layer?.Name;
         OverlayMap.Layers = layer is null ? Array.Empty<FloorLayerView>() : new[] { layer };
+        UpdateHint();
         OverlayMap.InvalidateVisual();
+    }
+
+    /// <summary>
+    /// Name of the deck currently drawn, or null when the map has no layers.
+    /// Kept so the hint line can say which floor the cut-out belongs to.
+    /// </summary>
+    private string? _floorName;
+
+    /// <summary>
+    /// Nearest extract plus which deck is shown, refreshed on every new
+    /// screenshot. Both answers are already in memory (map extracts and the
+    /// selected floor), so the mini-map stops being a bare picture: "which
+    /// floor am I on" and "where is the closest way out" are the two things a
+    /// floating map is meant to answer mid-raid.
+    /// </summary>
+    private void UpdateHint()
+    {
+        if (HintText is null) return;
+        if (_map is null)
+        {
+            HintText.Text = "";
+            return;
+        }
+        if (_player is null)
+        {
+            HintText.Text = _floorName is { Length: > 0 } ? $"{_map.DisplayName} · {_floorName}" : _map.DisplayName;
+            return;
+        }
+
+        var parts = new List<string>(3) { _map.DisplayName };
+        if (_floorName is { Length: > 0 }) parts.Add(_floorName);
+
+        var nearest = NearestExtract(_player.X, _player.Z);
+        if (nearest is { } hit)
+            parts.Add($"{hit.Extract.Name} {hit.Meters:0}m");
+
+        HintText.Text = string.Join("  ·  ", parts);
+    }
+
+    /// <summary>Closest extract the player's faction can use, with its distance.</summary>
+    private (ExtractPoint Extract, double Meters)? NearestExtract(double x, double z)
+    {
+        if (_map is null) return null;
+        var filter = OverlayMap.Options.ExtractFilter;
+        (ExtractPoint, double)? best = null;
+        foreach (var e in _map.Extracts)
+        {
+            // Respect the legend's PMC / Scav / shared filter: pointing a PMC at
+            // a Scav-only gate is worse than showing nothing.
+            var usable = filter switch
+            {
+                "pmc" => e.Faction is "pmc" or "shared",
+                "scav" => e.Faction is "scav" or "shared",
+                "shared" => e.Faction is "shared",
+                _ => true,
+            };
+            if (!usable) continue;
+            var dx = e.X - x;
+            var dz = e.Z - z;
+            var meters = Math.Sqrt(dx * dx + dz * dz);
+            if (best is not null && meters >= best.Value.Item2) continue;
+            best = (e, meters);
+        }
+        return best is { } b ? (b.Item1, b.Item2) : null;
     }
 
     /// <summary>
@@ -201,6 +267,8 @@ public partial class OverlayWindow : Window, IOverlayState
     public void ApplyDisplayOptions(AppSettings settings)
     {
         OverlayMap.Options = BuildOptions(settings);
+        // The extract filter changed the nearest-exit answer, so refresh the line.
+        UpdateHint();
         OverlayMap.InvalidateVisual();
     }
 
@@ -209,11 +277,12 @@ public partial class OverlayWindow : Window, IOverlayState
     {
         if (_map is null || _player is null)
         {
+            UpdateHint();
             OverlayMap.InvalidateVisual();
             return;
         }
         OverlayMap.FocusOn(_player.X, _player.Z, _zoom);
-        HintText.Text = $"{_map.DisplayName}  ·  {_player.X:0}, {_player.Z:0}";
+        UpdateHint();
         OverlayMap.InvalidateVisual();
     }
 

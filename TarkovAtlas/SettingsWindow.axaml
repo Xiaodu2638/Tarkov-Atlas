@@ -148,6 +148,21 @@
           </StackPanel>
         </Border>
 
+        <Border Background="{StaticResource CardBg}" BorderBrush="{StaticResource BorderSoft}"
+                BorderThickness="1" CornerRadius="8" Padding="16">
+          <StackPanel Spacing="7">
+            <TextBlock Text="任务进度" FontSize="13" FontWeight="SemiBold" />
+            <TextBlock Text="三种模式的进度分别存在 %APPDATA%\TarkovAtlas\。导出为一个文件便于换机或备份，导入后会立即覆盖当前三种模式的进度。"
+                       FontSize="10" Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Content="导出进度…" Click="ExportProgress_Click" />
+              <Button Content="导入进度…" Click="ImportProgress_Click" />
+            </StackPanel>
+            <TextBlock x:Name="ProgressStatusText" Text="" FontSize="10"
+                       Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" />
+          </StackPanel>
+        </Border>
+
         <TextBlock Text="快捷键、路径设置保存在 %APPDATA%\TarkovAtlas\settings.json。地图和任务数据完全离线。"
                    FontSize="9.5" Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" />
       </StackPanel>

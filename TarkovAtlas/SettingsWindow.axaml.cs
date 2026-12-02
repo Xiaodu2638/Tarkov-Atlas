@@ -1,6 +1,8 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
@@ -230,6 +232,141 @@ public partial class SettingsWindow : Window
     }
 
     private void CancelButton_Click(object? sender, RoutedEventArgs e) => Close(false);
+
+    // ------------------------------------------------------------------
+    // task progress export / import
+
+    private async void ExportProgress_Click(object? sender, RoutedEventArgs e)
+    {
+        try
+        {
+            var bundle = ProgressBundleService.Export();
+            var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+            {
+                Title = "导出任务进度",
+                SuggestedFileName = $"tarkov-atlas-progress-{DateTime.Now:yyyyMMdd}.json",
+                DefaultExtension = "json",
+                FileTypeChoices = new[]
+                {
+                    new FilePickerFileType("Tarkov Atlas 进度") { Patterns = new[] { "*.json" } },
+                },
+            });
+            if (file is null) return;
+            var path = file.TryGetLocalPath();
+            if (string.IsNullOrWhiteSpace(path)) return;
+            File.WriteAllText(path, ProgressBundleService.Serialize(bundle));
+            SetProgressStatus($"已导出到 {Path.GetFileName(path)}（{ProgressBundleService.Describe(bundle)}）");
+        }
+        catch (Exception ex)
+        {
+            AppPaths.LogCrash(ex);
+            SetProgressStatus("导出失败：" + ex.Message, error: true);
+        }
+    }
+
+    private async void ImportProgress_Click(object? sender, RoutedEventArgs e)
+    {
+        try
+        {
+            var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+            {
+                Title = "导入任务进度",
+                AllowMultiple = false,
+                FileTypeFilter = new[]
+                {
+                    new FilePickerFileType("Tarkov Atlas 进度") { Patterns = new[] { "*.json" } },
+                },
+            });
+            var path = files.Count > 0 ? files[0].TryGetLocalPath() : null;
+            if (string.IsNullOrWhiteSpace(path)) return;
+
+            ProgressBundle bundle;
+            try
+            {
+                bundle = ProgressBundleService.Parse(File.ReadAllText(path));
+            }
+            catch (Exception ex)
+            {
+                SetProgressStatus(ex.Message, error: true);
+                return;
+            }
+
+            // Import is destructive and cannot be undone from inside the app:
+            // ask first, then keep a copy of what it replaced.
+            var confirm = new Window
+            {
+                Title = "导入进度",
+                Width = 420,
+                SizeToContent = SizeToContent.Height,
+                CanResize = false,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                Background = Palette.Brush(Palette.AppBg),
+                SystemDecorations = SystemDecorations.BorderOnly,
+            };
+            var answer = false;
+            var yes = new Button { Content = "覆盖导入", Classes = { "accent" } };
+            var no = new Button { Content = "取消" };
+            yes.Click += (_, _) => { answer = true; confirm.Close(); };
+            no.Click += (_, _) => confirm.Close();
+            confirm.Content = new StackPanel
+            {
+                Margin = new Thickness(20, 16),
+                Spacing = 10,
+                Children =
+                {
+                    new TextBlock
+                    {
+                        Text = "将覆盖当前三种模式的任务进度",
+                        FontSize = 14, FontWeight = FontWeight.SemiBold,
+                        Foreground = Palette.Brush(Palette.TextPrimary),
+                    },
+                    new TextBlock
+                    {
+                        Text = ProgressBundleService.Describe(bundle),
+                        FontSize = 11, TextWrapping = TextWrapping.Wrap,
+                        Foreground = Palette.Brush(Palette.TextSecondary),
+                    },
+                    new TextBlock
+                    {
+                        Text = "当前进度会先备份到 %APPDATA%\\TarkovAtlas\\progress-backup-*。",
+                        FontSize = 10, TextWrapping = TextWrapping.Wrap,
+                        Foreground = Palette.Brush(Palette.TextMuted),
+                    },
+                    new StackPanel
+                    {
+                        Orientation = Orientation.Horizontal,
+                        HorizontalAlignment = HorizontalAlignment.Right,
+                        Spacing = 8,
+                        Children = { no, yes },
+                    },
+                },
+            };
+            await confirm.ShowDialog(this);
+            if (!answer) return;
+
+            var backup = ProgressBundleService.Backup();
+            ProgressBundleService.Import(bundle);
+            _progressImported = true;
+            SetProgressStatus(
+                $"已导入 {ProgressBundleService.Describe(bundle)}；原进度备份在 {Path.GetFileName(backup)}。点「保存设置」后生效。");
+        }
+        catch (Exception ex)
+        {
+            AppPaths.LogCrash(ex);
+            SetProgressStatus("导入失败：" + ex.Message, error: true);
+        }
+    }
+
+    /// <summary>True when the main window must reload the checklists after closing.</summary>
+    public bool ProgressImported => _progressImported;
+
+    private bool _progressImported;
+
+    private void SetProgressStatus(string text, bool error = false)
+    {
+        ProgressStatusText.Text = text;
+        ProgressStatusText.Foreground = Palette.Brush(error ? Palette.DangerText : Palette.TextMuted);
+    }
 
     private void Header_PointerPressed(object? sender, PointerPressedEventArgs e)
     {

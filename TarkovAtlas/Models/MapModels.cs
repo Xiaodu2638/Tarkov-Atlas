@@ -239,6 +239,12 @@ public sealed class BossSpawn
     public string Name { get; set; } = "";
     /// <summary>API mob identifier (e.g. bossKilla); also the portrait file name.</summary>
     public string Mob { get; set; } = "";
+    /// <summary>
+    /// Upstream spawn chance (0..1, 0 = unknown/absent). The snapshot has always
+    /// carried this — without the property it was silently dropped on
+    /// deserialization while the UI claimed to show 「概率」.
+    /// </summary>
+    public double Chance { get; set; }
     public List<GameMarker> Points { get; set; } = new();
     /// <summary>Most likely opening spawn (densest cluster centre); falls back to Points[0].</summary>
     public GameMarker? Primary { get; set; }

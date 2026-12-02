@@ -6,6 +6,23 @@ namespace TarkovAtlas.Services;
 
 public sealed class MapRepository
 {
+    /// <summary>
+    /// How many base artworks stay decoded. One 5600px JPG is 53–115 MB as an
+    /// RGBA surface (measured over all 13), so the old cap of 4 could hold
+    /// ~450 MB of base art on top of the floor caches. 3 is enough for the
+    /// main window plus the overlay plus one map-switch grace slot.
+    /// </summary>
+    private const int BaseCacheLimit = 3;
+
+    /// <summary>
+    /// How many floor PNGs stay decoded. These are the expensive ones — every
+    /// measured deck is up to 5600x5296 ≈ 113 MB, and icebreaker alone ships
+    /// 16 of them. The canvas only ever draws the selected deck (plus the same
+    /// one mirrored into the overlay), so 2 covers that and keeps a rapid
+    /// back-and-forth between two floors instant.
+    /// </summary>
+    private const int FloorCacheLimit = 2;
+
     private readonly Dictionary<string, Bitmap> _bitmapCache = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, Bitmap?> _layerCache = new(StringComparer.OrdinalIgnoreCase);
     private readonly Queue<string> _cacheOrder = new();
@@ -177,7 +194,7 @@ public sealed class MapRepository
 
             _bitmapCache[map.Key] = bitmap;
             _cacheOrder.Enqueue(map.Key);
-            while (_cacheOrder.Count > 4)
+            while (_cacheOrder.Count > BaseCacheLimit)
             {
                 var oldKey = _cacheOrder.Dequeue();
                 if (oldKey == map.Key || !_bitmapCache.Remove(oldKey, out var oldBitmap)) continue;
@@ -235,7 +252,7 @@ public sealed class MapRepository
 
             _layerCache[layer.Image] = bitmap;
             _layerOrder.Enqueue(layer.Image);
-            while (_layerOrder.Count > 4)
+            while (_layerOrder.Count > FloorCacheLimit)
             {
                 var oldKey = _layerOrder.Dequeue();
                 if (oldKey == layer.Image || !_layerCache.Remove(oldKey, out var oldBitmap) || oldBitmap is null)

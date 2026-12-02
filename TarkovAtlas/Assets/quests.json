@@ -196,7 +196,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "666314c10aa5c7436c00908c",
+    "666314c5a9290f9e0806cca5"
+   ],
    "objectives": [
     {
      "text": "在森林 Prapor 安放 WI-FI 摄像头的地点藏匿金公鸡雕像",
@@ -321,7 +324,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "673f2cd5d3346c2167020484"
+   ],
    "objectives": [
     {
      "text": "在森林找到并获取 Prapor 的包裹",
@@ -479,7 +484,10 @@
    "modes": [
     "pvp"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "66058cb7c7f3584787181476",
+    "69788db3878a4385d10c0718"
+   ],
    "objectives": []
   },
   {
@@ -507,7 +515,10 @@
    "modes": [
     "pvp"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "69788c2bac719606e40b4e77",
+    "66058cc1da30b620a34e6e86"
+   ],
    "objectives": []
   },
   {
@@ -591,7 +602,9 @@
    "modes": [
     "pvp"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "66058ccde8e4f17985230807"
+   ],
    "objectives": [
     {
      "text": "找到并获取竞技场裁判的黑料",
@@ -721,7 +734,9 @@
    "modes": [
     "pvp"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "66058ccde8e4f17985230807"
+   ],
    "objectives": [
     {
      "text": "找到并获取竞技场裁判的黑料",
@@ -757,7 +772,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "666314bd920800278d0f6748",
+    "666314c10aa5c7436c00908c"
+   ],
    "objectives": [
     {
      "text": "在海岸线的木屋内找到并获取硬盘",
@@ -845,7 +863,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5ae4497b86f7744cf402ed00"
+   ],
    "objectives": []
   },
   {
@@ -861,7 +881,11 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5ae4495086f77443c122bc40",
+    "5ae4495c86f7744e87761355",
+    "5c51aac186f77432ea65c552"
+   ],
    "objectives": []
   },
   {
@@ -877,7 +901,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5ae4497b86f7744cf402ed00",
+    "5ae4496986f774459e77beb6"
+   ],
    "objectives": []
   },
   {
@@ -893,7 +920,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5ae4495c86f7744e87761355"
+   ],
    "objectives": []
   },
   {
@@ -1161,7 +1190,11 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "673f6027352b4da8e00322d2",
+    "6745fcded0fbbc74ca0f721d",
+    "674600a366e6a521aa05eb66"
+   ],
    "objectives": []
   },
   {
@@ -1177,7 +1210,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "67af4c169d95ad16e004fd86",
+    "67af4c1a6c3ebfd8e6034916"
+   ],
    "objectives": []
   },
   {
@@ -1300,7 +1336,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "666314b4d7f171c4c20226c3",
+    "666314b2a9290f9e0806cca3"
+   ],
    "objectives": []
   },
   {
@@ -1322,7 +1361,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "666314b0acf8442f8b0531a1"
+   ],
    "objectives": []
   },
   {
@@ -1398,7 +1439,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "66151401efb0539ae10875ae"
+   ],
    "objectives": []
   },
   {
@@ -1545,7 +1588,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "63966fe7ea74a47c2d3fc0e6",
+    "63966ff54c3ef01b6f3ffad8"
+   ],
    "objectives": [
     {
      "text": "在储备站雷达站发射一枚黄色信号弹（在同一场战斗中完成）",
@@ -2004,7 +2050,10 @@
    "modes": [
     "pvp"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "69789418b2187365e70bb947",
+    "66058ccbc7f3584787181478"
+   ],
    "objectives": []
   },
   {
@@ -2040,7 +2089,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6745fae369a58fceba10343d",
+    "674602307e3818d5bb069489"
+   ],
    "objectives": [
     {
      "text": "在塔科夫街区使用 MS2000 标记器标记“倒塌的吊车”BTR 站点",
@@ -2299,7 +2351,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "66631489acf8442f8b05319f",
+    "6663148ed7f171c4c20226c1"
+   ],
    "objectives": []
   },
   {
@@ -2366,7 +2421,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "684009026ceedc792c09b2a7",
+    "68400953506db3b4db0700e7"
+   ],
    "objectives": []
   },
   {
@@ -2384,7 +2442,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "68400926706e0a55e90b0007"
+   ],
    "objectives": [
     {
      "text": "找到埋藏地点",
@@ -2446,7 +2506,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "674602307e3818d5bb069489",
+    "674605df60a98cad1b0ec799"
+   ],
    "objectives": []
   },
   {
@@ -2573,7 +2636,10 @@
    "modes": [
     "pvp"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "69788db3878a4385d10c0718",
+    "66058cc208308761cf390993"
+   ],
    "objectives": []
   },
   {
@@ -2601,7 +2667,10 @@
    "modes": [
     "pvp"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "66058cc1da30b620a34e6e86",
+    "66058cc5bb83da7ba474aba9"
+   ],
    "objectives": []
   },
   {
@@ -2629,7 +2698,10 @@
    "modes": [
     "pvp"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "66058cc208308761cf390993",
+    "66058cc72cee99303f1ba069"
+   ],
    "objectives": []
   },
   {
@@ -2657,7 +2729,10 @@
    "modes": [
     "pvp"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "66058cc5bb83da7ba474aba9",
+    "66058cc9ae4719735349b9ea"
+   ],
    "objectives": []
   },
   {
@@ -2685,7 +2760,10 @@
    "modes": [
     "pvp"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "66058cc72cee99303f1ba069",
+    "69789418b2187365e70bb947"
+   ],
    "objectives": []
   },
   {
@@ -2713,7 +2791,10 @@
    "modes": [
     "pvp"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "66058cc9ae4719735349b9ea",
+    "697895b6c639962b2e0cf268"
+   ],
    "objectives": []
   },
   {
@@ -2731,7 +2812,11 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "673f6027352b4da8e00322d2",
+    "6740a02a69a58fceba0ff399",
+    "674492b6909d2013670a347a"
+   ],
    "objectives": [
     {
      "text": "在森林找到失踪的送货人员",
@@ -2918,7 +3003,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "67af4c1cc0e59d55e2010b97",
+    "67af4c1d8c9482eca103e477"
+   ],
    "objectives": []
   },
   {
@@ -2987,7 +3075,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "597a0b2986f77426d66c0633"
+   ],
    "objectives": [
     {
      "text": "在海关取得任何关于安全副官生平的信息",
@@ -3059,7 +3149,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5979f9ba86f7740f6c3fe9f2",
+    "597a0e5786f77426d66c0636"
+   ],
    "objectives": [
     {
      "text": "在海关找到任何有助于调查的证据",
@@ -3122,7 +3215,11 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "597a0b2986f77426d66c0633",
+    "597a0f5686f774273b74f676",
+    "5c51aac186f77432ea65c552"
+   ],
    "objectives": [
     {
      "text": "在工厂取得装有化学品的注射器",
@@ -3173,7 +3270,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "597a0e5786f77426d66c0636"
+   ],
    "objectives": [
     {
      "text": "在海关找到装有化学品的载具",
@@ -3482,7 +3581,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5a68663e86f774501078f78a"
+   ],
    "objectives": [
     {
      "text": "在海岸线找到第一辆救护车，并使用MS2000指示器标记",
@@ -3589,7 +3690,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5a68661a86f774500f48afb0",
+    "5a68665c86f774255929b4c7"
+   ],
    "objectives": [
     {
      "text": "在海岸线疗养院西楼的房间内找到任何关于 TerraGroup 研究的文件",
@@ -3624,7 +3728,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5a68663e86f774501078f78a",
+    "5a68667486f7742607157d28"
+   ],
    "objectives": [
     {
      "text": "在森林找到那辆曾属于疗养院医疗服务负责人的车",
@@ -3671,7 +3778,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5a68665c86f774255929b4c7",
+    "5a68669a86f774255929b4d4"
+   ],
    "objectives": []
   },
   {
@@ -3689,7 +3799,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5a68667486f7742607157d28",
+    "669fa3a3ad7f1eac2607ed48"
+   ],
    "objectives": [
     {
      "text": "在夜间工厂找到交货点\n埋藏必须是夜间工厂",
@@ -3757,7 +3870,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5a68669a86f774255929b4d4"
+   ],
    "objectives": [
     {
      "text": "在工厂找到死亡的工人，并获取他们的血液样本",
@@ -3845,7 +3960,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6740a15566e6a521aa051b15",
+    "6740a3f4eca8acb2d2055159"
+   ],
    "objectives": []
   },
   {
@@ -4144,7 +4262,11 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6744ab1def61d56e020b5c56",
+    "6744af0969a58fceba101fed",
+    "67460662d0fbbc74ca0f7229"
+   ],
    "objectives": [
     {
      "text": "在森林的第一个 RPG 弹药箱藏匿一个 VOG-25 Khattabka 手榴弹",
@@ -4416,7 +4538,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "665eeacf5d86b6c8aa03c79b",
+    "665eec4a4dfc83b0ed0a9dca"
+   ],
    "objectives": []
   },
   {
@@ -4434,7 +4559,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "665eec4a4dfc83b0ed0a9dca",
+    "665eeca92f7aedcc900b0437"
+   ],
    "objectives": [
     {
      "text": "在海岸线找到与“渴死鬼”有关的任何信息",
@@ -4501,7 +4629,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "665eec1f5e47a79f8605565a"
+   ],
    "objectives": []
   },
   {
@@ -4517,7 +4647,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "665eeca45d86b6c8aa03c79d"
+   ],
    "objectives": []
   },
   {
@@ -4536,7 +4668,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "665eec1f5e47a79f8605565a",
+    "665eeca45d86b6c8aa03c79d"
+   ],
    "objectives": [
     {
      "text": "在森林找到指定埋藏点",
@@ -4729,7 +4864,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "68400926706e0a55e90b0007"
+   ],
    "objectives": [
     {
      "text": "在储备站找到并获取 AK-50 枪管\n这个在储备站月台拾取",
@@ -4866,7 +5003,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "674600a366e6a521aa05eb66",
+    "6746053b5b555b53460d9896"
+   ],
    "objectives": [
     {
      "text": "在森林找到山下的地堡",
@@ -5009,7 +5149,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "69ce1de03e15cd80bd06f6c9",
+    "69e5583240c3e6c8ba0edbd5"
+   ],
    "objectives": [
     {
      "text": "在破冰船上找到并获取核反应单元控制日志",
@@ -5132,7 +5275,11 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6a763df2161e4b45b1015663",
+    "6a764462e432ba0a190a7fe9",
+    "6a76466e752258ce02073d07"
+   ],
    "objectives": [
     {
      "text": "在灯塔走私者占据的火车站站台安装第一个 Wi-Fi 摄像头",
@@ -5308,7 +5455,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "69c27158e350f01390049e77"
+   ],
    "objectives": []
   },
   {
@@ -5342,7 +5491,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "666314c3acf8442f8b0531a3"
+   ],
    "objectives": [
     {
      "text": "在塔科夫街区的城市博物馆找到并获取纪念钥匙",
@@ -5601,7 +5752,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5bc479e586f7747f376c7da3"
+   ],
    "objectives": []
   },
   {
@@ -5617,7 +5770,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5bc4776586f774512d07cf05",
+    "5bc47dbf86f7741ee74e93b9"
+   ],
    "objectives": []
   },
   {
@@ -5633,7 +5789,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5bc479e586f7747f376c7da3",
+    "5bc480a686f7741af0342e29"
+   ],
    "objectives": []
   },
   {
@@ -5649,7 +5808,11 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5bc47dbf86f7741ee74e93b9",
+    "5bc4836986f7740c0152911c",
+    "5c51aac186f77432ea65c552"
+   ],
    "objectives": []
   },
   {
@@ -5670,7 +5833,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5bc480a686f7741af0342e29",
+    "5bc4856986f77454c317bea7"
+   ],
    "objectives": []
   },
   {
@@ -5686,7 +5852,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5bc4836986f7740c0152911c",
+    "5bc4893c86f774626f5ebf3e"
+   ],
    "objectives": []
   },
   {
@@ -5702,7 +5871,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5bc4856986f77454c317bea7"
+   ],
    "objectives": []
   },
   {
@@ -5750,7 +5921,11 @@
    "modes": [
     "pvp"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "66058cbb06ef1d50a60c1f46",
+    "66058cbf2f19c31a5a1337ec",
+    "66058ccbc7f3584787181478"
+   ],
    "objectives": [
     {
      "text": "在中心区区域的咖啡馆二楼安放TP-200 砖型TNT 3 个",
@@ -5815,7 +5990,9 @@
    "modes": [
     "pvp"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "66058cbd9f59e625462acc8e"
+   ],
    "objectives": []
   },
   {
@@ -5834,7 +6011,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "673f6027352b4da8e00322d2"
+   ],
    "objectives": [
     {
      "text": "在储备站的机电仓库找到并获取电子干扰器",
@@ -6034,7 +6213,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6396700fea19ac7ed845db32",
+    "63967028c4a91c5cb76abd81"
+   ],
    "objectives": []
   },
   {
@@ -6055,7 +6237,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "67a09636b8725511260bc421",
+    "67a096577e86e067eb045733"
+   ],
    "objectives": [
     {
      "text": "在中心区调查 TerraGroup 总部门前的公园",
@@ -6244,7 +6429,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6396701b9113f06a7c3b2379"
+   ],
    "objectives": [
     {
      "text": "在塔科夫街区找到装有货物的装甲车队",
@@ -6336,7 +6523,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5c51aac186f77432ea65c552"
+   ],
    "objectives": []
   },
   {
@@ -6423,7 +6612,9 @@
    "modes": [
     "pvp"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "67e993f5ed537409f009da75"
+   ],
    "objectives": [
     {
      "text": "找到并获取竞技场裁判的黑料",
@@ -6488,7 +6679,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "63966faeea19ac7ed845db2c",
+    "63966fccac6f8f3c677b9d89"
+   ],
    "objectives": [
     {
      "text": "在街区找到线人的藏身处",
@@ -6652,7 +6846,11 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "673f6027352b4da8e00322d2",
+    "6745fcded0fbbc74ca0f721d",
+    "6740a02a69a58fceba0ff399"
+   ],
    "objectives": []
   },
   {
@@ -6882,7 +7080,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "67af4c1405c58dc6f7056667",
+    "67af4c1991ee75c6d7060a16"
+   ],
    "objectives": []
   },
   {
@@ -6900,7 +7101,14 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "67a096ed77dd677f600804ba",
+    "67a0970f05d1611ed90be75d",
+    "67a09724972c11a3f5077324",
+    "67a0972e77dd677f600804bd",
+    "67a097379f2068e74603c6ac",
+    "67a0975992ad467b1906d468"
+   ],
    "objectives": [
     {
      "text": "在迷宫的第一个特殊位置藏匿邪教徒的刀",
@@ -6950,7 +7158,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "67af4c1cc0e59d55e2010b97"
+   ],
    "objectives": []
   },
   {
@@ -6998,7 +7208,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "67af4c1991ee75c6d7060a16",
+    "67af4c1a6c3ebfd8e6034916"
+   ],
    "objectives": []
   },
   {
@@ -7079,7 +7292,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "666314a1920800278d0f6746",
+    "666314a50aa5c7436c00908a"
+   ],
    "objectives": []
   },
   {
@@ -7168,7 +7384,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "69c277f3ea6da9c23e07f8d2"
+   ],
    "objectives": []
   },
   {
@@ -7186,7 +7404,11 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6744a728352b4da8e003eda9",
+    "6744a9dfef61d56e020b5c4a",
+    "6744aca8d3346c216702c583"
+   ],
    "objectives": [
     {
      "text": "在森林指定交货点取得包裹",
@@ -7310,7 +7532,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6663148ca9290f9e0806cca1",
+    "6663149196a9349baa021baa"
+   ],
    "objectives": []
   },
   {
@@ -7326,7 +7551,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6663148ed7f171c4c20226c1",
+    "66631493312343839d032d22"
+   ],
    "objectives": []
   },
   {
@@ -7345,7 +7573,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6663149196a9349baa021baa"
+   ],
    "objectives": [
     {
      "text": "在海岸线沉陷村庄内的祭祀圈埋藏一把邪教徒的刀",
@@ -7644,7 +7874,12 @@
    "modes": [
     "pvp"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "66058cb5ae4719735349b9e8",
+    "66058cb9e8e4f17985230805",
+    "697877e0c639962b2e0cf24f",
+    "69788c2bac719606e40b4e77"
+   ],
    "objectives": []
   },
   {
@@ -7686,7 +7921,10 @@
    "modes": [
     "pvp"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "66058cb7c7f3584787181476",
+    "66058cbb06ef1d50a60c1f46"
+   ],
    "objectives": []
   },
   {
@@ -7818,7 +8056,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "66631489acf8442f8b05319f"
+   ],
    "objectives": []
   },
   {
@@ -7955,7 +8195,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "63966fccac6f8f3c677b9d89",
+    "63966fd9ea19ac7ed845db30"
+   ],
    "objectives": [
     {
      "text": "将 TerraGroup“蓝色文件夹”藏匿在森林 USEC 营地的黑色 SUV 内",
@@ -8003,7 +8246,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "67a0964e972c11a3f507731b"
+   ],
    "objectives": [
     {
      "text": "在中心区找到 Knossos LLC 高级经理的轿车",
@@ -8143,7 +8388,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "666314b0acf8442f8b0531a1",
+    "666314b696a9349baa021bac"
+   ],
    "objectives": []
   },
   {
@@ -8159,7 +8407,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "666314b8312343839d032d24",
+    "666314bc1d3ec95634095e77"
+   ],
    "objectives": []
   },
   {
@@ -8269,7 +8520,13 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "673f5a4976553f78350bdac1",
+    "673f61a066e6a521aa04b62b",
+    "673f629c5b555b53460cf827",
+    "6740b60c60a98cad1b0e0aa0",
+    "6745fae369a58fceba10343d"
+   ],
    "objectives": [
     {
      "text": "使用转移功能从森林转移到储备站",
@@ -8301,7 +8558,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "666314bc1d3ec95634095e77",
+    "666314bf1cd52e3d040a2e78"
+   ],
    "objectives": [
     {
      "text": "在森林山上的悬崖处安装 WI-FI 摄像头",
@@ -8770,7 +9030,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "625d700cc48e6c62a440fab5",
+    "63966fbeea19ac7ed845db2e"
+   ],
    "objectives": [
     {
      "text": "在森林幸存，并通过大桥载具撤离点撤离",
@@ -8971,7 +9234,10 @@
    "modes": [
     "pvp"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "66058cb9e8e4f17985230805",
+    "66058cbd9f59e625462acc8e"
+   ],
    "objectives": []
   },
   {
@@ -8989,7 +9255,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "59c50a9e86f7745fef66f4ff"
+   ],
    "objectives": []
   },
   {
@@ -9007,7 +9275,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "59c512ad86f7741f0d09de9b",
+    "59c50c8886f7745fed3193bf"
+   ],
    "objectives": []
   },
   {
@@ -9025,7 +9296,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "59c50a9e86f7745fef66f4ff",
+    "59ca264786f77445a80ed044"
+   ],
    "objectives": []
   },
   {
@@ -9043,7 +9317,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "59c50c8886f7745fed3193bf",
+    "59ca29fb86f77445ab465c87"
+   ],
    "objectives": []
   },
   {
@@ -9059,7 +9336,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "59ca264786f77445a80ed044",
+    "59ca2eb686f77445a80ed049"
+   ],
    "objectives": []
   },
   {
@@ -9081,7 +9361,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "59ca29fb86f77445ab465c87",
+    "60effd818b669d08a35bfad5"
+   ],
    "objectives": []
   },
   {
@@ -9100,7 +9383,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "67a096577e86e067eb045733",
+    "67a096ed77dd677f600804ba"
+   ],
    "objectives": []
   },
   {
@@ -9116,7 +9402,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "67a0967c003a9986cb0f5ac1",
+    "67a09761e720611a6a01f288"
+   ],
    "objectives": []
   },
   {
@@ -9334,7 +9623,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6a764077161e4b45b101566e"
+   ],
    "objectives": []
   },
   {
@@ -9352,7 +9643,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "69ce213a298a6529b30d7134"
+   ],
    "objectives": []
   },
   {
@@ -9517,7 +9810,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "59ca2eb686f77445a80ed049"
+   ],
    "objectives": []
   },
   {
@@ -9598,7 +9893,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6740b60c60a98cad1b0e0aa0",
+    "6744a4717e3818d5bb0680bb"
+   ],
    "objectives": [
     {
      "text": "在灯塔找到峭壁通路的第一段，并使用 MS2000 指示器标记",
@@ -9674,7 +9972,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "63966fbeea19ac7ed845db2e",
+    "63966fe7ea74a47c2d3fc0e6"
+   ],
    "objectives": [
     {
      "text": "在灯塔的游荡者基地找到伪造的情报",
@@ -9787,7 +10088,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "69c26c07683c9831020018c7",
+    "69c277f3ea6da9c23e07f8d2"
+   ],
    "objectives": [
     {
      "text": "在森林使用 MS2000 指示器标记前往灯塔的转移点",
@@ -9835,7 +10139,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "63966ff54c3ef01b6f3ffad8",
+    "6396700fea19ac7ed845db32"
+   ],
    "objectives": [
     {
      "text": "搜索实验室的武器测试区域",
@@ -9955,7 +10262,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "63966fd9ea19ac7ed845db30",
+    "639670029113f06a7c3b2377"
+   ],
    "objectives": [
     {
      "text": "在立交桥 ULTRA 商场内使用 ASh-12 突击步枪消灭任意目标 20 名\n只有先杀完人才会出现下面埋藏要求",
@@ -10511,7 +10821,12 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "597a0e5786f77426d66c0636",
+    "5ae4497b86f7744cf402ed00",
+    "5bc480a686f7741af0342e29",
+    "5c0bde0986f77479cf22c2f8"
+   ],
    "objectives": []
   },
   {
@@ -10529,7 +10844,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "66058cb5ae4719735349b9e8"
+   ],
    "objectives": [
     {
      "text": "在海关的工厂厂房内安装第一个 WI-FI 摄像头",
@@ -10833,7 +11150,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6a763f35ce9a947b4d0918b6",
+    "6a885ad91006f9d30a0ed61b"
+   ],
    "objectives": []
   },
   {
@@ -11547,7 +11867,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "666314a31cd52e3d040a2e76"
+   ],
    "objectives": []
   },
   {
@@ -11565,7 +11887,11 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "67a0964e972c11a3f507731b",
+    "67a0967c003a9986cb0f5ac1",
+    "67a0970744893b9f3f0d9b68"
+   ],
    "objectives": [
     {
      "text": "找到与 Knossos LLC 相关的有效线索",
@@ -11668,7 +11994,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "67af4c17f4f1fb58a907f8f6"
+   ],
    "objectives": []
   },
   {
@@ -11684,7 +12012,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "66d9cbb67b491f9d5304f6e6"
+   ],
    "objectives": []
   },
   {
@@ -11702,7 +12032,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "67a0970744893b9f3f0d9b68",
+    "67a09761e720611a6a01f288"
+   ],
    "objectives": [
     {
      "text": "在迷宫内找到并获取特殊的储存模块",
@@ -12008,7 +12341,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5ac244c486f77413e12cf945"
+   ],
    "objectives": []
   },
   {
@@ -12024,7 +12359,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5b47825886f77468074618d3",
+    "64f83bcdde58fc437700d8fa"
+   ],
    "objectives": []
   },
   {
@@ -12040,7 +12378,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "64f83bb69878a0569d6ecfbe",
+    "676529af9c90953d090882e7"
+   ],
    "objectives": []
   },
   {
@@ -12056,7 +12397,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "64f83bcdde58fc437700d8fa",
+    "64f83bd983cfca080a362c82"
+   ],
    "objectives": []
   },
   {
@@ -12072,7 +12416,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "676529af9c90953d090882e7"
+   ],
    "objectives": []
   },
   {
@@ -12088,7 +12434,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "639872fe8871e1272b10ccf6",
+    "5ac242ab86f77412464f68b4"
+   ],
    "objectives": []
   },
   {
@@ -12104,7 +12453,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5ac244c486f77413e12cf945",
+    "5b47749f86f7746c5d6a5fd4"
+   ],
    "objectives": []
   },
   {
@@ -12120,7 +12472,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5ac242ab86f77412464f68b4",
+    "5b477b6f86f7747290681823"
+   ],
    "objectives": []
   },
   {
@@ -12136,7 +12491,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5b47749f86f7746c5d6a5fd4",
+    "639873003693c63d86328f25"
+   ],
    "objectives": []
   },
   {
@@ -12152,7 +12510,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5b477b6f86f7747290681823",
+    "5b477f7686f7744d1b23c4d2"
+   ],
    "objectives": []
   },
   {
@@ -12168,7 +12529,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "639873003693c63d86328f25",
+    "63987301e11ec11ff5504036"
+   ],
    "objectives": []
   },
   {
@@ -12184,7 +12548,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5b477f7686f7744d1b23c4d2",
+    "5b47825886f77468074618d3"
+   ],
    "objectives": []
   },
   {
@@ -12200,7 +12567,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "63987301e11ec11ff5504036",
+    "64f83bb69878a0569d6ecfbe"
+   ],
    "objectives": []
   },
   {
@@ -12234,7 +12604,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "67a0970744893b9f3f0d9b68",
+    "67a09761e720611a6a01f288"
+   ],
    "objectives": [
     {
      "text": "在迷宫内找到武器原型测试区域",
@@ -12264,7 +12637,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6a76466e752258ce02073d07"
+   ],
    "objectives": []
   },
   {
@@ -12280,7 +12655,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6740a2c17e3818d5bb0648b6",
+    "6744a728352b4da8e003eda9"
+   ],
    "objectives": []
   },
   {
@@ -12460,7 +12838,14 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "67a096577e86e067eb045733",
+    "67a0970f05d1611ed90be75d",
+    "67a09724972c11a3f5077324",
+    "67a0972e77dd677f600804bd",
+    "67a097379f2068e74603c6ac",
+    "67a0975992ad467b1906d468"
+   ],
    "objectives": [
     {
      "text": "找出海岸线疗养院地堡密闭门后有什么",
@@ -12591,7 +12976,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "69ce1f84ebbdbf36a200627c"
+   ],
    "objectives": []
   },
   {
@@ -12874,7 +13261,10 @@
     "pvp",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "67a0970744893b9f3f0d9b68",
+    "67a09761e720611a6a01f288"
+   ],
    "objectives": []
   },
   {
@@ -12890,7 +13280,10 @@
    "modes": [
     "pve"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "67a0970744893b9f3f0d9b68",
+    "67a09761e720611a6a01f288"
+   ],
    "objectives": []
   },
   {
@@ -12999,7 +13392,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5a27bbf886f774333a418eeb"
+   ],
    "objectives": []
   },
   {
@@ -13017,7 +13412,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5a27bb8386f7741c770d2d0a",
+    "5a27bc1586f7741f6d40fa2f"
+   ],
    "objectives": [
     {
      "text": "在海岸线找到渔民的住所",
@@ -13084,7 +13482,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5a27bbf886f774333a418eeb",
+    "5a27bc3686f7741c73584026"
+   ],
    "objectives": [
     {
      "text": "在海岸线找到Artyom的车",
@@ -13131,7 +13532,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5a27bc1586f7741f6d40fa2f",
+    "5a27bc6986f7741c7358402b"
+   ],
    "objectives": [
     {
      "text": "在海岸线取得疗养院房客名单",
@@ -13167,7 +13571,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5a27bc3686f7741c73584026",
+    "5a27bc8586f7741b543d8ea4"
+   ],
    "objectives": [
     {
      "text": "在海岸线找到关于Artyom工作的信息",
@@ -13203,7 +13610,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5a27bc6986f7741c7358402b"
+   ],
    "objectives": []
   },
   {
@@ -13337,7 +13746,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6a763f35ce9a947b4d0918b6"
+   ],
    "objectives": [
     {
      "text": "穿着 Kirasa-N 或 NFM THOR CRV 防弹衣，在灯塔通过“装甲列车”撤离点撤离",
@@ -13616,7 +14027,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6663149f1d3ec95634095e75",
+    "666314a31cd52e3d040a2e76"
+   ],
    "objectives": []
   },
   {
@@ -13701,7 +14115,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6744aca8d3346c216702c583"
+   ],
    "objectives": [
     {
      "text": "在海关找到并获取控告信",
@@ -14000,7 +14416,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5d25cf2686f77443e75488d4",
+    "5d25d2c186f77443e35162e5"
+   ],
    "objectives": []
   },
   {
@@ -14444,7 +14863,13 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "673f4e956f1b89c7bc0f56ef",
+    "673f629c5b555b53460cf827",
+    "6740a15566e6a521aa051b15",
+    "6745fae369a58fceba10343d",
+    "6745fdddd3346c216702e0bf"
+   ],
    "objectives": []
   },
   {
@@ -14462,7 +14887,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "69ce204c8702b378f9091e4b"
+   ],
    "objectives": []
   },
   {
@@ -14490,7 +14917,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5d25b6be86f77444001e1b89",
+    "5d25aed386f77442734d25d2"
+   ],
    "objectives": []
   },
   {
@@ -14506,7 +14936,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5d25e2d886f77442734d335e",
+    "5d25e29d86f7740a22516326"
+   ],
    "objectives": []
   },
   {
@@ -14522,7 +14955,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5d25bfd086f77442734d3007",
+    "5d25c81b86f77443e625dd71"
+   ],
    "objectives": []
   },
   {
@@ -14538,7 +14974,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5d25aed386f77442734d25d2",
+    "5d25cf2686f77443e75488d4"
+   ],
    "objectives": []
   },
   {
@@ -14556,7 +14995,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5d25e29d86f7740a22516326"
+   ],
    "objectives": []
   },
   {
@@ -14574,7 +15015,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5d25bfd086f77442734d3007"
+   ],
    "objectives": [
     {
      "text": "在森林的ZB-016地堡里藏匿IskraIskra 1 包",
@@ -14653,7 +15096,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5d25c81b86f77443e625dd71",
+    "5d25e2d886f77442734d335e"
+   ],
    "objectives": []
   },
   {
@@ -14679,7 +15125,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5d25d2c186f77443e35162e5",
+    "5eaaaa7c93afa0558f3b5a1c"
+   ],
    "objectives": []
   },
   {
@@ -14699,7 +15148,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6740a3f4eca8acb2d2055159",
+    "6744ab1def61d56e020b5c56"
+   ],
    "objectives": []
   },
   {
@@ -14719,7 +15171,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6744a4717e3818d5bb0680bb",
+    "6744ab1def61d56e020b5c56"
+   ],
    "objectives": []
   },
   {
@@ -14812,7 +15267,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "63913715f8e5dd32bf4e3aaa"
+   ],
    "objectives": [
     {
      "text": "在灯塔找到隐蔽的录制室",
@@ -14863,7 +15320,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "626bd75e47ea7f506e5493c5",
+    "63a511ea30d85e10e375b045"
+   ],
    "objectives": [
     {
      "text": "在塔科夫街区的杂货商店找到血腥直播的拍摄地点",
@@ -14898,7 +15358,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "63913715f8e5dd32bf4e3aaa",
+    "6391372c8ba6894d155e77d7"
+   ],
    "objectives": [
     {
      "text": "在塔科夫街区的老房子里找到血腥直播的拍摄地点",
@@ -14932,7 +15395,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "63a511ea30d85e10e375b045",
+    "64ee99639878a0569d6ec8c9"
+   ],
    "objectives": [
     {
      "text": "在塔科夫街区找到邪教徒的聚集处",
@@ -14967,7 +15433,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6391372c8ba6894d155e77d7"
+   ],
    "objectives": [
     {
      "text": "在塔科夫街区的Chekannaya大街找到仪式地点",
@@ -15014,7 +15482,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6663149f1d3ec95634095e75"
+   ],
    "objectives": []
   },
   {
@@ -15032,7 +15502,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6a76457a80a94c0cbf0b07ae"
+   ],
    "objectives": [
     {
      "text": "查看灯塔村庄附近路口的情况",
@@ -15208,7 +15680,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "626148334149f1149b5b12ca",
+    "6391d912f8e5dd32bf4e3ab2"
+   ],
    "objectives": []
   },
   {
@@ -15226,7 +15701,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "62614836f7308432be1d44cc"
+   ],
    "objectives": [
     {
      "text": "在污水处理厂西边的警车处放置WI-FI摄像头",
@@ -15299,7 +15776,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6261482fa4eb80027c4f2e11"
+   ],
    "objectives": []
   },
   {
@@ -15315,7 +15794,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "626148251ed3bb5bcc5bd9ed",
+    "6391d90f4ed9512be67647df"
+   ],
    "objectives": []
   },
   {
@@ -15331,7 +15813,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6261483dc4874104f230c0cd",
+    "6391d9144b15ca31f76bc323"
+   ],
    "objectives": []
   },
   {
@@ -15349,7 +15834,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6261483ac48e6c62a440fab7"
+   ],
    "objectives": [
     {
      "text": "在实验室的隔离区内放置WI-FI摄像头",
@@ -15384,7 +15871,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6261482fa4eb80027c4f2e11"
+   ],
    "objectives": [
     {
      "text": "获得V3 U盘",
@@ -15453,7 +15942,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6261483ac48e6c62a440fab7"
+   ],
    "objectives": [
     {
      "text": "获得V3 U盘",
@@ -15522,7 +16013,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "62614836f7308432be1d44cc"
+   ],
    "objectives": [
     {
      "text": "获得V3 U盘",
@@ -16000,7 +16493,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "674492b6909d2013670a347a",
+    "6744a9dfef61d56e020b5c4a"
+   ],
    "objectives": []
   },
   {
@@ -16083,7 +16579,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "69ce1f84ebbdbf36a200627c"
+   ],
    "objectives": []
   },
   {
@@ -16099,7 +16597,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "67af4c17f4f1fb58a907f8f6",
+    "67af4c1d8c9482eca103e477"
+   ],
    "objectives": []
   },
   {
@@ -16127,7 +16628,9 @@
    "modes": [
     "pvp"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "66058cb7c7f3584787181476"
+   ],
    "objectives": []
   },
   {
@@ -16146,7 +16649,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6745fcded0fbbc74ca0f721d"
+   ],
    "objectives": [
     {
      "text": "在储备站军医院楼顶找到并获取 Lightkeeper 的货箱",
@@ -16220,7 +16725,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5e4d4ac186f774264f758336"
+   ],
    "objectives": []
   },
   {
@@ -16236,7 +16743,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5e4d515e86f77438b2195244"
+   ],
    "objectives": []
   },
   {
@@ -16252,7 +16761,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5e381b0286f77420e3417a74"
+   ],
    "objectives": []
   },
   {
@@ -16268,7 +16779,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "5e383a6386f77465910ce1f3"
+   ],
    "objectives": []
   },
   {
@@ -16284,7 +16797,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6663149cfd5ca9577902e037",
+    "666314a1920800278d0f6746"
+   ],
    "objectives": []
   },
   {
@@ -16375,7 +16891,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "67a0970744893b9f3f0d9b68",
+    "67a09761e720611a6a01f288"
+   ],
    "objectives": []
   },
   {
@@ -16574,7 +17093,11 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6740a02a69a58fceba0ff399",
+    "6745fcded0fbbc74ca0f721d",
+    "6740a2c17e3818d5bb0648b6"
+   ],
    "objectives": [
     {
      "text": "在海岸线找到并获取 Prapor 的货物",
@@ -17025,7 +17548,11 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "673f629c5b555b53460cf827",
+    "6740a15566e6a521aa051b15",
+    "6740b60c60a98cad1b0e0aa0"
+   ],
    "objectives": [
     {
      "text": "将第一个金属燃料桶藏匿在海岸线的走私者基地",
@@ -17089,7 +17616,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6746053b5b555b53460d9896",
+    "67460662d0fbbc74ca0f7229"
+   ],
    "objectives": [
     {
      "text": "在森林找到并获取 RPG 弹药包裹",
@@ -17153,7 +17683,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "671a49f77d49aea42c029b5f"
+   ],
    "objectives": []
   },
   {
@@ -17171,7 +17703,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "666314b696a9349baa021bac",
+    "666314bafd5ca9577902e03a"
+   ],
    "objectives": [
     {
      "text": "在森林的旧锯木厂发射一枚红色信号弹",
@@ -17265,7 +17800,11 @@
    "modes": [
     "pvp"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "66058cbd9f59e625462acc8e",
+    "697895b6c639962b2e0cf268",
+    "66058ccde8e4f17985230807"
+   ],
    "objectives": [
     {
      "text": "在海关找到前冠军的房间",
@@ -17360,7 +17899,10 @@
    "modes": [
     "pvp"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "66058ccbc7f3584787181478",
+    "66058ccf06ef1d50a60c1f48"
+   ],
    "objectives": []
   },
   {
@@ -17590,7 +18132,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "69c27158e350f01390049e77",
+    "69c2a2d004de49c8f0055a3d"
+   ],
    "objectives": []
   },
   {
@@ -17936,7 +18481,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "639670029113f06a7c3b2377",
+    "6396701b9113f06a7c3b2379"
+   ],
    "objectives": [
     {
      "text": "在塔科夫街区的 Concordia 公寓内找到一处能够俯瞰建筑工地的狙击点",
@@ -18107,7 +18655,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6744aca8d3346c216702c583",
+    "674605df60a98cad1b0ec799"
+   ],
    "objectives": [
     {
      "text": "使用转移功能从海关转移到储备站",
@@ -18148,7 +18699,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "671a59e43d73dac1360765cc"
+   ],
    "objectives": [
     {
      "text": "在立交桥找到并获取丢失的武器箱",
@@ -18313,7 +18866,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "673f4e956f1b89c7bc0f56ef"
+   ],
    "objectives": [
     {
      "text": "上交在森林交货点找到的包裹\n这个地方只能通过做BTR到列车停放处进入",
@@ -18355,7 +18910,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6752f6d83038f7df520c83e8"
+   ],
    "objectives": [
     {
      "text": "找到并侦察森林铁路技术站的办公室",
@@ -18473,7 +19030,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "666314b4d7f171c4c20226c3",
+    "666314b8312343839d032d24"
+   ],
    "objectives": [
     {
      "text": "在实验室找到并获取特殊版本的 LEDX 皮肤透照仪",
@@ -18569,7 +19129,9 @@
    "modes": [
     "pvp"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "66058cb5ae4719735349b9e8"
+   ],
    "objectives": [
     {
      "text": "将竞技场广告海报放在海关 Scav 营地",
@@ -18635,7 +19197,9 @@
    "modes": [
     "pve"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "675c15fbf7da9792a4059871"
+   ],
    "objectives": []
   },
   {
@@ -18649,7 +19213,9 @@
    "modes": [
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "675c15fbf7da9792a4059871"
+   ],
    "objectives": []
   },
   {
@@ -18663,7 +19229,11 @@
    "modes": [
     "pvp"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "66058cb22cee99303f1ba067",
+    "66058cb7c7f3584787181476",
+    "675c15fbf7da9792a4059871"
+   ],
    "objectives": []
   },
   {
@@ -18838,7 +19408,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "67a0970744893b9f3f0d9b68",
+    "67a09761e720611a6a01f288"
+   ],
    "objectives": [
     {
      "text": "在迷宫中找到行刑室",
@@ -18901,7 +19474,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6a959d33b9b22567ed0d0a4e"
+   ],
    "objectives": [
     {
      "text": "在塔科夫街区的水陆两栖披萨爱好者藏身处安装 WI-FI 摄像头",
@@ -19257,7 +19832,9 @@
    "modes": [
     "pvp"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "67e993b1ac26bf29380a320b"
+   ],
    "objectives": []
   },
   {
@@ -19293,7 +19870,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6a884d69d35a46046d0e808a",
+    "6a8820cb1f2b560baf0408a1"
+   ],
    "objectives": []
   },
   {
@@ -19313,7 +19893,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6a8852bc184783d23e047902",
+    "625d700cc48e6c62a440fab5"
+   ],
    "objectives": [
     {
      "text": "在海关将 TerraGroup“蓝色文件夹”材料藏匿在宿舍 314 神秘符号房间内",
@@ -19345,7 +19928,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6a8820cb1f2b560baf0408a1",
+    "6a88255e8636c03a2d09ba37"
+   ],
    "objectives": []
   },
   {
@@ -19363,7 +19949,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6a880f5d9438980c42076efe"
+   ],
    "objectives": [
     {
      "text": "将装有假数据的硬盘藏在实验室武器测试区附近的服务器机房内（在同场战局中完成）\n接受任务后邮件会给你一个硬盘，携带硬盘进入实验室",
@@ -19397,7 +19985,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6a881bcf20dba6e9d70597a3",
+    "6a8852bc184783d23e047902"
+   ],
    "objectives": []
   },
   {
@@ -19417,7 +20008,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6a880f5d9438980c42076efe",
+    "6a884d69d35a46046d0e808a"
+   ],
    "objectives": [
     {
      "text": "在森林山顶气象站处安装信号干扰器（在同场战局中完成）",
@@ -19518,7 +20112,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6a884d69d35a46046d0e808a"
+   ],
    "objectives": []
   },
   {
@@ -19536,7 +20132,11 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6a880acc9216d0f5aa078305",
+    "6a8814d20d25ca7b2908e13e",
+    "6a88270efbd24b6243010e6d"
+   ],
    "objectives": [
     {
      "text": "在海关大桥附近便利店的空调机组处藏匿一个 Wi-Fi 摄像头（在同场战局中完成）",
@@ -19583,7 +20183,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6a880f5d9438980c42076efe"
+   ],
    "objectives": []
   },
   {
@@ -19601,7 +20203,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6a88255e8636c03a2d09ba37",
+    "63966faeea19ac7ed845db2c"
+   ],
    "objectives": [
     {
      "text": "获得V3 U盘",
@@ -19668,7 +20273,11 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6a8814d20d25ca7b2908e13e",
+    "6a8819620d25ca7b2908e14d",
+    "6a881bcf20dba6e9d70597a3"
+   ],
    "objectives": []
   },
   {
@@ -19720,7 +20329,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "596760e186f7741e11214d58"
+   ],
    "objectives": [
     {
      "text": "在工厂找到死去的信使，并获取信件",
@@ -19755,7 +20366,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "59675ea386f77414b32bded2"
+   ],
    "objectives": [
     {
      "text": "上交Prapor信使身上的信件",
@@ -19918,7 +20531,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "666314bf1cd52e3d040a2e78",
+    "666314c3acf8442f8b0531a3"
+   ],
    "objectives": []
   },
   {
@@ -19988,7 +20604,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6672d9def1c88688a707d042",
+    "6663148ca9290f9e0806cca1"
+   ],
    "objectives": []
   },
   {
@@ -20157,7 +20776,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "6a763f35ce9a947b4d0918b6"
+   ],
    "objectives": [
     {
      "text": "在灯塔废弃村庄内找到第一个游荡者物资藏匿点，并使用 MS2000 指示器标记",
@@ -20237,7 +20858,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "673f348dd3346c21670217e7",
+    "6745fcded0fbbc74ca0f721d"
+   ],
    "objectives": [
     {
      "text": "找到 BTR 的备用路轮，并使用 MS2000 标记器标记",
@@ -20368,7 +20992,9 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "673f6027352b4da8e00322d2"
+   ],
    "objectives": [
     {
      "text": "在储备站找到 BTR 的备用路轮，并使用 MS2000 标记器标记",
@@ -20505,7 +21131,10 @@
     "pve",
     "season"
    ],
-   "prerequisites": [],
+   "prerequisites": [
+    "666314bafd5ca9577902e03a",
+    "666314bd920800278d0f6748"
+   ],
    "objectives": [
     {
      "text": "在立交桥找到并获取特殊版本的游戏杂志",

@@ -21,6 +21,9 @@ public sealed class ImageViewerWindow : Window
     private readonly Button _prev;
     private readonly Button _next;
     private readonly TextBlock _pager;
+    /// <summary>Header line under the caption; shows the page currently on
+    /// screen instead of a path frozen at page 0.</summary>
+    private TextBlock? _subtitle;
 
     private Bitmap? _bitmap;
     private int _index;
@@ -75,6 +78,10 @@ public sealed class ImageViewerWindow : Window
 
         Content = BuildLayout();
         Opened += async (_, _) => await LoadAsync();
+        // Every page decodes a fresh 1920x1080 bitmap; a gallery can be 40+
+        // pages, so the old one must be released or paging through a task leaks
+        // hundreds of MB of native surface.
+        Closed += (_, _) => ReleaseBitmap();
         KeyDown += (_, e) =>
         {
             switch (e.Key)
@@ -86,9 +93,25 @@ public sealed class ImageViewerWindow : Window
         };
     }
 
+    private void ReleaseBitmap()
+    {
+        _image.Source = null;
+        try { _bitmap?.Dispose(); } catch { }
+        _bitmap = null;
+    }
+
     private Control BuildLayout()
     {
         var root = new Grid { RowDefinitions = new RowDefinitions("Auto,*,Auto") };
+
+        var subtitle = new TextBlock
+        {
+            Text = _urls.Count > 0 ? Path.GetFileName(_urls[0]) : "",
+            FontSize = 9.5,
+            Foreground = Palette.Brush(Palette.TextMuted),
+            TextTrimming = TextTrimming.CharacterEllipsis,
+        };
+        _subtitle = subtitle;
 
         var header = new Border
         {
@@ -108,13 +131,7 @@ public sealed class ImageViewerWindow : Window
                         FontWeight = FontWeight.SemiBold,
                         Foreground = Palette.Brush(Palette.TextPrimary),
                     },
-                    new TextBlock
-                    {
-                        Text = _urls.Count > 0 ? _urls[0] : "",
-                        FontSize = 9.5,
-                        Foreground = Palette.Brush(Palette.TextMuted),
-                        TextTrimming = TextTrimming.CharacterEllipsis,
-                    },
+                    subtitle,
                 },
             },
         };
@@ -172,6 +189,10 @@ public sealed class ImageViewerWindow : Window
 
     private async Task LoadAsync()
     {
+        // Drop the previous page first: the new decode below replaces it, and a
+        // bitmap still referenced by the Image control is never collected.
+        ReleaseBitmap();
+
         if (_urls.Count == 0 || string.IsNullOrWhiteSpace(_urls[_index]))
         {
             ShowError("没有可显示的图片");
@@ -192,14 +213,17 @@ public sealed class ImageViewerWindow : Window
             _prev.IsEnabled = _index > 0;
             _next.IsEnabled = _index < _urls.Count - 1;
             _pager.Text = _urls.Count > 1 ? $"{_index + 1} / {_urls.Count}" : "";
+            if (_subtitle is not null) _subtitle.Text = Path.GetFileName(source);
 
             await using var stream = File.OpenRead(source);
-            _bitmap = new Bitmap(stream);
-            _image.Source = _bitmap;
-            _status.Text = $"{_bitmap.PixelSize.Width} × {_bitmap.PixelSize.Height}";
+            var decoded = new Bitmap(stream);
+            _bitmap = decoded;
+            _image.Source = decoded;
+            _status.Text = $"{decoded.PixelSize.Width} × {decoded.PixelSize.Height}";
         }
         catch (Exception ex)
         {
+            ReleaseBitmap();
             ShowError("加载失败：" + ex.Message);
         }
     }
