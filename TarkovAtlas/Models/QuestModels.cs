@@ -92,6 +92,14 @@ public sealed class StoryChoiceOption : INotifyPropertyChanged
     public string Text { get; set; } = "";
 
     /// <summary>
+    /// The row that owns this option. Set when rows are (re)built: a RadioButton
+    /// inside the option ItemsControl has the OPTION as its DataContext, so the
+    /// click handler needs this back-reference to reach the chapter row.
+    /// </summary>
+    [JsonIgnore]
+    public StoryRow? Owner { get; set; }
+
+    /// <summary>
     /// Bound two-way to the row's RadioButton so the saved pick is restored on
     /// load without the UI having to walk the option list.
     /// </summary>
@@ -247,6 +255,7 @@ public sealed class StoryRow : INotifyPropertyChanged
                 opt.IsSelected = opt.Value == _selectedChoice;
             OnPropertyChanged();
             OnPropertyChanged(nameof(ChoiceSummary));
+            OnPropertyChanged(nameof(HasChoiceSummary));
             ChoiceChanged?.Invoke(this, EventArgs.Empty);
         }
     }
@@ -257,10 +266,22 @@ public sealed class StoryRow : INotifyPropertyChanged
     /// </summary>
     public void SetSelectedChoiceQuiet(string value)
     {
-        if (_selectedChoice == (value ?? "")) return;
-        _selectedChoice = value ?? "";
-        OnPropertyChanged(nameof(SelectedChoice));
-        OnPropertyChanged(nameof(ChoiceSummary));
+        var next = value ?? "";
+        if (_selectedChoice != next)
+        {
+            _selectedChoice = next;
+            OnPropertyChanged(nameof(SelectedChoice));
+            OnPropertyChanged(nameof(ChoiceSummary));
+            OnPropertyChanged(nameof(HasChoiceSummary));
+        }
+        // Always mirror onto the options, even when the value is unchanged:
+        // rows are rebuilt from scratch after a route switch, and the fresh
+        // option objects start unselected.
+        foreach (var opt in ChoiceOptions)
+        {
+            var shouldSelect = opt.Value == _selectedChoice;
+            if (opt.IsSelected != shouldSelect) opt.IsSelected = shouldSelect;
+        }
     }
 
     /// <summary>Short "已选：救星" line; empty when nothing is picked yet.</summary>

@@ -780,26 +780,43 @@ def main() -> None:
     pxa = json.loads(pxa_path.read_text(encoding="utf-8"))["maps"] if pxa_path.is_file() else {}
     map_bounds = {m["key"]: m.get("bounds") for m in out_maps}
 
+    # Guide pages now live in a content-addressed store (guides/_blobs + index.json);
+    # the per-task folder layout is gone. Read the index when present, and only
+    # fall back to folders for a pre-refactor checkout.
+    guide_index_path = ASSETS / "guides" / "index.json"
+    guide_pages_by_quest: dict[str, set[int]] = {}
+    if guide_index_path.is_file():
+        raw_index = json.loads(guide_index_path.read_text(encoding="utf-8")).get("pages") or {}
+        for key in raw_index:
+            qid, _, page = key.rpartition("/")
+            if qid and page.isdigit():
+                guide_pages_by_quest.setdefault(qid, set()).add(int(page))
+
     def local_guide_pages(quest_id: str, site_count: int) -> set[int]:
         """Page numbers safe to attach to this quest's location cards.
 
-        The site gallery order is the on-disk page order. If the local folder
-        has a different count or a non-numeric name, the two can no longer be
-        matched positionally; return empty so the app falls back to the whole
-        gallery rather than showing the wrong location picture. This guards the
-        handful of quests whose local dump is newer/larger than the site.
+        The site gallery order is the bundled page order. If the bundled set has
+        a different count or a gap, the two can no longer be matched
+        positionally; return empty so the app falls back to the whole gallery
+        rather than showing the wrong location picture. This guards the handful
+        of quests whose local dump is newer/larger than the site.
         """
         if site_count <= 0:
             return set()
-        folder = ASSETS / "guides" / quest_id
-        if not folder.is_dir():
-            return set()
-        stems: list[int] = []
-        for f in folder.glob("*.webp"):
-            if not f.stem.isdigit():
+
+        if guide_pages_by_quest:
+            pages = guide_pages_by_quest.get(quest_id, set())
+        else:
+            folder = ASSETS / "guides" / quest_id
+            if not folder.is_dir():
                 return set()
-            stems.append(int(f.stem))
-        if len(stems) != site_count or sorted(stems) != list(range(site_count)):
+            pages = set()
+            for f in folder.glob("*.webp"):
+                if not f.stem.isdigit():
+                    return set()
+                pages.add(int(f.stem))
+
+        if len(pages) != site_count or pages != set(range(site_count)):
             return set()
         return set(range(site_count))
 

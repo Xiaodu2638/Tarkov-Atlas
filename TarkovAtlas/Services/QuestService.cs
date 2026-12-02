@@ -506,6 +506,9 @@ public sealed class QuestService
             };
             if (chapter.Choice is not null)
             {
+                // The radio buttons bind to the OPTIONS, so each one needs a
+                // way back to the row that owns it (see StoryChoice_Click).
+                foreach (var option in chapter.Choice.Options) option.Owner = row;
                 row.SetSelectedChoiceQuiet(GetStoryChoice(chapter.Id, chapter.Choice.Key));
                 row.ChoiceChanged += (s, _) =>
                 {

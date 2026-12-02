@@ -628,7 +628,11 @@ internal static class LogicChecks
             var sizes = new List<int>();
             foreach (var route in ticket.Routes)
             {
-                // Drive the route through the prelude pick that produces it.
+                // Drive the route the way the UI does: set the ROW's choice and
+                // let its ChoiceChanged wiring persist it. Calling the service
+                // directly here would hide a broken row<->service connection
+                // (which is exactly how the "two options selected, nothing
+                // saved" bug shipped).
                 if (preludeRow is not null && route.Pick.Count > 0)
                 {
                     var picked = route.Pick.Values.First();
@@ -636,7 +640,6 @@ internal static class LogicChecks
                     if (option is not null)
                     {
                         preludeRow.SelectedChoice = option.Value;
-                        service.SetStoryChoice(preludeRow.Id, preludeRow.Chapter.Choice!.Key, option.Value);
                     }
                 }
                 var live = service.Chapters.First(c => c.Id == ticket.Id);
@@ -647,6 +650,34 @@ internal static class LogicChecks
             Check("story route counts match the data",
                 sizes.All(n => n > 0 && ticket.Routes.Any(r => r.Objectives.Count == n)),
                 string.Join(",", sizes));
+
+            // Every radio option must know its owning row, or the click handler
+            // cannot reach it (the DataContext there is the OPTION).
+            var orphanOption = service.StoryRows
+                .Where(r => r.HasChoice)
+                .SelectMany(r => r.ChoiceOptions)
+                .FirstOrDefault(o => o.Owner is null);
+            Check("story options expose their owning row", orphanOption is null,
+                orphanOption?.Value ?? "");
+
+            // Picking one option must deselect its siblings: the radio group is
+            // driven by IsChecked, not by a shared GroupName.
+            var ticketRow = service.StoryRows.FirstOrDefault(r => r.Id == ticket.Id);
+            if (ticketRow is { HasChoice: true })
+            {
+                var first = ticketRow.ChoiceOptions[0];
+                var second = ticketRow.ChoiceOptions[1];
+                ticketRow.SelectedChoice = first.Value;
+                var singleSelected = ticketRow.ChoiceOptions.Count(o => o.IsSelected) == 1
+                                     && first.IsSelected;
+                ticketRow.SelectedChoice = second.Value;
+                var swapped = ticketRow.ChoiceOptions.Count(o => o.IsSelected) == 1
+                              && second.IsSelected && !first.IsSelected;
+                Check("story options stay mutually exclusive", singleSelected && swapped,
+                    $"{singleSelected}/{swapped}");
+                Check("story choice summary reflects the pick",
+                    ticketRow.ChoiceSummary.Contains(second.Title), ticketRow.ChoiceSummary);
+            }
 
             // Persisted? Re-load from disk and confirm the pick came back.
             // SaveProgress() debounces by 600 ms, so flush explicitly first.

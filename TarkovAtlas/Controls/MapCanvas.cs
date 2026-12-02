@@ -761,11 +761,28 @@ public sealed class MapCanvas : Control
             if (!showLabel) continue;
             var size = _zoom >= 1.7 ? 10.5 : 9;
             var txt = Text(BossLabel(boss), size, BossBrush);
-            var pos = new Point(centre.X + rangePx + 4, centre.Y - txt.Height / 2);
-            var box = new Rect(pos.X, pos.Y, txt.Width + 2, txt.Height + 2);
-            var guard = 0;
-            while (guard++ < 12 && placed.Any(b => b.Intersects(box)))
-                box = box.Translate(new Vector(0, box.Height + 1));
+            // The caption belongs NEXT TO the portrait, not outside the roam
+            // ring: a wide ring (Kollontay's covers most of Streets) pushed the
+            // name hundreds of pixels away, so "boss name + spawn chance" read
+            // as an unrelated floating label.
+            var gap = 4.0;
+            var candidates = new[]
+            {
+                new Point(centre.X + r + gap, centre.Y - txt.Height / 2),              // right
+                new Point(centre.X - r - gap - txt.Width, centre.Y - txt.Height / 2),  // left
+                new Point(centre.X - txt.Width / 2, centre.Y + r + gap),               // below
+                new Point(centre.X - txt.Width / 2, centre.Y - r - gap - txt.Height),  // above
+            };
+            var box = new Rect(candidates[0].X, candidates[0].Y, txt.Width + 2, txt.Height + 2);
+            foreach (var cand in candidates)
+            {
+                var probe = new Rect(cand.X, cand.Y, txt.Width + 2, txt.Height + 2);
+                if (!placed.Any(b => b.Intersects(probe)))
+                {
+                    box = probe;
+                    break;
+                }
+            }
             placed.Add(box);
             var shadow = Text(BossLabel(boss), size, LabelShadow);
             context.DrawText(shadow, new Point(box.X + 1, box.Y + 1));

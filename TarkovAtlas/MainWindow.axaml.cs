@@ -1638,7 +1638,12 @@ public partial class MainWindow : Window
     private void StoryChoice_Click(object? sender, RoutedEventArgs e)
     {
         if (sender is not RadioButton { Tag: StoryChoiceOption option } button) return;
-        if (button.DataContext is not StoryRow row) return;
+
+        // The RadioButton lives inside the option ItemsControl, so its
+        // DataContext is the OPTION, not the row. Follow the back-reference the
+        // service set while building rows.
+        var row = option.Owner ?? button.DataContext as StoryRow;
+        if (row is null) return;
 
         // A RadioButton can be clicked off; a branch has no "unset" state once
         // the user has committed, so put it straight back.
