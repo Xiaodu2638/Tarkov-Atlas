@@ -28,10 +28,17 @@ python tools/check_map_coverage.py   # 13 张底图覆盖率自检，必须退�
 - **个人状态绝不进仓库或发布包**：进度与 `settings.json` 写在 `%APPDATA%\TarkovAtlas\`；`build.ps1` 打包前会扫 `dist`，命中直接 throw。
 - 地图数据以 `TarkovAtlas/Assets/maps/mapdata.json` 为准；`maps.json` 里的 affine 未经人工校正，两者不一致先查原因、不要直接覆盖。
 
-## 验证 UI 时的两个坑
+## 验证 UI 时的坑
 
 - `app.manifest` 内嵌 `requireAdministrator`（全局热键需要），非交互 shell 启动 exe 会卡在 UAC。UI 验证用非提权构建：`dotnet publish TarkovAtlas\TarkovAtlas.csproj -c Release -p:ApplicationManifest= -p:PublishAot=false -o .tmp/verify/app`（`--no-incremental` 不是 publish 的合法开关，改 manifest 要先删 `TarkovAtlas/obj`），并先清掉残留实例，否则截到的是旧窗口。
+- 非提权构建同样继承脚本里的环境变量：先自己导出 `TEMP`/`TMP`/`NUGET_PACKAGES`/`DOTNET_CLI_HOME`/`AVALONIA_TELEMETRY_OPTOUT`，否则 MSBuild 会去写 `%TEMP%`，在本机沙箱/受限环境下直接失败。
+- **沙箱里跑 `check.ps1`/`build.ps1` 会因命名管道被拒而失败**：Roslyn 编译器服务器需要 `\\.\pipe\LOCAL\dotnet_*`，报错形如 `MSB3883 ... Access to the path '\\.\pipe\...' is denied`。这是沙箱限制，不是代码问题，用完整权限重跑同一条命令即可。
 - 单实例互斥 + UIPI 会静默吞掉低权限 shell 合成的输入：已有实例在跑时新进程只会激活旧窗口；提权实例收不到低权限鼠标事件（画面零变化 ≠ 功能坏了）。判据：`Get-Process TarkovAtlas` 的 `Path` 读不到即提权实例。
+- **`ImageViewerWindow` 是主窗口的 owned window，不在 UIA 根的 Children 里**：`AutomationElement.RootElement` 的 Children 找不到它。自动化验证要先用 `EnumWindows` 按 pid 取 HWND，再用 `AutomationElement.FromHandle(hwnd)` 限定子树——不做限定会把其他进程窗口里的同名文本（如别的聊天窗口的 `1 / 13`）误读成结果。
+
+## Communication
+
+- Reply in 简体中文. Reasoning/thinking may use any language; this concerns visible answers, not internal reasoning.
 
 ## 提交
 
