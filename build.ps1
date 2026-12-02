@@ -83,11 +83,22 @@ $required = @(
     "Assets\quests.json",
     "Assets\maps\mapdata.json",
     "Assets\maps\hazards.json",
-    "Assets\maps\layers\index.json"
+    "Assets\maps\layers\index.json",
+    # Guide pictures live in a content-addressed store; without the index the
+    # app still starts but every 任务地点图 button silently disables.
+    "Assets\guides\index.json"
 )
 $missing = @($required | Where-Object { -not (Test-Path (Join-Path $target $_)) })
 if (-not (Test-Path $exe)) { throw "publish produced no EXE in $target" }
 if ($missing.Count -gt 0) { throw ("missing assets in output: " + ($missing -join ", ")) }
+
+# The guide store must also carry its blobs: an index whose files are absent
+# looks fine from the file list above and fails only when a player clicks a
+# task pin, so check the count instead of trusting the folder's existence.
+$guideBlobs = @(Get-ChildItem (Join-Path $target "Assets\guides\_blobs") -File -Filter "*.webp" -ErrorAction SilentlyContinue)
+if ($guideBlobs.Count -lt 1000) {
+    throw ("guide store carries only $($guideBlobs.Count) images; expected >=1000")
+}
 
 # Personal state must never ship: the author's task checklist and settings live
 # in %APPDATA%, but a stray copy in the publish tree would hand the player

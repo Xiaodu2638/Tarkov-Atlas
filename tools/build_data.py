@@ -371,6 +371,38 @@ def _norm_text(s: str) -> str:
     return re.sub(r"[^0-9a-z\u4e00-\u9fff]+", "", (s or "").lower())
 
 
+# The site renders one relation card per linked task and prefixes the link text
+# with its state inside parentheses. Two vocabularies show up in the same
+# snapshot: the card <i> body carries the Chinese state ("完成"/"激活"/"失败")
+# while the anchor text carries the transition ("接受"/"冲突"). Both mean "this
+# task is a prerequisite", so the tuple only has to keep the *shape* of the
+# relation; the old filter compared against "complete"/"active" and therefore
+# matched nothing at all (measured: 430 links, 0 kept).
+_PREREQ_CONFLICT = "冲突"
+_PREREQ_DROP = {"失败"}
+
+
+def prerequisites_of(eq: dict) -> list[str]:
+    """Prerequisite task ids for one eftarkov task record.
+
+    Links flagged as a conflicting alternative (「冲突」) are deliberately
+    dropped: they are mutually exclusive branches, not gates on this task.
+    """
+    ids: list[str] = []
+    for p in eq.get("prerequisites") or []:
+        pid = (p.get("id") or "").strip()
+        if not IsHexId(pid):
+            continue
+        status = (p.get("status") or "").strip()
+        label = re.match(r"^\((.*?)\)", p.get("name") or "")
+        mark = status or (label.group(1).strip() if label else "")
+        if mark in _PREREQ_DROP or mark == _PREREQ_CONFLICT:
+            continue
+        if pid not in ids:
+            ids.append(pid)
+    return ids
+
+
 def td_points(td: dict) -> list:
     """[(map_id, x, z)] for one tarkov.dev objective: zones first, then
     findQuestItem possibleLocations (the overlay's two point sources)."""
@@ -935,8 +967,7 @@ def main() -> None:
             "wiki": eq.get("source", ""),
             "maps": map_keys,
             "modes": eq.get("modes") or ["pvp"],
-            "prerequisites": [p["id"] for p in eq.get("prerequisites") or []
-                              if p.get("status") in ("complete", "active")],
+            "prerequisites": prerequisites_of(eq),
             "objectives": objectives,
         })
 

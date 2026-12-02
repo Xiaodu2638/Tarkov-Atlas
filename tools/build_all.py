@@ -77,6 +77,12 @@ def main() -> None:
         run("build_data.py", [])
         run("build_story.py", [])
 
+    # 3b. Guide pictures -> content store. Runs after build_data because it only
+    #     reshapes Assets/guides (folders -> _blobs + index.json); leaving it out
+    #     would ship 18 MB of identical duplicates and a stale index.
+    if not skip_quests and (ROOT / "TarkovAtlas" / "Assets" / "guides").is_dir():
+        run("dedupe_guides.py", [])
+
     # 4. Optional gates: the three self-check suites + map coverage.
     if check:
         print("\n=== check.ps1 ===", flush=True)

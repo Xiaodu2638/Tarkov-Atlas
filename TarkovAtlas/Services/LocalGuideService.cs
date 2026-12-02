@@ -1,21 +1,82 @@
 using System.IO;
+using System.Text.Json;
 using Avalonia.Media.Imaging;
+using TarkovAtlas.Models;
 
 namespace TarkovAtlas.Services;
 
 /// <summary>
-/// Local task-guide images bundled under Assets/guides/{questId}/{n}.webp.
-/// Sourced from the local toolbox asset dump (hand-annotated location maps);
-/// page order matches the toolbox numbering. A quest's pages can be filtered
-/// down to the ones owned by one location card.
+/// Local task-guide images bundled under Assets/guides. Two layouts are
+/// supported:
+///
+///   content store   guides/_blobs/&lt;sha1&gt;.webp + guides/index.json
+///                   ("&lt;questId&gt;/&lt;page&gt;" -> blob). Duplicate pictures that
+///                   several tasks share are stored once, which is what keeps
+///                   the release zip from carrying 18 MB of the same bytes.
+///   legacy folders  guides/&lt;questId&gt;/&lt;n&gt;.webp — still read when no index
+///                   ships, so an older package keeps working.
+///
+/// Page numbering is unchanged in both layouts: a quest's pages stay ordered by
+/// their 0-based number, and a location card can still pick out its own pages.
 /// </summary>
 public sealed class LocalGuideService
 {
     private static string Root => Path.Combine(AppPaths.AssetsDir, "guides");
+    private static string BlobsDir => Path.Combine(Root, "_blobs");
+    private static string IndexPath => Path.Combine(Root, "index.json");
+
+    /// <summary>questId -> page index -> absolute image path. Null until loaded.</summary>
+    private Dictionary<string, Dictionary<int, string>>? _store;
+
+    private Dictionary<string, Dictionary<int, string>> Store
+    {
+        get
+        {
+            if (_store is not null) return _store;
+            _store = LoadStore() ?? new Dictionary<string, Dictionary<int, string>>(StringComparer.OrdinalIgnoreCase);
+            return _store;
+        }
+    }
+
+    /// <summary>
+    /// Read guides/index.json. Returns null when the package predates the content
+    /// store, in which case callers fall back to the per-task folders.
+    /// </summary>
+    private static Dictionary<string, Dictionary<int, string>>? LoadStore()
+    {
+        try
+        {
+            if (!File.Exists(IndexPath)) return null;
+            var index = JsonSerializer.Deserialize(File.ReadAllText(IndexPath),
+                AppJsonContext.Default.GuideIndex);
+            if (index?.Pages is null || index.Pages.Count == 0) return null;
+
+            var store = new Dictionary<string, Dictionary<int, string>>(StringComparer.OrdinalIgnoreCase);
+            foreach (var (key, blob) in index.Pages)
+            {
+                var slash = key.LastIndexOf('/');
+                if (slash <= 0 || slash == key.Length - 1) continue;
+                var questId = key[..slash];
+                if (!int.TryParse(key[(slash + 1)..], out var page)) continue;
+                var path = Path.Combine(BlobsDir, blob);
+                if (!File.Exists(path)) continue;
+                if (!store.TryGetValue(questId, out var pages))
+                    store[questId] = pages = new Dictionary<int, string>();
+                pages[page] = path;
+            }
+            return store;
+        }
+        catch (Exception ex)
+        {
+            // Unreadable index = fall back to folders; never disable guides over it.
+            AppPaths.LogCrash(ex);
+            return null;
+        }
+    }
 
     private HashSet<string>? _questIdsWithGuides;
 
-    /// <summary>One-time scan of Assets/guides; O(1) lookups afterwards.</summary>
+    /// <summary>One-time scan of the guide tree; O(1) lookups afterwards.</summary>
     private HashSet<string> QuestIdsWithGuides
     {
         get
@@ -24,7 +85,11 @@ public sealed class LocalGuideService
             var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             try
             {
-                if (Directory.Exists(Root))
+                if (_store is not null || File.Exists(IndexPath))
+                {
+                    foreach (var key in Store.Keys) set.Add(key);
+                }
+                else if (Directory.Exists(Root))
                 {
                     foreach (var dir in Directory.EnumerateDirectories(Root))
                     {
@@ -60,10 +125,21 @@ public sealed class LocalGuideService
     {
         var result = new List<string>();
         if (string.IsNullOrWhiteSpace(questId)) return result;
-        var dir = Path.Combine(Root, questId);
-        if (!Directory.Exists(dir)) return result;
 
         var filter = pages is { Count: > 0 } ? new HashSet<int>(pages) : null;
+        if (_store is not null || File.Exists(IndexPath))
+        {
+            if (!Store.TryGetValue(questId, out var byPage)) return result;
+            foreach (var (page, path) in byPage.OrderBy(kv => kv.Key))
+            {
+                if (filter is null || filter.Contains(page)) result.Add(Path.GetFullPath(path));
+            }
+            return result;
+        }
+
+        // Legacy layout: guides/<questId>/<n>.webp.
+        var dir = Path.Combine(Root, questId);
+        if (!Directory.Exists(dir)) return result;
         try
         {
             result.AddRange(Directory.EnumerateFiles(dir, "*.webp")
