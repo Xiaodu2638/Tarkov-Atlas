@@ -1130,8 +1130,10 @@ public sealed class MapCanvas : Control
         var radius = Compact ? 11.0 : Math.Clamp(11 * Math.Sqrt(_zoom), 10, 16);
         // Task names ride along with the avatar from the moment the avatar is
         // drawn — a bare portrait does not tell the user WHICH task it marks.
-        // At far zoom the names stack into noise, so keep those gated.
-        var showName = !Compact && _zoom >= 0.55;
+        // At far zoom the names stack into noise, so keep those gated. The
+        // overlay is hit-test-invisible and has no tooltip, so it needs the
+        // caption even more than the main map; it just uses a smaller size.
+        var showName = Compact || _zoom >= 0.55;
         var seen = new HashSet<(string Quest, int X, int Y)>();
         foreach (var marker in QuestMarkers)
         {
@@ -1163,14 +1165,62 @@ public sealed class MapCanvas : Control
 
             if (showName)
             {
-                // Avatar left, task name right of it, vertically centred —
-                // readable at every zoom where the avatar itself is visible.
-                var txt = Text(marker.QuestName, 10.5, QuestLabelBrush);
-                var pos = new Point(s.X + radius + 4, s.Y - txt.Height / 2);
-                context.DrawText(Text(marker.QuestName, 10.5, LabelShadow), new Point(pos.X + 1, pos.Y + 1));
-                context.DrawText(txt, pos);
+                DrawQuestMarkerName(context, marker.QuestName, s, radius);
             }
         }
+    }
+
+    /// <summary>
+    /// Caption beside a task pin. The main map has room for the full title; the
+    /// overlay squeezes the whole map into ~260-390 px, so it uses a smaller
+    /// size, clips long titles, and flips to the left of the pin when the right
+    /// edge would cut the text off.
+    /// </summary>
+    private void DrawQuestMarkerName(DrawingContext context, string name, Point s, double radius)
+    {
+        if (string.IsNullOrWhiteSpace(name)) return;
+
+        var size = Compact ? 9.0 : 10.5;
+        // A compact window is narrow; without a cap one long title spans most
+        // of the map and hides the pins it should be annotating.
+        var maxWidth = Compact ? Math.Max(56.0, Bounds.Width * 0.42) : double.PositiveInfinity;
+        var label = Compact ? ShortenToWidth(name, size, maxWidth) : name;
+        var txt = Text(label, size, QuestLabelBrush);
+
+        var gap = radius + 4;
+        var x = s.X + gap;
+        // Flip to the left of the avatar rather than letting the caption run
+        // off the cut-out.
+        if (Compact && x + txt.Width > Bounds.Width - 2)
+            x = s.X - gap - txt.Width;
+        var pos = new Point(x, s.Y - txt.Height / 2);
+
+        context.DrawText(Text(label, size, LabelShadow), new Point(pos.X + 1, pos.Y + 1));
+        context.DrawText(txt, pos);
+    }
+
+    /// <summary>
+    /// Trim a title until it fits <paramref name="maxWidth"/> at the given font
+    /// size, appending an ellipsis. Measures with the same memoised FormattedText
+    /// the caller draws with, so the two never disagree. Titles that already fit
+    /// return uncut without any allocation beyond the single measure.
+    /// </summary>
+    private string ShortenToWidth(string text, double size, double maxWidth)
+    {
+        if (!double.IsFinite(maxWidth) || maxWidth <= 0) return text;
+        if (text.Length <= 1) return text;
+        if (Text(text, size, QuestLabelBrush).Width <= maxWidth) return text;
+
+        var lo = 1;
+        var hi = text.Length;
+        // Binary search the longest prefix that still fits with the ellipsis.
+        while (lo < hi)
+        {
+            var mid = (lo + hi + 1) / 2;
+            if (Text(text[..mid] + "…", size, QuestLabelBrush).Width <= maxWidth) lo = mid;
+            else hi = mid - 1;
+        }
+        return text[..lo] + "…";
     }
 
     /// <summary>Load a portrait from Assets/{folder}/{slug}.png, memoised.</summary>
