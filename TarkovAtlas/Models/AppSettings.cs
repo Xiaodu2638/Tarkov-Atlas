@@ -125,6 +125,22 @@ public sealed class AppSettings
     }
 }
 
+/// <summary>
+/// One portable file carrying the checklists of all three raid modes.
+/// Lives in Models (not next to its service) because AppJsonContext is compiled
+/// into the headless check projects, which only link Models.
+/// </summary>
+public sealed class ProgressBundle
+{
+    /// <summary>File format tag; bumped when the shape changes incompatibly.</summary>
+    public string Format { get; set; } = "tarkov-atlas-progress/1";
+    public DateTime ExportedAt { get; set; }
+    /// <summary>App build that wrote the file (diagnostic only).</summary>
+    public string AppVersion { get; set; } = "";
+    /// <summary>Raid mode -> progress file contents.</summary>
+    public Dictionary<string, QuestProgressFile> Modes { get; set; } = new();
+}
+
 public sealed class QuestProgressFile
 {
     /// <summary>Task id -> completed.</summary>
@@ -135,4 +151,10 @@ public sealed class QuestProgressFile
     public List<string> StoryDone { get; set; } = new();
     /// <summary>Story objective ids ticked off inside those chapters.</summary>
     public List<string> StoryObjectiveDone { get; set; } = new();
+    /// <summary>
+    /// Branch picks, keyed "chapterId|choiceKey" -> option value. Branching
+    /// chapters render different objective lists per pick, so this has to be
+    /// persisted with the rest of the story progress.
+    /// </summary>
+    public Dictionary<string, string> StoryChoices { get; set; } = new();
 }

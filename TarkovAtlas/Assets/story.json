@@ -188,7 +188,24 @@
      "hasCoordinates": true
     }
    ],
-   "objectiveCount": 19
+   "objectiveCount": 19,
+   "choice": {
+    "key": "case_choice",
+    "title": "选择是否上交箱子",
+    "desc": "选择是否上交箱子将会影响到【门票】和【Boreas】剧情的后续任务",
+    "options": [
+     {
+      "value": "keep",
+      "title": "自己留着加固手提箱",
+      "text": "对话选择：箱子留在我这里\n\n经验值 80000\n\nPrapor 好感 -0.7\n\n解锁成就“在商言商”（该成就是隐藏成就，PVE模式没有隐藏成就）"
+     },
+     {
+      "value": "handover",
+      "title": "把加固手提箱交给Prapor",
+      "text": "对话选择：我找到箱子了\n\n经验值 80000\n\n奖励卢布 1,500,000\n\n解锁成就“一诺千金”（该成就是隐藏成就，PVE模式没有隐藏成就）"
+     }
+    ]
+   }
   },
   {
    "id": "story-tour",
@@ -661,7 +678,589 @@
      "hasCoordinates": false
     }
    ],
-   "objectiveCount": 23
+   "objectiveCount": 23,
+   "choice": {
+    "key": "case_choice2",
+    "title": "选择你要做的结局",
+    "desc": "请先在剧情【陨落星辰】中抉择是否上交箱子，然后在本剧情中选择你要做的结局，不然后续显示不完整",
+    "options": [
+     {
+      "value": "Savior",
+      "title": "救星（救世主）",
+      "text": "逃离了塔科夫，同时拯救了全人类。"
+     },
+     {
+      "value": "Debtor",
+      "title": "幸存者（幸存者）",
+      "text": "逃离塔科夫，不顾一切。"
+     },
+     {
+      "value": "Survivor",
+      "title": "陨落之人（堕入黑暗）",
+      "text": "逃离塔科夫，最终堕入黑暗。"
+     },
+     {
+      "value": "Fallen",
+      "title": "旧债沉疴（灯塔）",
+      "text": "逃离了塔科夫 ，但永远没法逃离自己。"
+     }
+    ]
+   },
+   "prelude": {
+    "chapter": "story-falling-skies",
+    "key": "case_choice",
+    "sourceKey": "68cbcdc4c964ab83cc0c928e|case_choice"
+   },
+   "routes": [
+    {
+     "pick": {
+      "story-falling-skies|case_choice": "keep"
+     },
+     "values": [
+      "Debtor",
+      "Fallen",
+      "Savior",
+      "Survivor"
+     ],
+     "objectives": [
+      {
+       "id": "6ab925ce1100cc35cd200601",
+       "text": "情报中心 等级1",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab925ce981457527b518702",
+       "text": "和 Kerman 先生交谈",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab9a0c3a1d588baf2fab301",
+       "text": "开启加固手提箱",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab9a0c3e8e7d406d8c0bc02",
+       "text": "向 Mechanic 求助",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab9a0c35b1e8f639d76a603",
+       "text": "获得实验型信号干扰器",
+       "map": "the-lab",
+       "mapName": "实验室",
+       "x": -96.41,
+       "z": -416.27,
+       "hasCoordinates": true
+      },
+      {
+       "id": "6ab9a1caafcb1d39d1745b01",
+       "text": "和 Mechanic 谈话",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab9a1caa6d874e03235a002",
+       "text": "使用实验型信号干扰器以解锁箱子",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab9a1cad6274ca8f5e8e003",
+       "text": "取得“门票”",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab9a1ca76b269193c9f1f04",
+       "text": "阅读加固手提箱里找到的提示",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aba0b9e394dfc1d5dac3c02",
+       "text": "抵达港口码头的入口通道",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aba0b9e8f7de6d27c8a7003",
+       "text": "将钥匙卡插入对讲机读卡器",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aea5f5be53ca10802b1c002",
+       "text": "将钥匙卡插入对讲机读卡器",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aea5f5b7fc5bcf192780e03",
+       "text": "到达港口终点站",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aea5f5b990b5db4dfffe904",
+       "text": "通过安检",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aea6a28fcfae9356c451b02",
+       "text": "找到装有罚没装备的军械库",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aea6a284a281257dc0d6703",
+       "text": "找到钥匙卡以开启检修通道",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aea6a282426423cc4b22504",
+       "text": "打开港口大楼内检修通道的门锁",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aea6a282d5d81975fa43505",
+       "text": "找到进入港口油库的路线",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aea6a28fbc46c5b3c808906",
+       "text": "设法恢复泵站的供电",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aea6a287a0fa690c1f8f307",
+       "text": "排干泵站内的积水",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aea6a28881856b90758fd08",
+       "text": "获得前往码头区域大门的钥匙",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aea6a28b25fdd5a46681909",
+       "text": "找到通往码头的出口",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aea6a28cce1ce20ecdff20a",
+       "text": "逃离塔科夫",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      }
+     ]
+    },
+    {
+     "pick": {
+      "story-falling-skies|case_choice": "handover"
+     },
+     "values": [
+      "Debtor",
+      "Fallen",
+      "Savior",
+      "Survivor"
+     ],
+     "objectives": [
+      {
+       "id": "6ab925ce1100cc35cd200601",
+       "text": "情报中心 等级1",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab925ce981457527b518702",
+       "text": "和 Kerman 先生交谈",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab925ce6400941e617ed303",
+       "text": "等待 Kerman 先生主动联络",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab925cef4918aab4dd90c04",
+       "text": "和 Prapor 交谈",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab925ce0bd86f22350adc05",
+       "text": "和 Kerman 先生交谈",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab925ce86f120536df66506",
+       "text": "在灯塔找到 Prapor 手下的营地",
+       "map": "lighthouse",
+       "mapName": "灯塔",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab9262edfa390c25e921b01",
+       "text": "找到 Prapor 手下行动目的的证据",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab9286235a294dc59b9dc01",
+       "text": "和 Kerman 先生交谈",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab92862cdf716fdf48c3402",
+       "text": "和 Lightkeeper 交谈",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab928623439844b1d89db03",
+       "text": "想办法接触 Lightkeeper",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab928626bf7236f5a3e2d04",
+       "text": "维护与 Lightkeeper 的关系",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab9286293c2c2d224663305",
+       "text": "在立交桥 ULTRA 商场大门发射一枚黄色信号弹",
+       "map": "interchange",
+       "mapName": "立交桥",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab92862eea835f0f2841606",
+       "text": "单场战局中在立交桥消灭任意目标 15 名",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab928629d5ce3d3e1c80507",
+       "text": "和 Lightkeeper 交谈",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab9a0c3a1d588baf2fab301",
+       "text": "开启加固手提箱",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab9a0c3e8e7d406d8c0bc02",
+       "text": "向 Mechanic 求助",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab9a0c35b1e8f639d76a603",
+       "text": "获得实验型信号干扰器",
+       "map": "the-lab",
+       "mapName": "实验室",
+       "x": -96.41,
+       "z": -416.27,
+       "hasCoordinates": true
+      },
+      {
+       "id": "6ab9a1caafcb1d39d1745b01",
+       "text": "和 Mechanic 谈话",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab9a1caa6d874e03235a002",
+       "text": "使用实验型信号干扰器以解锁箱子",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab9a1cad6274ca8f5e8e003",
+       "text": "取得“门票”",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6ab9a1ca76b269193c9f1f04",
+       "text": "阅读加固手提箱里找到的提示",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aba0b9e394dfc1d5dac3c02",
+       "text": "抵达港口码头的入口通道",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aba0b9e8f7de6d27c8a7003",
+       "text": "将钥匙卡插入对讲机读卡器",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aea5f5be53ca10802b1c002",
+       "text": "将钥匙卡插入对讲机读卡器",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aea5f5b7fc5bcf192780e03",
+       "text": "到达港口终点站",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aea5f5b990b5db4dfffe904",
+       "text": "通过安检",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aea6a28fcfae9356c451b02",
+       "text": "找到装有罚没装备的军械库",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aea6a284a281257dc0d6703",
+       "text": "找到钥匙卡以开启检修通道",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aea6a282426423cc4b22504",
+       "text": "打开港口大楼内检修通道的门锁",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aea6a282d5d81975fa43505",
+       "text": "找到进入港口油库的路线",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aea6a28fbc46c5b3c808906",
+       "text": "设法恢复泵站的供电",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aea6a287a0fa690c1f8f307",
+       "text": "排干泵站内的积水",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aea6a28881856b90758fd08",
+       "text": "获得前往码头区域大门的钥匙",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aea6a28b25fdd5a46681909",
+       "text": "找到通往码头的出口",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aea6a28cce1ce20ecdff20a",
+       "text": "逃离塔科夫",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "story-batya",
@@ -1249,7 +1848,24 @@
      "hasCoordinates": true
     }
    ],
-   "objectiveCount": 7
+   "objectiveCount": 7,
+   "choice": {
+    "key": "case_choice1",
+    "title": "选择是否上交碎片",
+    "desc": "选择是否上交碎片，奖励不同",
+    "options": [
+     {
+      "value": "keep1",
+      "title": "将 #1156 项目设备的碎片自己留着",
+      "text": "解锁成就“另有他用”（该成就是隐藏成就，PVE模式没有隐藏成就）"
+     },
+     {
+      "value": "handover1",
+      "title": "将 #1156 项目设备的碎片交给 Mechanic",
+      "text": "奖励卢布 1,500,000"
+     }
+    ]
+   }
   },
   {
    "id": "story-the-unheard",
@@ -2592,7 +3208,12 @@
      "hasCoordinates": false
     }
    ],
-   "objectiveCount": 67
+   "objectiveCount": 67,
+   "prelude": {
+    "chapter": "story-falling-skies",
+    "key": "case_choice",
+    "sourceKey": "68cbcdc4c964ab83cc0c928e|case_choice"
+   }
   }
  ]
 }

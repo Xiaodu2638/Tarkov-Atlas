@@ -22,13 +22,16 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import datetime
+import hashlib
 import http.client
 import json
+import os
 import re
 import shutil
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -364,6 +367,110 @@ def fetch_tasks(refresh: bool, cache_only: bool) -> int:
 # ------------------------------------------------------------------ story
 
 
+def _story_objectives(html: str) -> list[dict]:
+    """One record per objective block on a storyline page."""
+    objectives = []
+    # One block per objective; blocks for mapless steps ("交给我吧") have no
+    # story-og-maps panel, so cut on the block start instead of requiring it.
+    # Marker pixel positions are NOT scraped from here: every /map/<id> page
+    # embeds them in map-config (fetch_maps -> mapmarkers.json), which is the
+    # single pixel source site_calibrate.py fits against.
+    for blk in re.split(r'(?=<div class="obj-block)', html):
+        oid = re.search(r'data-obj-id="([0-9a-f]{24})"', blk[:400])
+        title = re.search(r'class="obj-title[^"]*">([\s\S]*?)</h3>', blk)
+        if not oid or not title:
+            continue
+        link = re.search(r'href="/map/([0-9a-f]{24})\?marker=([0-9a-f]{24})"', blk)
+        objectives.append({
+            "id": oid.group(1),
+            "title": text_of(title.group(1)),
+            "map": link.group(1) if link else "",
+            "marker": link.group(2) if link else "",
+        })
+    return objectives
+
+
+def _story_choices(html: str, cid: str) -> dict:
+    """Choice cards a storyline page offers, grouped by choice key.
+
+    Only the cards belonging to THIS chapter are returned: the page also shows
+    its prelude's card ("前置剧情抉择 · 陨落星辰"), which is another chapter's
+    decision and is handled there. Each option is a real branch: the site
+    re-renders the objective list from the picked combination, so the options
+    are not cosmetic.
+    """
+    choices: dict[str, dict] = {}
+    for card in re.split(r'(?=<div class="story-choice-card)', html):
+        m = re.search(r'data-choice-key="([^"]+)"', card[:600])
+        if not m:
+            continue
+        if f'data-storyline-id="{cid}"' not in card:
+            continue
+        key = m.group(1)
+        head = re.search(r'<strong>([\s\S]*?)</strong>', card)
+        desc = re.search(r'class="text-xs mt-1 story-choice-desc">([\s\S]*?)</div>', card)
+        options = []
+        for opt in re.split(r'(?=<button type="button" class="story-choice-option)', card):
+            value = re.search(r'data-option-value="([^"]+)"', opt[:600])
+            title = re.search(r'class="story-choice-option-title">([\s\S]*?)</span>', opt)
+            text = re.search(r'class="story-choice-option-desc">([\s\S]*?)</span>', opt)
+            if not value or not title:
+                continue
+            options.append({
+                "value": value.group(1),
+                "title": text_of(title.group(1)),
+                "text": text_of(text.group(1)) if text else "",
+            })
+        if not options:
+            continue
+        choices[key] = {
+            "key": key,
+            "title": text_of(head.group(1)) if head else key,
+            "desc": text_of(desc.group(1)) if desc else "",
+            "options": options,
+        }
+    return choices
+
+
+def _prelude_choices(html: str, cid: str) -> list[dict]:
+    """The predecessor chapter's decision this page depends on.
+
+    The page renders another chapter's card under 「前置剧情抉择 · …」 and reads
+    its saved value from `preludeChoiceKeys`. It is reported here (not in
+    `choices`) so the app can drive that chapter's choice instead of offering a
+    duplicate control on every downstream chapter.
+    """
+    keys = re.findall(r'data-source-key="([0-9a-f]{24}\|[A-Za-z0-9_]+)"', html)
+    out: list[dict] = []
+    for source_key in dict.fromkeys(keys):
+        owner, _, choice_key = source_key.partition("|")
+        if owner == cid:
+            continue
+        options = []
+        for blk in re.split(r'(?=<button type="button" class="story-choice-option)', html):
+            sk = re.search(r'data-source-key="([^"]+)"', blk[:700])
+            if not sk or sk.group(1) != source_key:
+                continue
+            value = re.search(r'data-option-value="([^"]+)"', blk[:700])
+            title = re.search(r'class="story-choice-option-title">([\s\S]*?)</span>', blk)
+            text = re.search(r'class="story-choice-option-desc">([\s\S]*?)</span>', blk)
+            if not value or not title:
+                continue
+            options.append({
+                "value": value.group(1),
+                "title": text_of(title.group(1)),
+                "text": text_of(text.group(1)) if text else "",
+            })
+        if options:
+            out.append({
+                "chapter": owner,
+                "key": choice_key,
+                "sourceKey": source_key,
+                "options": options,
+            })
+    return out
+
+
 def fetch_story(refresh: bool, cache_only: bool) -> int:
     index = fetch(f"{BASE}/storyline", cache_name="storyline.html",
                   refresh=refresh, cache_only=cache_only)
@@ -379,25 +486,45 @@ def fetch_story(refresh: bool, cache_only: bool) -> int:
                      refresh=refresh, cache_only=cache_only)
         m = re.search(r"<h1[^>]*>([\s\S]*?)</h1>", html)
         name = text_of(m.group(1)) if m else cid
-        objectives = []
-        # One block per objective; blocks for mapless steps ("交给我吧") have no
-        # story-og-maps panel, so cut on the block start instead of requiring it.
-        # Marker pixel positions are NOT scraped from here: every /map/<id> page
-        # embeds them in map-config (fetch_maps -> mapmarkers.json), which is the
-        # single pixel source site_calibrate.py fits against.
-        for blk in re.split(r'(?=<div class="obj-block)', html):
-            oid = re.search(r'data-obj-id="([0-9a-f]{24})"', blk[:400])
-            title = re.search(r'class="obj-title[^"]*">([\s\S]*?)</h3>', blk)
-            if not oid or not title:
-                continue
-            link = re.search(r'href="/map/([0-9a-f]{24})\?marker=([0-9a-f]{24})"', blk)
-            objectives.append({
-                "id": oid.group(1),
-                "title": text_of(title.group(1)),
-                "map": link.group(1) if link else "",
-                "marker": link.group(2) if link else "",
-            })
-        return {"href": href, "name": name, "objectives": objectives}
+        choices = _story_choices(html, cid)
+        preludes = _prelude_choices(html, cid)
+        rec = {
+            "href": href,
+            "id": cid,
+            "name": name,
+            "objectives": _story_objectives(html),
+            "choices": list(choices.values()),
+            # A page's route is the product of its predecessor's decision and
+            # its own: the Ticket's objective list is 23 steps after 留箱 but 35
+            # after 交箱, and "交箱 + 某个结局" must be fetched as one combination.
+            # Fetching our own options alone silently kept the shorter route.
+            "preludes": preludes,
+            "variants": [],
+        }
+        if choices:
+            key = choices[sorted(choices)[0]]["key"]
+            values = [o["value"] for o in choices[key]["options"]]
+            prelude_sets = [{}]
+            if preludes:
+                first = preludes[0]
+                prelude_sets = [{first["sourceKey"]: o["value"]}
+                                for o in first["options"]]
+            for base in prelude_sets:
+                for value in values:
+                    payload = dict(base)
+                    payload[key] = value
+                    query = urllib.parse.quote(json.dumps(payload, ensure_ascii=False))
+                    vurl = f"{BASE}{href}?branch_preview={query}"
+                    tag = "-".join([*(base.values()), value])
+                    vhtml = fetch(vurl, cache_name=f"story-{cid}-{tag}.html",
+                                  refresh=refresh, cache_only=cache_only)
+                    rec["variants"].append({
+                        "key": key,
+                        "value": value,
+                        "prelude": base,
+                        "objectives": _story_objectives(vhtml),
+                    })
+        return rec
 
     chapters = parallel(one, hrefs)
     # Mongo ObjectId prefix = creation time; the story's progression order is the
@@ -408,7 +535,11 @@ def fetch_story(refresh: bool, cache_only: bool) -> int:
     STORY_RAW.write_text(json.dumps(chapters, ensure_ascii=False, indent=1),
                          encoding="utf-8", newline="\n")
     total = sum(len(c["objectives"]) for c in chapters)
+    branching = [c for c in chapters if c.get("variants")]
     log(f"zh-raw.json: {len(chapters)} 章 / {total} 目标")
+    for c in branching:
+        sizes = ", ".join(f"{v['value']}={len(v['objectives'])}" for v in c["variants"])
+        log(f"  分支 {c['name']}: {sizes}")
     return total
 
 
@@ -523,9 +654,6 @@ def fetch_guides(refresh: bool, prune: bool = False) -> int:
     done = parallel(one, jobs, workers=4)
     log(f"guides: {len(jobs)} 张引用，{sum(done)} 张新下载")
 
-    # Never delete local pictures by default: the hand-curated toolbox set can be
-    # richer than the current page (a task ships 54 local images vs 17 on the
-    # site). --prune removes whole folders of tasks the site no longer lists.
     if prune:
         keep = {t["id"] for t in db["tasks"]}
         for d in GUIDES.glob("*/"):

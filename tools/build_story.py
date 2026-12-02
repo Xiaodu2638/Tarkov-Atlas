@@ -38,6 +38,22 @@ CHAPTERS = {
 }
 
 
+def _objective(entry: dict, map_ids: dict, map_names: dict, points: dict) -> dict:
+    text = (entry.get("title") or "").strip()
+    map_key = map_ids.get(entry.get("map") or "", "")
+    point = points.get(str(entry.get("id") or ""))
+    x, z = (point["x"], point["z"]) if point else (0.0, 0.0)
+    return {
+        "id": str(entry.get("id") or ""),
+        "text": text,
+        "map": map_key,
+        "mapName": map_names.get(map_key, map_key),
+        "x": round(float(x), 2),
+        "z": round(float(z), 2),
+        "hasCoordinates": point is not None,
+    }
+
+
 def main() -> None:
     raw = json.loads(RAW.read_text(encoding="utf-8"))
     table = json.loads(COORDS.read_text(encoding="utf-8"))
@@ -47,32 +63,28 @@ def main() -> None:
     manifest = json.loads((MAPS / "maps.json").read_text(encoding="utf-8"))["maps"]
     map_names = {m["key"]: m.get("nameZh") or m["key"] for m in manifest}
 
+    # Site chapter id -> local id, so a prelude reference can name its chapter
+    # instead of a raw 24-hex id.
+    local_ids = {}
+    for chapter in raw:
+        href = chapter["href"].rstrip("/").split("/")[-1]
+        local_ids[href] = CHAPTERS.get(href, (f"story-{href}", chapter.get("name", href)))[0]
+
     out = []
     for order, chapter in enumerate(raw):
         href = chapter["href"].rstrip("/").split("/")[-1]
         cid, english = CHAPTERS.get(href, (f"story-{href}", chapter.get("name", href)))
-        objectives = []
+        objectives = [
+            _objective(o, map_ids, map_names, points)
+            for o in chapter.get("objectives", [])
+            if (o.get("title") or "").strip()
+        ]
         used_maps: list[str] = []
-        for obj in chapter.get("objectives", []):
-            text = (obj.get("title") or "").strip()
-            if not text:
-                continue
-            map_key = map_ids.get(obj.get("map") or "", "")
-            if map_key and map_key not in used_maps:
-                used_maps.append(map_key)
-            point = points.get(str(obj.get("id") or ""))
-            x, z = (point["x"], point["z"]) if point else (0.0, 0.0)
-            objectives.append({
-                "id": str(obj.get("id") or ""),
-                "text": text,
-                "map": map_key,
-                "mapName": map_names.get(map_key, map_key),
-                "x": round(float(x), 2),
-                "z": round(float(z), 2),
-                "hasCoordinates": point is not None,
-            })
+        for obj in objectives:
+            if obj["map"] and obj["map"] not in used_maps:
+                used_maps.append(obj["map"])
 
-        out.append({
+        record = {
             "id": cid,
             "name": english,
             "nameZh": chapter.get("name") or english,
@@ -81,7 +93,74 @@ def main() -> None:
             "mapNames": [map_names.get(k, k) for k in used_maps],
             "objectives": objectives,
             "objectiveCount": len(objectives),
-        })
+        }
+
+        choices = chapter.get("choices") or []
+        if choices:
+            choice = choices[0]
+            record["choice"] = {
+                "key": choice["key"],
+                "title": choice.get("title") or "",
+                "desc": choice.get("desc") or "",
+                "options": [
+                    {"value": o["value"], "title": o["title"], "text": o.get("text", "")}
+                    for o in choice["options"]
+                ],
+            }
+
+        preludes = chapter.get("preludes") or []
+        if preludes:
+            pre = preludes[0]
+            record["prelude"] = {
+                "chapter": local_ids.get(pre["chapter"], pre["chapter"]),
+                "key": pre["key"],
+                "sourceKey": pre["sourceKey"],
+            }
+
+        # Branches: one entry per reachable objective list. The site re-renders
+        # the whole route for each combination, so routes that share a list are
+        # merged into one entry whose `values` covers every ending that selects
+        # it — the Ticket's four endings collapse to two lists (23 / 35 steps),
+        # but all four still have to be pickable in the UI.
+        variants = chapter.get("variants") or []
+        if variants:
+            routes: list[dict] = []
+            index: dict[tuple, dict] = {}
+            for var in variants:
+                objs = [
+                    _objective(o, map_ids, map_names, points)
+                    for o in var.get("objectives", [])
+                    if (o.get("title") or "").strip()
+                ]
+                if not objs:
+                    continue
+                # Identity is the objective list INCLUDING text: endings differ
+                # in wording even when the step ids line up.
+                sig = tuple((o["id"], o["text"]) for o in objs)
+                entry = index.get(sig)
+                if entry is None:
+                    # Normalise the site's "<siteChapterId>|<key>" pick keys to
+                    # the LOCAL chapter ids the app persists against; otherwise
+                    # the saved choice never matches the route again.
+                    pick = {}
+                    for site_key, value in (var.get("prelude") or {}).items():
+                        owner, _, choice_key = site_key.partition("|")
+                        pick[f"{local_ids.get(owner, owner)}|{choice_key}"] = value
+                    entry = {
+                        "pick": pick,
+                        "values": [],
+                        "objectives": objs,
+                    }
+                    index[sig] = entry
+                    routes.append(entry)
+                if var["value"] not in entry["values"]:
+                    entry["values"].append(var["value"])
+            if len(routes) > 1:
+                for route in routes:
+                    route["values"].sort()
+                record["routes"] = routes
+
+        out.append(record)
 
     db = {
         "generatedAt": "2026-10-28",

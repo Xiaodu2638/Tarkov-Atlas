@@ -229,6 +229,36 @@ internal static class DataChecks
         var multi = quests.Quests.Where(q => q.ZoneMaps.Count() > 1).ToList();
         Check("multi-map quests exist", multi.Count > 0, multi.Count.ToString());
 
+        // Prerequisite relations. They were silently zero for months: the site
+        // labels the link with a Chinese state while build_data filtered on
+        // "complete"/"active", so every edge was dropped and nothing failed.
+        // 225 tasks carry at least one prerequisite in the current snapshot;
+        // anything near zero means the parser vocabulary drifted again.
+        var knownIds = quests.Quests.Select(q => q.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var withPrereqs = quests.Quests.Where(q => q.Prerequisites.Count > 0).ToList();
+        Check("tasks carry prerequisites", withPrereqs.Count > 150, withPrereqs.Count.ToString());
+        var badPrereq = withPrereqs
+            .SelectMany(q => q.Prerequisites.Select(p => (Quest: q.Id, Pre: p)))
+            .Where(x => !knownIds.Contains(x.Pre))
+            .Select(x => $"{x.Quest}->{x.Pre}")
+            .ToList();
+        Check("prerequisites resolve to known tasks", badPrereq.Count == 0,
+            string.Join(",", badPrereq.Take(5)));
+        var selfPrereq = withPrereqs.Count(q => q.Prerequisites.Contains(q.Id, StringComparer.OrdinalIgnoreCase));
+        Check("no task is its own prerequisite", selfPrereq == 0, selfPrereq.ToString());
+
+        // Boss spawn chance rides on the map label; the field used to be
+        // dropped by the deserializer while the legend promised 「概率」.
+        var bossTotal = manifest.Maps.Sum(m => m.Bosses.Count);
+        var noChance = manifest.Maps
+            .SelectMany(m => m.Bosses.Select(b => (m.Key, b.Name, b.Chance)))
+            .Where(x => x.Chance is <= 0 or > 1)
+            .Select(x => $"{x.Key}/{x.Name}")
+            .ToList();
+        Check("boss spawns exist", bossTotal >= 20, bossTotal.ToString());
+        Check("boss spawn chance in (0,1]", noChance.Count == 0,
+            string.Join(",", noChance.Take(5)));
+
         // Quest zone coordinates must be inside the referenced map.
         var byKey = manifest.Maps.ToDictionary(m => m.Key, StringComparer.OrdinalIgnoreCase);
         var zoneErrors = 0;
@@ -250,6 +280,31 @@ internal static class DataChecks
         var zonesWithPages = 0;
         var badPageIndexes = new List<string>();
         var missingPageFiles = new List<string>();
+        // Guide pictures now live in a content store (guides/_blobs + index.json);
+        // an older package still uses guides/<id>/<n>.webp. Resolve both so the
+        // gate keeps meaning "the click will find a file", not "one layout is
+        // hard-coded here".
+        var guideIndexPath = Path.Combine(assets, "guides", "index.json");
+        Dictionary<string, string> guideIndex = new(StringComparer.OrdinalIgnoreCase);
+        if (File.Exists(guideIndexPath))
+        {
+            try
+            {
+                var idx = JsonSerializer.Deserialize(File.ReadAllText(guideIndexPath),
+                    AppJsonContext.Default.GuideIndex);
+                if (idx?.Pages is not null) guideIndex = idx.Pages;
+            }
+            catch (Exception ex) { Check("guides/index.json parses", false, ex.Message); }
+        }
+        var useContentStore = guideIndex.Count > 0;
+        string? GuideFile(string questId, int page)
+        {
+            if (useContentStore &&
+                guideIndex.TryGetValue(questId + "/" + page, out var blob))
+                return Path.Combine(assets, "guides", "_blobs", blob);
+            return Path.Combine(assets, "guides", questId, page + ".webp");
+        }
+
         foreach (var q in quests.Quests)
         {
             foreach (var zone in q.Objectives.SelectMany(o => o.Zones))
@@ -263,8 +318,8 @@ internal static class DataChecks
                         badPageIndexes.Add($"{q.Id}:{page}");
                         continue;
                     }
-                    var file = Path.Combine(assets, "guides", q.Id, page + ".webp");
-                    if (!File.Exists(file)) missingPageFiles.Add($"{q.Id}/{page}");
+                    var file = GuideFile(q.Id, page);
+                    if (file is null || !File.Exists(file)) missingPageFiles.Add($"{q.Id}/{page}");
                 }
             }
         }
@@ -274,6 +329,29 @@ internal static class DataChecks
             string.Join(",", badPageIndexes.Take(5)));
         Check("guide page files bundled", missingPageFiles.Count == 0,
             string.Join(",", missingPageFiles.Take(5)));
+
+        // The content store must not carry blobs nothing points at, and every
+        // index entry must resolve — that is exactly what broke when the folders
+        // were collapsed without a rebuild.
+        if (useContentStore)
+        {
+            var blobsDir = Path.Combine(assets, "guides", "_blobs");
+            var referenced = guideIndex.Values.ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var orphanBlobs = Directory.Exists(blobsDir)
+                ? Directory.EnumerateFiles(blobsDir, "*.webp")
+                    .Select(Path.GetFileName)
+                    .Where(n => !referenced.Contains(n!))
+                    .ToList()
+                : new List<string?>();
+            Check("no orphaned guide blobs", orphanBlobs.Count == 0,
+                string.Join(",", orphanBlobs.Take(5)));
+            var absent = referenced.Where(b => !File.Exists(Path.Combine(blobsDir, b))).ToList();
+            Check("every guide blob exists", absent.Count == 0, string.Join(",", absent.Take(5)));
+            var legacyDirs = Directory.EnumerateDirectories(Path.Combine(assets, "guides"))
+                .Select(Path.GetFileName)
+                .Count(n => n is not null && !n.Equals("_blobs", StringComparison.OrdinalIgnoreCase));
+            Check("no legacy guide folders beside the store", legacyDirs == 0, legacyDirs.ToString());
+        }
 
         // Trader avatars referenced by quests should exist on disk.
         var traderBySlug = manifest.Traders.ToDictionary(t => t.Id, t => t.Slug, StringComparer.OrdinalIgnoreCase);
@@ -708,6 +786,52 @@ internal static class DataChecks
                 .ToList();
             Check("story mapped objectives carry coordinates", mappedWithoutCoords.Count == 0,
                 string.Join("; ", mappedWithoutCoords));
+
+            // ---- story branches ------------------------------------------
+            // A branch is only useful if picking it actually changes the steps.
+            // The Ticket's 留箱/交箱 routes differ by 12 objectives; if a future
+            // scrape stops following ?branch_preview both routes collapse to
+            // one and the UI would offer a choice that does nothing.
+            var branching = story.Chapters.Where(c => c.Routes.Count > 1).ToList();
+            Check("story branches exist", branching.Count > 0,
+                string.Join(",", branching.Select(c => c.Id)));
+
+            var badChoice = story.Chapters
+                .Where(c => c.Choice is not null)
+                .Where(c => c.Choice!.Options.Count < 2
+                            || c.Choice.Options.Any(o => string.IsNullOrWhiteSpace(o.Value)
+                                                         || string.IsNullOrWhiteSpace(o.Title)))
+                .Select(c => c.Id)
+                .ToList();
+            Check("story choices well formed", badChoice.Count == 0, string.Join(",", badChoice));
+
+            // Every option the UI offers must land on some route, otherwise the
+            // radio button would silently do nothing.
+            var orphanOptions = new List<string>();
+            foreach (var chapter in story.Chapters.Where(c => c.Choice is not null && c.Routes.Count > 0))
+            {
+                var covered = chapter.Routes.SelectMany(r => r.Values)
+                    .ToHashSet(StringComparer.OrdinalIgnoreCase);
+                foreach (var option in chapter.Choice!.Options)
+                    if (!covered.Contains(option.Value))
+                        orphanOptions.Add($"{chapter.Id}:{option.Value}");
+            }
+            Check("every story option selects a route", orphanOptions.Count == 0,
+                string.Join(",", orphanOptions));
+
+            var differing = branching.All(c =>
+                c.Routes.Select(r => string.Join("|", r.Objectives.Select(o => o.Id))).Distinct().Count() > 1);
+            Check("story routes differ in their steps", differing,
+                string.Join(",", branching.Select(c => $"{c.Id}:{c.Routes.Count}")));
+
+            // A prelude must name a chapter that really exists.
+            var badPrelude = story.Chapters
+                .Where(c => c.Prelude is not null)
+                .Where(c => !story.Chapters.Any(o =>
+                    string.Equals(o.Id, c.Prelude!.Chapter, StringComparison.OrdinalIgnoreCase)))
+                .Select(c => c.Id)
+                .ToList();
+            Check("story preludes resolve", badPrelude.Count == 0, string.Join(",", badPrelude));
         }
 
         // ---- XAML resource keys -------------------------------------------

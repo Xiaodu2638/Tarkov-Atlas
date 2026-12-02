@@ -4,6 +4,17 @@ using System.Text.Json.Serialization;
 
 namespace TarkovAtlas.Models;
 
+/// <summary>
+/// Assets/guides/index.json: content-addressed guide pictures. Keys are
+/// "&lt;questId&gt;/&lt;page&gt;", values are file names under guides/_blobs/. A package
+/// built before the content store has neither, and readers fall back to the
+/// per-task folders.
+/// </summary>
+public sealed class GuideIndex
+{
+    public Dictionary<string, string> Pages { get; set; } = new();
+}
+
 public sealed class QuestDatabase
 {
     public string GeneratedAt { get; set; } = "";
@@ -36,10 +47,88 @@ public sealed class StoryChapter
     public List<StoryObjective> Objectives { get; set; } = new();
     public int ObjectiveCount { get; set; }
 
+    /// <summary>
+    /// This chapter's own decision ("选择你要做的结局"). Null for a linear
+    /// chapter. The chosen value is persisted per raid mode.
+    /// </summary>
+    public StoryChoice? Choice { get; set; }
+
+    /// <summary>
+    /// A previous chapter's decision this chapter's route depends on. The Ticket
+    /// is 23 steps after 留箱 and 35 after 交箱, so its list cannot be shown
+    /// without knowing that earlier pick.
+    /// </summary>
+    public StoryPrelude? Prelude { get; set; }
+
+    /// <summary>
+    /// Alternative objective lists, one per reachable route. Present only when a
+    /// branch actually changes the steps; a chapter with one list keeps using
+    /// <see cref="Objectives"/>.
+    /// </summary>
+    public List<StoryRoute> Routes { get; set; } = new();
+
     [JsonIgnore] public string Title => string.IsNullOrWhiteSpace(NameZh) ? Name : NameZh;
     [JsonIgnore] public string MapsText => MapNames.Count == 0 ? "任意地图" : string.Join(" / ", MapNames);
     [JsonIgnore] public string ObjectiveText =>
         Objectives.Count == 0 ? "无目标" : $"{Objectives.Count} 个目标";
+    [JsonIgnore] public bool HasBranch => Choice is not null || Routes.Count > 0;
+}
+
+/// <summary>A branch decision offered by one chapter.</summary>
+public sealed class StoryChoice
+{
+    public string Key { get; set; } = "";
+    public string Title { get; set; } = "";
+    public string Desc { get; set; } = "";
+    public List<StoryChoiceOption> Options { get; set; } = new();
+}
+
+public sealed class StoryChoiceOption : INotifyPropertyChanged
+{
+    private bool _isSelected;
+
+    public string Value { get; set; } = "";
+    public string Title { get; set; } = "";
+    public string Text { get; set; } = "";
+
+    /// <summary>
+    /// Bound two-way to the row's RadioButton so the saved pick is restored on
+    /// load without the UI having to walk the option list.
+    /// </summary>
+    [JsonIgnore]
+    public bool IsSelected
+    {
+        get => _isSelected;
+        set
+        {
+            if (_isSelected == value) return;
+            _isSelected = value;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsSelected)));
+        }
+    }
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+}
+
+/// <summary>Reference to the earlier chapter whose choice this route follows.</summary>
+public sealed class StoryPrelude
+{
+    /// <summary>Local chapter id owning the decision.</summary>
+    public string Chapter { get; set; } = "";
+    /// <summary>That chapter's choice key (matches its StoryChoice.Key).</summary>
+    public string Key { get; set; } = "";
+}
+
+/// <summary>One reachable objective list for a branching chapter.</summary>
+public sealed class StoryRoute
+{
+    /// <summary>Values picked in upstream chapters; empty when the route only
+    /// depends on this chapter's own choice.</summary>
+    public Dictionary<string, string> Pick { get; set; } = new();
+    /// <summary>Values of THIS chapter's choice that land on this list. The
+    /// Ticket's four endings share two lists, so this holds all four.</summary>
+    public List<string> Values { get; set; } = new();
+    public List<StoryObjective> Objectives { get; set; } = new();
 }
 
 /// <summary>
@@ -111,6 +200,8 @@ public sealed class StoryRow : INotifyPropertyChanged
 {
     private bool _isDone;
     private bool _isExpanded;
+    private string _selectedChoice = "";
+    private string _choiceHint = "";
 
     public StoryRow(StoryChapter chapter, int index, bool isDone)
     {
@@ -127,6 +218,81 @@ public sealed class StoryRow : INotifyPropertyChanged
     public string ObjectiveText => Chapter.ObjectiveText;
     public IReadOnlyList<StoryObjective> Objectives => Chapter.Objectives;
     public bool HasObjectives => Chapter.Objectives.Count > 0;
+
+    // ---- branch selection -------------------------------------------------
+
+    /// <summary>Whether this chapter offers a decision of its own.</summary>
+    public bool HasChoice => Chapter.Choice is { Options.Count: > 0 };
+
+    public string ChoiceTitle => Chapter.Choice?.Title ?? "";
+    public string ChoiceDesc => Chapter.Choice?.Desc ?? "";
+    public bool HasChoiceDesc => !string.IsNullOrWhiteSpace(ChoiceDesc);
+    public bool HasChoiceSummary => !string.IsNullOrEmpty(_selectedChoice);
+    public IReadOnlyList<StoryChoiceOption> ChoiceOptions =>
+        Chapter.Choice?.Options ?? (IReadOnlyList<StoryChoiceOption>)Array.Empty<StoryChoiceOption>();
+
+    /// <summary>
+    /// Which option is picked. Writing it raises <see cref="ChoiceChanged"/> so
+    /// the service can persist it and re-resolve every dependent chapter.
+    /// </summary>
+    public string SelectedChoice
+    {
+        get => _selectedChoice;
+        set
+        {
+            if (_selectedChoice == value) return;
+            _selectedChoice = value ?? "";
+            // Mirror onto the options so the radio group shows the pick.
+            foreach (var opt in ChoiceOptions)
+                opt.IsSelected = opt.Value == _selectedChoice;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(ChoiceSummary));
+            ChoiceChanged?.Invoke(this, EventArgs.Empty);
+        }
+    }
+
+    /// <summary>
+    /// Set by the service when it re-resolves routes; does NOT raise
+    /// <see cref="ChoiceChanged"/> (otherwise loading a saved pick would loop).
+    /// </summary>
+    public void SetSelectedChoiceQuiet(string value)
+    {
+        if (_selectedChoice == (value ?? "")) return;
+        _selectedChoice = value ?? "";
+        OnPropertyChanged(nameof(SelectedChoice));
+        OnPropertyChanged(nameof(ChoiceSummary));
+    }
+
+    /// <summary>Short "已选：救星" line; empty when nothing is picked yet.</summary>
+    public string ChoiceSummary
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(_selectedChoice)) return "";
+            var opt = ChoiceOptions.FirstOrDefault(o => o.Value == _selectedChoice);
+            return opt is null ? "" : $"已选：{opt.Title}";
+        }
+    }
+
+    /// <summary>
+    /// Explains why a downstream chapter shows a shorter/longer route, e.g.
+    /// "路线取决于『陨落星辰』：留箱". Empty when nothing upstream matters.
+    /// </summary>
+    public string RouteNote
+    {
+        get => _choiceHint;
+        set
+        {
+            if (_choiceHint == value) return;
+            _choiceHint = value ?? "";
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(HasRouteNote));
+        }
+    }
+
+    public bool HasRouteNote => !string.IsNullOrEmpty(_choiceHint);
+
+    public event EventHandler? ChoiceChanged;
 
     public bool IsDone
     {

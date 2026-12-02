@@ -85,6 +85,9 @@ public sealed class QuestService
         LoadStory();
         ResolveTraderNames();
         LoadProgress();
+        // Saved branch picks must be applied BEFORE rows are built, otherwise a
+        // restart would show the crawled default route until the user re-picks.
+        ApplyStoryRoutes();
         BuildStoryRows();
     }
 
@@ -159,6 +162,8 @@ public sealed class QuestService
             foreach (var id in file.Tracked) _tracked.Add(id);
             foreach (var id in file.StoryDone) _storyDone.Add(id);
             foreach (var id in file.StoryObjectiveDone) _storyObjectiveDone.Add(id);
+            foreach (var (key, value) in file.StoryChoices)
+                if (!string.IsNullOrWhiteSpace(value)) _storyChoices[key] = value;
 
             // Files written before objective-level ticks existed only carry
             // chapter ids. Seed their objectives so the older ticks keep their
@@ -220,6 +225,7 @@ public sealed class QuestService
                 Tracked = _tracked.ToList(),
                 StoryDone = _storyDone.ToList(),
                 StoryObjectiveDone = _storyObjectiveDone.ToList(),
+                StoryChoices = new Dictionary<string, string>(_storyChoices),
             };
             AppPaths.WriteAllTextAtomic(AppPaths.QuestProgressFile(CurrentMode),
                 JsonSerializer.Serialize(data, AppJsonContext.Default.QuestProgressFile));
@@ -388,6 +394,150 @@ public sealed class QuestService
 
     public bool IsStoryDone(string id) => _storyDone.Contains(id);
 
+    /// <summary>
+    /// Picked branch values: "chapterId|choiceKey" -> option value. Persisted
+    /// with the story progress so a reopened app shows the same route.
+    /// </summary>
+    private readonly Dictionary<string, string> _storyChoices = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Current pick for one chapter's decision, or "" when unpicked.</summary>
+    public string GetStoryChoice(string chapterId, string choiceKey = "")
+    {
+        if (string.IsNullOrWhiteSpace(chapterId)) return "";
+        foreach (var kv in _storyChoices)
+        {
+            var parts = kv.Key.Split('|');
+            if (parts.Length == 2
+                && string.Equals(parts[0], chapterId, StringComparison.OrdinalIgnoreCase)
+                && (choiceKey.Length == 0 || string.Equals(parts[1], choiceKey, StringComparison.OrdinalIgnoreCase)))
+            {
+                return kv.Value;
+            }
+        }
+        return "";
+    }
+
+    /// <summary>
+    /// Record a decision, persist it, and re-resolve every chapter that depends
+    /// on it (the Ticket's list length changes with 陨落星辰's pick).
+    /// </summary>
+    public void SetStoryChoice(string chapterId, string choiceKey, string value)
+    {
+        if (string.IsNullOrWhiteSpace(chapterId) || string.IsNullOrWhiteSpace(choiceKey)) return;
+        var key = chapterId + "|" + choiceKey;
+        if (!_storyChoices.TryGetValue(key, out var existing) || existing != value)
+        {
+            if (string.IsNullOrWhiteSpace(value)) _storyChoices.Remove(key);
+            else _storyChoices[key] = value;
+            SaveProgress();
+        }
+        ApplyStoryRoutes();
+        ProgressChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>
+    /// Point every branching chapter at the objective list its picks select.
+    /// A chapter with no pick yet keeps its crawled default list, so an
+    /// untouched database still renders something sensible.
+    /// </summary>
+    public void ApplyStoryRoutes()
+    {
+        foreach (var chapter in _chapters)
+        {
+            if (chapter.Routes.Count == 0) continue;
+
+            var own = chapter.Choice;
+            var ownPick = own is null ? "" : GetStoryChoice(chapter.Id, own.Key);
+            var preludePick = chapter.Prelude is null
+                ? ""
+                : GetStoryChoice(chapter.Prelude.Chapter, chapter.Prelude.Key);
+
+            StoryRoute? match = null;
+            foreach (var route in chapter.Routes)
+            {
+                // Own choice: the route may serve several endings (all four of
+                // the Ticket's endings share one list), so check membership.
+                if (own is not null)
+                {
+                    if (ownPick.Length > 0 && !route.Values.Contains(ownPick, StringComparer.OrdinalIgnoreCase))
+                        continue;
+                }
+                var ok = true;
+                foreach (var (key, val) in route.Pick)
+                {
+                    // Keys are "<localChapterId>|<choiceKey>" (build_story
+                    // normalises them), so the pick is looked up exactly the
+                    // way SetStoryChoice stores it.
+                    var parts = key.Split('|');
+                    var owner = parts[0];
+                    var choiceKey = parts.Length > 1 ? parts[1] : "";
+                    var chosen = GetStoryChoice(owner, choiceKey);
+                    if (chosen.Length > 0 && !string.Equals(chosen, val, StringComparison.OrdinalIgnoreCase))
+                    {
+                        ok = false;
+                        break;
+                    }
+                }
+                if (!ok) continue;
+                match = route;
+                break;
+            }
+
+            if (match is not null && match.Objectives.Count > 0)
+            {
+                chapter.Objectives = match.Objectives;
+                chapter.ObjectiveCount = match.Objectives.Count;
+            }
+        }
+        RebuildStoryRows();
+    }
+
+    private void RebuildStoryRows()
+    {
+        // Preserve expand/tick UI state across a route switch.
+        var expanded = StoryRows.Where(r => r.IsExpanded).Select(r => r.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        StoryRows.Clear();
+        for (var i = 0; i < _chapters.Count; i++)
+        {
+            var chapter = _chapters[i];
+            var row = new StoryRow(chapter, i, IsStoryDone(chapter.Id))
+            {
+                IsExpanded = expanded.Contains(chapter.Id),
+            };
+            if (chapter.Choice is not null)
+            {
+                row.SetSelectedChoiceQuiet(GetStoryChoice(chapter.Id, chapter.Choice.Key));
+                row.ChoiceChanged += (s, _) =>
+                {
+                    if (s is not StoryRow src) return;
+                    SetStoryChoice(src.Id, chapter.Choice.Key, src.SelectedChoice);
+                };
+            }
+            row.RouteNote = RouteNoteFor(chapter);
+            StoryRows.Add(row);
+        }
+        // StoryView is the collection the ListBox binds to once; it is rebuilt
+        // in place, so no re-bind (and no change event) is needed here.
+        RefreshStoryView();
+    }
+
+    /// <summary>
+    /// One line telling the user why this chapter's list differs from the
+    /// default, e.g. "路线取决于『陨落星辰』：把加固手提箱交给Prapor".
+    /// </summary>
+    private string RouteNoteFor(StoryChapter chapter)
+    {
+        if (chapter.Prelude is null) return "";
+        var owner = _chapters.FirstOrDefault(c =>
+            string.Equals(c.Id, chapter.Prelude.Chapter, StringComparison.OrdinalIgnoreCase));
+        if (owner is null) return "";
+        var picked = GetStoryChoice(owner.Id, owner.Choice?.Key ?? "");
+        if (picked.Length == 0) return $"路线取决于『{owner.Title}』的选择（尚未选择）";
+        var option = owner.Choice?.Options.FirstOrDefault(o =>
+            string.Equals(o.Value, picked, StringComparison.OrdinalIgnoreCase));
+        return $"路线取决于『{owner.Title}』：{option?.Title ?? picked}";
+    }
+
     /// <summary>Chapters flattened for the story tab, with their tick state.</summary>
     public ObservableCollection<StoryRow> StoryRows { get; } = new();
 
@@ -493,16 +643,7 @@ public sealed class QuestService
 
     public int StoryObjectiveDoneCount => _storyObjectiveDone.Count;
 
-    private void BuildStoryRows()
-    {
-        StoryRows.Clear();
-        for (var i = 0; i < _chapters.Count; i++)
-        {
-            var chapter = _chapters[i];
-            StoryRows.Add(new StoryRow(chapter, i, IsStoryDone(chapter.Id)));
-        }
-        RefreshStoryView();
-    }
+    private void BuildStoryRows() => RebuildStoryRows();
 
     public void SetStoryDoneByIndex(int index, bool done)
     {

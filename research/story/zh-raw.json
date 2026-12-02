@@ -1,6 +1,7 @@
 [
  {
   "href": "/storyline/68cbcdc4c964ab83cc0c928e",
+  "id": "68cbcdc4c964ab83cc0c928e",
   "name": "陨落星辰",
   "objectives": [
    {
@@ -117,10 +118,275 @@
     "map": "5704e3c2d2720bac5b8b4567",
     "marker": "6ab74c3aef483aef939fc001"
    }
+  ],
+  "choices": [
+   {
+    "key": "case_choice",
+    "title": "选择是否上交箱子",
+    "desc": "选择是否上交箱子将会影响到【门票】和【Boreas】剧情的后续任务",
+    "options": [
+     {
+      "value": "keep",
+      "title": "自己留着加固手提箱",
+      "text": "对话选择：箱子留在我这里\n\n经验值 80000\n\nPrapor 好感 -0.7\n\n解锁成就“在商言商”（该成就是隐藏成就，PVE模式没有隐藏成就）"
+     },
+     {
+      "value": "handover",
+      "title": "把加固手提箱交给Prapor",
+      "text": "对话选择：我找到箱子了\n\n经验值 80000\n\n奖励卢布 1,500,000\n\n解锁成就“一诺千金”（该成就是隐藏成就，PVE模式没有隐藏成就）"
+     }
+    ]
+   }
+  ],
+  "preludes": [],
+  "variants": [
+   {
+    "key": "case_choice",
+    "value": "keep",
+    "prelude": {},
+    "objectives": [
+     {
+      "id": "6ab719d971b30671e7b58701",
+      "title": "在森林找到坠毁的飞机",
+      "map": "5704e3c2d2720bac5b8b4567",
+      "marker": "6ab740e97cdaa3d9598d5801"
+     },
+     {
+      "id": "6ab719d98e5ba122bb4a7b02",
+      "title": "Prapor 信任度达到 2 级",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab719d9c033f51296285e03",
+      "title": "询问 Prapor 有关坠毁飞机的事情",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab719d9870f6e5e987e3804",
+      "title": "找到指定的 G 型越野车，回收 U 盘",
+      "map": "5704e554d2720bac5b8b456e",
+      "marker": "6ab7454779ca136e2a721701"
+     },
+     {
+      "id": "6ab719d93930280bf6eed005",
+      "title": "把 U 盘交给 Prapor",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab719d9140524e173e5b706",
+      "title": "等待 Prapor 的消息",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab719d9436e8cc35bacaf07",
+      "title": "从飞机上回收飞行记录仪",
+      "map": "5704e3c2d2720bac5b8b4567",
+      "marker": "6ab745e8df2ff34365584d01"
+     },
+     {
+      "id": "6ab719d91ce69c31b166cf08",
+      "title": "将飞行记录仪留在指定交货位置",
+      "map": "5704e554d2720bac5b8b456e",
+      "marker": "6ab746d9f0ed4e849745bf01"
+     },
+     {
+      "id": "6ab719d96a65dd218607c909",
+      "title": "和 Prapor 见面",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab719d922f5548ae9952d0a",
+      "title": "将战局中找到的物品上交给 Prapor：工具 2 个",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab719d90c7f407c07c1820b",
+      "title": "将战局中找到的物品上交给 Prapor：充电电池 3 个",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab719d927ab3d59ca09380c",
+      "title": "将战局中找到的物品上交给 Prapor：印刷电路板 5 个",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab719d9f32a865dfde8280d",
+      "title": "等待 Prapor 传来消息",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab719d917ac6e0eba11570e",
+      "title": "找到飞行员的通话记录",
+      "map": "5704e554d2720bac5b8b456e",
+      "marker": "6ab7488fc55c2189ee691501"
+     },
+     {
+      "id": "6ab719d9145b0391537d350f",
+      "title": "找到 Elektronik 的加密 U 盘",
+      "map": "5704e554d2720bac5b8b456e",
+      "marker": "6ab749400aefcfe6185b6201"
+     },
+     {
+      "id": "6ab719d9c7519ec8b9cfef10",
+      "title": "将飞行员通话记录交给 Prapor",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab719d9a17b163d50a09911",
+      "title": "将 Elektronik 的加密 U 盘交给 Prapor",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab719d98e28ef4337fbaf12",
+      "title": "等待 Prapor 传来消息",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab719d9c2265474ff91a713",
+      "title": "回收加固手提箱",
+      "map": "5704e3c2d2720bac5b8b4567",
+      "marker": "6ab74c3aef483aef939fc001"
+     }
+    ]
+   },
+   {
+    "key": "case_choice",
+    "value": "handover",
+    "prelude": {},
+    "objectives": [
+     {
+      "id": "6ab719d971b30671e7b58701",
+      "title": "在森林找到坠毁的飞机",
+      "map": "5704e3c2d2720bac5b8b4567",
+      "marker": "6ab740e97cdaa3d9598d5801"
+     },
+     {
+      "id": "6ab719d98e5ba122bb4a7b02",
+      "title": "Prapor 信任度达到 2 级",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab719d9c033f51296285e03",
+      "title": "询问 Prapor 有关坠毁飞机的事情",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab719d9870f6e5e987e3804",
+      "title": "找到指定的 G 型越野车，回收 U 盘",
+      "map": "5704e554d2720bac5b8b456e",
+      "marker": "6ab7454779ca136e2a721701"
+     },
+     {
+      "id": "6ab719d93930280bf6eed005",
+      "title": "把 U 盘交给 Prapor",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab719d9140524e173e5b706",
+      "title": "等待 Prapor 的消息",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab719d9436e8cc35bacaf07",
+      "title": "从飞机上回收飞行记录仪",
+      "map": "5704e3c2d2720bac5b8b4567",
+      "marker": "6ab745e8df2ff34365584d01"
+     },
+     {
+      "id": "6ab719d91ce69c31b166cf08",
+      "title": "将飞行记录仪留在指定交货位置",
+      "map": "5704e554d2720bac5b8b456e",
+      "marker": "6ab746d9f0ed4e849745bf01"
+     },
+     {
+      "id": "6ab719d96a65dd218607c909",
+      "title": "和 Prapor 见面",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab719d922f5548ae9952d0a",
+      "title": "将战局中找到的物品上交给 Prapor：工具 2 个",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab719d90c7f407c07c1820b",
+      "title": "将战局中找到的物品上交给 Prapor：充电电池 3 个",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab719d927ab3d59ca09380c",
+      "title": "将战局中找到的物品上交给 Prapor：印刷电路板 5 个",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab719d9f32a865dfde8280d",
+      "title": "等待 Prapor 传来消息",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab719d917ac6e0eba11570e",
+      "title": "找到飞行员的通话记录",
+      "map": "5704e554d2720bac5b8b456e",
+      "marker": "6ab7488fc55c2189ee691501"
+     },
+     {
+      "id": "6ab719d9145b0391537d350f",
+      "title": "找到 Elektronik 的加密 U 盘",
+      "map": "5704e554d2720bac5b8b456e",
+      "marker": "6ab749400aefcfe6185b6201"
+     },
+     {
+      "id": "6ab719d9c7519ec8b9cfef10",
+      "title": "将飞行员通话记录交给 Prapor",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab719d9a17b163d50a09911",
+      "title": "将 Elektronik 的加密 U 盘交给 Prapor",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab719d98e28ef4337fbaf12",
+      "title": "等待 Prapor 传来消息",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab719d9c2265474ff91a713",
+      "title": "回收加固手提箱",
+      "map": "5704e3c2d2720bac5b8b4567",
+      "marker": "6ab74c3aef483aef939fc001"
+     }
+    ]
+   }
   ]
  },
  {
   "href": "/storyline/68cbd33676fe74b1e80bfd91",
+  "id": "68cbd33676fe74b1e80bfd91",
   "name": "塔科夫之旅",
   "objectives": [
    {
@@ -279,10 +545,14 @@
     "map": "5b0fc42d86f7744a585f9105",
     "marker": "6ab62dd2902aaf0890d67001"
    }
-  ]
+  ],
+  "choices": [],
+  "preludes": [],
+  "variants": []
  },
  {
   "href": "/storyline/68da33fe00868edcb6025ac4",
+  "id": "68da33fe00868edcb6025ac4",
   "name": "门票",
   "objectives": [
    {
@@ -313,7 +583,7 @@
     "id": "6ab9a0c35b1e8f639d76a603",
     "title": "获得实验型信号干扰器",
     "map": "5b0fc42d86f7744a585f9105",
-    "marker": "6ab9a0f784d8eeb4aff97201"
+    "marker": "6ab9a11e25b3af5d2e7d9a01"
    },
    {
     "id": "6ab9a1caafcb1d39d1745b01",
@@ -423,10 +693,1525 @@
     "map": "",
     "marker": ""
    }
+  ],
+  "choices": [
+   {
+    "key": "case_choice2",
+    "title": "选择你要做的结局",
+    "desc": "请先在剧情【陨落星辰】中抉择是否上交箱子，然后在本剧情中选择你要做的结局，不然后续显示不完整",
+    "options": [
+     {
+      "value": "Savior",
+      "title": "救星（救世主）",
+      "text": "逃离了塔科夫，同时拯救了全人类。"
+     },
+     {
+      "value": "Debtor",
+      "title": "幸存者（幸存者）",
+      "text": "逃离塔科夫，不顾一切。"
+     },
+     {
+      "value": "Survivor",
+      "title": "陨落之人（堕入黑暗）",
+      "text": "逃离塔科夫，最终堕入黑暗。"
+     },
+     {
+      "value": "Fallen",
+      "title": "旧债沉疴（灯塔）",
+      "text": "逃离了塔科夫 ，但永远没法逃离自己。"
+     }
+    ]
+   }
+  ],
+  "preludes": [
+   {
+    "chapter": "68cbcdc4c964ab83cc0c928e",
+    "key": "case_choice",
+    "sourceKey": "68cbcdc4c964ab83cc0c928e|case_choice",
+    "options": [
+     {
+      "value": "keep",
+      "title": "自己留着加固手提箱",
+      "text": "对话选择：箱子留在我这里\n\n经验值 80000\n\nPrapor 好感 -0.7\n\n解锁成就“在商言商”（该成就是隐藏成就，PVE模式没有隐藏成就）"
+     },
+     {
+      "value": "handover",
+      "title": "把加固手提箱交给Prapor",
+      "text": "对话选择：我找到箱子了\n\n经验值 80000\n\n奖励卢布 1,500,000\n\n解锁成就“一诺千金”（该成就是隐藏成就，PVE模式没有隐藏成就）"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "key": "case_choice2",
+    "value": "Savior",
+    "prelude": {
+     "68cbcdc4c964ab83cc0c928e|case_choice": "keep"
+    },
+    "objectives": [
+     {
+      "id": "6ab925ce1100cc35cd200601",
+      "title": "情报中心 等级1",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab925ce981457527b518702",
+      "title": "和 Kerman 先生交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a0c3a1d588baf2fab301",
+      "title": "开启加固手提箱",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a0c3e8e7d406d8c0bc02",
+      "title": "向 Mechanic 求助",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a0c35b1e8f639d76a603",
+      "title": "获得实验型信号干扰器",
+      "map": "5b0fc42d86f7744a585f9105",
+      "marker": "6ab9a0f784d8eeb4aff97201"
+     },
+     {
+      "id": "6ab9a1caafcb1d39d1745b01",
+      "title": "和 Mechanic 谈话",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a1caa6d874e03235a002",
+      "title": "使用实验型信号干扰器以解锁箱子",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a1cad6274ca8f5e8e003",
+      "title": "取得“门票”",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a1ca76b269193c9f1f04",
+      "title": "阅读加固手提箱里找到的提示",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aba0b9e394dfc1d5dac3c02",
+      "title": "抵达港口码头的入口通道",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aba0b9e8f7de6d27c8a7003",
+      "title": "将钥匙卡插入对讲机读卡器",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea5f5be53ca10802b1c002",
+      "title": "将钥匙卡插入对讲机读卡器",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea5f5b7fc5bcf192780e03",
+      "title": "到达港口终点站",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea5f5b990b5db4dfffe904",
+      "title": "通过安检",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28fcfae9356c451b02",
+      "title": "找到装有罚没装备的军械库",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a284a281257dc0d6703",
+      "title": "找到钥匙卡以开启检修通道",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a282426423cc4b22504",
+      "title": "打开港口大楼内检修通道的门锁",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a282d5d81975fa43505",
+      "title": "找到进入港口油库的路线",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28fbc46c5b3c808906",
+      "title": "设法恢复泵站的供电",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a287a0fa690c1f8f307",
+      "title": "排干泵站内的积水",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28881856b90758fd08",
+      "title": "获得前往码头区域大门的钥匙",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28b25fdd5a46681909",
+      "title": "找到通往码头的出口",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28cce1ce20ecdff20a",
+      "title": "逃离塔科夫",
+      "map": "",
+      "marker": ""
+     }
+    ]
+   },
+   {
+    "key": "case_choice2",
+    "value": "Debtor",
+    "prelude": {
+     "68cbcdc4c964ab83cc0c928e|case_choice": "keep"
+    },
+    "objectives": [
+     {
+      "id": "6ab925ce1100cc35cd200601",
+      "title": "情报中心 等级1",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab925ce981457527b518702",
+      "title": "和 Kerman 先生交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a0c3a1d588baf2fab301",
+      "title": "开启加固手提箱",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a0c3e8e7d406d8c0bc02",
+      "title": "向 Mechanic 求助",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a0c35b1e8f639d76a603",
+      "title": "获得实验型信号干扰器",
+      "map": "5b0fc42d86f7744a585f9105",
+      "marker": "6ab9a11e25b3af5d2e7d9a01"
+     },
+     {
+      "id": "6ab9a1caafcb1d39d1745b01",
+      "title": "和 Mechanic 谈话",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a1caa6d874e03235a002",
+      "title": "使用实验型信号干扰器以解锁箱子",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a1cad6274ca8f5e8e003",
+      "title": "取得“门票”",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a1ca76b269193c9f1f04",
+      "title": "阅读加固手提箱里找到的提示",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aba0b9e394dfc1d5dac3c02",
+      "title": "抵达港口码头的入口通道",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aba0b9e8f7de6d27c8a7003",
+      "title": "将钥匙卡插入对讲机读卡器",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea5f5be53ca10802b1c002",
+      "title": "将钥匙卡插入对讲机读卡器",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea5f5b7fc5bcf192780e03",
+      "title": "到达港口终点站",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea5f5b990b5db4dfffe904",
+      "title": "通过安检",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28fcfae9356c451b02",
+      "title": "找到装有罚没装备的军械库",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a284a281257dc0d6703",
+      "title": "找到钥匙卡以开启检修通道",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a282426423cc4b22504",
+      "title": "打开港口大楼内检修通道的门锁",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a282d5d81975fa43505",
+      "title": "找到进入港口油库的路线",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28fbc46c5b3c808906",
+      "title": "设法恢复泵站的供电",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a287a0fa690c1f8f307",
+      "title": "排干泵站内的积水",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28881856b90758fd08",
+      "title": "获得前往码头区域大门的钥匙",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28b25fdd5a46681909",
+      "title": "找到通往码头的出口",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28cce1ce20ecdff20a",
+      "title": "逃离塔科夫",
+      "map": "",
+      "marker": ""
+     }
+    ]
+   },
+   {
+    "key": "case_choice2",
+    "value": "Survivor",
+    "prelude": {
+     "68cbcdc4c964ab83cc0c928e|case_choice": "keep"
+    },
+    "objectives": [
+     {
+      "id": "6ab925ce1100cc35cd200601",
+      "title": "情报中心 等级1",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab925ce981457527b518702",
+      "title": "和 Kerman 先生交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a0c3a1d588baf2fab301",
+      "title": "开启加固手提箱",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a0c3e8e7d406d8c0bc02",
+      "title": "向 Mechanic 求助",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a0c35b1e8f639d76a603",
+      "title": "获得实验型信号干扰器",
+      "map": "5b0fc42d86f7744a585f9105",
+      "marker": "6ab9a0f784d8eeb4aff97201"
+     },
+     {
+      "id": "6ab9a1caafcb1d39d1745b01",
+      "title": "和 Mechanic 谈话",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a1caa6d874e03235a002",
+      "title": "使用实验型信号干扰器以解锁箱子",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a1cad6274ca8f5e8e003",
+      "title": "取得“门票”",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a1ca76b269193c9f1f04",
+      "title": "阅读加固手提箱里找到的提示",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aba0b9e394dfc1d5dac3c02",
+      "title": "抵达港口码头的入口通道",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aba0b9e8f7de6d27c8a7003",
+      "title": "将钥匙卡插入对讲机读卡器",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea5f5be53ca10802b1c002",
+      "title": "将钥匙卡插入对讲机读卡器",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea5f5b7fc5bcf192780e03",
+      "title": "到达港口终点站",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea5f5b990b5db4dfffe904",
+      "title": "通过安检",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28fcfae9356c451b02",
+      "title": "找到装有罚没装备的军械库",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a284a281257dc0d6703",
+      "title": "找到钥匙卡以开启检修通道",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a282426423cc4b22504",
+      "title": "打开港口大楼内检修通道的门锁",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a282d5d81975fa43505",
+      "title": "找到进入港口油库的路线",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28fbc46c5b3c808906",
+      "title": "设法恢复泵站的供电",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a287a0fa690c1f8f307",
+      "title": "排干泵站内的积水",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28881856b90758fd08",
+      "title": "获得前往码头区域大门的钥匙",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28b25fdd5a46681909",
+      "title": "找到通往码头的出口",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28cce1ce20ecdff20a",
+      "title": "逃离塔科夫",
+      "map": "",
+      "marker": ""
+     }
+    ]
+   },
+   {
+    "key": "case_choice2",
+    "value": "Fallen",
+    "prelude": {
+     "68cbcdc4c964ab83cc0c928e|case_choice": "keep"
+    },
+    "objectives": [
+     {
+      "id": "6ab925ce1100cc35cd200601",
+      "title": "情报中心 等级1",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab925ce981457527b518702",
+      "title": "和 Kerman 先生交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a0c3a1d588baf2fab301",
+      "title": "开启加固手提箱",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a0c3e8e7d406d8c0bc02",
+      "title": "向 Mechanic 求助",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a0c35b1e8f639d76a603",
+      "title": "获得实验型信号干扰器",
+      "map": "5b0fc42d86f7744a585f9105",
+      "marker": "6ab9a0f784d8eeb4aff97201"
+     },
+     {
+      "id": "6ab9a1caafcb1d39d1745b01",
+      "title": "和 Mechanic 谈话",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a1caa6d874e03235a002",
+      "title": "使用实验型信号干扰器以解锁箱子",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a1cad6274ca8f5e8e003",
+      "title": "取得“门票”",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a1ca76b269193c9f1f04",
+      "title": "阅读加固手提箱里找到的提示",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aba0b9e394dfc1d5dac3c02",
+      "title": "抵达港口码头的入口通道",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aba0b9e8f7de6d27c8a7003",
+      "title": "将钥匙卡插入对讲机读卡器",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea5f5be53ca10802b1c002",
+      "title": "将钥匙卡插入对讲机读卡器",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea5f5b7fc5bcf192780e03",
+      "title": "到达港口终点站",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea5f5b990b5db4dfffe904",
+      "title": "通过安检",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28fcfae9356c451b02",
+      "title": "找到装有罚没装备的军械库",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a284a281257dc0d6703",
+      "title": "找到钥匙卡以开启检修通道",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a282426423cc4b22504",
+      "title": "打开港口大楼内检修通道的门锁",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a282d5d81975fa43505",
+      "title": "找到进入港口油库的路线",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28fbc46c5b3c808906",
+      "title": "设法恢复泵站的供电",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a287a0fa690c1f8f307",
+      "title": "排干泵站内的积水",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28881856b90758fd08",
+      "title": "获得前往码头区域大门的钥匙",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28b25fdd5a46681909",
+      "title": "找到通往码头的出口",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28cce1ce20ecdff20a",
+      "title": "逃离塔科夫",
+      "map": "",
+      "marker": ""
+     }
+    ]
+   },
+   {
+    "key": "case_choice2",
+    "value": "Savior",
+    "prelude": {
+     "68cbcdc4c964ab83cc0c928e|case_choice": "handover"
+    },
+    "objectives": [
+     {
+      "id": "6ab925ce1100cc35cd200601",
+      "title": "情报中心 等级1",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab925ce981457527b518702",
+      "title": "和 Kerman 先生交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab925ce6400941e617ed303",
+      "title": "等待 Kerman 先生主动联络",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab925cef4918aab4dd90c04",
+      "title": "和 Prapor 交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab925ce0bd86f22350adc05",
+      "title": "和 Kerman 先生交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab925ce86f120536df66506",
+      "title": "在灯塔找到 Prapor 手下的营地",
+      "map": "5704e4dad2720bb55b8b4567",
+      "marker": "6ab925d3c4623f8938913601"
+     },
+     {
+      "id": "6ab9262edfa390c25e921b01",
+      "title": "找到 Prapor 手下行动目的的证据",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9286235a294dc59b9dc01",
+      "title": "和 Kerman 先生交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab92862cdf716fdf48c3402",
+      "title": "和 Lightkeeper 交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab928623439844b1d89db03",
+      "title": "想办法接触 Lightkeeper",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab928626bf7236f5a3e2d04",
+      "title": "维护与 Lightkeeper 的关系",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9286293c2c2d224663305",
+      "title": "在立交桥 ULTRA 商场大门发射一枚黄色信号弹",
+      "map": "5714dbc024597771384a510d",
+      "marker": "6ab928f87907694a074d9b01"
+     },
+     {
+      "id": "6ab92862eea835f0f2841606",
+      "title": "单场战局中在立交桥消灭任意目标 15 名",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab928629d5ce3d3e1c80507",
+      "title": "和 Lightkeeper 交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a0c3a1d588baf2fab301",
+      "title": "开启加固手提箱",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a0c3e8e7d406d8c0bc02",
+      "title": "向 Mechanic 求助",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a0c35b1e8f639d76a603",
+      "title": "获得实验型信号干扰器",
+      "map": "5b0fc42d86f7744a585f9105",
+      "marker": "6ab9a11e25b3af5d2e7d9a01"
+     },
+     {
+      "id": "6ab9a1caafcb1d39d1745b01",
+      "title": "和 Mechanic 谈话",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a1caa6d874e03235a002",
+      "title": "使用实验型信号干扰器以解锁箱子",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a1cad6274ca8f5e8e003",
+      "title": "取得“门票”",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a1ca76b269193c9f1f04",
+      "title": "阅读加固手提箱里找到的提示",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aba0b9e394dfc1d5dac3c02",
+      "title": "抵达港口码头的入口通道",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aba0b9e8f7de6d27c8a7003",
+      "title": "将钥匙卡插入对讲机读卡器",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea5f5be53ca10802b1c002",
+      "title": "将钥匙卡插入对讲机读卡器",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea5f5b7fc5bcf192780e03",
+      "title": "到达港口终点站",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea5f5b990b5db4dfffe904",
+      "title": "通过安检",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28fcfae9356c451b02",
+      "title": "找到装有罚没装备的军械库",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a284a281257dc0d6703",
+      "title": "找到钥匙卡以开启检修通道",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a282426423cc4b22504",
+      "title": "打开港口大楼内检修通道的门锁",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a282d5d81975fa43505",
+      "title": "找到进入港口油库的路线",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28fbc46c5b3c808906",
+      "title": "设法恢复泵站的供电",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a287a0fa690c1f8f307",
+      "title": "排干泵站内的积水",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28881856b90758fd08",
+      "title": "获得前往码头区域大门的钥匙",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28b25fdd5a46681909",
+      "title": "找到通往码头的出口",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28cce1ce20ecdff20a",
+      "title": "逃离塔科夫",
+      "map": "",
+      "marker": ""
+     }
+    ]
+   },
+   {
+    "key": "case_choice2",
+    "value": "Debtor",
+    "prelude": {
+     "68cbcdc4c964ab83cc0c928e|case_choice": "handover"
+    },
+    "objectives": [
+     {
+      "id": "6ab925ce1100cc35cd200601",
+      "title": "情报中心 等级1",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab925ce981457527b518702",
+      "title": "和 Kerman 先生交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab925ce6400941e617ed303",
+      "title": "等待 Kerman 先生主动联络",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab925cef4918aab4dd90c04",
+      "title": "和 Prapor 交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab925ce0bd86f22350adc05",
+      "title": "和 Kerman 先生交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab925ce86f120536df66506",
+      "title": "在灯塔找到 Prapor 手下的营地",
+      "map": "5704e4dad2720bb55b8b4567",
+      "marker": "6ab925d3c4623f8938913601"
+     },
+     {
+      "id": "6ab9262edfa390c25e921b01",
+      "title": "找到 Prapor 手下行动目的的证据",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9286235a294dc59b9dc01",
+      "title": "和 Kerman 先生交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab92862cdf716fdf48c3402",
+      "title": "和 Lightkeeper 交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab928623439844b1d89db03",
+      "title": "想办法接触 Lightkeeper",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab928626bf7236f5a3e2d04",
+      "title": "维护与 Lightkeeper 的关系",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9286293c2c2d224663305",
+      "title": "在立交桥 ULTRA 商场大门发射一枚黄色信号弹",
+      "map": "5714dbc024597771384a510d",
+      "marker": "6ab928f87907694a074d9b01"
+     },
+     {
+      "id": "6ab92862eea835f0f2841606",
+      "title": "单场战局中在立交桥消灭任意目标 15 名",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab928629d5ce3d3e1c80507",
+      "title": "和 Lightkeeper 交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a0c3a1d588baf2fab301",
+      "title": "开启加固手提箱",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a0c3e8e7d406d8c0bc02",
+      "title": "向 Mechanic 求助",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a0c35b1e8f639d76a603",
+      "title": "获得实验型信号干扰器",
+      "map": "5b0fc42d86f7744a585f9105",
+      "marker": "6ab9a0f784d8eeb4aff97201"
+     },
+     {
+      "id": "6ab9a1caafcb1d39d1745b01",
+      "title": "和 Mechanic 谈话",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a1caa6d874e03235a002",
+      "title": "使用实验型信号干扰器以解锁箱子",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a1cad6274ca8f5e8e003",
+      "title": "取得“门票”",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a1ca76b269193c9f1f04",
+      "title": "阅读加固手提箱里找到的提示",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aba0b9e394dfc1d5dac3c02",
+      "title": "抵达港口码头的入口通道",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aba0b9e8f7de6d27c8a7003",
+      "title": "将钥匙卡插入对讲机读卡器",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea5f5be53ca10802b1c002",
+      "title": "将钥匙卡插入对讲机读卡器",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea5f5b7fc5bcf192780e03",
+      "title": "到达港口终点站",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea5f5b990b5db4dfffe904",
+      "title": "通过安检",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28fcfae9356c451b02",
+      "title": "找到装有罚没装备的军械库",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a284a281257dc0d6703",
+      "title": "找到钥匙卡以开启检修通道",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a282426423cc4b22504",
+      "title": "打开港口大楼内检修通道的门锁",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a282d5d81975fa43505",
+      "title": "找到进入港口油库的路线",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28fbc46c5b3c808906",
+      "title": "设法恢复泵站的供电",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a287a0fa690c1f8f307",
+      "title": "排干泵站内的积水",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28881856b90758fd08",
+      "title": "获得前往码头区域大门的钥匙",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28b25fdd5a46681909",
+      "title": "找到通往码头的出口",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28cce1ce20ecdff20a",
+      "title": "逃离塔科夫",
+      "map": "",
+      "marker": ""
+     }
+    ]
+   },
+   {
+    "key": "case_choice2",
+    "value": "Survivor",
+    "prelude": {
+     "68cbcdc4c964ab83cc0c928e|case_choice": "handover"
+    },
+    "objectives": [
+     {
+      "id": "6ab925ce1100cc35cd200601",
+      "title": "情报中心 等级1",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab925ce981457527b518702",
+      "title": "和 Kerman 先生交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab925ce6400941e617ed303",
+      "title": "等待 Kerman 先生主动联络",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab925cef4918aab4dd90c04",
+      "title": "和 Prapor 交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab925ce0bd86f22350adc05",
+      "title": "和 Kerman 先生交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab925ce86f120536df66506",
+      "title": "在灯塔找到 Prapor 手下的营地",
+      "map": "5704e4dad2720bb55b8b4567",
+      "marker": "6ab925d3c4623f8938913601"
+     },
+     {
+      "id": "6ab9262edfa390c25e921b01",
+      "title": "找到 Prapor 手下行动目的的证据",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9286235a294dc59b9dc01",
+      "title": "和 Kerman 先生交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab92862cdf716fdf48c3402",
+      "title": "和 Lightkeeper 交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab928623439844b1d89db03",
+      "title": "想办法接触 Lightkeeper",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab928626bf7236f5a3e2d04",
+      "title": "维护与 Lightkeeper 的关系",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9286293c2c2d224663305",
+      "title": "在立交桥 ULTRA 商场大门发射一枚黄色信号弹",
+      "map": "5714dbc024597771384a510d",
+      "marker": "6ab928f87907694a074d9b01"
+     },
+     {
+      "id": "6ab92862eea835f0f2841606",
+      "title": "单场战局中在立交桥消灭任意目标 15 名",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab928629d5ce3d3e1c80507",
+      "title": "和 Lightkeeper 交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a0c3a1d588baf2fab301",
+      "title": "开启加固手提箱",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a0c3e8e7d406d8c0bc02",
+      "title": "向 Mechanic 求助",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a0c35b1e8f639d76a603",
+      "title": "获得实验型信号干扰器",
+      "map": "5b0fc42d86f7744a585f9105",
+      "marker": "6ab9a11e25b3af5d2e7d9a01"
+     },
+     {
+      "id": "6ab9a1caafcb1d39d1745b01",
+      "title": "和 Mechanic 谈话",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a1caa6d874e03235a002",
+      "title": "使用实验型信号干扰器以解锁箱子",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a1cad6274ca8f5e8e003",
+      "title": "取得“门票”",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a1ca76b269193c9f1f04",
+      "title": "阅读加固手提箱里找到的提示",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aba0b9e394dfc1d5dac3c02",
+      "title": "抵达港口码头的入口通道",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aba0b9e8f7de6d27c8a7003",
+      "title": "将钥匙卡插入对讲机读卡器",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea5f5be53ca10802b1c002",
+      "title": "将钥匙卡插入对讲机读卡器",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea5f5b7fc5bcf192780e03",
+      "title": "到达港口终点站",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea5f5b990b5db4dfffe904",
+      "title": "通过安检",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28fcfae9356c451b02",
+      "title": "找到装有罚没装备的军械库",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a284a281257dc0d6703",
+      "title": "找到钥匙卡以开启检修通道",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a282426423cc4b22504",
+      "title": "打开港口大楼内检修通道的门锁",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a282d5d81975fa43505",
+      "title": "找到进入港口油库的路线",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28fbc46c5b3c808906",
+      "title": "设法恢复泵站的供电",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a287a0fa690c1f8f307",
+      "title": "排干泵站内的积水",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28881856b90758fd08",
+      "title": "获得前往码头区域大门的钥匙",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28b25fdd5a46681909",
+      "title": "找到通往码头的出口",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28cce1ce20ecdff20a",
+      "title": "逃离塔科夫",
+      "map": "",
+      "marker": ""
+     }
+    ]
+   },
+   {
+    "key": "case_choice2",
+    "value": "Fallen",
+    "prelude": {
+     "68cbcdc4c964ab83cc0c928e|case_choice": "handover"
+    },
+    "objectives": [
+     {
+      "id": "6ab925ce1100cc35cd200601",
+      "title": "情报中心 等级1",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab925ce981457527b518702",
+      "title": "和 Kerman 先生交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab925ce6400941e617ed303",
+      "title": "等待 Kerman 先生主动联络",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab925cef4918aab4dd90c04",
+      "title": "和 Prapor 交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab925ce0bd86f22350adc05",
+      "title": "和 Kerman 先生交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab925ce86f120536df66506",
+      "title": "在灯塔找到 Prapor 手下的营地",
+      "map": "5704e4dad2720bb55b8b4567",
+      "marker": "6ab925d3c4623f8938913601"
+     },
+     {
+      "id": "6ab9262edfa390c25e921b01",
+      "title": "找到 Prapor 手下行动目的的证据",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9286235a294dc59b9dc01",
+      "title": "和 Kerman 先生交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab92862cdf716fdf48c3402",
+      "title": "和 Lightkeeper 交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab928623439844b1d89db03",
+      "title": "想办法接触 Lightkeeper",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab928626bf7236f5a3e2d04",
+      "title": "维护与 Lightkeeper 的关系",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9286293c2c2d224663305",
+      "title": "在立交桥 ULTRA 商场大门发射一枚黄色信号弹",
+      "map": "5714dbc024597771384a510d",
+      "marker": "6ab928f87907694a074d9b01"
+     },
+     {
+      "id": "6ab92862eea835f0f2841606",
+      "title": "单场战局中在立交桥消灭任意目标 15 名",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab928629d5ce3d3e1c80507",
+      "title": "和 Lightkeeper 交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a0c3a1d588baf2fab301",
+      "title": "开启加固手提箱",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a0c3e8e7d406d8c0bc02",
+      "title": "向 Mechanic 求助",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a0c35b1e8f639d76a603",
+      "title": "获得实验型信号干扰器",
+      "map": "5b0fc42d86f7744a585f9105",
+      "marker": "6ab9a0f784d8eeb4aff97201"
+     },
+     {
+      "id": "6ab9a1caafcb1d39d1745b01",
+      "title": "和 Mechanic 谈话",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a1caa6d874e03235a002",
+      "title": "使用实验型信号干扰器以解锁箱子",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a1cad6274ca8f5e8e003",
+      "title": "取得“门票”",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab9a1ca76b269193c9f1f04",
+      "title": "阅读加固手提箱里找到的提示",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aba0b9e394dfc1d5dac3c02",
+      "title": "抵达港口码头的入口通道",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aba0b9e8f7de6d27c8a7003",
+      "title": "将钥匙卡插入对讲机读卡器",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea5f5be53ca10802b1c002",
+      "title": "将钥匙卡插入对讲机读卡器",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea5f5b7fc5bcf192780e03",
+      "title": "到达港口终点站",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea5f5b990b5db4dfffe904",
+      "title": "通过安检",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28fcfae9356c451b02",
+      "title": "找到装有罚没装备的军械库",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a284a281257dc0d6703",
+      "title": "找到钥匙卡以开启检修通道",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a282426423cc4b22504",
+      "title": "打开港口大楼内检修通道的门锁",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a282d5d81975fa43505",
+      "title": "找到进入港口油库的路线",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28fbc46c5b3c808906",
+      "title": "设法恢复泵站的供电",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a287a0fa690c1f8f307",
+      "title": "排干泵站内的积水",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28881856b90758fd08",
+      "title": "获得前往码头区域大门的钥匙",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28b25fdd5a46681909",
+      "title": "找到通往码头的出口",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6aea6a28cce1ce20ecdff20a",
+      "title": "逃离塔科夫",
+      "map": "",
+      "marker": ""
+     }
+    ]
+   }
   ]
  },
  {
   "href": "/storyline/68da36cf7cff54fc6109874a",
+  "id": "68da36cf7cff54fc6109874a",
   "name": "Batya",
   "objectives": [
    {
@@ -657,10 +2442,14 @@
     "map": "",
     "marker": ""
    }
-  ]
+  ],
+  "choices": [],
+  "preludes": [],
+  "variants": []
  },
  {
   "href": "/storyline/68e3a35002661eb2d30ce387",
+  "id": "68e3a35002661eb2d30ce387",
   "name": "探秘“迷宫”",
   "objectives": [
    {
@@ -715,7 +2504,7 @@
     "id": "6ab88f0efe034d2473ae1f09",
     "title": "获取观察室钥匙",
     "map": "6733700029c367a3d40b02af",
-    "marker": "6ab893ebb9f0f51fbc04dc01"
+    "marker": "6ab893bf4a24d6e31618a901"
    },
    {
     "id": "6ab88f0e3b2393003232030a",
@@ -747,10 +2536,14 @@
     "map": "5704e554d2720bac5b8b456e",
     "marker": "6ab89c4010265e3ba86d1d01"
    }
-  ]
+  ],
+  "choices": [],
+  "preludes": [],
+  "variants": []
  },
  {
   "href": "/storyline/68e784b7fa3f1fa3770094ba",
+  "id": "68e784b7fa3f1fa3770094ba",
   "name": "神秘蓝焰",
   "objectives": [
    {
@@ -787,7 +2580,7 @@
     "id": "6ab82ae066cd03d6031a8601",
     "title": "调查俄罗斯邮政办公室",
     "map": "5714dc692459777137212e12",
-    "marker": "6ab82bc100e69be328fbe901"
+    "marker": "6ab82b4ab5532042f6524501"
    },
    {
     "id": "6ab82ae0baf8e913e3c8f702",
@@ -795,10 +2588,131 @@
     "map": "5714dc692459777137212e12",
     "marker": "6ab82caa5e826bbd68046c01"
    }
+  ],
+  "choices": [
+   {
+    "key": "case_choice1",
+    "title": "选择是否上交碎片",
+    "desc": "选择是否上交碎片，奖励不同",
+    "options": [
+     {
+      "value": "keep1",
+      "title": "将 #1156 项目设备的碎片自己留着",
+      "text": "解锁成就“另有他用”（该成就是隐藏成就，PVE模式没有隐藏成就）"
+     },
+     {
+      "value": "handover1",
+      "title": "将 #1156 项目设备的碎片交给 Mechanic",
+      "text": "奖励卢布 1,500,000"
+     }
+    ]
+   }
+  ],
+  "preludes": [],
+  "variants": [
+   {
+    "key": "case_choice1",
+    "value": "keep1",
+    "prelude": {},
+    "objectives": [
+     {
+      "id": "6ab826397ec2ce08e43e5d01",
+      "title": "和 Mechanic 谈谈 EMP 冲击的事情",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab8263996b4a9d781e80902",
+      "title": "找到并获取设备的碎片",
+      "map": "5714dc692459777137212e12",
+      "marker": "6ab82e732afc896de2945101"
+     },
+     {
+      "id": "6ab82745cd01a68c334d3801",
+      "title": "将黑客入侵装置安放在实验室的机房内",
+      "map": "5b0fc42d86f7744a585f9105",
+      "marker": "6ab827ac5eec4a5c5c8d7201"
+     },
+     {
+      "id": "6ab8281676be7246f6f27e01",
+      "title": "和 Mechanic 交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab8281682f2e1ffa6409702",
+      "title": "寻找 #1156 项目的线索",
+      "map": "653e6760052c01c1c805532f",
+      "marker": "6ab8293f889637eee600be01"
+     },
+     {
+      "id": "6ab82ae066cd03d6031a8601",
+      "title": "调查俄罗斯邮政办公室",
+      "map": "5714dc692459777137212e12",
+      "marker": "6ab82b5bdc49343f6ffe3401"
+     },
+     {
+      "id": "6ab82ae0baf8e913e3c8f702",
+      "title": "获得 #1156 项目的蓝图",
+      "map": "5714dc692459777137212e12",
+      "marker": "6ab82caa5e826bbd68046c01"
+     }
+    ]
+   },
+   {
+    "key": "case_choice1",
+    "value": "handover1",
+    "prelude": {},
+    "objectives": [
+     {
+      "id": "6ab826397ec2ce08e43e5d01",
+      "title": "和 Mechanic 谈谈 EMP 冲击的事情",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab8263996b4a9d781e80902",
+      "title": "找到并获取设备的碎片",
+      "map": "5714dc692459777137212e12",
+      "marker": "6ab82e732afc896de2945101"
+     },
+     {
+      "id": "6ab82745cd01a68c334d3801",
+      "title": "将黑客入侵装置安放在实验室的机房内",
+      "map": "5b0fc42d86f7744a585f9105",
+      "marker": "6ab827ac5eec4a5c5c8d7201"
+     },
+     {
+      "id": "6ab8281676be7246f6f27e01",
+      "title": "和 Mechanic 交谈",
+      "map": "",
+      "marker": ""
+     },
+     {
+      "id": "6ab8281682f2e1ffa6409702",
+      "title": "寻找 #1156 项目的线索",
+      "map": "653e6760052c01c1c805532f",
+      "marker": "6ab8293f889637eee600be01"
+     },
+     {
+      "id": "6ab82ae066cd03d6031a8601",
+      "title": "调查俄罗斯邮政办公室",
+      "map": "5714dc692459777137212e12",
+      "marker": "6ab82b4ab5532042f6524501"
+     },
+     {
+      "id": "6ab82ae0baf8e913e3c8f702",
+      "title": "获得 #1156 项目的蓝图",
+      "map": "5714dc692459777137212e12",
+      "marker": "6ab82caa5e826bbd68046c01"
+     }
+    ]
+   }
   ]
  },
  {
   "href": "/storyline/6900927ab7d28358f80b9421",
+  "id": "6900927ab7d28358f80b9421",
   "name": "无名者",
   "objectives": [
    {
@@ -835,7 +2749,7 @@
     "id": "6ab78fa54d57c01e02ecb804",
     "title": "找到并获取“蓝冰”燃料催化剂的相关研究文件",
     "map": "55f2d3fd4bdc2d5f408b4567",
-    "marker": "6ab79315cc3bc2e524398501"
+    "marker": "6ab792f6e446cbdbee9c5301"
    },
    {
     "id": "6ab78fa591bc873c6e978a05",
@@ -945,10 +2859,14 @@
     "map": "",
     "marker": ""
    }
-  ]
+  ],
+  "choices": [],
+  "preludes": [],
+  "variants": []
  },
  {
   "href": "/storyline/6903d779fdfc4078740a4bd0",
+  "id": "6903d779fdfc4078740a4bd0",
   "name": "他们已经来了",
   "objectives": [
    {
@@ -1131,10 +3049,14 @@
     "map": "",
     "marker": ""
    }
-  ]
+  ],
+  "choices": [],
+  "preludes": [],
+  "variants": []
  },
  {
   "href": "/storyline/69052e18e680c2d3e3034d3a",
+  "id": "69052e18e680c2d3e3034d3a",
   "name": "意外证人",
   "objectives": [
    {
@@ -1245,10 +3167,14 @@
     "map": "",
     "marker": ""
    }
-  ]
+  ],
+  "choices": [],
+  "preludes": [],
+  "variants": []
  },
  {
   "href": "/storyline/69d38381cea4b428690ea1d9",
+  "id": "69d38381cea4b428690ea1d9",
   "name": "Boreas",
   "objectives": [
    {
@@ -1653,6 +3579,27 @@
     "map": "",
     "marker": ""
    }
-  ]
+  ],
+  "choices": [],
+  "preludes": [
+   {
+    "chapter": "68cbcdc4c964ab83cc0c928e",
+    "key": "case_choice",
+    "sourceKey": "68cbcdc4c964ab83cc0c928e|case_choice",
+    "options": [
+     {
+      "value": "keep",
+      "title": "自己留着加固手提箱",
+      "text": "对话选择：箱子留在我这里\n\n经验值 80000\n\nPrapor 好感 -0.7\n\n解锁成就“在商言商”（该成就是隐藏成就，PVE模式没有隐藏成就）"
+     },
+     {
+      "value": "handover",
+      "title": "把加固手提箱交给Prapor",
+      "text": "对话选择：我找到箱子了\n\n经验值 80000\n\n奖励卢布 1,500,000\n\n解锁成就“一诺千金”（该成就是隐藏成就，PVE模式没有隐藏成就）"
+     }
+    ]
+   }
+  ],
+  "variants": []
  }
 ]

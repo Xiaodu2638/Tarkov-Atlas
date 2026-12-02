@@ -127,9 +127,11 @@ internal static class LogicChecks
             Check("guide page filter narrows the gallery",
                 subset.Count == zone.GuidePages.Count && subset.Count < whole.Count,
                 $"{subset.Count} of {whole.Count} for {scopedQuest.Name}");
+            // The store names files by content hash, so page numbers no longer
+            // survive in the path. The invariant that matters is still order:
+            // the filtered list must be a subsequence of the full gallery.
             Check("guide page filter keeps page order",
-                subset.Select(p => Path.GetFileNameWithoutExtension(p))
-                    .SequenceEqual(zone.GuidePages.OrderBy(p => p).Select(p => p.ToString())));
+                subset.SequenceEqual(whole.Where(subset.Contains)));
             Check("empty filter returns the whole gallery",
                 guides.GetLocalImages(scopedQuest.Id, Array.Empty<int>()).Count == whole.Count);
 
@@ -607,6 +609,61 @@ internal static class LogicChecks
         Check("story objective coords resolve", brokenStoryCoord.Count == 0,
             string.Join("; ", brokenStoryCoord));
 
+        // ---- story branches ----------------------------------------------
+        // Picking a branch must swap the chapter's objective list, every option
+        // must be selectable, and the pick has to survive a reload.
+        var branchingRows = service.StoryRows.Where(r => r.HasChoice && r.Chapter.Routes.Count > 0).ToList();
+        Check("story branch rows exist", branchingRows.Count > 0, branchingRows.Count.ToString());
+
+        var ticket = service.Chapters.FirstOrDefault(c => c.Routes.Count > 1);
+        Check("a story chapter has multiple routes", ticket is not null);
+
+        if (ticket is not null)
+        {
+            var preludeRow = service.StoryRows.FirstOrDefault(r =>
+                ticket.Prelude is not null
+                && string.Equals(r.Id, ticket.Prelude.Chapter, StringComparison.OrdinalIgnoreCase));
+            Check("prelude chapter is present", preludeRow is not null, ticket.Prelude?.Chapter ?? "");
+
+            var sizes = new List<int>();
+            foreach (var route in ticket.Routes)
+            {
+                // Drive the route through the prelude pick that produces it.
+                if (preludeRow is not null && route.Pick.Count > 0)
+                {
+                    var picked = route.Pick.Values.First();
+                    var option = preludeRow.ChoiceOptions.FirstOrDefault(o => o.Value == picked);
+                    if (option is not null)
+                    {
+                        preludeRow.SelectedChoice = option.Value;
+                        service.SetStoryChoice(preludeRow.Id, preludeRow.Chapter.Choice!.Key, option.Value);
+                    }
+                }
+                var live = service.Chapters.First(c => c.Id == ticket.Id);
+                sizes.Add(live.Objectives.Count);
+            }
+            Check("switching a branch changes the step count",
+                sizes.Distinct().Count() > 1, string.Join(",", sizes));
+            Check("story route counts match the data",
+                sizes.All(n => n > 0 && ticket.Routes.Any(r => r.Objectives.Count == n)),
+                string.Join(",", sizes));
+
+            // Persisted? Re-load from disk and confirm the pick came back.
+            // SaveProgress() debounces by 600 ms, so flush explicitly first.
+            service.FlushProgress();
+            var reloaded = new QuestService();
+            reloaded.Load();
+            var probeChapter = preludeRow?.Chapter;
+            var persisted = probeChapter is null
+                ? ""
+                : reloaded.GetStoryChoice(probeChapter.Id, probeChapter.Choice!.Key);
+            Check("branch pick survives a reload", persisted.Length > 0, persisted);
+
+            // Tidy up so the remaining checks see the default database.
+            if (preludeRow is not null)
+                service.SetStoryChoice(preludeRow.Id, preludeRow.Chapter.Choice!.Key, "");
+        }
+
         // The story tab's tick is display state on top of the progress file:
         // ticking a chapter must fold its objective list, and the optional
         // 「隐藏已完成」 filter must drop exactly the ticked rows without
@@ -664,6 +721,11 @@ internal static class LogicChecks
         //     the whole Reserve underground on "Ground" (its band overlaps the
         //     synthetic ground entry, and that entry sorts first).
         CheckFloorPicking(assets, maps);
+
+        // 13. Progress export/import. The bundle is the only supported way to
+        //     move a player's three checklists between machines; getting the
+        //     round-trip or the format guard wrong loses months of progress.
+        CheckProgressBundle();
 
         Console.WriteLine(_failures == 0 ? "\nALL LOGIC CHECKS PASSED" : $"\n{_failures} LOGIC CHECK(S) FAILED");
         return _failures == 0 ? 0 : 1;
@@ -829,6 +891,98 @@ internal static class LogicChecks
             FloorPicker.Select(noBase, 0, 0, 0)?.Name == "Only");
         Check("picker returns null for an empty layer list",
             FloorPicker.Select(Array.Empty<MapLayer>(), 0, 0, 0) is null);
+    }
+
+    /// <summary>
+    /// Export/import round-trip for the three per-mode progress files. Runs in a
+    /// throw-away data directory (TARKOVATLAS_DATA_DIR) so it can never touch the
+    /// real checklists.
+    /// </summary>
+    private static void CheckProgressBundle()
+    {
+        var probe = Path.Combine(Path.GetTempPath(), "ta-progress-" + Guid.NewGuid().ToString("N")[..8]);
+        Directory.CreateDirectory(probe);
+        var previous = Environment.GetEnvironmentVariable("TARKOVATLAS_DATA_DIR");
+        Environment.SetEnvironmentVariable("TARKOVATLAS_DATA_DIR", probe);
+        try
+        {
+            // AppPaths caches the directory on first use; this check runs before
+            // anything else touches it, so the override is what gets cached.
+            var source = new ProgressBundle
+            {
+                Format = ProgressBundleFormat.Current,
+                ExportedAt = new DateTime(2026, 12, 1, 12, 0, 0),
+                Modes =
+                {
+                    [QuestModes.Pvp] = new QuestProgressFile
+                    {
+                        Completed = new Dictionary<string, bool> { ["a"] = true, ["b"] = false },
+                        Tracked = new List<string> { "a" },
+                        StoryDone = new List<string> { "ch1" },
+                        StoryObjectiveDone = new List<string> { "o1", "o2" },
+                    },
+                    [QuestModes.Pve] = new QuestProgressFile
+                    {
+                        Completed = new Dictionary<string, bool> { ["c"] = true },
+                        Tracked = new List<string>(),
+                    },
+                },
+            };
+
+            var json = ProgressBundleService.Serialize(source);
+            Check("progress bundle serializes", json.Contains("\"format\"", StringComparison.Ordinal)
+                                                && json.Contains("tarkov-atlas-progress/1", StringComparison.Ordinal));
+
+            var parsed = ProgressBundleService.Parse(json);
+            Check("progress bundle round-trips tracked tasks",
+                parsed.Modes[QuestModes.Pvp].Tracked.SequenceEqual(new[] { "a" }));
+            Check("progress bundle round-trips story ticks",
+                parsed.Modes[QuestModes.Pvp].StoryObjectiveDone.Count == 2);
+            Check("progress bundle keeps completed flags",
+                parsed.Modes[QuestModes.Pvp].Completed.TryGetValue("b", out var b) && !b);
+
+            // Unknown modes and foreign files must be refused, not half-applied.
+            var badMode = ParseThrows("{\"format\":\"tarkov-atlas-progress/1\",\"modes\":{\"hardcore\":{}}}");
+            Check("progress bundle rejects unknown modes", badMode);
+            var badFormat = ParseThrows("{\"format\":\"something-else/9\",\"modes\":{\"pvp\":{}}}");
+            Check("progress bundle rejects unknown format", badFormat);
+            Check("progress bundle rejects broken json", ParseThrows("{not json"));
+
+            var described = ProgressBundleService.Describe(parsed);
+            Check("progress bundle description mentions each mode",
+                described.Contains("PVP") && described.Contains("PVE"), described);
+
+            // Import writes every mode's file; a missing mode must not wipe one.
+            ProgressBundleService.Import(parsed);
+            var reExported = ProgressBundleService.Export();
+            Check("import then export keeps pvp progress",
+                reExported.Modes[QuestModes.Pvp].Completed.TryGetValue("a", out var a) && a);
+            Check("import leaves untouched modes empty rather than deleted",
+                reExported.Modes.ContainsKey(QuestModes.Pvps)
+                && reExported.Modes[QuestModes.Pvps].Completed.Count == 0);
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("TARKOVATLAS_DATA_DIR", previous);
+            try { Directory.Delete(probe, true); } catch { }
+        }
+    }
+
+    private static bool ParseThrows(string json)
+    {
+        try
+        {
+            ProgressBundleService.Parse(json);
+            return false;
+        }
+        catch (InvalidDataException)
+        {
+            return true;
+        }
+        catch
+        {
+            return false;
+        }
     }
 
     private static void Check(string name, bool ok, string? detail = null)

@@ -516,6 +516,7 @@ public partial class MainWindow : Window
             MapView.Pins = Array.Empty<ScreenshotInfo>();
             PinCountText.Text = "0 个截图点";
             LocateLatestButton.IsVisible = false;
+            UpdateGuessedMapBanner();
             return;
         }
 
@@ -523,6 +524,7 @@ public partial class MainWindow : Window
         MapView.Pins = pins;
         MapView.ActivePin = GetLatestPin(_currentMap.Key);
         UpdatePinLabels();
+        UpdateGuessedMapBanner();
         MapView.InvalidateVisual();
     }
 
@@ -855,7 +857,7 @@ public partial class MainWindow : Window
                         if (v) _settings.HiddenPoiKinds.Remove(kind);
                         else if (!_settings.HiddenPoiKinds.Contains(kind)) _settings.HiddenPoiKinds.Add(kind);
                         MapView.PoiKindsHidden = _settings.HiddenPoiKinds;
-                        _overlay.ApplyDisplayOptions(_settings);
+                        _overlay?.ApplyDisplayOptions(_settings);
                     },
                     Count = group.Count(),
                 });
@@ -1203,6 +1205,83 @@ public partial class MainWindow : Window
     private bool ShouldImportScreenshot(ScreenshotInfo info) => _knownShots.ShouldImport(info);
 
     private void MarkScreenshotImported(ScreenshotInfo info) => _knownShots.MarkImported(info);
+
+    // ------------------------------------------------------------------
+    // guessed-map banner
+
+    /// <summary>True while the banner offers to correct the inferred map.</summary>
+    private bool _guessedBannerDismissed;
+
+    /// <summary>
+    /// The capture name carries no map id, so overlapping map bounds can only be
+    /// resolved by guessing (see <see cref="AssignScreenshotMap"/>). A wrong
+    /// guess silently mis-drives the floor picker, the task list and the
+    /// mini-map, so say so and offer the correction instead of hiding it.
+    /// </summary>
+    private void UpdateGuessedMapBanner()
+    {
+        if (GuessedMapBar is null) return;
+        var latest = _currentMap is null ? null : GetLatestPin(_currentMap.Key);
+        var guessed = latest is { MapWasGuessed: true };
+        if (!guessed) _guessedBannerDismissed = false;
+        if (!guessed || _guessedBannerDismissed)
+        {
+            if (GuessedMapBar.IsVisible) UiFx.FadeOutAndCollapse(GuessedMapBar, UiFx.Fast);
+            return;
+        }
+
+        if (GuessedMapBox.ItemCount == 0)
+        {
+            GuessedMapBox.ItemsSource = _repo.Maps.Select(m => m.DisplayName).ToList();
+        }
+        if (_currentMap is not null && GuessedMapBox.SelectedIndex < 0)
+        {
+            var index = _repo.Maps.ToList().IndexOf(_currentMap);
+            if (index >= 0)
+            {
+                // Programmatic sync: must not look like the user picked a map.
+                var was = _suppressGuessedMapSelect;
+                _suppressGuessedMapSelect = true;
+                try { GuessedMapBox.SelectedIndex = index; }
+                finally { _suppressGuessedMapSelect = was; }
+            }
+        }
+        GuessedMapText.Text = $"地图按坐标推断为 {_currentMap?.DisplayName}，不对就改：";
+        if (!GuessedMapBar.IsVisible) UiFx.FadeIn(GuessedMapBar, UiFx.Fast);
+    }
+
+    private bool _suppressGuessedMapSelect;
+
+    /// <summary>Move the newest capture to the map the user picked by hand.</summary>
+    private async void GuessedMapBox_SelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        if (!_initialized || _suppressGuessedMapSelect) return;
+        if (_currentMap is null || GuessedMapBox.SelectedIndex < 0) return;
+        var target = _repo.Maps[GuessedMapBox.SelectedIndex];
+        var latest = GetLatestPin(_currentMap.Key);
+        if (latest is null || target.Key == _currentMap.Key) return;
+
+        // The pin belongs to the new map now: a guessed position that was filed
+        // under the wrong key must not keep drawing there.
+        _shotsByMap.Remove(_currentMap.Key);
+        latest.MapKey = target.Key;
+        latest.MapWasGuessed = false;
+        ScreenshotService.RememberLatest(_shotsByMap, latest);
+        _guessedBannerDismissed = true;
+
+        SelectMapListItem(target);
+        await SelectMapAsync(target, remember: true);
+        AutoSelectLayerForPosition(latest.X, latest.Z, latest.Y);
+        SyncOverlayPlayer();
+        UpdateGuessedMapBanner();
+        ShowToast($"截图点已改到 {target.DisplayName}");
+    }
+
+    private void GuessedMapDismiss_Click(object? sender, RoutedEventArgs e)
+    {
+        _guessedBannerDismissed = true;
+        UpdateGuessedMapBanner();
+    }
 
     /// <summary>One pin per map: the latest capture replaces the old one.
     /// Old trail dots cluttered the mini-map and the "current position" is
@@ -1552,6 +1631,27 @@ public partial class MainWindow : Window
         Persist();
     }
 
+    /// <summary>
+    /// Branch option clicked (门票 · 选择你要做的结局). Writing the row's pick
+    /// persists it and re-resolves every dependent chapter's objective list.
+    /// </summary>
+    private void StoryChoice_Click(object? sender, RoutedEventArgs e)
+    {
+        if (sender is not RadioButton { Tag: StoryChoiceOption option } button) return;
+        if (button.DataContext is not StoryRow row) return;
+
+        // A RadioButton can be clicked off; a branch has no "unset" state once
+        // the user has committed, so put it straight back.
+        if (button.IsChecked != true)
+        {
+            button.IsChecked = true;
+            return;
+        }
+
+        row.SelectedChoice = option.Value;
+        RefreshQuestCounts();
+    }
+
     /// <summary>剧情子目标勾选：写回进度，章节状态由 service 反推。</summary>
     private void StoryObjectiveCheckBox_Click(object? sender, RoutedEventArgs e)
     {
@@ -1576,7 +1676,11 @@ public partial class MainWindow : Window
             : _currentMap?.DisplayName ?? "全部地图";
         QuestCountText.Text = $"{scope} · 显示 {shown} · 已完成 {completed}/{total}";
         QuestStatusText.Text = $"任务 {completed}/{total} · 追踪 {_quests.TrackedCount}";
-        QuestDatabaseText.Text = $"{total} 个任务 · 本地化 · 2026-10-27";
+        // DatabaseDate is the stamp written into quests.json at build time; the
+        // literal that used to live here was stuck on 2026-10-27 while the
+        // shipped snapshot was a month newer.
+        var stamp = string.IsNullOrWhiteSpace(_quests.DatabaseDate) ? "" : $"{_quests.DatabaseDate} · ";
+        QuestDatabaseText.Text = $"{total} 个任务 · {stamp}本地化";
         if (StoryCountText is not null)
             StoryCountText.Text = $"剧情进度 {_quests.StoryDoneCount}/{_quests.Chapters.Count}";
         if (StoryProgressBar is not null)
@@ -1916,6 +2020,17 @@ public partial class MainWindow : Window
         _settings.Normalize();
         Persist();
         ApplySettings();
+
+        // An import rewrote the progress files on disk; reload them so the
+        // checklist, the counts and the map markers all agree with the file.
+        if (window.ProgressImported)
+        {
+            _quests.SetMode(_settings.QuestMode);
+            _quests.Load();
+            RefreshQuestScope();
+            RefreshQuestCounts();
+            if (_quests.LoadWarning is not null) ShowToast(_quests.LoadWarning);
+        }
     }
 
     private async void ApplySettings()
