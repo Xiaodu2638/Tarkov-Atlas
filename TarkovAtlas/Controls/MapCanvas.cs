@@ -902,21 +902,26 @@ public sealed class MapCanvas : Control
 
     private void DrawSpawns(DrawingContext context)
     {
-        if (_map is null || _zoom < 1.2) return;
-        // Spawn clusters (Woods/Customs pour dozens of rings on one field) read
-        // as noise at a glance. Shrink the dots and thin the ring so a dense
-        // group blends into a soft texture instead of a row of bright circles;
-        // the legend swatch stays the reference colour.
-        // No CompactShrink here on purpose: these dots are already 2–3.4 px, and
-        // the overlay's semi-transparent 120–600 px cut-out needs the full size
-        // to show them at all.
-        var r = Math.Clamp(2.2 * Math.Sqrt(_zoom), 2.0, 3.4);
+        if (_map is null) return;
+        // Every spawn point in the shipped data is a PMC spawn. Draw the same red
+        // skull the legend row uses instead of the old 2–3.4 px ring, and keep it
+        // visible at fit zoom: the layer is opt-in, so the icon is the point.
+        var iconSide = MarkerIcon(16.0, 26, 10);
+        var skull = LoadCached("legend", "spawn-pmc");
         foreach (var sp in _map.Spawns)
         {
             var s = Project(sp.X, sp.Z);
-            if (!OnScreen(s, 20)) continue;
-            var pen = sp.Side == "scav" ? SpawnScavPen : SpawnPmcPen;
-            context.DrawEllipse(SpawnFill, pen, s, r, r);
+            if (!OnScreen(s, iconSide)) continue;
+            if (skull is not null)
+            {
+                context.DrawImage(skull, new Rect(s.X - iconSide / 2, s.Y - iconSide / 2, iconSide, iconSide));
+            }
+            else
+            {
+                // Asset missing: keep a red marker rather than dropping the point.
+                var r = Math.Clamp(2.2 * Math.Sqrt(_zoom), 2.0, 3.4);
+                context.DrawEllipse(SpawnFill, SpawnPmcPen, s, r, r);
+            }
         }
     }
 
