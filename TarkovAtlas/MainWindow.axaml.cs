@@ -420,6 +420,7 @@ public partial class MainWindow : Window
         // yank the view back to another floor.
         _manualLayerPick = true;
         ApplySelectedFloor();
+        SyncOverlayFloor();
 
         if (_currentMap is null || LayerComboBox.SelectedIndex < 0) return;
         var name = LayerComboBox.SelectedItem as string;
@@ -487,6 +488,7 @@ public partial class MainWindow : Window
         {
             MapView.Layers = Array.Empty<FloorLayerView>();
             MapView.InvalidateVisual();
+            RebuildLegend();
             return;
         }
 
@@ -507,6 +509,9 @@ public partial class MainWindow : Window
         }
         MapView.Layers = new[] { view };
         MapView.InvalidateVisual();
+        // Legend counts follow the deck that is actually drawn, so they have to
+        // wait for the same decode the artwork waits for.
+        RebuildLegend();
     }
 
     private void UpdatePinsForCurrentMap()
@@ -684,10 +689,44 @@ public partial class MainWindow : Window
         _ => null,
     };
 
+    /// <summary>
+    /// Index of the floor deck the canvas is actually drawing, or -1 while the
+    /// whole map is shown. Counts follow this, not the combo selection: the
+    /// floor bitmap decodes asynchronously and the combo changes first.
+    /// </summary>
+    private int ActiveFloorIndex()
+    {
+        if (_currentMap is null || MapView.Layers.Count != 1) return -1;
+        return FloorPicker.IndexOfSelected(_currentMap.Layers, MapView.Layers[0].Source);
+    }
+
+    /// <summary>Markers of <paramref name="points"/> that belong on the drawn floor.</summary>
+    private static int CountOnFloor(
+        MapDefinition map, IReadOnlyList<IHeightMarker> points, int activeFloor)
+        => FloorPicker.CountShown(
+            points, FloorPicker.ResolveMarkerLayers(map.Layers, points), activeFloor);
+
+    /// <summary>Per-kind loot counts for the drawn floor; kinds absent on this
+    /// floor are missing (callers read 0), so the legend badge drops to blank
+    /// while the row stays available to switch that kind back on.</summary>
+    private static Dictionary<string, int> CountLootOnFloor(MapDefinition map, int activeFloor)
+    {
+        var counts = new Dictionary<string, int>(StringComparer.Ordinal);
+        var floors = FloorPicker.ResolveMarkerLayers(map.Layers, map.Loot);
+        for (var i = 0; i < map.Loot.Count; i++)
+        {
+            if (!FloorPicker.ShowsOnFloor(floors, i, activeFloor)) continue;
+            var kind = map.Loot[i].Kind;
+            counts[kind] = counts.TryGetValue(kind, out var n) ? n + 1 : 1;
+        }
+        return counts;
+    }
+
     /// <summary>Collect the legend rows for the current map's display state.</summary>
     private List<LegendRow> CollectLegendRows()
     {
         var map = _currentMap;
+        var activeFloor = ActiveFloorIndex();
         const string points = "点位";
         const string env = "环境";
         const string items = "道具";
@@ -736,7 +775,8 @@ public partial class MainWindow : Window
                 Label = "PMC 出生点", Swatch = MapCanvas.PaletteBrush(MapCanvas.SwatchKind.SpawnPmc),
                 Icon = "spawn-pmc",
                 Group = points,
-                Get = () => _settings.ShowSpawns, Set = v => _settings.ShowSpawns = v, Count = map?.Spawns.Count ?? 0,
+                Get = () => _settings.ShowSpawns, Set = v => _settings.ShowSpawns = v,
+                Count = map is null ? 0 : CountOnFloor(map, map.Spawns, activeFloor),
             });
         }
         if (map is null || map.Transits.Count > 0)
@@ -789,13 +829,17 @@ public partial class MainWindow : Window
                 Label = "物资埋藏点", Swatch = MapCanvas.PaletteBrush(MapCanvas.SwatchKind.CacheStroke),
                 Icon = "loot-ammo-box",
                 Group = loot,
-                Get = () => _settings.ShowCaches, Set = v => _settings.ShowCaches = v, Count = map?.Caches.Count ?? 0,
+                Get = () => _settings.ShowCaches, Set = v => _settings.ShowCaches = v,
+                Count = map is null ? 0 : CountOnFloor(map, map.Caches, activeFloor),
             });
         }
         if (map is not null)
         {
             // Loot containers: one row per container category present on the map,
-            // so e.g. weapon boxes can be shown while jackets stay hidden.
+            // so e.g. weapon boxes can be shown while jackets stay hidden. Row
+            // membership and order stay map-wide (a kind does not vanish because
+            // the current floor has none); only the badge follows the floor.
+            var lootOnFloor = CountLootOnFloor(map, activeFloor);
             foreach (var group in map.Loot.GroupBy(l => l.Kind).OrderByDescending(g => g.Count()))
             {
                 var kind = group.Key;
@@ -814,7 +858,7 @@ public partial class MainWindow : Window
                         if (v) _settings.HiddenLootKinds.Remove(k);
                         else if (!_settings.HiddenLootKinds.Contains(k)) _settings.HiddenLootKinds.Add(k);
                     },
-                    Count = count,
+                    Count = lootOnFloor.GetValueOrDefault(kind),
                 });
             }
         }

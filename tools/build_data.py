@@ -616,7 +616,7 @@ def main() -> None:
                 sides = s.get("sides") or []
                 if "player" not in cats or "scav" in sides:
                     continue
-                spawns.append({"x": pos["x"], "z": pos["z"], "side": "pmc"})
+                spawns.append({"x": pos["x"], "z": pos["z"], "y": pos["y"], "side": "pmc"})
             for t in api.get("transits", []):
                 pos = t.get("position") or {}
                 if "x" not in pos:
@@ -647,9 +647,9 @@ def main() -> None:
                 if not kind:
                     continue
                 if kind in ("buried-barrel-cache", "ground-cache"):
-                    caches.append({"x": pos["x"], "z": pos["z"], "kind": kind})
+                    caches.append({"x": pos["x"], "z": pos["z"], "y": pos["y"], "kind": kind})
                 else:
-                    loot.append({"x": pos["x"], "z": pos["z"], "kind": kind})
+                    loot.append({"x": pos["x"], "z": pos["z"], "y": pos["y"], "kind": kind})
 
         # Hand table (upstream btrStops is empty for the Lighthouse). Entries
         # only land where the API has nothing nearby, so an upstream addition

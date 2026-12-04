@@ -922,6 +922,88 @@ internal static class LogicChecks
             FloorPicker.Select(noBase, 0, 0, 0)?.Name == "Only");
         Check("picker returns null for an empty layer list",
             FloorPicker.Select(Array.Empty<MapLayer>(), 0, 0, 0) is null);
+
+        // Marker→floor binding (loot / PMC spawns / caches) shares
+        // FloorPicker.Select with the player pin; these pin the helper semantics
+        // the canvas and the legend both rely on.
+        var markerLayers = new List<MapLayer>
+        {
+            new() { Name = "Ground", Image = "", Order = 0, MinHeight = -1, MaxHeight = 3 },
+            new() { Name = "2nd", Image = "2.png", Order = 1, MinHeight = 3, MaxHeight = 6 },
+            new() { Name = "Tunnels", Image = "t.png", Order = 2, MinHeight = -4, MaxHeight = -1.5 },
+        };
+        var markers = new IHeightMarker[]
+        {
+            new LootPoint { X = 0, Z = 0, Y = 4 },
+            new LootPoint { X = 0, Z = 0, Y = -2 },
+            new LootPoint { X = 0, Z = 0, Y = 1 },
+            new LootPoint { X = 0, Z = 0 },   // legacy data: no height
+        };
+        var floors = FloorPicker.ResolveMarkerLayers(markerLayers, markers);
+        Check("marker floors resolved by height",
+            floors is not null && floors.SequenceEqual(new[] { 1, 2, 0, -1 }),
+            floors is null ? "<null>" : string.Join(",", floors));
+        Check("legacy markers stay on every floor",
+            FloorPicker.ShowsOnFloor(floors, 3, 0) && FloorPicker.ShowsOnFloor(floors, 3, 2));
+        Check("marker hidden from a floor it does not belong to",
+            FloorPicker.ShowsOnFloor(floors, 0, 1) && !FloorPicker.ShowsOnFloor(floors, 0, 0));
+        Check("no active floor shows every marker",
+            FloorPicker.CountShown(markers, floors, -1) == markers.Length);
+        Check("map without layers shows every marker",
+            FloorPicker.ResolveMarkerLayers(Array.Empty<MapLayer>(), markers) is null
+            && FloorPicker.ShowsOnFloor(null, 0, 0));
+        Check("selected layer index lookup",
+            FloorPicker.IndexOfSelected(markerLayers, markerLayers[1]) == 1
+            && FloorPicker.IndexOfSelected(markerLayers, null) == -1
+            && FloorPicker.IndexOfSelected(markerLayers, new MapLayer { Name = "Ghost" }) == -1);
+
+        // Real data must spread across decks instead of collapsing onto one:
+        // that is what a pipeline that drops y (or writes a constant) looks
+        // like, and it would keep every check above green.
+        CheckMarkerSpread(index, maps, "factory", 3, 3);
+        CheckMarkerSpread(index, maps, "customs", 3, 1);
+        CheckMarkerSpread(index, maps, "reserve", 4, 2);
+        CheckMarkerSpread(index, maps, "ground-zero", 3, 2);
+        // Customs / Interchange / Shoreline / Streets PMC spawns are outdoors,
+        // so their spawn deck count is 1; the loot spread above still proves
+        // the resolution path works on those maps.
+
+        // Shoreline's 2nd/3rd floors are not reachable by height/footprint, so
+        // every PMC spawn there must stay on the surface deck.
+        if (index.TryGetValue("shoreline", out var shorelineSpawnLayers)
+            && maps.TryGetValue("shoreline", out var shorelineSpawnMap))
+        {
+            var spawnFloors = FloorPicker.ResolveMarkerLayers(shorelineSpawnLayers, shorelineSpawnMap.Spawns);
+            var distinct = spawnFloors is null ? 0 : spawnFloors.Where(i => i >= 0).Distinct().Count();
+            Check("shoreline spawns stay on the surface", distinct == 1, $"{distinct} floors");
+        }
+    }
+
+    /// <summary>
+    /// Assert real baked markers land on a plausible number of distinct floors.
+    /// A missing height resolves to -1 (visible everywhere), so count those
+    /// separately: they would otherwise make the spread look fine.
+    /// </summary>
+    private static void CheckMarkerSpread(
+        Dictionary<string, List<MapLayer>> index,
+        IReadOnlyDictionary<string, MapDefinition> maps,
+        string mapKey, int minLootFloors, int minSpawnFloors)
+    {
+        if (!index.TryGetValue(mapKey, out var layers) || !maps.TryGetValue(mapKey, out var map))
+        {
+            Check($"marker floor spread {mapKey}", false, "map or layers missing");
+            return;
+        }
+
+        var lootFloors = FloorPicker.ResolveMarkerLayers(layers, map.Loot);
+        var spawnFloors = FloorPicker.ResolveMarkerLayers(layers, map.Spawns);
+        var unresolved = (lootFloors?.Count(i => i < 0) ?? 0) + (spawnFloors?.Count(i => i < 0) ?? 0);
+        var lootDecks = lootFloors is null ? 0 : lootFloors.Where(i => i >= 0).Distinct().Count();
+        var spawnDecks = spawnFloors is null ? 0 : spawnFloors.Where(i => i >= 0).Distinct().Count();
+        Check($"marker floors complete {mapKey}", unresolved == 0, $"{unresolved} unresolved");
+        Check($"marker floor spread {mapKey}",
+            lootDecks >= minLootFloors && spawnDecks >= minSpawnFloors,
+            $"loot on {lootDecks} floors, spawns on {spawnDecks}");
     }
 
     /// <summary>

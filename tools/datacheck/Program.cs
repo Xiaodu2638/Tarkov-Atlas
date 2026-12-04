@@ -181,6 +181,14 @@ internal static class DataChecks
                     $"{map.Spawns.Count(s => string.Equals(s.Side, "scav", StringComparison.OrdinalIgnoreCase))} scav");
             }
 
+            // Floor-filtered markers need their world height. A point without y
+            // falls back to "draw on every floor" (the old behaviour, no crash),
+            // so guard the pipeline output instead: missing heights would be
+            // invisible in the app until someone compared floors by hand.
+            if (map.Loot.Count > 0) CheckHeights($"loot heights {map.Key}", map.Loot);
+            if (map.Caches.Count > 0) CheckHeights($"cache heights {map.Key}", map.Caches);
+            if (map.Spawns.Count > 0) CheckHeights($"spawn heights {map.Key}", map.Spawns);
+
             // A few assets legitimately sit just past the edge (factory has 7).
             const int allowedOutliers = 8;
             var outsideBounds = markers.Count(m => !map.Contains(m.X, m.Z));
@@ -1021,6 +1029,14 @@ internal static class DataChecks
         {
             return null;
         }
+    }
+
+    private static void CheckHeights(string name, IReadOnlyList<IHeightMarker> points)
+    {
+        var missing = 0;
+        foreach (var point in points)
+            if (point.Y is null) missing++;
+        Check(name, missing == 0, $"{missing}/{points.Count} missing y");
     }
 
     private static void Check(string name, bool ok, string? detail = null)

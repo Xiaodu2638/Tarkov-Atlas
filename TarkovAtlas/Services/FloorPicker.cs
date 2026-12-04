@@ -110,6 +110,72 @@ public static class FloorPicker
         return best ?? baseLayer;
     }
 
+    /// <summary>Index of <paramref name="layer"/> in <paramref name="layers"/>,
+    /// or -1 when it is null or not part of that list. Reference identity is
+    /// enough: layer lists are deserialized once and views keep the same
+    /// <see cref="MapLayer"/> instance.</summary>
+    public static int IndexOfSelected(IReadOnlyList<MapLayer> layers, MapLayer? layer)
+    {
+        if (layer is null) return -1;
+        for (var i = 0; i < layers.Count; i++)
+        {
+            if (ReferenceEquals(layers[i], layer)) return i;
+        }
+        return -1;
+    }
+
+    /// <summary>
+    /// Resolve each marker to the layer it belongs to, with the same
+    /// <see cref="Select"/> call the player pin uses, so a loot box and a player
+    /// standing next to it always agree on the floor. Returns null when the map
+    /// has no layers (nothing to filter); a marker with an unknown height maps
+    /// to -1 and stays visible on every floor.
+    /// </summary>
+    public static int[]? ResolveMarkerLayers(
+        IReadOnlyList<MapLayer> layers, IReadOnlyList<IHeightMarker> markers)
+    {
+        if (layers.Count == 0) return null;
+        var result = new int[markers.Count];
+        for (var i = 0; i < markers.Count; i++)
+        {
+            var marker = markers[i];
+            if (marker.Y is not { } y)
+            {
+                result[i] = -1;
+                continue;
+            }
+            result[i] = IndexOfSelected(layers, Select(layers, marker.X, marker.Z, y));
+        }
+        return result;
+    }
+
+    /// <summary>
+    /// Whether marker <paramref name="index"/> belongs on the active floor.
+    /// -1 means "not bound to a floor" (old data, unparseable position) and a
+    /// negative <paramref name="activeIndex"/> means "no floor selected"; both
+    /// stay visible so maps without layers and old data behave as they used to.
+    /// </summary>
+    public static bool ShowsOnFloor(int[]? markerFloors, int index, int activeIndex)
+    {
+        if (markerFloors is null || activeIndex < 0) return true;
+        if (index < 0 || index >= markerFloors.Length) return true;
+        return markerFloors[index] < 0 || markerFloors[index] == activeIndex;
+    }
+
+    /// <summary>How many markers belong on the active floor, so the legend
+    /// badge can agree with the icons actually drawn.</summary>
+    public static int CountShown(
+        IReadOnlyList<IHeightMarker> markers, int[]? markerFloors, int activeIndex)
+    {
+        if (markerFloors is null) return markers.Count;
+        var shown = 0;
+        for (var i = 0; i < markers.Count; i++)
+        {
+            if (ShowsOnFloor(markerFloors, i, activeIndex)) shown++;
+        }
+        return shown;
+    }
+
     private static bool HasFootprints(IReadOnlyList<MapLayer> layers, MapLayer? baseLayer)
     {
         foreach (var layer in layers)

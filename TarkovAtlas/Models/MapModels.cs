@@ -284,10 +284,25 @@ public sealed class BossSpawn
     }
 }
 
-public sealed class SpawnPoint
+/// <summary>
+/// A marker that knows its world height, so loot and PMC spawns can be drawn
+/// only on the floor they actually sit on. <see cref="Y"/> is null in data
+/// written before heights were captured; such points stay visible on every
+/// floor, which is the pre-floor-filtering behaviour.
+/// </summary>
+public interface IHeightMarker
+{
+    double X { get; }
+    double Z { get; }
+    double? Y { get; }
+}
+
+public sealed class SpawnPoint : IHeightMarker
 {
     public double X { get; set; }
     public double Z { get; set; }
+    /// <summary>World height; null in older data (draw on every floor).</summary>
+    public double? Y { get; set; }
     public string Side { get; set; } = "pmc";
 }
 
@@ -303,10 +318,12 @@ public sealed class TransitPoint
 /// A buried stash / cache (物资埋藏点): loot the player has to dig up, so it is
 /// worth its own marker rather than being lumped in with loose loot.
 /// </summary>
-public sealed class CachePoint
+public sealed class CachePoint : IHeightMarker
 {
     public double X { get; set; }
     public double Z { get; set; }
+    /// <summary>World height; null in older data (draw on every floor).</summary>
+    public double? Y { get; set; }
     /// <summary>buried-barrel-cache | ground-cache</summary>
     public string Kind { get; set; } = "ground-cache";
 }
@@ -335,10 +352,12 @@ public sealed class BtrStop
 /// ... The <see cref="Kind"/> is the raw tarkov.dev normalizedName so the legend
 /// can group them into toggles without a second lookup table.
 /// </summary>
-public sealed class LootPoint
+public sealed class LootPoint : IHeightMarker
 {
     public double X { get; set; }
     public double Z { get; set; }
+    /// <summary>World height; null in older data (draw on every floor).</summary>
+    public double? Y { get; set; }
     public string Kind { get; set; } = "";
 }
 

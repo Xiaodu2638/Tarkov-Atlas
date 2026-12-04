@@ -5,6 +5,7 @@ using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using TarkovAtlas.Models;
+using TarkovAtlas.Services;
 
 namespace TarkovAtlas.Controls;
 
@@ -126,6 +127,14 @@ public sealed class MapCanvas : Control
     private readonly Dictionary<int, Geometry> _diamondCache = new();
     /// <summary>Reused kind→icon map for <see cref="DrawLoot"/> (cleared per frame).</summary>
     private readonly Dictionary<string, Bitmap?> _lootIconCache = new(StringComparer.OrdinalIgnoreCase);
+
+    // Marker→floor binding, resolved once per map: the canvas repaints every
+    // frame and FloorPicker.Select walks every layer footprint, so resolving
+    // inside the draw loops would cost far more than the draw itself.
+    private MapDefinition? _markerFloorMap;
+    private int[]? _lootFloors;
+    private int[]? _spawnFloors;
+    private int[]? _cacheFloors;
 
     private Bitmap? _bitmap;
     private MapDefinition? _map;
@@ -253,6 +262,10 @@ public sealed class MapCanvas : Control
                     b.Dispose();
             _circleCache.Clear();
             _markerHits.Clear();
+            _markerFloorMap = null;
+            _lootFloors = null;
+            _spawnFloors = null;
+            _cacheFloors = null;
             _focusPin = null;
             _focusPins = null;
             Hazards = map?.Hazards ?? new List<HazardZone>();
@@ -900,6 +913,40 @@ public sealed class MapCanvas : Control
         context.DrawText(label, pos);
     }
 
+    /// <summary>
+    /// Resolve loot / spawn / cache markers to layers once per map, so the draw
+    /// loops only compare an index. A re-SetMap of the same map (the overlay
+    /// does this on every screenshot) keeps the arrays.
+    /// </summary>
+    private void EnsureMarkerFloors()
+    {
+        if (_map is null)
+        {
+            _markerFloorMap = null;
+            _lootFloors = null;
+            _spawnFloors = null;
+            _cacheFloors = null;
+            return;
+        }
+        if (ReferenceEquals(_markerFloorMap, _map)) return;
+        _markerFloorMap = _map;
+        _lootFloors = FloorPicker.ResolveMarkerLayers(_map.Layers, _map.Loot);
+        _spawnFloors = FloorPicker.ResolveMarkerLayers(_map.Layers, _map.Spawns);
+        _cacheFloors = FloorPicker.ResolveMarkerLayers(_map.Layers, _map.Caches);
+    }
+
+    /// <summary>
+    /// Index of the deck currently drawn, or -1 when the whole map is shown.
+    /// Read from <see cref="Layers"/> (the deck actually on screen) rather than
+    /// the combo box, so markers and artwork swap in the same frame: the owner
+    /// only replaces Layers after the floor bitmap has decoded.
+    /// </summary>
+    private int ActiveFloorIndex()
+    {
+        if (_map is null || Layers.Count != 1) return -1;
+        return FloorPicker.IndexOfSelected(_map.Layers, Layers[0].Source);
+    }
+
     private void DrawSpawns(DrawingContext context)
     {
         if (_map is null) return;
@@ -908,8 +955,12 @@ public sealed class MapCanvas : Control
         // visible at fit zoom: the layer is opt-in, so the icon is the point.
         var iconSide = MarkerIcon(16.0, 26, 10);
         var skull = LoadCached("legend", "spawn-pmc");
-        foreach (var sp in _map.Spawns)
+        EnsureMarkerFloors();
+        var active = ActiveFloorIndex();
+        for (var i = 0; i < _map.Spawns.Count; i++)
         {
+            if (!FloorPicker.ShowsOnFloor(_spawnFloors, i, active)) continue;
+            var sp = _map.Spawns[i];
             var s = Project(sp.X, sp.Z);
             if (!OnScreen(s, iconSide)) continue;
             if (skull is not null)
@@ -1020,8 +1071,12 @@ public sealed class MapCanvas : Control
         // growing) a fresh dictionary on every pan frame was pure GC churn.
         var iconCache = _lootIconCache;
         iconCache.Clear();
-        foreach (var item in _map.Loot)
+        EnsureMarkerFloors();
+        var active = ActiveFloorIndex();
+        for (var i = 0; i < _map.Loot.Count; i++)
         {
+            if (!FloorPicker.ShowsOnFloor(_lootFloors, i, active)) continue;
+            var item = _map.Loot[i];
             if (hidden.Count > 0 && hidden.Contains(item.Kind)) continue;
             var s = Project(item.X, item.Z);
             if (!OnScreen(s, 20)) continue;
@@ -1097,8 +1152,12 @@ public sealed class MapCanvas : Control
         var iconSide = Math.Clamp(16.0 * Math.Sqrt(_zoom), 13, 22);
         var cacheIcon = LoadCached("legend", "loot-ammo-box");
         var showLabel = !Compact;   // gate is already a close-up: always readable there
-        foreach (var c in _map.Caches)
+        EnsureMarkerFloors();
+        var active = ActiveFloorIndex();
+        for (var i = 0; i < _map.Caches.Count; i++)
         {
+            if (!FloorPicker.ShowsOnFloor(_cacheFloors, i, active)) continue;
+            var c = _map.Caches[i];
             var s = Project(c.X, c.Z);
             if (!OnScreen(s, 24)) continue;
 
