@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02",
+ "generatedAt": "2026-12-06",
  "source": "https://www.eftarkov.com/task (PVP + PVE + 赛季 任务列表)",
  "tasks": [
   {
@@ -1051,7 +1051,10 @@
     "https://www.eftarkov.com/uploads/infoImg/202609140712243827.webp",
     "https://www.eftarkov.com/uploads/infoImg/202609140712269633.webp",
     "https://www.eftarkov.com/uploads/infoImg/202609140712276136.webp",
-    "https://www.eftarkov.com/uploads/infoImg/202609140712296203.webp"
+    "https://www.eftarkov.com/uploads/infoImg/202609140712296203.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609140712302667.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609140712327536.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609140712334655.webp"
    ],
    "cover": "https://www.eftarkov.com/uploads/task/666314bf1cd52e3d040a2e78.webp",
    "locations": [
@@ -1188,7 +1191,10 @@
      "w": 1700.0,
      "h": 1100.0,
      "x": 367.183,
-     "y": 553.76
+     "y": 553.76,
+     "images": [
+      16
+     ]
     },
     {
      "obj": 1,
@@ -1197,7 +1203,10 @@
      "w": 1700.0,
      "h": 1100.0,
      "x": 369.601,
-     "y": 550.326
+     "y": 550.326,
+     "images": [
+      17
+     ]
     },
     {
      "obj": 1,
@@ -1206,7 +1215,10 @@
      "w": 1700.0,
      "h": 1100.0,
      "x": 1098.921,
-     "y": 857.727
+     "y": 857.727,
+     "images": [
+      18
+     ]
     }
    ],
    "description": "嘿！还记得上次要找游戏杂志的那个客户吗？我又接了个新单子。这一次要找的是一个硬盘，又是和同款游戏相关的东西。有些职业诈骗犯四处散播谣言称，这款游戏的开发者窃取了 200 万个账号的个人数据！为了让整个谣言看起来有板有眼，这个骗子还四处邮寄了“证据”硬盘混淆视听。但显然那帮开发者决定严肃对待这个问题，他们不会放任这种屁话四处流传，所以我的客户希望你能找到那个硬盘，帮助他们澄清整个事件。\n\n\n\n\n\n我的人说其中一个硬盘应该在疗养院附近的一座木屋里，房门左边有个厕所，进门的地方还有块破布罩着。",
@@ -7172,7 +7184,8 @@
     "https://www.eftarkov.com/uploads/infoImg/202609120025061460.webp",
     "https://www.eftarkov.com/uploads/infoImg/202609120025424239.webp",
     "https://www.eftarkov.com/uploads/infoImg/202609120026052450.webp",
-    "https://www.eftarkov.com/uploads/infoImg/202609120026393014.webp"
+    "https://www.eftarkov.com/uploads/infoImg/202609120026393014.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609120026587090.webp"
    ],
    "cover": "https://www.eftarkov.com/uploads/task/639135e0fa894f0a866afde6.webp",
    "locations": [
@@ -7304,7 +7317,10 @@
      "w": 1260.0,
      "h": 1700.437,
      "x": 454.304,
-     "y": 1255.642
+     "y": 1255.642,
+     "images": [
+      11
+     ]
     }
    ],
    "description": "你好，雇佣兵。医院接收的瘾君子数量越来越多，每天都有新的一批人等待脱瘾治疗。这一现象实在是令人担心：就算你能当场捣毁一个毒窝，马上又会有更多的毒品窝点开张。\n\n\n\n\n\n也许，是时候换一种疗法了：我们必须尝试救治那些已经染上毒瘾的人。为了找到对症的药物，我必须弄到样本才能进行分析。你能帮我带一份回来吗？另外我还有一个请求：必须坚决惩治那些散布毒品的无良贩子，不要手下留情。我的情报来源表明，背后参与制毒和贩卖的正是那些 Scav。",
@@ -19571,7 +19587,8 @@
     "https://www.eftarkov.com/uploads/infoImg/202609201408344578.webp",
     "https://www.eftarkov.com/uploads/infoImg/202609201423442499.webp",
     "https://www.eftarkov.com/uploads/infoImg/202609201425254949.webp",
-    "https://www.eftarkov.com/uploads/infoImg/202609201408375952.webp"
+    "https://www.eftarkov.com/uploads/infoImg/202609201408375952.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609201408369623.webp"
    ],
    "cover": "https://www.eftarkov.com/uploads/task/6744af0969a58fceba101fed.webp",
    "locations": [
@@ -19707,7 +19724,10 @@
      "w": 1100.0,
      "h": 1700.0,
      "x": 394.55,
-     "y": 885.249
+     "y": 885.249,
+     "images": [
+      15
+     ]
     }
    ],
    "description": "我们挫败了 Skier 的阴谋，但我告诉你，现在是我们唯一的机会，不能错失良机。等到他重新恢复实力后，他绝对会把我盯得死死的，到时候我们再想出什么招数都寸步难行了。所以我们现在就得想出一个反击的法子——现在我们都是同一根绳上的蚂蚱了！听着，我已经想好计划了。只是整个方案实在是太复杂了，我不放心拜托给别人去做。\n\n\n\n\n\n我之前偶然深挖了一下 Skier 的背景，找到了不少劲爆黑料。这些消息如果落到对的人手里，那他就翻不了盘了。所有的东西都在那封信里，这是我们扳倒他的唯一希望。你需要到海关去取，信就在建筑工地旁边那栋楼的顶层，就是紧靠铁路那边的楼，你一眼就能看到它，希望你不会找错地方。\n\n\n\n\n\n然后从海关直接去储备基地，把信放在军队总部办公楼三楼，那个沙袋堆得像个堡垒一样的的窗口边上。 整个计划的重中之重是要确保 Skier 的人不会截获这封信。因此，在你藏好那封信之后，你还得跑到 Priozersk 自然保护区大吵大闹一番。\n\n\n\n\n\n在干掉几个拾荒的制造足够多的动静之后，再去灯塔海边发射信号弹，来一个声东击西——注意得是黄色的，千万别弄混了！最好在海边度假别墅的码头上和火车站的月台上分别打一颗，这样附近 Skier 据点里的人就会被吸引过来。在这一切搞完之后，快跑！\n\n\n\n\n\n我把所有事项都写在了一张纸上，防止你中途搞砸。你要一气呵成搞定所有步骤，明白了吗？",
@@ -26986,7 +27006,44 @@
     "https://www.eftarkov.com/uploads/infoImg/202609110624117689.webp",
     "https://www.eftarkov.com/uploads/infoImg/202609110624146421.webp",
     "https://www.eftarkov.com/uploads/infoImg/202609110624195308.webp",
-    "https://www.eftarkov.com/uploads/infoImg/202609110624245277.webp"
+    "https://www.eftarkov.com/uploads/infoImg/202609110624245277.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110624282488.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110624352618.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110624399054.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110624435961.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110631433726.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110631489467.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110631525339.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110631565551.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110632049808.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110632082901.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110637082689.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110637132623.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110637212802.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110637265469.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110638434160.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110638537382.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110639001563.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110644459206.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110644494278.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110644526312.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110644582778.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110645015811.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110645042695.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110645074321.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110645111675.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110645188209.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110645213548.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110645245903.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110645292836.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110645377472.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110646103056.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110655023996.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110655075570.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110657005455.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110657045690.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110656538633.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609110656573281.webp"
    ],
    "cover": "https://www.eftarkov.com/uploads/task/66d9cbb67b491f9d5304f6e6.webp",
    "locations": [
@@ -27114,7 +27171,11 @@
      "w": 1100.0,
      "h": 1700.0,
      "x": 520.008,
-     "y": 785.733
+     "y": 785.733,
+     "images": [
+      17,
+      18
+     ]
     },
     {
      "obj": 11,
@@ -27123,7 +27184,11 @@
      "w": 1100.0,
      "h": 1700.0,
      "x": 451.673,
-     "y": 1161.301
+     "y": 1161.301,
+     "images": [
+      19,
+      20
+     ]
     },
     {
      "obj": 12,
@@ -27132,7 +27197,11 @@
      "w": 1200.0,
      "h": 1000.0,
      "x": 798.033,
-     "y": 590.838
+     "y": 590.838,
+     "images": [
+      21,
+      22
+     ]
     },
     {
      "obj": 13,
@@ -27141,7 +27210,11 @@
      "w": 1200.0,
      "h": 1000.0,
      "x": 309.103,
-     "y": 410.55
+     "y": 410.55,
+     "images": [
+      23,
+      24
+     ]
     },
     {
      "obj": 14,
@@ -27150,7 +27223,11 @@
      "w": 1200.0,
      "h": 1000.0,
      "x": 734.326,
-     "y": 442.676
+     "y": 442.676,
+     "images": [
+      25,
+      26
+     ]
     },
     {
      "obj": 15,
@@ -27159,7 +27236,12 @@
      "w": 2400.0,
      "h": 1200.0,
      "x": 460.886,
-     "y": 484.245
+     "y": 484.245,
+     "images": [
+      27,
+      28,
+      29
+     ]
     },
     {
      "obj": 16,
@@ -27168,7 +27250,11 @@
      "w": 2400.0,
      "h": 1200.0,
      "x": 464.073,
-     "y": 439.075
+     "y": 439.075,
+     "images": [
+      30,
+      31
+     ]
     },
     {
      "obj": 17,
@@ -27177,7 +27263,11 @@
      "w": 2400.0,
      "h": 1200.0,
      "x": 1253.794,
-     "y": 963.932
+     "y": 963.932,
+     "images": [
+      32,
+      33
+     ]
     },
     {
      "obj": 18,
@@ -27186,7 +27276,11 @@
      "w": 1600.0,
      "h": 1600.0,
      "x": 379.928,
-     "y": 692.43
+     "y": 692.43,
+     "images": [
+      34,
+      35
+     ]
     },
     {
      "obj": 19,
@@ -27195,7 +27289,11 @@
      "w": 1600.0,
      "h": 1600.0,
      "x": 691.81,
-     "y": 646.195
+     "y": 646.195,
+     "images": [
+      36,
+      37
+     ]
     },
     {
      "obj": 20,
@@ -27204,7 +27302,11 @@
      "w": 1600.0,
      "h": 1600.0,
      "x": 199.071,
-     "y": 1347.977
+     "y": 1347.977,
+     "images": [
+      38,
+      39
+     ]
     },
     {
      "obj": 21,
@@ -27213,7 +27315,11 @@
      "w": 1600.0,
      "h": 1600.0,
      "x": 408.393,
-     "y": 567.105
+     "y": 567.105,
+     "images": [
+      40,
+      41
+     ]
     },
     {
      "obj": 22,
@@ -27222,7 +27328,11 @@
      "w": 1600.0,
      "h": 1600.0,
      "x": 997.888,
-     "y": 318.294
+     "y": 318.294,
+     "images": [
+      42,
+      43
+     ]
     },
     {
      "obj": 23,
@@ -27231,7 +27341,11 @@
      "w": 1600.0,
      "h": 1600.0,
      "x": 1108.576,
-     "y": 550.888
+     "y": 550.888,
+     "images": [
+      44,
+      45
+     ]
     },
     {
      "obj": 24,
@@ -27240,7 +27354,11 @@
      "w": 1600.0,
      "h": 1600.0,
      "x": 284.534,
-     "y": 245.943
+     "y": 245.943,
+     "images": [
+      46,
+      47
+     ]
     },
     {
      "obj": 25,
@@ -27249,7 +27367,11 @@
      "w": 2800.0,
      "h": 2800.0,
      "x": 1406.644,
-     "y": 927.461
+     "y": 927.461,
+     "images": [
+      48,
+      49
+     ]
     },
     {
      "obj": 26,
@@ -27258,7 +27380,11 @@
      "w": 1700.0,
      "h": 1100.0,
      "x": 239.289,
-     "y": 581.574
+     "y": 581.574,
+     "images": [
+      50,
+      51
+     ]
     },
     {
      "obj": 27,
@@ -27267,7 +27393,11 @@
      "w": 1700.0,
      "h": 1100.0,
      "x": 890.439,
-     "y": 942.768
+     "y": 942.768,
+     "images": [
+      52,
+      53
+     ]
     }
    ],
    "description": "你好，雇佣兵。你有没有发现自己在塔科夫路过的某些地方似曾相识？就好像之前在别的什么地方看到过一样？\n\n\n\n\n\n我在外面的一个联络人就是这种巧合的狂热崇拜者。现在我需要有人去帮我监视这些地方。\n\n\n\n\n\n还有一件事，客户让我告诉接手的人要 “尽最大努力 ”完成任务，还提到了什么 “人体里的 207 块骨头”，不管是什么意思。看样子那个小丑已经无聊疯了，连话都不会好好说了。",
@@ -29032,7 +29162,8 @@
     "https://www.eftarkov.com/uploads/infoImg/202609170153045010.webp",
     "https://www.eftarkov.com/uploads/infoImg/202609170153051917.webp",
     "https://www.eftarkov.com/uploads/infoImg/202609170153076705.webp",
-    "https://www.eftarkov.com/uploads/infoImg/202609170153082365.webp"
+    "https://www.eftarkov.com/uploads/infoImg/202609170153082365.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202609170153091583.webp"
    ],
    "cover": "https://www.eftarkov.com/uploads/task/639135bbc115f907b14700a6.webp",
    "locations": [
@@ -29169,7 +29300,10 @@
      "w": 1260.0,
      "h": 1700.437,
      "x": 590.462,
-     "y": 923.231
+     "y": 923.231,
+     "images": [
+      16
+     ]
     }
    ],
    "description": "我想托你再查一件事情。我有一个客户，人不错，是一个摇滚歌手。他们以前在我们这儿演出的时候，我经常给他们的乐队卖各种东西！战争爆发的时候，他还在塔科夫，留在某人家里排练。然后疏散行动就开始了，一塌糊涂，他也因此丢掉了他的吉他拨片……\n\n\n\n\n\n没错，老兄，我们要找一个拨片。这很意外吗？这家伙的拨片是有来头的，要么是海特菲尔德给他的，要么是……呃，叫什么来着，就是那个毛发很浓的家伙，你肯定认识！嘟嘟嘟，嘟嘟嘟嘟嘟……唉，算了，别寻思了，我猜他们不会把你抓去上电视节目猜旋律的。总之，帮我找到那个拨片，上面写着 AG initials，和一般的样式不一样，你不可能认错的。你想也想不到这家伙会为这玩意儿付多少钱。地址？要是他记得东西在哪，我为啥不自己去找？",

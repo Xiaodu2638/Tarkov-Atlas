@@ -338,6 +338,41 @@ internal static class DataChecks
         Check("guide page files bundled", missingPageFiles.Count == 0,
             string.Join(",", missingPageFiles.Take(5)));
 
+        // A gallery that stops before the location cards do is the failure mode
+        // behind "clicking a task pin shows the whole album": fetch_eftarkov used
+        // to read the guide block through a fixed-size window, so a long task
+        // (这是什么梗？ has 27 cards / 54 pictures) was cut off and every card past
+        // the cut could not be mapped. Assert coverage against the site snapshot
+        // so a truncated scrape fails the build instead of shipping quietly.
+        var siteTasksPath = Path.Combine(AppContext.BaseDirectory, "site-tasks.json");
+        if (File.Exists(siteTasksPath))
+        {
+            var truncated = new List<string>();
+            using var site = JsonDocument.Parse(File.ReadAllText(siteTasksPath));
+            foreach (var t in site.RootElement.GetProperty("tasks").EnumerateArray())
+            {
+                if (!t.TryGetProperty("locations", out var locs)) continue;
+                var id = t.GetProperty("id").GetString() ?? "";
+                var maxIndex = -1;
+                foreach (var l in locs.EnumerateArray())
+                {
+                    if (!l.TryGetProperty("images", out var images)) continue;
+                    foreach (var p in images.EnumerateArray())
+                        if (p.TryGetInt32(out var v) && v > maxIndex) maxIndex = v;
+                }
+                if (maxIndex < 0) continue;
+                var available = guideIndex.Keys
+                    .Where(k => k.StartsWith(id + "/", StringComparison.OrdinalIgnoreCase))
+                    .Select(k => int.TryParse(k[(k.LastIndexOf('/') + 1)..], out var n) ? n : -1)
+                    .Where(n => n >= 0)
+                    .ToHashSet();
+                if (!available.Contains(maxIndex))
+                    truncated.Add($"{id} needs {maxIndex + 1} pages but has {available.Count}");
+            }
+            Check("no task gallery was truncated by the scraper",
+                truncated.Count == 0, string.Join(",", truncated.Take(5)));
+        }
+
         // The content store must not carry blobs nothing points at, and every
         // index entry must resolve — that is exactly what broke when the folders
         // were collapsed without a rebuild.

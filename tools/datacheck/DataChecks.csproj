@@ -27,5 +27,9 @@
   <ItemGroup>
     <None Include="..\..\TarkovAtlas\Assets\**\*" Link="Assets\%(RecursiveDir)%(Filename)%(Extension)"
           CopyToOutputDirectory="PreserveNewest" />
+    <!-- Compile-time ground truth for the guide-gallery truncation guard: the
+         scraper's own snapshot says how many pictures each task's cards reach. -->
+    <None Include="..\..\research\eftarkov\tasks.json" Link="site-tasks.json"
+          CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

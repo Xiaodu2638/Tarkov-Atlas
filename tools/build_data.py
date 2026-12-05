@@ -892,6 +892,30 @@ def main() -> None:
             cards.append((mkey, [project(aff, card) for aff in affs], pages))
         return cards
 
+    def card_pages_by_objective(eq: dict, allowed_pages: set[int]) -> dict[int, dict[str, tuple]]:
+        """{site objective (1-based): {mapKey: pages}} straight from the cards.
+
+        The distance matching above needs a validated pixel transform, which
+        some maps never get (Reserve currently has none), so their cards could
+        not lend pictures at all and every pin on that map fell back to the
+        whole album. A card already says which objective it belongs to, so the
+        index is authoritative on its own - no coordinate has to be invented.
+        """
+        out: dict[int, dict[str, tuple]] = {}
+        if not allowed_pages:
+            return out
+        for card in eq.get("locations") or []:
+            mkey = id_to_key.get(card.get("map", ""))
+            pages = tuple(sorted({
+                int(p) for p in card.get("images") or []
+                if isinstance(p, int) and p in allowed_pages
+            }))
+            obj = card.get("obj")
+            if not mkey or not pages or not isinstance(obj, int):
+                continue
+            out.setdefault(obj, {}).setdefault(mkey, pages)
+        return out
+
     out_tasks = []
     for eq in ef_tasks:
         # Coordinate overlay from the (stale) tarkov.dev snapshot, same id space.
@@ -905,7 +929,7 @@ def main() -> None:
         maps_touched: list[str] = []
         used_td: set[int] = set()
 
-        def add_zones(pts, otype, text, keyed=False, match_pages=False):
+        def add_zones(pts, otype, text, keyed=False, match_pages=False, objective=None):
             zs = []
             for pt in pts:
                 if len(pt) >= 4:
@@ -917,7 +941,7 @@ def main() -> None:
                 if not mkey:
                     continue
                 if match_pages:
-                    pages = nearest_site_pages(mkey, x, z)
+                    pages = nearest_site_pages(mkey, x, z, objective)
                 zone = {"map": mkey, "x": x, "z": z}
                 if pages:
                     zone["guidePages"] = list(pages)
@@ -931,8 +955,9 @@ def main() -> None:
         allowed_pages = local_guide_pages(eq["id"], len(eq.get("guideImages") or []))
         site = site_points(eq, allowed_pages)
         guide = guide_cards(eq, allowed_pages)
+        by_obj = card_pages_by_objective(eq, allowed_pages)
 
-        def nearest_site_pages(mkey, x, z):
+        def nearest_site_pages(mkey, x, z, objective=None):
             """Pages of the closest same-map card, if it is within tolerance."""
             best = None
             best_d2 = GUIDE_MATCH_METERS * GUIDE_MATCH_METERS
@@ -946,7 +971,14 @@ def main() -> None:
                     if d2 < best_d2:
                         best_d2 = d2
                         best = pages
-            return best or ()
+            if best:
+                return best
+            # No card matched by distance (that map has no validated pixel
+            # transform at all). The objective's own card is still the right
+            # answer, and it cannot be confused with a neighbour's.
+            if objective is not None:
+                return (by_obj.get(objective) or {}).get(mkey, ())
+            return ()
 
         for i, text in enumerate(eq["objectives"]):
             # Only objectives with coordinates become pins. tarkov.dev first
@@ -955,12 +987,14 @@ def main() -> None:
             j = match_index.get(i)
             if j is not None and td_points(td_objs[j]):
                 used_td.add(j)
+                # The site card for this objective is 1-based; pass it so a map
+                # without a validated transform can still resolve its pictures.
                 add_zones(td_points(td_objs[j]), td_objs[j].get("type", ""), text,
-                          match_pages=True)
+                          match_pages=True, objective=i + 1)
                 continue
             sp = site.get(i + 1)      # site cards are 1-based
             if sp:
-                add_zones(sp, "", text, keyed=True)
+                add_zones(sp, "", text, keyed=True, objective=i + 1)
         # Tarkov.dev objectives that carry zones but matched no eftarkov text
         # (eftarkov merges/splits some hand-ins): keep them with the td Chinese
         # description so map pins never regress.

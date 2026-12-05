@@ -210,13 +210,23 @@ def parse_task(tid: str, html: str) -> dict:
     # Guide pictures live inside 任务攻略: /uploads/infoImg/*. The block also
     # embeds interactive mini-maps (/assets/maps/*.svg + quest_objective.png
     # marker icons) - those are page furniture, not guide images.
+    #
+    # Take the whole block, not a fixed-size window: a task with many location
+    # cards (这是什么梗？ has 27, each with its own screenshots) runs past any
+    # guess, and the old 40 KB cap silently truncated the gallery. Cards beyond
+    # the cut then pointed at images that were never in the list, so they fell
+    # back to "whole album" and the coordinate mapping died for half the task.
+    # The block ends at the page's detail sidebar (or the footer/comments when
+    # the sidebar is absent), whichever comes first.
     imgs = []
     gi = html.find("rich-guide-content")
     if gi != -1:
-        seg = html[gi:gi + 40000]
-        end = seg.find("task-detail-sidebar")
-        if end != -1:
-            seg = seg[:end]
+        seg = html[gi:]
+        for marker in ("task-detail-sidebar", "task-status-card", "<footer",
+                       "comment-section", "id=\"comments\""):
+            end = seg.find(marker)
+            if end != -1:
+                seg = seg[:end]
         for src in re.findall(r'<img[^>]+src="([^"]+)"', seg):
             if "/uploads/infoImg/" not in src:
                 continue
