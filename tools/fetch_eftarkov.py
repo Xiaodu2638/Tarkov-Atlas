@@ -605,21 +605,31 @@ def fetch_maps(refresh: bool, cache_only: bool) -> int:
 # ------------------------------------------------------------------ guides
 
 
-def fetch_guides(refresh: bool, prune: bool = False) -> int:
+def fetch_guides(refresh: bool, prune: bool = False,
+                 only: set[str] | None = None) -> int:
     """Download each task's guide pictures into Assets/guides/<task-id>/N.webp.
 
     Task ids are shared between eftarkov.com and this app (both mirror BSG ids),
     so folder names are stable. Without --prune, pictures of tasks that left the
     site are kept: the app only shows guides for tasks it ships.
+
+    `only` limits the run to those task ids. Pages the current gallery no longer
+    references are always dropped: the site's list is the authority for the
+    order, and a stale tail is what makes a task's page numbers unmappable.
     """
     db = json.loads((EF / "tasks.json").read_text(encoding="utf-8"))
+    tasks = [t for t in db["tasks"] if not only or t["id"] in only]
+    if only:
+        unknown = sorted(only - {t["id"] for t in db["tasks"]})
+        if unknown:
+            die(f"快照里没有这些任务: {', '.join(unknown)}")
 
     sys.path.insert(0, str(TOOLS / "pyext"))
     from PIL import Image  # noqa: E402
     import io
 
     jobs = []
-    for t in db["tasks"]:
+    for t in tasks:
         for n, url in enumerate(t["guideImages"]):
             jobs.append((t["id"], n, url))
 
@@ -654,6 +664,23 @@ def fetch_guides(refresh: bool, prune: bool = False) -> int:
     done = parallel(one, jobs, workers=4)
     log(f"guides: {len(jobs)} 张引用，{sum(done)} 张新下载")
 
+    # The gallery shrank or was replaced: drop pages past its end so a page
+    # number keeps meaning "the site's Nth picture". Left in place, the stale
+    # tail makes build_data refuse to map any card to pages (whole-album
+    # fallback), which reads as "clicking a marker ignores the coordinate".
+    stale = 0
+    for t in tasks:
+        folder = GUIDES / t["id"]
+        if not folder.is_dir():
+            continue
+        keep_n = len(t["guideImages"])
+        for f in folder.glob("*.webp"):
+            if f.stem.isdigit() and int(f.stem) >= keep_n:
+                f.unlink()
+                stale += 1
+    if stale:
+        log(f"  回收 {stale} 张图集已不再引用的旧页")
+
     if prune:
         keep = {t["id"] for t in db["tasks"]}
         for d in GUIDES.glob("*/"):
@@ -676,6 +703,8 @@ def main() -> int:
     ap.add_argument("--cache-only", action="store_true", help="只解析 .tmp 缓存，不联网")
     ap.add_argument("--prune", action="store_true",
                     help="guides：删除已下线任务的整个攻略图目录（默认保留）")
+    ap.add_argument("--only", metavar="IDS",
+                    help="guides：只处理这些任务 id（逗号分隔），配合 --refresh 定向重抓")
     args = ap.parse_args()
 
     all_steps = not (args.tasks or args.story or args.maps or args.guides)
@@ -688,7 +717,8 @@ def main() -> int:
     if all_steps or args.guides:
         if not (EF / "tasks.json").is_file():
             die(f"缺少 {EF / 'tasks.json'}：先跑 --tasks")
-        fetch_guides(args.refresh, args.prune)
+        only = {s for s in (args.only or "").split(",") if s}
+        fetch_guides(args.refresh, args.prune, only)
     return 0
 
 

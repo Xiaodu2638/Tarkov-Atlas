@@ -33,6 +33,9 @@ ROOT = Path(__file__).resolve().parent.parent
 GUIDES = ROOT / "TarkovAtlas" / "Assets" / "guides"
 BLOBS = GUIDES / "_blobs"
 INDEX = GUIDES / "index.json"
+# Site snapshot: the authority for how many pictures each task's gallery has.
+# Page numbers are positions in that list, so anything past its end is stale.
+SITE_TASKS = ROOT / "research" / "eftarkov" / "tasks.json"
 
 
 def log(msg: str) -> None:
@@ -56,6 +59,27 @@ def load_index() -> dict[str, str]:
     except Exception as exc:  # a corrupt index is rebuilt from the folders below
         log(f"index.json 无法解析（{exc}），按现有目录重建")
         return {}
+
+
+def site_gallery_sizes() -> dict[str, int]:
+    """task id -> current gallery length, for tasks the site still lists.
+
+    Empty when the snapshot is missing; a task whose gallery is gone is left
+    alone (its pictures are still usable, they just cannot be mapped to cards).
+    """
+    if not SITE_TASKS.is_file():
+        return {}
+    try:
+        data = json.loads(SITE_TASKS.read_text(encoding="utf-8"))
+    except Exception as exc:
+        log(f"tasks.json 无法解析（{exc}），跳过按站点图集裁剪")
+        return {}
+    sizes: dict[str, int] = {}
+    for task in data.get("tasks") or []:
+        images = task.get("guideImages")
+        if isinstance(images, list) and images and isinstance(task.get("id"), str):
+            sizes[task["id"]] = len(images)
+    return sizes
 
 
 def main() -> int:
@@ -83,6 +107,21 @@ def main() -> int:
             folder.rmdir()
         except OSError:
             log(f"目录非空，保留: {quest}")
+
+    # A gallery that shrank (or was replaced) leaves pages past its end in the
+    # index. They are not "extra pictures": page N means the site's Nth picture,
+    # and a tail that no longer exists there is what silently disables the
+    # per-location mapping downstream, so drop it here where the index is
+    # written.
+    trimmed = 0
+    for quest, size in site_gallery_sizes().items():
+        for key in [k for k in pages if k.startswith(quest + "/")]:
+            page = key.split("/", 1)[1]
+            if not page.isdigit() or int(page) >= size:
+                del pages[key]
+                trimmed += 1
+    if trimmed:
+        log(f"按站点图集回收 {trimmed} 个越界页")
 
     if not pages:
         log("没有任何攻略图，跳过")
