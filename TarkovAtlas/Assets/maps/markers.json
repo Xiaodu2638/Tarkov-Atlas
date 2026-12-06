@@ -8169,13 +8169,6 @@
      "z": 40.11
     },
     {
-     "name": "2号门",
-     "en": "Gate 2",
-     "faction": "pmc",
-     "x": 44.89,
-     "z": -53.48
-    },
-    {
      "name": "办公室窗户",
      "en": "Office Window",
      "faction": "scav",

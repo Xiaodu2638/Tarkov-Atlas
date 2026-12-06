@@ -270,6 +270,14 @@ EXTRACT_ZH = {
 # the next snapshot rebuild doesn't resurrect them.
 EXTRACT_RETIRED = {
     "customs": {"RUAF Roadblock"},
+    # tarkov.dev 仍把工厂的 "Gate 2"（x 44.89 / z -53.48，东侧大厅外侧）当成 PMC
+    # 撤离点，但游戏里没有这个撤离点：按两次 O 的列表里只有 0号门 / 3号门 /
+    # 庭院大门 / 医疗帐篷大门 / 地下室 / 走私者小道 / 监控地堡大门 / 办公室窗户。
+    # eftarkov.com 的工厂标注里「2号门」只是厂房的一道门（category 地图标注），
+    # 从来不是撤离点——tarkov.dev 这条是把门当出口的陈旧数据。
+    # 旁证：tarkov.help 与 thetarkovhandbook 的工厂撤离点表都没有 Gate 2，
+    # tarkov.aquapado 也明确注明"去掉 1.0 改版前已消失的"（PMC 只剩 4 个）。
+    "factory": {"Gate 2"},
 }
 
 # Trader display names. The API only exposes object ids, and the translator table
