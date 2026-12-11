@@ -113,7 +113,15 @@
                 <ComboBoxItem Content="底部" />
               </ComboBox>
             </Grid>
-            <TextBlock Text="悬浮窗无边框，默认停在屏幕右侧中间，并自动把最新截图位置放在窗口中心。可在主界面用鼠标拖动右下角缩放。锁定后鼠标穿透，只能靠全局快捷键解锁。"
+            <Grid ColumnDefinitions="120,*" ColumnSpacing="8">
+              <TextBlock Text="窗口形状" FontSize="11" Foreground="{StaticResource TextSecondary}"
+                         VerticalAlignment="Center" />
+              <ComboBox Grid.Column="1" x:Name="ShapeBox" SelectedIndex="0">
+                <ComboBoxItem Content="方形（默认）" />
+                <ComboBoxItem Content="圆形" />
+              </ComboBox>
+            </Grid>
+            <TextBlock Text="悬浮窗无边框，默认停在屏幕右侧中间，并自动把最新截图位置放在窗口中心。可在主界面用鼠标拖动右下角缩放。锁定后鼠标穿透，只能靠全局快捷键解锁。圆形时地图被裁成内切圆，圆外四角为透明（点那里不会拖动地图）。"
                        FontSize="10" Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" />
             <CheckBox x:Name="LockedCheck" Content="启动时锁定悬浮地图（鼠标穿透）" />
             <CheckBox x:Name="OverlayVisibleCheck" Content="启动时显示悬浮地图" />

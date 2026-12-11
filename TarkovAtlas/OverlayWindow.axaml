@@ -20,9 +20,13 @@
        because this canvas is hit-test-invisible. -->
   <Grid x:Name="Root" Background="Transparent">
     <controls:MapCanvas x:Name="OverlayMap" Compact="True" IsHitTestVisible="False" />
+    <!-- The hint line is drawn by the window rather than the canvas, so in the
+         round mode its width/inset are set from code (ApplyShape) to keep it
+         inside the rim instead of running into a transparent corner. -->
     <TextBlock x:Name="HintText" Text=""
                HorizontalAlignment="Center" VerticalAlignment="Top"
                Margin="0,4,0,0" FontSize="9" Foreground="{StaticResource HintText}"
+               TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
                IsHitTestVisible="False" />
   </Grid>
 </Window>

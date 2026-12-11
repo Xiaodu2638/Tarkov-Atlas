@@ -35,6 +35,12 @@ public sealed class AppSettings
     /// </summary>
     public int? OverlayScreenX { get; set; }
     public int? OverlayScreenY { get; set; }
+    /// <summary>
+    /// Silhouette of the floating mini-map: "square" (default) or "circle".
+    /// The window stays a square box either way - a circle is the map drawing
+    /// clipped to its inscribed circle, with everything outside it transparent.
+    /// </summary>
+    public string OverlayShape { get; set; } = OverlayShapes.Square;
 
     public bool ShowLabels { get; set; } = true;
     public bool ShowExtracts { get; set; } = true;
@@ -86,11 +92,49 @@ public sealed class AppSettings
     /// stored per mode; every other setting stays global.
     /// </summary>
     public string QuestMode { get; set; } = QuestModes.Pvp;
+    /// <summary>
+    /// Player faction per raid mode: mode key -> "bear" / "usec". Each mode is a
+    /// different character, so the same player is routinely BEAR in PVP and USEC
+    /// in PVE. A mode missing from this map has not been asked about yet, which
+    /// is what makes the one-time picker fire exactly once per mode.
+    /// </summary>
+    public Dictionary<string, string> QuestFaction { get; set; } = new();
     /// <summary>Hide completed chapters in the main-story tab (display only; the
     /// ticks themselves live in the progress file).</summary>
     public bool StoryHideDone { get; set; }
 
-    public AppSettings Clone() => (AppSettings)MemberwiseClone();
+    public AppSettings Clone()
+    {
+        var copy = (AppSettings)MemberwiseClone();
+        // MemberwiseClone shares every reference, so editing a cloned lookup
+        // table (the settings dialog works on a clone and is cancelled with it)
+        // mutated the live settings too. Copy the mutable containers explicitly.
+        copy.HiddenPoiKinds = new List<string>(HiddenPoiKinds ?? new List<string>());
+        copy.HiddenLootKinds = new List<string>(HiddenLootKinds ?? new List<string>());
+        copy.SelectedLayer = new Dictionary<string, string>(
+            SelectedLayer ?? new Dictionary<string, string>(), StringComparer.OrdinalIgnoreCase);
+        copy.QuestFaction = new Dictionary<string, string>(
+            QuestFaction ?? new Dictionary<string, string>(), StringComparer.OrdinalIgnoreCase);
+        return copy;
+    }
+
+    /// <summary>
+    /// Player faction recorded for one raid mode, or "" when that mode has not
+    /// been asked about yet.
+    /// </summary>
+    public string FactionFor(string? mode) =>
+        QuestFaction is not null && QuestFaction.TryGetValue(QuestModes.Normalize(mode), out var value)
+            ? QuestFactions.Normalize(value)
+            : "";
+
+    public void SetFactionFor(string? mode, string? faction)
+    {
+        QuestFaction ??= new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        var key = QuestModes.Normalize(mode);
+        var value = QuestFactions.Normalize(faction);
+        if (value.Length == 0) QuestFaction.Remove(key);
+        else QuestFaction[key] = value;
+    }
 
     /// <summary>Copy the overlay's live geometry back into the settings object.</summary>
     public void OverlayWidthFrom(object overlay)
@@ -120,9 +164,34 @@ public sealed class AppSettings
         OverlayZoom = Math.Clamp(OverlayZoom, 0.5, 12);
         if (OverlayAnchor is not ("top" or "middle" or "bottom")) OverlayAnchor = "middle";
         if (ExtractFilter is not ("all" or "pmc" or "scav" or "shared")) ExtractFilter = "all";
+        if (OverlayShape is not (OverlayShapes.Square or OverlayShapes.Circle)) OverlayShape = OverlayShapes.Square;
         QuestMode = QuestModes.Normalize(QuestMode);
-    HiddenPoiKinds = HiddenPoiKinds.Distinct().ToList();
+        // Drop junk entries but keep absent modes absent: the missing key is how
+        // the first-run faction picker knows it still has to ask about a mode.
+        // JSON `"questFaction": null` deserialises to a null dictionary, so
+        // re-seed before touching it.
+        QuestFaction = (QuestFaction ?? new Dictionary<string, string>())
+            .Where(kv => QuestModes.All.Contains(kv.Key) && QuestFactions.Normalize(kv.Value).Length > 0)
+            .ToDictionary(kv => kv.Key, kv => QuestFactions.Normalize(kv.Value),
+                StringComparer.OrdinalIgnoreCase);
+        HiddenPoiKinds = (HiddenPoiKinds ?? new List<string>()).Distinct().ToList();
+        HiddenLootKinds ??= new List<string>();
+        SelectedLayer ??= new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
     }
+}
+
+/// <summary>
+/// Silhouette options for the floating mini-map. Lives here (not next to the
+/// window) because <see cref="AppSettings"/> and the headless check projects
+/// reference this file, and the overlay window is not linked into them.
+/// </summary>
+public static class OverlayShapes
+{
+    public const string Square = "square";
+    public const string Circle = "circle";
+
+    public static bool IsCircle(string? shape) =>
+        string.Equals(shape, Circle, StringComparison.OrdinalIgnoreCase);
 }
 
 /// <summary>

@@ -89,6 +89,7 @@ public partial class OverlayWindow : Window, IOverlayState
             Root.Opacity = _opacity;
             Width = Math.Clamp(settings.OverlaySize, MinWidth, 900);
             Height = Width;
+            ApplyShape(OverlayShapes.IsCircle(settings.OverlayShape));
             OverlayMap.Options = BuildOptions(settings);
             PlaceWindow(settings);
             SetLocked(settings.OverlayLocked, raiseEvent: false);
@@ -98,6 +99,28 @@ public partial class OverlayWindow : Window, IOverlayState
         {
             _suppressSettings = false;
         }
+    }
+
+    /// <summary>
+    /// Square vs round silhouette. The window box stays square either way; the
+    /// circle is the canvas clipping its drawing to the inscribed circle, so the
+    /// corners turn transparent and the desktop shows through.
+    /// </summary>
+    private void ApplyShape(bool circle)
+    {
+        OverlayMap.CircularCutout = circle;
+        // The hint line is drawn by the window, not the canvas, so it has to be
+        // pulled in on its own: at the top edge of a circle only the middle
+        // ~72% of the width is inside the rim, and the vertical ceiling is the
+        // circle's sagitta at that width.
+        if (HintText is null) return;
+        var side = Width;
+        HintText.MaxWidth = circle ? Math.Max(110, side * 0.72) : double.PositiveInfinity;
+        HintText.Margin = new Thickness(0, circle ? Math.Max(8, side * 0.09) : 4, 0, 0);
+        HintText.TextTrimming = circle
+            ? Avalonia.Media.TextTrimming.CharacterEllipsis
+            : Avalonia.Media.TextTrimming.None;
+        OverlayMap.InvalidateVisual();
     }
 
     private static MapDisplayOptions BuildOptions(AppSettings settings) => new()
@@ -395,6 +418,11 @@ public partial class OverlayWindow : Window, IOverlayState
     private void OnRootPointerPressed(object? sender, PointerPressedEventArgs e)
     {
         if (_locked) return;
+        // A round mini-map has four transparent corners. A press there must not
+        // start a pan or a window move: the user is looking at the desktop, not
+        // at the map, and dragging a window that looks circular from a corner
+        // reads as a bug.
+        if (!OverlayMap.IsInsideCutout(e.GetPosition(OverlayMap))) return;
         var point = e.GetCurrentPoint(this);
         var left = point.Properties.IsLeftButtonPressed;
         if (!left && !point.Properties.IsRightButtonPressed) return;

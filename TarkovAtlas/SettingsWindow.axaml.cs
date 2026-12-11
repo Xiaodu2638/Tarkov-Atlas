@@ -47,6 +47,7 @@ public partial class SettingsWindow : Window
                 "bottom" => 2,
                 _ => 1,
             };
+            ShapeBox.SelectedIndex = OverlayShapes.IsCircle(Settings.OverlayShape) ? 1 : 0;
             LockedCheck.IsChecked = Settings.OverlayLocked;
             OverlayVisibleCheck.IsChecked = Settings.OverlayVisibleOnStartup;
             ExtractsCheck.IsChecked = Settings.ShowExtracts;
@@ -212,6 +213,9 @@ public partial class SettingsWindow : Window
             Settings.OverlayScreenY = null;
         }
         Settings.OverlayAnchor = anchor;
+        Settings.OverlayShape = ShapeBox.SelectedIndex == 1
+            ? OverlayShapes.Circle
+            : OverlayShapes.Square;
         Settings.OverlayLocked = LockedCheck.IsChecked == true;
         Settings.OverlayVisibleOnStartup = OverlayVisibleCheck.IsChecked == true;
         Settings.ShowExtracts = ExtractsCheck.IsChecked == true;

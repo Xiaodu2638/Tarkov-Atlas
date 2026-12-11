@@ -118,6 +118,8 @@ public sealed class MapCanvas : Control
     private static readonly Pen PlayerConePen = new(PlayerBrush, 1.2);
     private static readonly Pen PlayerPanelPen = new(PlayerPanelBorder, 1);
     private static readonly Pen BorderPen = new(BorderBrush, 1);
+    /// <summary>Rim of the round mini-map (only drawn when CircularCutout is on).</summary>
+    private static readonly Pen CutoutRimPen = new(BorderBrush, 1.5);
     private static readonly Pen AccentPen = new(AccentBrush, 2);
 
     private readonly Dictionary<string, Bitmap?> _avatarCache = new(StringComparer.OrdinalIgnoreCase);
@@ -171,6 +173,41 @@ public sealed class MapCanvas : Control
     public MapDefinition? Map => _map;
     public double Zoom => _zoom;
     public bool Compact { get; set; }
+
+    /// <summary>
+    /// Clip the compact (overlay) drawing to the inscribed circle, leaving the
+    /// four corners fully transparent. The window itself stays a square box -
+    /// only the map drawing changes silhouette, so nothing about placement,
+    /// dragging or DPI changes. Only honoured in <see cref="Compact"/> mode:
+    /// the main window is a map viewport, not a badge.
+    /// </summary>
+    public bool CircularCutout { get; set; }
+
+    /// <summary>
+    /// The circle the compact map is clipped to, in control coordinates. Shared
+    /// by <see cref="Render"/> and the overlay's pointer filtering so a click in
+    /// a transparent corner is treated as a miss, not as a map gesture.
+    /// </summary>
+    public Rect CutoutRect()
+    {
+        var side = Math.Min(Bounds.Width, Bounds.Height);
+        // Deflate by a pixel so the 1.5 px outline sits inside the control and
+        // is not clipped in half at the top/left edge.
+        return new Rect((Bounds.Width - side) / 2, (Bounds.Height - side) / 2, side, side)
+            .Deflate(1.0);
+    }
+
+    /// <summary>True when <paramref name="point"/> is inside the round cut-out.</summary>
+    public bool IsInsideCutout(Point point)
+    {
+        if (!CircularCutout || Bounds.Width <= 2 || Bounds.Height <= 2) return true;
+        var r = CutoutRect();
+        var radius = r.Width / 2;
+        if (radius <= 0) return true;
+        var dx = point.X - (r.X + radius);
+        var dy = point.Y - (r.Y + radius);
+        return dx * dx + dy * dy <= radius * radius;
+    }
     /// <summary>
     /// POI kinds currently toggled off in the legend. Forwards to
     /// <see cref="MapDisplayOptions.PoiKindsHidden"/> so there is exactly one
@@ -394,7 +431,10 @@ public sealed class MapCanvas : Control
     private void EnsureLayout()
     {
         if (_map is null || Bounds.Width <= 1 || Bounds.Height <= 1) return;
-        var pad = Compact ? 0 : 22;
+        // The round cut-out already insets the drawing by its own curvature, so
+        // the extra pad only exists to keep the north/south arcs from touching
+        // the artwork.
+        var pad = Compact ? (CircularCutout ? 6 : 0) : 22;
         // Fit the drawn artwork, not the baked canvas: Icebreaker's hull fills a
         // fifth of its tile canvas, so fitting the canvas showed a tiny ship in
         // a black field.
@@ -565,77 +605,96 @@ public sealed class MapCanvas : Control
 
     public override void Render(DrawingContext context)
     {
-        context.FillRectangle(Compact ? CompactBackground : CanvasBackground, new Rect(Bounds.Size));
+        // Round mini-map: fill + clip to the inscribed circle, then let the whole
+        // existing draw path run inside that clip. Nothing below has to know
+        // about the silhouette, and the square path is byte-for-byte the old
+        // behaviour (no extra pushes, no extra passes).
+        var circle = Compact && CircularCutout && Bounds.Width > 2 && Bounds.Height > 2;
+        var cutout = circle ? CutoutRect() : default;
 
-        if (_map is null || _bitmap is null)
+        // PushedState is a struct, so the "no clip" arm has to be nullable.
+        using (circle ? context.PushGeometryClip(new EllipseGeometry(cutout))
+                      : (DrawingContext.PushedState?)null)
         {
-            if (Compact) return;
-            var text = new FormattedText(
-                _map is null ? "选择一张地图" : "无法加载地图图片",
-                CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
-                LabelTypeface, 18, EmptyBrush);
-            context.DrawText(text, new Point((Bounds.Width - text.Width) / 2, (Bounds.Height - text.Height) / 2));
-            return;
+            if (circle) context.DrawEllipse(CompactBackground, null, cutout);
+            else context.FillRectangle(Compact ? CompactBackground : CanvasBackground, new Rect(Bounds.Size));
+
+            if (_map is null || _bitmap is null)
+            {
+                if (!Compact)
+                {
+                    var text = new FormattedText(
+                        _map is null ? "选择一张地图" : "无法加载地图图片",
+                        CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
+                        LabelTypeface, 18, EmptyBrush);
+                    context.DrawText(text, new Point((Bounds.Width - text.Width) / 2, (Bounds.Height - text.Height) / 2));
+                }
+                return;
+            }
+
+            EnsureLayout();
+            _markerHits.Clear();
+            var dest = new Rect(_origin.X, _origin.Y, _map.Width * Scale, _map.Height * Scale);
+
+            // Zoomed out, the viewport covers a small slice of a 5600 px bitmap and
+            // the rasteriser re-samples the whole texture every drag frame. Drawing
+            // a pre-shrunk copy keeps pixels identical but makes panning smooth.
+            var floor = Layers.FirstOrDefault(l => l.Bitmap is not null);
+            // Same "remember the failure, never retry" guard the floor slot uses:
+            // without it a failing base mip rebuilt (and threw) on every frame.
+            var baseBitmap = _mipFailed == _bitmap ? _bitmap : PickDrawBitmap(_bitmap);
+            // The selected deck is drawn opaque over a dimmed base, so the base
+            // pixels below it are invisible — resampling BOTH full-size textures
+            // per drag frame was the main cost on multi-deck maps (Factory,
+            // Customs, Streets vs single-bitmap Woods). Floor overlays get the
+            // same pre-shrunk mip treatment as the base.
+            var floorBitmap = floor is null || _floorMipFailed == floor.Bitmap
+                ? floor?.Bitmap
+                : PickDrawBitmap(floor.Bitmap!, isFloor: true);
+
+            // A floor overlay is a different deck, not a highlight: blending it
+            // over the ground floor at 75% left both wall sets visible at once,
+            // which read as a doubled/ghosted map. Dim the base, then draw the
+            // selected deck opaque on top.
+            if (floor is null)
+            {
+                DrawBitmapCropped(context, baseBitmap, dest, 1.0);
+            }
+            else
+            {
+                DrawBitmapCropped(context, baseBitmap, dest, Compact ? 0.30 : 0.35);
+                DrawBitmapCropped(context, floorBitmap!, dest, 1.0);
+            }
+
+            if (!Compact)
+                context.DrawRectangle(null, BorderPen, dest);
+
+            if (Options.ShowHazards) DrawHazards(context);
+            if (Options.ShowSpawns) DrawSpawns(context);
+            if (Options.ShowTransits) DrawTransits(context);
+            if (Options.ShowBtrs) DrawBtrs(context);
+            if (Options.ShowLoot) DrawLoot(context);
+            if (Options.ShowCaches) DrawCaches(context);
+            DrawPois(context);
+            if (Options.ShowExtracts) DrawExtracts(context);
+            if (Options.ShowBosses) DrawBosses(context);
+            if (Options.ShowQuestMarkers) DrawQuestMarkers(context);
+            if (Options.ShowLabels && !Compact) DrawLabels(context);
+
+            DrawFocusPin(context);
+            DrawPins(context);
+            DrawActivePlayer(context, large: !Compact);
+
+            if (!Compact)
+            {
+                DrawScaleBar(context);
+                DrawCompass(context);
+            }
         }
 
-        EnsureLayout();
-        _markerHits.Clear();
-        var dest = new Rect(_origin.X, _origin.Y, _map.Width * Scale, _map.Height * Scale);
-
-        // Zoomed out, the viewport covers a small slice of a 5600 px bitmap and
-        // the rasteriser re-samples the whole texture every drag frame. Drawing
-        // a pre-shrunk copy keeps pixels identical but makes panning smooth.
-        var floor = Layers.FirstOrDefault(l => l.Bitmap is not null);
-        // Same "remember the failure, never retry" guard the floor slot uses:
-        // without it a failing base mip rebuilt (and threw) on every frame.
-        var baseBitmap = _mipFailed == _bitmap ? _bitmap : PickDrawBitmap(_bitmap);
-        // The selected deck is drawn opaque over a dimmed base, so the base
-        // pixels below it are invisible — resampling BOTH full-size textures
-        // per drag frame was the main cost on multi-deck maps (Factory,
-        // Customs, Streets vs single-bitmap Woods). Floor overlays get the
-        // same pre-shrunk mip treatment as the base.
-        var floorBitmap = floor is null || _floorMipFailed == floor.Bitmap
-            ? floor?.Bitmap
-            : PickDrawBitmap(floor.Bitmap!, isFloor: true);
-
-        // A floor overlay is a different deck, not a highlight: blending it
-        // over the ground floor at 75% left both wall sets visible at once,
-        // which read as a doubled/ghosted map. Dim the base, then draw the
-        // selected deck opaque on top.
-        if (floor is null)
-        {
-            DrawBitmapCropped(context, baseBitmap, dest, 1.0);
-        }
-        else
-        {
-            DrawBitmapCropped(context, baseBitmap, dest, Compact ? 0.30 : 0.35);
-            DrawBitmapCropped(context, floorBitmap!, dest, 1.0);
-        }
-
-        if (!Compact)
-            context.DrawRectangle(null, BorderPen, dest);
-
-        if (Options.ShowHazards) DrawHazards(context);
-        if (Options.ShowSpawns) DrawSpawns(context);
-        if (Options.ShowTransits) DrawTransits(context);
-        if (Options.ShowBtrs) DrawBtrs(context);
-        if (Options.ShowLoot) DrawLoot(context);
-        if (Options.ShowCaches) DrawCaches(context);
-        DrawPois(context);
-        if (Options.ShowExtracts) DrawExtracts(context);
-        if (Options.ShowBosses) DrawBosses(context);
-        if (Options.ShowQuestMarkers) DrawQuestMarkers(context);
-        if (Options.ShowLabels && !Compact) DrawLabels(context);
-
-        DrawFocusPin(context);
-        DrawPins(context);
-        DrawActivePlayer(context, large: !Compact);
-
-        if (!Compact)
-        {
-            DrawScaleBar(context);
-            DrawCompass(context);
-        }
+        // The rim goes OUTSIDE the clip: a 1.5 px stroke centred on the clip edge
+        // would otherwise be cut to its inner half.
+        if (circle) context.DrawEllipse(null, CutoutRimPen, cutout);
     }
 
     // ------------------------------------------------------------------
