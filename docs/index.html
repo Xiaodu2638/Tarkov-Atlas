@@ -391,6 +391,8 @@
   }
   .entry:hover{border-color:var(--border2);transform:translateY(-2px)}
   .entry .side .v{font-size:15px;font-weight:800;color:var(--accent)}
+  /* 尚未发版的条目：版本号要等 release workflow 分配，这里不假装成 vX.Y.Z。 */
+  .entry .side .v.pending{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.06em}
   .entry .side .d{color:var(--muted);font-size:12px;margin-top:5px;letter-spacing:.02em}
   .entry .side .b{
     display:inline-block;margin-top:9px;font-size:10px;font-weight:800;letter-spacing:.1em;
@@ -851,16 +853,52 @@
         <p>完整说明见 <a href="https://github.com/Xiaodu2638/Tarkov-Atlas/releases" target="_blank" rel="noopener" style="color:var(--accent2)">GitHub Releases</a>；数据每月刷新，修复随版本发布。</p>
       </div>
       <div class="log">
+        <!-- 本次改动的条目刻意不写版本号：发布 workflow 会自动取最大 tag 末位 +1，
+             页面上的版本号只能在 release 真正发出后才追认，提前写必然会撞号
+             （曾经把这次改动标成 v1.0.4，而 v1.0.4 是 12-02 的真实发布）。 -->
         <div class="entry">
           <div class="side">
-            <div class="v">v1.0.4</div>
+            <div class="v pending">待发布</div>
             <div class="d">2026-12-11</div>
-            <span class="b">LATEST</span>
           </div>
           <div class="body">
             <h3>悬浮小地图可选圆形 · 任务按 BEAR / USEC 区分</h3>
             <p>设置里新增「窗口形状」：方形保持不变，圆形则把地图裁成内切圆、圆外四角透明，缩放/平移/拖窗/鼠标穿透行为一致，点到圆外不会再误拖窗口。</p>
             <p>任务库补上阵营标签：BEAR 与 USEC 各有一批专属任务链（枪匠-AKM / 枪匠-M4A1、纺织业、人靠衣装、猎人之路等 34 条），其余中立任务两边都能做。<b>每个模式（PVP / PVP S / PVE）各有独立角色</b>，首次进入时问一次，之后在任务抽屉里一键切换；切换不影响已勾选的进度。</p>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="side">
+            <div class="v">v1.0.6</div>
+            <div class="d">2026-12-04</div>
+            <span class="b">LATEST</span>
+          </div>
+          <div class="body">
+            <h3>任务点攻略图恢复 · 物资点位按楼层显示</h3>
+            <p>任务标记现在只打开该坐标的攻略图；此前站点图集缩水、本地旧页没回收，严格校验失败后整个任务会回退成全部图片，现已修好。「这是什么梗」「严词指控」「城市的解药」「独立的代价」「高保真」5 个任务重新对齐站点图集，687/900 个任务点恢复坐标级攻略图。</p>
+            <p>物资点、PMC 出生点与物资埋藏点按楼层显示：切到哪层就只画哪层的点位，左侧图例计数同步跟随。</p>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="side">
+            <div class="v">v1.0.5</div>
+            <div class="d">2026-12-03</div>
+          </div>
+          <div class="body">
+            <h3>PMC 出生点改用红色骷髅图标</h3>
+            <p>图例与地图上的「PMC 出生点」统一改为透明背景的红色骷髅头，不再保留原来的小圆点；主图与小窗同步生效，缩放时按标记图标曲线调整大小。</p>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="side">
+            <div class="v">v1.0.4</div>
+            <div class="d">2026-12-02</div>
+          </div>
+          <div class="body">
+            <h3>剧情分支可选 · 任务点按坐标开图</h3>
+            <p>「陨落星辰」新增「留箱 / 把加固手提箱交给 Prapor」抉择，「门票」新增四个结局：救星 / 幸存者 / 陨落之人 / 旧债沉疴。留箱路线 23 步、交箱路线 35 步，下游章节会注明「路线取决于『陨落星辰』」；选择随进度按模式保存，重启自动回显。</p>
+            <p>主图与小地图上点击任务点，现在只打开该坐标对应的攻略配图；Boss 头像旁显示刷新率百分比；悬浮窗任务标记旁标注任务名。三种模式的进度可整体导出 / 导入。</p>
+            <p>攻略图改为内容寻址存储：1702 个页面收进 1551 个 blob，下载包由 252 MB 降到 233.5 MB。</p>
           </div>
         </div>
         <div class="entry">
