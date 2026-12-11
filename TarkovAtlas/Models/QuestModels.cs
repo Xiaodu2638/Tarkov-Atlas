@@ -384,6 +384,15 @@ public sealed class Quest
     /// PVE. Empty means an old snapshot - treat as PVP so nothing disappears.
     /// </summary>
     public List<string> Modes { get; set; } = new();
+    /// <summary>
+    /// PMC faction this task is exclusive to: "bear", "usec", or "" (neutral,
+    /// offered to both). BEAR and USEC each own ~17 tasks that the other side
+    /// never sees (枪匠-AKM vs 枪匠-M4A1, 纺织业, 人靠衣装, 猎人之路-管理者 …),
+    /// and they frequently share a name, so the tag is the only way to tell the
+    /// two chains apart. Empty means an old snapshot or an untagged upstream
+    /// record - shown to everyone, which is the pre-faction behaviour.
+    /// </summary>
+    public string Faction { get; set; } = "";
     public List<QuestObjective> Objectives { get; set; } = new();
 
     [JsonIgnore] public string Title => Name;
@@ -497,6 +506,53 @@ public static class QuestModes
     }
 }
 
+/// <summary>
+/// The two PMC factions the task roster is split by. Like <see cref="QuestModes"/>
+/// this is a *filter* over one tagged database, and the two dimensions are
+/// independent: every mode (PVP / PVP S / PVE) carries its own player faction,
+/// because a player rolls a different character per game mode.
+///
+/// Neutral tasks (empty <see cref="Quest.Faction"/>) are offered to both sides -
+/// only the ~17 BEAR-exclusive and ~17 USEC-exclusive chains are hidden from the
+/// other faction.
+/// </summary>
+public static class QuestFactions
+{
+    public const string Bear = "bear";
+    public const string Usec = "usec";
+
+    public static readonly string[] All = { Bear, Usec };
+
+    /// <summary>Canonical faction key, or "" when the value is not a faction.</summary>
+    public static string Normalize(string? faction) =>
+        faction is Bear or Usec ? faction : "";
+
+    /// <summary>Label for the two-way switch; empty input means "no filter".</summary>
+    public static string Label(string? faction) => Normalize(faction) switch
+    {
+        Bear => "BEAR",
+        Usec => "USEC",
+        _ => "中立",
+    };
+
+    /// <summary>
+    /// True when this task should be listed for the given player faction.
+    ///
+    /// An empty <paramref name="faction"/> means "no filter yet" (a fresh
+    /// install before the player picked a side, or a headless caller that never
+    /// set one) and lets everything through, mirroring how an empty
+    /// <see cref="Quest.Modes"/> falls back to the old behaviour. An
+    /// untagged task is neutral and always passes.
+    /// </summary>
+    public static bool Matches(Quest quest, string? faction)
+    {
+        var side = Normalize(faction);
+        if (side.Length == 0) return true;
+        var tag = Normalize(quest.Faction);
+        return tag.Length == 0 || tag == side;
+    }
+}
+
 public sealed class QuestRow : INotifyPropertyChanged
 {
     private bool _isCompleted;
@@ -541,6 +597,15 @@ public sealed class QuestRow : INotifyPropertyChanged
     public string LevelText => Quest.LevelText;
     public string MapsText => Quest.MapsText;
     public bool IsMultiMap => Quest.IsMultiMap;
+
+    /// <summary>
+    /// "BEAR" / "USEC" badge for the rows list, or empty for a neutral task.
+    /// BEAR and USEC variants often share a title (枪匠 - AKM / 枪匠 - M4A1,
+    /// 人靠衣装 - 1), so the row has to say which side it belongs to.
+    /// </summary>
+    public string FactionText =>
+        HasFaction ? QuestFactions.Label(Quest.Faction) : "";
+    public bool HasFaction => QuestFactions.Normalize(Quest.Faction).Length > 0;
 
     public bool IsCompleted
     {

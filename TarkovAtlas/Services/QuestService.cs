@@ -33,9 +33,48 @@ public sealed class QuestService
     /// </summary>
     public string CurrentMode { get; private set; } = QuestModes.Pvp;
 
+    /// <summary>
+    /// Player faction active for <see cref="CurrentMode"/> ("bear" / "usec"),
+    /// or "" before the player has picked one. Each mode is a different
+    /// character, so this follows the mode through <see cref="SetMode"/>.
+    /// </summary>
+    public string CurrentFaction { get; private set; } = "";
+
+    /// <summary>Per-mode faction picks, injected from settings.</summary>
+    private readonly Dictionary<string, string> _factions = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Install the per-mode faction map. The active faction is re-derived from
+    /// it, so the caller does not have to remember SetMode ordering.
+    /// </summary>
+    public void SetFactions(IReadOnlyDictionary<string, string>? factions)
+    {
+        _factions.Clear();
+        if (factions is not null)
+        {
+            foreach (var (mode, faction) in factions)
+            {
+                var value = QuestFactions.Normalize(faction);
+                if (value.Length > 0) _factions[QuestModes.Normalize(mode)] = value;
+            }
+        }
+        CurrentFaction = _factions.TryGetValue(CurrentMode, out var current) ? current : "";
+    }
+
+    /// <summary>Set (or clear, with "") the faction for one mode.</summary>
+    public void SetFaction(string? mode, string? faction)
+    {
+        var key = QuestModes.Normalize(mode);
+        var value = QuestFactions.Normalize(faction);
+        if (value.Length == 0) _factions.Remove(key);
+        else _factions[key] = value;
+        if (key == CurrentMode) CurrentFaction = value;
+    }
+
     public void SetMode(string mode)
     {
         CurrentMode = QuestModes.Normalize(mode);
+        CurrentFaction = _factions.TryGetValue(CurrentMode, out var faction) ? faction : "";
         LoadProgress();
         BuildStoryRows();
     }
@@ -43,8 +82,23 @@ public sealed class QuestService
     public ObservableCollection<QuestRow> VisibleQuests { get; } = new();
     public IReadOnlyList<Quest> Quests => _quests;
     public IReadOnlyDictionary<string, TraderInfo> Traders => _traders;
-    public int TotalCount => _quests.Count(q => QuestModes.Matches(q, CurrentMode));
-    public int CompletedCount => _completed.Count(kv => kv.Value);
+
+    /// <summary>
+    /// Size of the roster the player is browsing: current mode AND current
+    /// faction. Both are filters over the same tagged database, so the counts,
+    /// the list and the map markers all have to use this one predicate.
+    /// </summary>
+    public bool MatchesScope(Quest quest) =>
+        QuestModes.Matches(quest, CurrentMode) && QuestFactions.Matches(quest, CurrentFaction);
+
+    public int TotalCount => _quests.Count(MatchesScope);
+
+    /// <summary>
+    /// Completed tasks inside the browsable roster. Counting every tick in the
+    /// progress file would make "已完成 20/545" compare two different
+    /// denominators once a faction hides the other side's chains.
+    /// </summary>
+    public int CompletedCount => _quests.Count(q => MatchesScope(q) && IsCompleted(q.Id));
     public int TrackedCount => _tracked.Count;
     public string DatabaseDate { get; private set; } = "";
     public bool Searching => _search.Trim().Length > 0;
@@ -275,8 +329,10 @@ public sealed class QuestService
         foreach (var quest in _quests)
         {
             // Mode first: a PVE checklist must not show PVP-only tasks (and the
-            // season batch belongs to PVPS alone).
-            if (!QuestModes.Matches(quest, CurrentMode)) continue;
+            // season batch belongs to PVPS alone). Then the faction: BEAR and
+            // USEC each own a batch the other side never receives, and the two
+            // variants often share a title, so mode alone would list both.
+            if (!MatchesScope(quest)) continue;
 
             var done = IsCompleted(quest.Id);
             if (_filter == 1 && done) continue;
@@ -362,7 +418,9 @@ public sealed class QuestService
         foreach (var quest in _quests)
         {
             if (!IsTracked(quest.Id)) continue;
-            if (!QuestModes.Matches(quest, CurrentMode)) continue;
+            // Same roster filter as the list: a marker for the other faction's
+            // exclusive task would point the player at a chain they cannot do.
+            if (!MatchesScope(quest)) continue;
 
             foreach (var objective in quest.Objectives)
             {

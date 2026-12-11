@@ -306,6 +306,19 @@
                     <TextBlock x:Name="QuestDatabaseText" Text="离线任务库" FontSize="9"
                                Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" />
 
+                    <!-- Faction switch: BEAR / USEC receive different task chains,
+                         and each raid mode is a separate character, so the pick is
+                         stored per mode (AppSettings.QuestFaction) while progress
+                         stays shared with the mode's checklist file. -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2"
+                                VerticalAlignment="Center">
+                      <Button x:Name="QuestFactionBearButton" Classes="ghost" Content="BEAR"
+                              FontSize="9" Padding="7,2" Tag="bear" Click="QuestFaction_Click"
+                              ToolTip.Tip="按阵营筛选任务：只显示 BEAR 专属 + 中立任务（进度不变）" />
+                      <Button x:Name="QuestFactionUsecButton" Classes="ghost" Content="USEC"
+                              FontSize="9" Padding="7,2" Tag="usec" Click="QuestFaction_Click"
+                              ToolTip.Tip="按阵营筛选任务：只显示 USEC 专属 + 中立任务（进度不变）" />
+                    </StackPanel>
                   </Grid>
                 </Border>
 
@@ -336,7 +349,14 @@
                               <TextBlock Text="{Binding MapsText}" FontSize="9"
                                          Foreground="{StaticResource TextMuted}"
                                          TextTrimming="CharacterEllipsis" />
-                            </StackPanel>
+                              <!-- BEAR / USEC variants share a title, so the badge
+                                   is the only thing telling the two rows apart. -->
+                              <Border Background="{StaticResource CardAltBg}" CornerRadius="3"
+                                      Padding="4,0" VerticalAlignment="Center"
+                                      IsVisible="{Binding HasFaction}">
+                                <TextBlock Text="{Binding FactionText}" FontSize="8.5"
+                                           Foreground="{StaticResource TextSecondary}" />
+                              </Border>                            </StackPanel>
                             <Button Content="跳转到地图 ▸" FontSize="9" Padding="4,1"
                                     HorizontalAlignment="Left" Classes="ghost"
                                     Tag="{Binding Id}" Click="QuestJumpButton_Click"

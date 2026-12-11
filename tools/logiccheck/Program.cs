@@ -432,6 +432,89 @@ internal static class LogicChecks
         Check("switching back to pvp restores the roster", service.TotalCount == pvpN,
             $"{service.TotalCount}/{pvpN}");
 
+        // Faction filter. The roster is one tagged database: BEAR and USEC each
+        // own a batch of exclusive chains, everything else is neutral and shown
+        // to both. An unset faction ("" - fresh install, or any headless caller
+        // that never installed one) must NOT filter, which is what keeps the
+        // counts above valid.
+        Check("no faction installed means no filtering", service.CurrentFaction == "",
+            service.CurrentFaction);
+        var bearTasks = allQuests.Where(q => q.Faction == QuestFactions.Bear).ToList();
+        var usecTasks = allQuests.Where(q => q.Faction == QuestFactions.Usec).ToList();
+        Check("faction-tagged tasks exist", bearTasks.Count > 10 && usecTasks.Count > 10,
+            $"bear={bearTasks.Count} usec={usecTasks.Count}");
+        Check("neutral tasks exist",
+            allQuests.Any(q => q.Faction.Length == 0 && QuestModes.Matches(q, QuestModes.Pvp)));
+
+        service.SetFactions(new Dictionary<string, string> { [QuestModes.Pvp] = QuestFactions.Bear });
+        Check("installing a faction applies it to the current mode",
+            service.CurrentFaction == QuestFactions.Bear, service.CurrentFaction);
+
+        service.SetQuery("");
+        service.SetFilter(0);
+        service.SetMap(null, false);
+        service.Apply();
+        var bearIds = service.VisibleQuests.Select(r => r.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        Check("bear roster keeps bear-exclusive tasks",
+            bearTasks.Where(q => QuestModes.Matches(q, QuestModes.Pvp)).All(q => bearIds.Contains(q.Id)));
+        Check("bear roster drops usec-exclusive tasks",
+            usecTasks.All(q => !bearIds.Contains(q.Id)),
+            usecTasks.Count(q => bearIds.Contains(q.Id)).ToString());
+        var neutralVisible = allQuests
+            .Where(q => q.Faction.Length == 0 && QuestModes.Matches(q, QuestModes.Pvp))
+            .Count(q => bearIds.Contains(q.Id));
+        Check("bear roster keeps neutral tasks",
+            neutralVisible == allQuests.Count(q => q.Faction.Length == 0 && QuestModes.Matches(q, QuestModes.Pvp)),
+            neutralVisible.ToString());
+        Check("faction narrows TotalCount by exactly the other side",
+            service.TotalCount == pvpN - usecTasks.Count(q => QuestModes.Matches(q, QuestModes.Pvp)),
+            $"{service.TotalCount}/{pvpN}");
+
+        // Markers must follow the same scope: pointing a BEAR player at a
+        // USEC-only objective is worse than drawing nothing.
+        var usecWithMap = usecTasks
+            .FirstOrDefault(q => q.Maps.Count > 0 && QuestModes.Matches(q, QuestModes.Pvp));
+        if (usecWithMap is not null)
+        {
+            service.SetTracked(usecWithMap.Id, true);
+            Check("markers hide the other faction's tracked task",
+                service.BuildMarkers(usecWithMap.Maps[0]).Count == 0, usecWithMap.Maps[0]);
+            service.SetTracked(usecWithMap.Id, false);
+        }
+        var bearWithZones = bearTasks.FirstOrDefault(q => q.HasAnyZones && QuestModes.Matches(q, QuestModes.Pvp));
+        if (bearWithZones is not null)
+        {
+            service.SetTracked(bearWithZones.Id, true);
+            Check("markers keep this faction's tracked task",
+                service.BuildMarkers(bearWithZones.ZoneMaps.First()).Count > 0, bearWithZones.Name);
+            service.SetTracked(bearWithZones.Id, false);
+        }
+
+        // The faction belongs to the MODE: each mode is a different character,
+        // so PVP can be BEAR while PVE is USEC.
+        service.SetFactions(new Dictionary<string, string>
+        {
+            [QuestModes.Pvp] = QuestFactions.Bear,
+            [QuestModes.Pve] = QuestFactions.Usec,
+        });
+        Check("faction follows the mode (pvp)", service.CurrentFaction == QuestFactions.Bear,
+            service.CurrentFaction);
+        service.SetMode(QuestModes.Pve);
+        Check("faction follows the mode (pve)", service.CurrentFaction == QuestFactions.Usec,
+            service.CurrentFaction);
+        service.SetMode(QuestModes.Pvps);
+        Check("unset mode falls back to no filtering", service.CurrentFaction == "",
+            service.CurrentFaction);
+        service.SetMode(QuestModes.Pvp);
+        service.SetFactions(null);
+        // Apply() must reflect the restored roster, not just the count.
+        service.Apply();
+        Check("clearing the faction map restores the full roster",
+            service.CurrentFaction == "" && service.TotalCount == pvpN
+            && service.VisibleQuests.Count == pvpN,
+            $"{service.TotalCount}/{pvpN} shown={service.VisibleQuests.Count}");
+
+
         // Progress must be per mode: ticking a task in PVP must not appear in
         // PVE, and each mode writes its own file. Uses a throwaway data dir so
         // the author's real checklist is never touched.
@@ -572,6 +655,56 @@ internal static class LogicChecks
 
         // Deleting the player's own screenshots must never be a default.
         Check("screenshot deletion is opt-in", !new AppSettings().DeleteScreenshotsAfterScan);
+
+        // Overlay silhouette defaults to the pre-feature square, and an unknown
+        // value from a hand-edited settings.json must not silently become round.
+        Check("overlay shape defaults to square",
+            new AppSettings().OverlayShape == OverlayShapes.Square);
+        Check("overlay shape recognizes circle",
+            OverlayShapes.IsCircle(OverlayShapes.Circle) && !OverlayShapes.IsCircle(null)
+            && !OverlayShapes.IsCircle("round"));
+        var shaped = new AppSettings { OverlayShape = "triangle" };
+        shaped.Normalize();
+        Check("normalize rejects an unknown overlay shape",
+            shaped.OverlayShape == OverlayShapes.Square, shaped.OverlayShape);
+
+        // Faction settings: per mode, and a mode that was never asked about must
+        // stay absent - the missing key is exactly what makes the one-time picker
+        // fire. Normalize must not fill it in.
+        var fs = new AppSettings();
+        Check("no faction is recorded by default", fs.FactionFor(QuestModes.Pvp) == "");
+        fs.SetFactionFor(QuestModes.Pvp, QuestFactions.Usec);
+        Check("faction is stored per mode",
+            fs.FactionFor(QuestModes.Pvp) == QuestFactions.Usec && fs.FactionFor(QuestModes.Pve) == "");
+        Check("faction labels are readable",
+            QuestFactions.Label(QuestFactions.Bear) == "BEAR"
+            && QuestFactions.Label(QuestFactions.Usec) == "USEC");
+        fs.SetFactionFor(QuestModes.Pve, "somehow-both");
+        Check("unknown faction value is dropped", fs.FactionFor(QuestModes.Pve) == "");
+        fs.QuestFaction["junk-mode"] = QuestFactions.Bear;
+        fs.Normalize();
+        Check("normalize keeps chosen factions and drops junk modes",
+            fs.FactionFor(QuestModes.Pvp) == QuestFactions.Usec
+            && fs.QuestFaction.Count == 1
+            && !fs.QuestFaction.ContainsKey("junk-mode"),
+            string.Join(",", fs.QuestFaction.Keys));
+        Check("normalize does not invent a faction for an unasked mode",
+            !fs.QuestFaction.ContainsKey(QuestModes.Pvps));
+
+        // The settings dialog edits a clone; cancelling it must not leak a
+        // faction edit back into the live settings (MemberwiseClone used to
+        // share the dictionary).
+        var liveSettings = new AppSettings();
+        liveSettings.SetFactionFor(QuestModes.Pvp, QuestFactions.Bear);
+        var clonedSettings = liveSettings.Clone();
+        clonedSettings.SetFactionFor(QuestModes.Pvp, QuestFactions.Usec);
+        clonedSettings.HiddenLootKinds.Add("jacket");
+        Check("clone deep-copies the faction map",
+            liveSettings.FactionFor(QuestModes.Pvp) == QuestFactions.Bear,
+            liveSettings.FactionFor(QuestModes.Pvp));
+        Check("clone deep-copies hidden loot kinds", liveSettings.HiddenLootKinds.Count == 0,
+            liveSettings.HiddenLootKinds.Count.ToString());
+
 
         // Jump affordance: a task naming a map must expose the jump button even
         // when its objectives carry no typed coordinates.

@@ -252,6 +252,31 @@ internal static class DataChecks
             .ToList();
         Check("prerequisites resolve to known tasks", badPrereq.Count == 0,
             string.Join(",", badPrereq.Take(5)));
+
+        // Faction tagging. BEAR and USEC each own a small batch of exclusive
+        // chains that the other side never receives, and the two variants often
+        // share a title (枪匠 - AKM / 枪匠 - M4A1), so the tag is the only thing
+        // that distinguishes them. A snapshot that lost `factionName` would make
+        // the whole roster look neutral and the app's switch would be a no-op.
+        var badQuestFaction = quests.Quests
+            .Count(q => QuestFactions.Normalize(q.Faction) != q.Faction);
+        Check("quest factions valid", badQuestFaction == 0, badQuestFaction.ToString());
+
+        var bearOnly = quests.Quests.Count(q => q.Faction == QuestFactions.Bear);
+        var usecOnly = quests.Quests.Count(q => q.Faction == QuestFactions.Usec);
+        var neutral = quests.Quests.Count(q => q.Faction.Length == 0);
+        Check("both factions own exclusive tasks", bearOnly > 10 && usecOnly > 10,
+            $"bear={bearOnly} usec={usecOnly}");
+        Check("most tasks are neutral", neutral > quests.Quests.Count / 2,
+            $"neutral={neutral}/{quests.Quests.Count}");
+
+        // The paired chains are the reason the tag exists: a same-title BEAR and
+        // USEC row must both be present (and be the opposite side).
+        var factionPairs = quests.Quests
+            .Where(q => q.Faction.Length > 0)
+            .GroupBy(q => q.Name)
+            .Count(g => g.Select(q => q.Faction).Distinct().Count() > 1);
+        Check("faction chains are paired by title", factionPairs >= 4, factionPairs.ToString());
         var selfPrereq = withPrereqs.Count(q => q.Prerequisites.Contains(q.Id, StringComparer.OrdinalIgnoreCase));
         Check("no task is its own prerequisite", selfPrereq == 0, selfPrereq.ToString());
 

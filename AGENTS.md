@@ -25,6 +25,7 @@ python tools/check_map_coverage.py   # 13 张底图覆盖率自检，必须退�
 - **`Controls/MapCanvas.cs` 是性能关键路径**：每次整帧重绘，`DrawBitmapCropped` 只把视口内源矩形交给 Skia。楼层位图必须与底图共用同一 mip 阈值，不许给它加「缩得更小时绕过 mip」的豁免——5600² 的层是 113 MB 纹理，全尺寸采样就是「非地面层平移巨卡」的根因。
 - **重跑 `build_*.py` 后按字段 diff 产物**（`maps.<key>.<field>`）：曾有 12 空格的代码被 8 空格的 `for` 吞成循环体，静默清零 12 张图的 loot/caches，三套自检照样全绿。
 - **任务按模式隔离，改任务代码时容易漏一处**：`quests.json` 每条带 `modes`（pvp/pve/season），进度按模式分文件；`Apply()`/`BuildMarkers()`/`TotalCount` 全部要按 `QuestService.CurrentMode` 过滤，漏一处就是「勾了 PVE 的任务显示在 PVP」。
+- **阵营（BEAR/USEC）是同一份数据的第二维过滤，且每个模式各有自己的角色**：任务带 `faction`（bear/usec/空=中立），`settings.json` 存 `questFaction: {mode -> bear|usec}`。`Apply()`/`BuildMarkers()`/`TotalCount`/`CompletedCount` 全部走 `QuestService.MatchesScope()`，漏一处就是「选了 BEAR 还看得见 USEC 的枪匠-M4A1」。`CurrentFaction == ""` 表示还没问过（旧数据/headless），此时**不过滤**，这是默认行为；`QuestFaction` 里缺失的模式键正是「首次启动要弹窗问」的判据，`Normalize()` 不许给缺失模式补默认值。
 - **个人状态绝不进仓库或发布包**：进度与 `settings.json` 写在 `%APPDATA%\TarkovAtlas\`；`build.ps1` 打包前会扫 `dist`，命中直接 throw。
 - 地图数据以 `TarkovAtlas/Assets/maps/mapdata.json` 为准；`maps.json` 里的 affine 未经人工校正，两者不一致先查原因、不要直接覆盖。
 

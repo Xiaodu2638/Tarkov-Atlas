@@ -1026,6 +1026,13 @@ def main() -> None:
             "wiki": eq.get("source", ""),
             "maps": map_keys,
             "modes": eq.get("modes") or ["pvp"],
+            # PMC 阵营：BEAR / USEC 各有一批专属任务（枪匠-AKM vs 枪匠-M4A1、
+            # 纺织业、人靠衣装、猎人之路-管理者 ...），同一件事两边给不同的链。
+            # eftarkov 快照里没有这个字段，tarkov.dev 的 factionName 才有，所以
+            # 只能从坐标叠加那份快照里取。缺记录的任务（季节/PVE 独占的 94 条）
+            # 留空 = 中立，两边都可见：宁可不滤，也不能让一条任务凭空从名单里消失。
+            "faction": {"BEAR": "bear", "USEC": "usec"}.get(
+                (tdq.get("factionName") or "").strip().upper(), ""),
             "prerequisites": prerequisites_of(eq),
             "objectives": objectives,
         })
@@ -1061,6 +1068,18 @@ def main() -> None:
     print("modes: " + "  ".join(f"{m}={n}" for m, n in mode_counts.items()))
     if mode_counts["season"] and mode_counts["pvp"] and mode_counts["season"] < mode_counts["pvp"]:
         print("warning: 赛季列表应包含全部 PVP 任务（站点赛季=PvP+赛季专属）")
+
+    # Faction sanity: BEAR and USEC each own a small exclusive batch (~17 each)
+    # and everything else is neutral. A snapshot that lost factionName would
+    # silently make the whole roster look neutral, i.e. the app's faction filter
+    # would do nothing at all - the same failure mode the mode tags above guard.
+    faction_counts = {f: sum(1 for t in out_tasks if t["faction"] == f)
+                      for f in ("bear", "usec")}
+    print("factions: " + "  ".join(f"{f}={n}" for f, n in faction_counts.items())
+          + f"  neutral={sum(1 for t in out_tasks if not t['faction'])}")
+    if not faction_counts["bear"] or not faction_counts["usec"]:
+        raise SystemExit("no task carries a BEAR/USEC tag - the tarkov.dev "
+                         "snapshot lost factionName (re-pull research/api/tasks.json)")
 
     # Markers live in their own file so rebaking mapdata (artwork metadata) never
     # touches task/POI points, mirroring the toolbox's split of 底图 vs 任务点位.

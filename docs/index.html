@@ -702,13 +702,13 @@
         <div class="card"><div class="ic">🛰️</div><h3>战局自动识图</h3>
           <p>监听游戏日志识别当前战局，进入海关就自动切到海关。<b>你只需要打游戏</b>。</p></div>
         <div class="card"><div class="ic">📌</div><h3>任务标在图上</h3>
-          <p>562 条离线任务，搜中文名秒出结果；PVP / PVP S / PVE <b>三套进度互不干扰</b>，点任务点直接打开该坐标的攻略图。</p></div>
+          <p>562 条离线任务，搜中文名秒出结果；PVP / PVP S / PVE <b>三套进度互不干扰</b>，并按 <b>BEAR / USEC 阵营</b>筛掉对面专属的任务链，点任务点直接打开该坐标的攻略图。</p></div>
         <div class="card"><div class="ic">🗺️</div><h3>楼层自动跟随</h3>
           <p>工厂、实验室、储备站、破冰船按<b>真实楼层足迹与高度</b>自动切层——爬上山头不会被误判成二楼。</p></div>
         <div class="card"><div class="ic">🛡️</div><h3>Boss 与危险区</h3>
           <p>25 处 Boss 刷点带概率与巡逻范围圈；330 片雷区 / 狙击区以红色危险面叠加。<b>数据跟随游戏版本</b>持续修正。</p></div>
         <div class="card"><div class="ic">🖥️</div><h3>为副屏而生</h3>
-          <p>无边框悬浮窗：左键拖图、右键拖窗、滚轮光标锚缩放；<b>Ctrl+Alt+M</b> 显隐、<b>Ctrl+Alt+L</b> 鼠标穿透。</p></div>
+          <p>无边框悬浮窗，<b>方形 / 圆形</b>可选：左键拖图、右键拖窗、滚轮光标锚缩放；<b>Ctrl+Alt+M</b> 显隐、<b>Ctrl+Alt+L</b> 鼠标穿透。</p></div>
       </div>
     </div>
   </section>
@@ -816,7 +816,8 @@
           <tr><td class="what"><b>物资埋藏点</b></td><td class="num">318 个</td><td class="note">并入物资组，共用同一缩放门槛</td></tr>
           <tr><td class="what"><b>危险区</b></td><td class="num">330 片</td><td class="note">雷区 207 · 狙击区 104 · 其它 19</td></tr>
           <tr><td class="what"><b>转移点 / BTR 站点</b></td><td class="num">29 / 22</td><td class="note">跨图转移与 BTR 出租车停靠点</td></tr>
-          <tr><td class="what"><b>离线任务</b></td><td class="num">562 条</td><td class="note">含 PVP / PVE / 赛季全名册与活动任务，进度按模式独立保存</td></tr>
+          <tr><td class="what"><b>离线任务</b></td><td class="num">562 条</td><td class="note">含 PVP / PVE / 赛季全名册与活动任务，进度按模式独立保存；标注 BEAR / USEC 阵营，每模式可各自设置角色</td></tr>
+
           <tr><td class="what"><b>任务攻略图</b></td><td class="num">1702 张</td><td class="note">覆盖 300 个任务，约 215 MB，随包内置、离线查看</td></tr>
           <tr><td class="what"><b>剧情章节</b></td><td class="num">10 章</td><td class="note">中文文本 + 逐目标地图坐标</td></tr>
         </tbody>
@@ -852,9 +853,20 @@
       <div class="log">
         <div class="entry">
           <div class="side">
+            <div class="v">v1.0.4</div>
+            <div class="d">2026-12-11</div>
+            <span class="b">LATEST</span>
+          </div>
+          <div class="body">
+            <h3>悬浮小地图可选圆形 · 任务按 BEAR / USEC 区分</h3>
+            <p>设置里新增「窗口形状」：方形保持不变，圆形则把地图裁成内切圆、圆外四角透明，缩放/平移/拖窗/鼠标穿透行为一致，点到圆外不会再误拖窗口。</p>
+            <p>任务库补上阵营标签：BEAR 与 USEC 各有一批专属任务链（枪匠-AKM / 枪匠-M4A1、纺织业、人靠衣装、猎人之路等 34 条），其余中立任务两边都能做。<b>每个模式（PVP / PVP S / PVE）各有独立角色</b>，首次进入时问一次，之后在任务抽屉里一键切换；切换不影响已勾选的进度。</p>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="side">
             <div class="v">v1.0.3</div>
             <div class="d">2026-11-30</div>
-            <span class="b">LATEST</span>
           </div>
           <div class="body">
             <h3>PMC 出生点同步到悬浮小地图</h3>
@@ -910,6 +922,10 @@
           <p>工具只读取本地日志与截图文件名，不注入、不修改游戏进程，不联网。<b>请勿用于雷达等作弊用途</b>——那是明确禁止的。</p></div>
         <div class="card"><h3>PVP / PVE 进度会混吗？</h3>
           <p>不会。任务带模式标记，进度按 PVP / PVP S / PVE <b>分文件保存</b>，切换模式看到的是各自独立的勾选状态。</p></div>
+        <div class="card"><h3>我是 BEAR，会看到 USEC 的任务吗？</h3>
+          <p>不会。任务库按阵营打过标签，选中 BEAR 后只显示 BEAR 专属 + 中立任务。而且<b>每个模式各有自己的角色</b>（PVP 玩 BEAR、PVE 玩 USEC 也支持），首次进入某模式时会问一次，之后在任务抽屉里一键切换——<b>切换不影响已勾选进度</b>。</p></div>
+        <div class="card"><h3>悬浮窗能换成圆形吗？</h3>
+          <p>可以。设置 → 悬浮地图 → 窗口形状，选「圆形」后地图被裁成窗口的内切圆，圆外四角透明、看得见桌面；缩放、平移、右键拖窗与鼠标穿透行为不变，点到圆外也不会误拖窗口。</p></div>
         <div class="card"><h3>支持哪些地图？</h3>
           <p>13 张：中心区、海关、工厂、森林、立交桥、海岸线、储备站、实验室、灯塔、街区、迷宫、码头、破冰船。</p></div>
         <div class="card"><h3>数据多久更新一次？</h3>

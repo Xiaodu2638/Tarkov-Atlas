@@ -90,6 +90,9 @@ public partial class MainWindow : Window
             _settings = _settingsService.Load();
             _settings.Normalize();
             _repo.Load();
+            // Faction must be installed BEFORE SetMode: the mode switch derives
+            // the active faction from this map (each mode is its own character).
+            _quests.SetFactions(_settings.QuestFaction);
             _quests.SetMode(_settings.QuestMode);
             _quests.Load();
 
@@ -116,6 +119,7 @@ public partial class MainWindow : Window
             _quests.RefreshStoryView();
             StoryList.ItemsSource = _quests.StoryView;
             UpdateQuestModeButtons();
+            UpdateQuestFactionButtons();
             RefreshQuestCounts();
             _quests.SetFilter(_settings.QuestFilter);
             _quests.SetQuery("");
@@ -132,6 +136,10 @@ public partial class MainWindow : Window
             InitTrayIcon();
 
             if (_quests.LoadWarning is not null) ShowToast(_quests.LoadWarning);
+
+            // Ask for the faction once per raid mode. Runs after the first map
+            // load so the modal lands on a populated window instead of a blank one.
+            await EnsureFactionChosenAsync();
 
             if (_settings.OverlayVisibleOnStartup) ShowOverlay(true);
         }
@@ -1561,12 +1569,17 @@ public partial class MainWindow : Window
 
         _settings.QuestMode = normalized;
         Persist();
+        // SetMode re-derives CurrentFaction from the per-mode faction map, so a
+        // mode switch silently swaps BEAR for USEC when that is what the other
+        // mode is set to.
         _quests.SetMode(normalized);
         _deferQuestSort = false;
         UpdateQuestModeButtons();
         RefreshQuestScope();
         RefreshQuestCounts();
         if (_quests.LoadWarning is not null) ShowToast(_quests.LoadWarning);
+        // A mode that has never been asked about still needs its character.
+        _ = EnsureFactionChosenAsync();
     }
 
     /// <summary>
@@ -1590,8 +1603,9 @@ public partial class MainWindow : Window
         }
         if (HeaderModeButton is not null)
         {
+            var faction = QuestFactions.Label(_settings.FactionFor(active));
             ToolTip.SetTip(HeaderModeButton,
-                $"当前任务模式：{QuestModes.Label(active)}（切换后任务进度独立保存）");
+                $"当前任务模式：{QuestModes.Label(active)} · {faction}（切换后任务进度独立保存）");
         }
         foreach (var (item, mode) in new[]
                  {
@@ -1623,6 +1637,98 @@ public partial class MainWindow : Window
                 ? Palette.Brush(Palette.TextOnAccent)
                 : Palette.Brush(Palette.TextMuted);
         }
+
+        UpdateQuestFactionButtons();
+    }
+
+    /// <summary>
+    /// Reflect the active mode's faction on the drawer's two-way switch. The
+    /// faction belongs to the MODE, so this is re-run after a mode switch too.
+    /// </summary>
+    private void UpdateQuestFactionButtons()
+    {
+        var active = QuestFactions.Normalize(_settings.FactionFor(_settings.QuestMode));
+        foreach (var (button, faction) in new[]
+                 {
+                     (QuestFactionBearButton, QuestFactions.Bear),
+                     (QuestFactionUsecButton, QuestFactions.Usec),
+                 })
+        {
+            if (button is null) continue;
+            var on = faction == active;
+            button.FontWeight = on ? FontWeight.SemiBold : FontWeight.Normal;
+            button.Opacity = on ? 1.0 : 0.5;
+            button.Background = on
+                ? Palette.Brush(Palette.Accent)
+                : Avalonia.Media.Brushes.Transparent;
+            button.Foreground = on
+                ? Palette.Brush(Palette.TextOnAccent)
+                : Palette.Brush(Palette.TextMuted);
+        }
+    }
+
+    /// <summary>
+    /// Switch the current mode's player faction. Progress is NOT touched: the
+    /// checklist file belongs to the mode, and both variants of a chain are
+    /// still tickable - only what the list shows changes.
+    /// </summary>
+    private void QuestFaction_Click(object? sender, RoutedEventArgs e)
+    {
+        if (sender is not Button button || button.Tag is not string faction) return;
+
+        var value = QuestFactions.Normalize(faction);
+        if (value.Length == 0) return;
+        if (value == _settings.FactionFor(_settings.QuestMode)) return;
+
+        _settings.SetFactionFor(_settings.QuestMode, value);
+        _quests.SetFactions(_settings.QuestFaction);
+        _deferQuestSort = false;
+        UpdateQuestFactionButtons();
+        UpdateQuestModeButtons();
+        RefreshQuestScope();
+        RefreshQuestCounts();
+        Persist();
+    }
+
+    /// <summary>
+    /// Ask for the faction once per raid mode and persist the answer. Closing
+    /// the dialog without picking keeps BEAR (the default) so the list is never
+    /// left unfiltered forever; the toast says where to change it.
+    /// </summary>
+    private async Task EnsureFactionChosenAsync()
+    {
+        if (_settings.FactionFor(_settings.QuestMode).Length > 0)
+        {
+            UpdateQuestFactionButtons();
+            return;
+        }
+
+        string? picked;
+        try
+        {
+            var dialog = new FactionPickWindow(QuestModes.Label(_settings.QuestMode));
+            WindowChrome.Attach(dialog);
+            picked = await dialog.ShowDialog<string?>(this);
+        }
+        catch (Exception ex)
+        {
+            AppPaths.LogCrash(ex);
+            picked = null;
+        }
+
+        var value = QuestFactions.Normalize(picked);
+        var fallback = value.Length == 0;
+        _settings.SetFactionFor(_settings.QuestMode, fallback ? QuestFactions.Bear : value);
+        _quests.SetFactions(_settings.QuestFaction);
+        UpdateQuestFactionButtons();
+        UpdateQuestModeButtons();
+        _deferQuestSort = false;
+        RefreshQuestScope();
+        RefreshQuestCounts();
+        PersistNow();
+
+        if (fallback)
+            ShowToast($"已先按 BEAR 处理；任务抽屉里可以改成 USEC（{QuestModes.Label(_settings.QuestMode)} 单独记）");
     }
 
     /// <summary>Recompute the quest list for the current map + search + filter.
