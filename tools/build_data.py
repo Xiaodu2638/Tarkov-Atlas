@@ -278,6 +278,18 @@ EXTRACT_RETIRED = {
     # 旁证：tarkov.help 与 thetarkovhandbook 的工厂撤离点表都没有 Gate 2，
     # tarkov.aquapado 也明确注明"去掉 1.0 改版前已消失的"（PMC 只剩 4 个）。
     "factory": {"Gate 2"},
+    # 海岸线北岸崖顶只有一个撤离点「攀岩者之路」（Climber's Trail，需红叛军
+    # 冰镐 + 伞绳）。tarkov.dev 把它的旧版 ID 一并留着，于是同一点在 5-18 m
+    # 内画了三个菱形：
+    #   RedRebel_alp (-214.3, -361.8) / Alpinist (-196.1, -360.0) / Rock Passage (-200.8, -358.3)
+    # 用户 2026-12-12 按两次 O 的 PMC 撤离点列表核对：崖顶只有
+    # 「攀岩者之路」一个，Alpinist（峭壁斜坡）与 Rock Passage（岩石通道）
+    # 都是改版前残留。eftarkov 的标定快照在同一带也只标了一个
+    # 「攀岩者之路」(-205.0, -353.7)，可作旁证。
+    # CCP Temporary（临时指挥所）同理：用户 PMC 撤离点列表里没有它；
+    # consolepcgaming 2026-10-25 的全地图撤离点表也没有这一项。
+    # 注意「铁路桥」(Road_at_railbridge) 是另一个点，用户确认保留。
+    "shoreline": {"Alpinist", "Rock Passage", "CCP Temporary"},
 }
 
 # Trader display names. The API only exposes object ids, and the translator table

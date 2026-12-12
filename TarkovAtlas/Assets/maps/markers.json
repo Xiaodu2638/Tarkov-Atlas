@@ -19384,13 +19384,6 @@
      "z": 319.25
     },
     {
-     "name": "岩石通道",
-     "en": "Rock Passage",
-     "faction": "pmc",
-     "x": -200.8,
-     "z": -358.34
-    },
-    {
      "name": "灯塔",
      "en": "Lighthouse",
      "faction": "scav",
@@ -19424,13 +19417,6 @@
      "faction": "scav",
      "x": 366.62,
      "z": 332.51
-    },
-    {
-     "name": "临时指挥所",
-     "en": "CCP Temporary",
-     "faction": "pmc",
-     "x": -855.85,
-     "z": 476.82
     },
     {
      "name": "通往海关的路",
@@ -19480,13 +19466,6 @@
      "faction": "pmc",
      "x": -543.13,
      "z": -378.59
-    },
-    {
-     "name": "峭壁斜坡",
-     "en": "Alpinist",
-     "faction": "pmc",
-     "x": -196.08,
-     "z": -360.04
     }
    ],
    "bosses": [
