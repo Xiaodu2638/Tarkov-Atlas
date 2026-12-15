@@ -561,15 +561,6 @@
      "hasCoordinates": false
     },
     {
-     "id": "6aba0b9e8f7de6d27c8a7003",
-     "text": "将钥匙卡插入对讲机读卡器",
-     "map": "",
-     "mapName": "",
-     "x": 0.0,
-     "z": 0.0,
-     "hasCoordinates": false
-    },
-    {
      "id": "6aea5f5be53ca10802b1c002",
      "text": "将钥匙卡插入对讲机读卡器",
      "map": "",
@@ -678,7 +669,7 @@
      "hasCoordinates": false
     }
    ],
-   "objectiveCount": 23,
+   "objectiveCount": 22,
    "choice": {
     "key": "case_choice2",
     "title": "选择你要做的结局",
@@ -807,15 +798,6 @@
       {
        "id": "6aba0b9e394dfc1d5dac3c02",
        "text": "抵达港口码头的入口通道",
-       "map": "",
-       "mapName": "",
-       "x": 0.0,
-       "z": 0.0,
-       "hasCoordinates": false
-      },
-      {
-       "id": "6aba0b9e8f7de6d27c8a7003",
-       "text": "将钥匙卡插入对讲机读卡器",
        "map": "",
        "mapName": "",
        "x": 0.0,
@@ -1135,15 +1117,6 @@
       {
        "id": "6aba0b9e394dfc1d5dac3c02",
        "text": "抵达港口码头的入口通道",
-       "map": "",
-       "mapName": "",
-       "x": 0.0,
-       "z": 0.0,
-       "hasCoordinates": false
-      },
-      {
-       "id": "6aba0b9e8f7de6d27c8a7003",
-       "text": "将钥匙卡插入对讲机读卡器",
        "map": "",
        "mapName": "",
        "x": 0.0,
