@@ -424,6 +424,11 @@ public sealed class QuestService
 
             foreach (var objective in quest.Objectives)
             {
+                // Kill-count objectives target a whole zone polygon, not a
+                // spot. Their anchor coordinate is not a place to go, so they
+                // never become map pins (it read as "kill task has a marker
+                // pointing at nothing in particular").
+                if (objective.IsKillArea) continue;
                 foreach (var zone in objective.Zones)
                 {
                     if (!string.Equals(zone.Map, mapKey, StringComparison.OrdinalIgnoreCase))

@@ -1981,10 +1981,10 @@ public partial class MainWindow : Window
 
         // A task often scatters several zones across one map; mark every one of
         // them and centre on the group so nothing needs a second search.
-        var zones = quest.ObjectivesFor(target.Key)
-            .SelectMany(o => o.Zones)
-            .Where(z => string.Equals(z.Map, target.Key, StringComparison.OrdinalIgnoreCase))
-            .ToList();
+        // Kill-area objectives only carry a polygon anchor, not a real place:
+        // jumping there would drop a confident-looking pin in the middle of a
+        // 1 km kill zone. The map still opens; it just gets no point pins.
+        var zones = quest.PointZonesFor(target.Key).ToList();
         if (zones.Count > 0)
         {
             var seen = new HashSet<(int, int)>();
@@ -1997,10 +1997,14 @@ public partial class MainWindow : Window
         }
         else
         {
-            // Task names the map but carries no coordinates (hand-in / kill
-            // tasks) — say so instead of silently doing nothing.
+            // Either no coordinates at all (hand-in tasks) or only a kill
+            // area polygon (which is not a point): say which, instead of
+            // silently drawing nothing.
             MapView.ClearFocusPin();
-            ShowToast($"已跳转到 {target.DisplayName}（该任务没有具体地点坐标）");
+            var hasKillArea = quest.ObjectivesFor(target.Key).Any(o => o.IsKillArea && o.Zones.Count > 0);
+            ShowToast(hasKillArea
+                ? $"已跳转到 {target.DisplayName}（该任务是击杀区域，不显示单点标点）"
+                : $"已跳转到 {target.DisplayName}（该任务没有具体地点坐标）");
         }
     }
 

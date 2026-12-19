@@ -61,24 +61,44 @@ def load_index() -> dict[str, str]:
         return {}
 
 
-def site_gallery_sizes() -> dict[str, int]:
-    """task id -> current gallery length, for tasks the site still lists.
+def site_gallery_sizes() -> dict[str, int] | None:
+    """task id -> current gallery length from the site snapshot.
 
-    Empty when the snapshot is missing; a task whose gallery is gone is left
-    alone (its pictures are still usable, they just cannot be mapped to cards).
+    The snapshot is the authority for *both* directions:
+
+      * a gallery with N pictures owns pages 0..N-1 and nothing else;
+      * a task the site snapshot lists with no pictures (or no longer lists at
+        all) owns no bundled guide pages.
+
+    Empty galleries used to be skipped here, which is exactly how two stale
+    toolbox galleries (长路漫漫 44 pages / 人口过剩 43 pages) survived every rebuild
+    and kept showing unrelated pictures after the site had dropped them. Prune
+    them like any other page past the end.
+
+    Returns None when the snapshot is missing/unreadable so callers can skip
+    pruning instead of pretending every gallery is empty. A snapshot whose
+    tasks all have zero pictures is treated as a scrape/parse failure, not as
+    "delete the whole store": the caller handles that before pruning.
     """
     if not SITE_TASKS.is_file():
-        return {}
+        return None
     try:
         data = json.loads(SITE_TASKS.read_text(encoding="utf-8"))
     except Exception as exc:
         log(f"tasks.json 无法解析（{exc}），跳过按站点图集裁剪")
-        return {}
+        return None
+    tasks = data.get("tasks")
+    if not isinstance(tasks, list) or not tasks:
+        log("tasks.json 里没有任务列表，跳过按站点图集裁剪")
+        return None
     sizes: dict[str, int] = {}
-    for task in data.get("tasks") or []:
+    for task in tasks:
+        tid = task.get("id")
+        if not isinstance(tid, str) or not tid:
+            continue
         images = task.get("guideImages")
-        if isinstance(images, list) and images and isinstance(task.get("id"), str):
-            sizes[task["id"]] = len(images)
+        # A missing/non-list field means "no pictures in this snapshot".
+        sizes[tid] = len(images) if isinstance(images, list) else 0
     return sizes
 
 
@@ -108,15 +128,25 @@ def main() -> int:
         except OSError:
             log(f"目录非空，保留: {quest}")
 
-    # A gallery that shrank (or was replaced) leaves pages past its end in the
-    # index. They are not "extra pictures": page N means the site's Nth picture,
-    # and a tail that no longer exists there is what silently disables the
-    # per-location mapping downstream, so drop it here where the index is
-    # written.
+    # A gallery that shrank, was emptied, or whose task left the roster leaves
+    # pages in the index that the site snapshot does not own. They are not
+    # "extra pictures": page N means the site's Nth picture of THAT task, so a
+    # page outside 0..N-1 must never be shipped. Covers:
+    #   - shrunk tails (page N >= site length)
+    #   - emptied galleries (site guideImages == []) — this is what kept the
+    #     old toolbox galleries alive for 长路漫漫 / 人口过剩
+    #   - tasks no longer in the site snapshot at all (orphaned ids)
     trimmed = 0
-    for quest, size in site_gallery_sizes().items():
-        for key in [k for k in pages if k.startswith(quest + "/")]:
-            page = key.split("/", 1)[1]
+    sizes = site_gallery_sizes()
+    if sizes is not None and not any(sizes.values()):
+        # A blanket "every task has zero pictures" is a parse failure, not a
+        # site change. Refuse rather than wipe the whole gallery store.
+        log("!! 站点快照里没有任何任务带攻略图，疑似抓取/解析回归，拒绝清空图库")
+        return 1
+    if sizes is not None:
+        for key in list(pages):
+            quest, _, page = key.partition("/")
+            size = sizes.get(quest, 0)
             if not page.isdigit() or int(page) >= size:
                 del pages[key]
                 trimmed += 1

@@ -373,11 +373,30 @@ internal static class DataChecks
         if (File.Exists(siteTasksPath))
         {
             var truncated = new List<string>();
+            // The other direction: the index must not carry pages the site
+            // snapshot no longer owns. A gallery the site emptied (长路漫漫,
+            // 人口过剩) or a task that left the roster used to survive every
+            // rebuild, so a kill task kept opening a 40+ picture toolbox album
+            // that did not belong to it. The snapshot is the sole authority:
+            // a task owns exactly pages 0..len(guideImages)-1.
+            var stalePages = new List<string>();
+            var unexpectedTasks = new List<string>();
+            var siteIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             using var site = JsonDocument.Parse(File.ReadAllText(siteTasksPath));
             foreach (var t in site.RootElement.GetProperty("tasks").EnumerateArray())
             {
-                if (!t.TryGetProperty("locations", out var locs)) continue;
                 var id = t.GetProperty("id").GetString() ?? "";
+                if (id.Length > 0) siteIds.Add(id);
+                var siteCount = t.TryGetProperty("guideImages", out var gi) && gi.ValueKind == JsonValueKind.Array
+                    ? gi.GetArrayLength()
+                    : 0;
+                foreach (var key in guideIndex.Keys)
+                {
+                    if (!key.StartsWith(id + "/", StringComparison.OrdinalIgnoreCase)) continue;
+                    if (!int.TryParse(key[(key.LastIndexOf('/') + 1)..], out var n) || n < 0 || n >= siteCount)
+                        stalePages.Add(key);
+                }
+                if (!t.TryGetProperty("locations", out var locs)) continue;
                 var maxIndex = -1;
                 foreach (var l in locs.EnumerateArray())
                 {
@@ -396,6 +415,17 @@ internal static class DataChecks
             }
             Check("no task gallery was truncated by the scraper",
                 truncated.Count == 0, string.Join(",", truncated.Take(5)));
+            // A page without a site owner is a stale gallery, not a typo: it
+            // would still be reachable through HasLocalImages and the whole-
+            // album fallback. Fail the build so no such page can ship.
+            foreach (var key in guideIndex.Keys)
+            {
+                var qid = key.Contains('/') ? key[..key.LastIndexOf('/')] : key;
+                if (!siteIds.Contains(qid)) unexpectedTasks.Add(key);
+            }
+            var stale = stalePages.Concat(unexpectedTasks).ToList();
+            Check("no guide page outlives its site gallery",
+                stale.Count == 0, string.Join(",", stale.Take(10)));
         }
 
         // The content store must not carry blobs nothing points at, and every

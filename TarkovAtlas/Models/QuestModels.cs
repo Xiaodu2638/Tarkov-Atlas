@@ -414,6 +414,16 @@ public sealed class Quest
         Objectives.Where(o => o.Zones.Any(z => string.Equals(z.Map, mapKey, StringComparison.OrdinalIgnoreCase)));
 
     /// <summary>
+    /// Zones on a map that pinpoint a real place. Kill-area objectives keep
+    /// their polygon anchor in Zones (for the map list / map jump), but that
+    /// anchor is not a destination and must not be drawn or jumped to as a pin.
+    /// </summary>
+    public IEnumerable<ObjectiveZone> PointZonesFor(string mapKey) =>
+        Objectives.Where(o => !o.IsKillArea)
+            .SelectMany(o => o.Zones)
+            .Where(z => string.Equals(z.Map, mapKey, StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>
     /// True when this task can be progressed on the given map. Tasks with no map
     /// data at all (e.g. "kill 20 PMCs anywhere" or pure hand-in tasks) are NOT
     /// shown in a single map's list, mirroring how the game groups tasks; they
@@ -439,6 +449,17 @@ public sealed class QuestObjective
     /// <summary>kill | visit | find | pickup | mark | ...</summary>
     public string Type { get; set; } = "";
     public List<ObjectiveZone> Zones { get; set; } = new();
+
+    /// <summary>
+    /// True for a "kill N inside this area" objective. Its zone is a polygon
+    /// (tarkov.dev gives the four corners plus one arbitrary anchor point), so
+    /// drawing the anchor as a pin would claim a single-map-point precision the
+    /// data does not have: 长路漫漫 would put pins in the middle of a 1.5 km
+    /// stretch of road. Such objectives contribute no point markers at all.
+    /// </summary>
+    [JsonIgnore]
+    public bool IsKillArea =>
+        string.Equals(Type?.Trim(), "shoot", StringComparison.OrdinalIgnoreCase);
 }
 
 public sealed class ObjectiveZone

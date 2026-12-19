@@ -164,6 +164,64 @@ internal static class LogicChecks
         var searchable = db.Quests.Count(q => q.Name.Length > 1);
         Check("all tasks searchable", searchable == db.Quests.Count, searchable.ToString());
 
+        // 5c. Kill-area objectives: a "kill N in this polygon" objective has a
+        //     four-corner outline and one anchor point. That anchor is not a
+        //     destination, so it must never be drawn as a pin nor jumped to as
+        //     a point. Markers still come from the other (point) objectives of
+        //     the same task, and tasks whose only zoned objectives are kill
+        //     areas contribute no marker at all.
+        var areaQuest = db.Quests.FirstOrDefault(q =>
+            q.Objectives.Any(o => o.IsKillArea && o.Zones.Count > 0));
+        Check("kill-area objectives are typed", areaQuest is not null);
+        if (areaQuest is not null)
+        {
+            Check("kill-area objective is flagged",
+                areaQuest.Objectives.Any(o => string.Equals(o.Type, "shoot", StringComparison.OrdinalIgnoreCase) && o.IsKillArea));
+            Check("kill-area task still exposes its map",
+                areaQuest.Maps.Count > 0 && areaQuest.ZoneMaps.Any());
+            var markerService = new QuestService();
+            markerService.Load();
+            markerService.SetTracked(areaQuest.Id, true);
+            try
+            {
+                foreach (var mapKey in areaQuest.ZoneMaps)
+                    Check($"no point marker for kill area on {mapKey}",
+                        markerService.BuildMarkers(mapKey).All(m => m.QuestId != areaQuest.Id),
+                        mapKey);
+                Check("kill-area task has no point zones to jump to",
+                    !areaQuest.PointZonesFor(areaQuest.ZoneMaps.First()).Any());
+            }
+            finally
+            {
+                markerService.SetTracked(areaQuest.Id, false);
+            }
+        }
+
+        // A mixed task (points + one kill area) must keep its point markers
+        // and only lose the kill-area anchor.
+        var mixedQuest = db.Quests.FirstOrDefault(q =>
+            q.Objectives.Any(o => o.IsKillArea && o.Zones.Count > 0)
+            && q.Objectives.Any(o => !o.IsKillArea && o.Zones.Count > 0));
+        Check("mixed kill-area tasks exist", mixedQuest is not null);
+        if (mixedQuest is not null)
+        {
+            var pointTotal = mixedQuest.Objectives
+                .Where(o => !o.IsKillArea).Sum(o => o.Zones.Count);
+            Check("kill-area anchors are excluded from point zones",
+                mixedQuest.Objectives.Sum(o => o.Zones.Count) > pointTotal
+                && mixedQuest.Objectives.Where(o => o.IsKillArea).All(o => o.Zones.Count > 0)
+                && mixedQuest.PointZonesFor(mixedQuest.ZoneMaps.First()).Count() <= pointTotal);
+            var killZones = mixedQuest.Objectives.Where(o => o.IsKillArea)
+                .SelectMany(o => o.Zones).ToList();
+            var pointZones = mixedQuest.Objectives.Where(o => !o.IsKillArea)
+                .SelectMany(o => o.Zones).ToList();
+            Check("point zone helper excludes kill-area anchors",
+                pointZones.Count > 0
+                && killZones.All(k => !pointZones.Any(p =>
+                    string.Equals(p.Map, k.Map, StringComparison.OrdinalIgnoreCase)
+                    && Math.Abs(p.X - k.X) < 1e-6 && Math.Abs(p.Z - k.Z) < 1e-6)));
+        }
+
         // 10. "Anywhere" tasks (no map coordinates) must stay reachable on every
         //     map but sort behind the map-specific ones.
         var anywhere = db.Quests.Where(q => q.IsAnyLocation).ToList();
