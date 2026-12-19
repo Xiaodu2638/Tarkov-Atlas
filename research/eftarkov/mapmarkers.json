@@ -934,6 +934,339 @@
     "y": 555.732
    },
    {
+    "id": "6b1658233240077704e4eb01",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 391.556,
+    "y": 395.813
+   },
+   {
+    "id": "6b165845f34d08bb43667501",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 283.321,
+    "y": 132.993
+   },
+   {
+    "id": "6b16585d2a20ca005a19bd01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 581.488,
+    "y": 430.741
+   },
+   {
+    "id": "6b16587a402352b570eccf01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 645.049,
+    "y": 395.728
+   },
+   {
+    "id": "6b165887ac68fbbdf500d701",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 645.162,
+    "y": 380.345
+   },
+   {
+    "id": "6b1658a1d9033b8096a94f01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 531.603,
+    "y": 585.083
+   },
+   {
+    "id": "6b1658b91c7ed890658ecd01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 479.91,
+    "y": 575.129
+   },
+   {
+    "id": "6b1658caf44897892205da01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 486.295,
+    "y": 640.672
+   },
+   {
+    "id": "6b1658e508f79e5924c3ae01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 527.491,
+    "y": 605.762
+   },
+   {
+    "id": "6b1659cc36386d7a11c3d601",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 488.168,
+    "y": 597.974
+   },
+   {
+    "id": "6b165a10e64ab549871f3e01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 478.169,
+    "y": 597.878
+   },
+   {
+    "id": "6b165a1e20a00b953d6c7c01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 474.707,
+    "y": 596.436
+   },
+   {
+    "id": "6b165a3c4114f39ef8163701",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 479.803,
+    "y": 581.437
+   },
+   {
+    "id": "6b165a90caaf8c8dffc35f01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 363.2,
+    "y": 608.223
+   },
+   {
+    "id": "6b165aa27f899b0dfee78401",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 340.125,
+    "y": 678.359
+   },
+   {
+    "id": "6b165ab2a81475007ae71801",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 358.038,
+    "y": 692.022
+   },
+   {
+    "id": "6b165ac17a9ebccf771ffc01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 368.159,
+    "y": 687.366
+   },
+   {
+    "id": "6b165ada767f84cc1f703b01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 365.224,
+    "y": 678.359
+   },
+   {
+    "id": "6b165aea1d9bf16cf80fb501",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 367.754,
+    "y": 665.0
+   },
+   {
+    "id": "6b165b12ca6ccdf8c385bd01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 439.875,
+    "y": 570.093
+   },
+   {
+    "id": "6b165b24ac5bf09925bcff01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 345.857,
+    "y": 863.124
+   },
+   {
+    "id": "6b165b30c9d9875e6ddb1f01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 358.292,
+    "y": 889.019
+   },
+   {
+    "id": "6b165b381668ffc4fc09bd01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 361.881,
+    "y": 886.968
+   },
+   {
+    "id": "6b165b55233ae8bf2b871e01",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 376.387,
+    "y": 845.983
+   },
+   {
+    "id": "6b165b6882c966929c4c6401",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 384.506,
+    "y": 846.837
+   },
+   {
+    "id": "6b165b77ccb2cb7a7490b001",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 394.975,
+    "y": 867.562
+   },
+   {
+    "id": "6b16c01419df6e5ef6673d01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 490.764,
+    "y": 592.383
+   },
+   {
+    "id": "6b16d8c5d5071d08728a6501",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 576.516,
+    "y": 440.597
+   },
+   {
+    "id": "6b17be3bc5f5f202421b0001",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 418.103,
+    "y": 749.298
+   },
+   {
+    "id": "6b17be4934e27bbd363fed01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 345.749,
+    "y": 875.879
+   },
+   {
+    "id": "6b181a9dc303c059e0ec1d01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 567.144,
+    "y": 455.898
+   },
+   {
+    "id": "6b1826af45efffb0c1ccf101",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 569.159,
+    "y": 423.772
+   },
+   {
+    "id": "6b196c847a96956033414601",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 386.02,
+    "y": 360.481
+   },
+   {
+    "id": "6b199411552cd25dcefa5b01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 372.71,
+    "y": 854.227
+   },
+   {
+    "id": "6b1ec31ba5b66b762dd36c01",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 490.274,
+    "y": 595.166
+   },
+   {
+    "id": "6b1ec3b1e6d02933a1924901",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 381.12,
+    "y": 866.56
+   },
+   {
+    "id": "6b1ec6deaabf75f1d1d18d01",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 395.26,
+    "y": 402.716
+   },
+   {
     "id": "6aba39fc0074d82ddb670801",
     "category": "剧情地点",
     "floor": "2",
@@ -2824,6 +3157,429 @@
     "y": 576.913
    },
    {
+    "id": "6b16a12ec0a4edc6b4eb8c01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 435.875,
+    "y": 616.925
+   },
+   {
+    "id": "6b16a6afc3908295bd300401",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 778.783,
+    "y": 687.336
+   },
+   {
+    "id": "6b16a6ea504dc66498bf6101",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 877.139,
+    "y": 579.461
+   },
+   {
+    "id": "6b16a740e60b0d38cd4c3801",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 822.336,
+    "y": 378.709
+   },
+   {
+    "id": "6b16a7970fdc39308e38b601",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 764.649,
+    "y": 426.59
+   },
+   {
+    "id": "6b16a9262655cb005507c801",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 967.392,
+    "y": 242.142
+   },
+   {
+    "id": "6b16a9e9b9a5956e56095a01",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1048.566,
+    "y": 460.113
+   },
+   {
+    "id": "6b16a9febc49a4529c174f01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1187.234,
+    "y": 358.958
+   },
+   {
+    "id": "6b16aa1b4893b8915ac83f01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 442.962,
+    "y": 481.516
+   },
+   {
+    "id": "6b16aa352db8ca4614f24701",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1099.289,
+    "y": 523.367
+   },
+   {
+    "id": "6b16aa54844946fbe3c9e201",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1412.536,
+    "y": 469.763
+   },
+   {
+    "id": "6b16aa76b8952c94f0b83901",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1534.358,
+    "y": 463.995
+   },
+   {
+    "id": "6b16aa97591d8c6ff0369101",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1502.46,
+    "y": 460.601
+   },
+   {
+    "id": "6b16aaac1b0bdfbcd004f101",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1439.313,
+    "y": 279.391
+   },
+   {
+    "id": "6b16aab82d3355328d82cc01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1460.657,
+    "y": 261.508
+   },
+   {
+    "id": "6b16aacb8ba728d191841501",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 670.056,
+    "y": 477.258
+   },
+   {
+    "id": "6b16aaf23dd8113714c99401",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 905.996,
+    "y": 534.945
+   },
+   {
+    "id": "6b16ab0a980f58ee8258ef01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1155.548,
+    "y": 723.143
+   },
+   {
+    "id": "6b16ab1ca9a742e36a620f01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1077.547,
+    "y": 697.385
+   },
+   {
+    "id": "6b16ab35eb5d4e67234e5101",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2001.597,
+    "y": 407.841
+   },
+   {
+    "id": "6b16ab40e4d6169863edf401",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2008.231,
+    "y": 402.938
+   },
+   {
+    "id": "6b16ab5ceef7814a07721e01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1127.611,
+    "y": 906.272
+   },
+   {
+    "id": "6b16ab6e094e2a588a365b01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1125.592,
+    "y": 921.848
+   },
+   {
+    "id": "6b16ab8153ddae0ceddd9501",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1156.454,
+    "y": 858.68
+   },
+   {
+    "id": "6b16ab9c809d28bb3a8d1c01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1146.071,
+    "y": 872.813
+   },
+   {
+    "id": "6b16abc28eb8f1efcf34c701",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1151.551,
+    "y": 886.37
+   },
+   {
+    "id": "6b16abe7c7971180ec43c801",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1241.831,
+    "y": 911.175
+   },
+   {
+    "id": "6b16ac0491e7e986094d8d01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1239.812,
+    "y": 897.33
+   },
+   {
+    "id": "6b16ac1566417d67fb9c7001",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1260.868,
+    "y": 899.926
+   },
+   {
+    "id": "6b16ac41c980546d5d389801",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1246.158,
+    "y": 905.118
+   },
+   {
+    "id": "6b16ac501383380cf5e36201",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1233.755,
+    "y": 928.482
+   },
+   {
+    "id": "6b16ac6d629213c7e6b27201",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1246.446,
+    "y": 970.016
+   },
+   {
+    "id": "6b16ac801faba1f6b5062201",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1211.834,
+    "y": 942.615
+   },
+   {
+    "id": "6b16ac90fe8a4bb627795b01",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1238.082,
+    "y": 898.773
+   },
+   {
+    "id": "6b16aca3670692764ac3f401",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1245.869,
+    "y": 906.849
+   },
+   {
+    "id": "6b16acb365fab835725bbb01",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1235.197,
+    "y": 968.863
+   },
+   {
+    "id": "6b16acbd473073e89dddbf01",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1258.272,
+    "y": 915.214
+   },
+   {
+    "id": "6b16ace85f160a49f4cfc301",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1839.826,
+    "y": 598.69
+   },
+   {
+    "id": "6b16ad285303e821dab30e01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2231.164,
+    "y": 247.073
+   },
+   {
+    "id": "6b16dfd59b7cb219825ded01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1209.5,
+    "y": 641.56
+   },
+   {
+    "id": "6b17be0d3daf3ef83e5e3801",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1559.137,
+    "y": 555.145
+   },
+   {
+    "id": "6b17be2019e06096af0b8401",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 764.677,
+    "y": 684.158
+   },
+   {
+    "id": "6b193f547d41e13df2821201",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 457.095,
+    "y": 367.629
+   },
+   {
+    "id": "6b193f6955eb351c6b1e7f01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1151.553,
+    "y": 557.919
+   },
+   {
+    "id": "6b196b6a16f60d6843501601",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 894.775,
+    "y": 523.761
+   },
+   {
+    "id": "6b1aab449e2c7e8d2de23e01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1220.666,
+    "y": 389.061
+   },
+   {
+    "id": "6b1eb6f03919d7f496d52a01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1789.597,
+    "y": 627.776
+   },
+   {
     "id": "6ac25221cb88886b808ec101",
     "category": "地图标注",
     "floor": "1",
@@ -4035,8 +4791,8 @@
     "floor": "1",
     "title": "卫生标准",
     "task_id": "59689ee586f7740d1570bbd5",
-    "x": 914.49,
-    "y": 454.954
+    "x": 959.863,
+    "y": 436.94
    },
    {
     "id": "6aa423fc03023ba573a22e01",
@@ -4345,6 +5101,276 @@
     "y": 597.569
    },
    {
+    "id": "6b163e8822a4b6ebadfbef01",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1130.738,
+    "y": 910.411
+   },
+   {
+    "id": "6b163fac366be3681656a601",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 154.865,
+    "y": 525.936
+   },
+   {
+    "id": "6b163fca9b9da0d7aea9dc01",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 427.917,
+    "y": 736.494
+   },
+   {
+    "id": "6b163ffb69f8523502dc9c01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 981.129,
+    "y": 596.69
+   },
+   {
+    "id": "6b16402eb8415b1aced19801",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1084.618,
+    "y": 1005.959
+   },
+   {
+    "id": "6b16404d6e25015181f8f201",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1213.965,
+    "y": 762.597
+   },
+   {
+    "id": "6b16408b3804bb3cfd4e9101",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 362.947,
+    "y": 713.545
+   },
+   {
+    "id": "6b1640ca1132486d405a3001",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 331.414,
+    "y": 511.105
+   },
+   {
+    "id": "6b1640e4b1789ba936931b01",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 218.126,
+    "y": 790.604
+   },
+   {
+    "id": "6b1641214f0d115a85030201",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 435.192,
+    "y": 1102.306
+   },
+   {
+    "id": "6b1641a851bc729e65a4c901",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1100.632,
+    "y": 661.903
+   },
+   {
+    "id": "6b164228c1f5c3f557501601",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1203.371,
+    "y": 900.875
+   },
+   {
+    "id": "6b16429f99969a69b5ab5c01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1336.152,
+    "y": 376.975
+   },
+   {
+    "id": "6b1642b1d84c8d9ce8b2c201",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1048.045,
+    "y": 575.19
+   },
+   {
+    "id": "6b1642cb88927c4d9f3a9101",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 803.844,
+    "y": 788.581
+   },
+   {
+    "id": "6b1642e62fcde4f4726a2601",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 606.747,
+    "y": 491.493
+   },
+   {
+    "id": "6b1642fac71d0b03e45df201",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 402.78,
+    "y": 585.893
+   },
+   {
+    "id": "6b164319cb1abf7c19ea6c01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 453.417,
+    "y": 602.558
+   },
+   {
+    "id": "6b16432b43083c1415856801",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 423.932,
+    "y": 739.725
+   },
+   {
+    "id": "6b16433d2a9d855be1c04d01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 330.992,
+    "y": 664.411
+   },
+   {
+    "id": "6b16436d1398597f1ee61a01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 398.293,
+    "y": 572.112
+   },
+   {
+    "id": "6b1643810d13e4e17d0d8501",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 365.844,
+    "y": 1067.939
+   },
+   {
+    "id": "6b16439cb0dc82fb58afc601",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 921.141,
+    "y": 978.674
+   },
+   {
+    "id": "6b1643a9fdbfd5880ed50301",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 345.934,
+    "y": 547.474
+   },
+   {
+    "id": "6b1643cd30498e3844bac101",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 396.699,
+    "y": 536.193
+   },
+   {
+    "id": "6b1643e0269492adee5b4301",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 357.471,
+    "y": 575.164
+   },
+   {
+    "id": "6b1643f4c8dc2c0519c6fc01",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 392.764,
+    "y": 514.19
+   },
+   {
+    "id": "6b16440402d12275b3eed901",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 427.101,
+    "y": 577.371
+   },
+   {
+    "id": "6b1644186c268b4ebf5a6001",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 456.494,
+    "y": 210.92
+   },
+   {
+    "id": "6b16442a4ce21eaae8a36701",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1277.84,
+    "y": 154.711
+   },
+   {
     "id": "6ac22b8fe640dab832533801",
     "category": "地图标注",
     "floor": "1",
@@ -4595,15 +5621,6 @@
     "task_id": null,
     "x": 858.647,
     "y": 775.244
-   },
-   {
-    "id": "6aa19485e1d74518213b9f01",
-    "category": "任务地点",
-    "floor": "1",
-    "title": "邮递员派特 - 1",
-    "task_id": "59675ea386f77414b32bded2",
-    "x": 583.804,
-    "y": 1058.623
    },
    {
     "id": "6ad9000ba0ae0eb83e6d6f01",
@@ -6369,6 +7386,654 @@
     "y": 1413.255
    },
    {
+    "id": "6b170573f3f530a8f9962001",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 634.566,
+    "y": 981.537
+   },
+   {
+    "id": "6b1705967448ab517bb41f01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 589.939,
+    "y": 928.689
+   },
+   {
+    "id": "6b1705a197496a0204a27d01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 590.949,
+    "y": 916.912
+   },
+   {
+    "id": "6b1705c279920b669942d101",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 621.907,
+    "y": 811.248
+   },
+   {
+    "id": "6b1705d40a1fc8d9fbaccd01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 658.923,
+    "y": 818.315
+   },
+   {
+    "id": "6b1705eee691441a64b1c801",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1450.902,
+    "y": 462.097
+   },
+   {
+    "id": "6b17061e25199ec450494f01",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1759.159,
+    "y": 1030.331
+   },
+   {
+    "id": "6b17062aecc3282c96d2ea01",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1735.267,
+    "y": 1019.226
+   },
+   {
+    "id": "6b1706482da317dd60148501",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1746.709,
+    "y": 1020.235
+   },
+   {
+    "id": "6b170694d5aa542e004c9d01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2121.226,
+    "y": 1157.531
+   },
+   {
+    "id": "6b1706ee2ada5d0c066ddd01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2114.159,
+    "y": 1112.102
+   },
+   {
+    "id": "6b17070acedf2c1c3b2caf01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2098.343,
+    "y": 1112.439
+   },
+   {
+    "id": "6b170755395cfdeaac578b01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2123.581,
+    "y": 1119.505
+   },
+   {
+    "id": "6b1707beaeb28f62555aec01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2101.035,
+    "y": 1121.524
+   },
+   {
+    "id": "6b170802e54c97c210b97f01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2094.978,
+    "y": 1046.82
+   },
+   {
+    "id": "6b17082088a065703239ea01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2106.419,
+    "y": 1064.991
+   },
+   {
+    "id": "6b17083c209cd9f705211f01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2106.756,
+    "y": 1057.924
+   },
+   {
+    "id": "6b1708670196cb957ae66d01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2106.083,
+    "y": 1113.785
+   },
+   {
+    "id": "6b17087e7d51183d62e3d601",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2205.016,
+    "y": 1090.902
+   },
+   {
+    "id": "6b1708a07f5523b69e183201",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2209.727,
+    "y": 1055.569
+   },
+   {
+    "id": "6b1708b0c4b928d93c682b01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2201.987,
+    "y": 1038.743
+   },
+   {
+    "id": "6b1708bdcda464f7cce83b01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2195.93,
+    "y": 1031.004
+   },
+   {
+    "id": "6b1708e78c60ac69e278f701",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 725.263,
+    "y": 1699.34
+   },
+   {
+    "id": "6b1709008c4b644c3a04d901",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1075.696,
+    "y": 1741.804
+   },
+   {
+    "id": "6b1709179c510b6a37c76401",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1208.28,
+    "y": 1686.28
+   },
+   {
+    "id": "6b17091fc3e5b649607d1701",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1204.242,
+    "y": 1676.858
+   },
+   {
+    "id": "6b17093b5ded2eed10fae701",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1255.343,
+    "y": 1925.361
+   },
+   {
+    "id": "6b170968eebe0cd3db50ee01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1105.804,
+    "y": 1861.896
+   },
+   {
+    "id": "6b1709ac80d0fdf949b09d01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1354.74,
+    "y": 1042.587
+   },
+   {
+    "id": "6b1709f4ac17811c589e0001",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2435.123,
+    "y": 2093.935
+   },
+   {
+    "id": "6b170a12fb779abf7ac1a501",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2431.422,
+    "y": 2102.012
+   },
+   {
+    "id": "6b170a2753fef3ddb09e3e01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2426.374,
+    "y": 2114.126
+   },
+   {
+    "id": "6b170a38a77cd77a044f3b01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2414.26,
+    "y": 2115.135
+   },
+   {
+    "id": "6b170a4dcc2bc9d722e9c901",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2546.171,
+    "y": 2053.555
+   },
+   {
+    "id": "6b170a76bf5d74ca1d624301",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2581.841,
+    "y": 2054.228
+   },
+   {
+    "id": "6b170a82b17f37a7bce71f01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2580.158,
+    "y": 2049.516
+   },
+   {
+    "id": "6b170aa7a9285a91907a2601",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2586.552,
+    "y": 2040.094
+   },
+   {
+    "id": "6b170af6e515810d18b48c01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2471.642,
+    "y": 2072.506
+   },
+   {
+    "id": "6b170b3ee3fca5ab5f4ce401",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1593.902,
+    "y": 2245.044
+   },
+   {
+    "id": "6b170b5509db2e57695da301",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1572.365,
+    "y": 2355.418
+   },
+   {
+    "id": "6b170b6ac94162c57b79f901",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1599.959,
+    "y": 2241.005
+   },
+   {
+    "id": "6b170b8752e4791a4e50b801",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1614.765,
+    "y": 2250.428
+   },
+   {
+    "id": "6b170ba08963ca839eb32301",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1613.756,
+    "y": 2255.139
+   },
+   {
+    "id": "6b170bae1d2a9245a13e9d01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1608.035,
+    "y": 2311.336
+   },
+   {
+    "id": "6b170bd1b4277b0856fc0501",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1556.55,
+    "y": 2334.555
+   },
+   {
+    "id": "6b170bf0f8aecd3519090401",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1569.0,
+    "y": 2339.266
+   },
+   {
+    "id": "6b170c064612c661a196a901",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1559.578,
+    "y": 2370.561
+   },
+   {
+    "id": "6b170c1a174c14ec0e212901",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1551.839,
+    "y": 2368.205
+   },
+   {
+    "id": "6b170c2b83e6f272620dc001",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1554.531,
+    "y": 2358.783
+   },
+   {
+    "id": "6b170c3f2baa6e69dbfe1801",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1563.616,
+    "y": 2351.38
+   },
+   {
+    "id": "6b170c581f64bebed03fd201",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1164.791,
+    "y": 1173.923
+   },
+   {
+    "id": "6b170c73a56f2dc641bde801",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 300.623,
+    "y": 1982.039
+   },
+   {
+    "id": "6b17c37a61c05941fd35c401",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2099.689,
+    "y": 1056.75
+   },
+   {
+    "id": "6b17c39662e096337b7c4301",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2135.359,
+    "y": 1152.318
+   },
+   {
+    "id": "6b17c3a67dad2d95488ac201",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1024.98,
+    "y": 1742.953
+   },
+   {
+    "id": "6b17c3ba81f6e3960cba0c01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 383.035,
+    "y": 2302.149
+   },
+   {
+    "id": "6b17cd4fe886325a1276bf01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2083.2,
+    "y": 1045.613
+   },
+   {
+    "id": "6b1957b1c2c3411e070a0101",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2081.934,
+    "y": 1039.107
+   },
+   {
+    "id": "6b196e05fc35e95ad30e7901",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 751.863,
+    "y": 428.602
+   },
+   {
+    "id": "6b1aab69ee83a24f8f464601",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 726.593,
+    "y": 2084.781
+   },
+   {
+    "id": "6b1d977f4f972c7407590a01",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 755.517,
+    "y": 435.652
+   },
+   {
+    "id": "6b1d98792c6ce4549b635601",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1268.659,
+    "y": 357.102
+   },
+   {
+    "id": "6b1d9901c72077e2f39a6801",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1549.2,
+    "y": 459.96
+   },
+   {
+    "id": "6b1d99a1c1216a4342488601",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1732.287,
+    "y": 999.933
+   },
+   {
+    "id": "6b1d9a3c07a6bb859d7a5101",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2108.534,
+    "y": 1042.733
+   },
+   {
+    "id": "6b1d9a94dd022408b4f1b301",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2109.544,
+    "y": 1110.708
+   },
+   {
+    "id": "6b1d9adbb4f91b5437f6e801",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2200.738,
+    "y": 1040.714
+   },
+   {
+    "id": "6b1d9b4f809525858c940901",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2112.909,
+    "y": 1043.07
+   },
+   {
+    "id": "6b1d9ba93bd72efb002d1901",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2201.747,
+    "y": 1115.083
+   },
+   {
+    "id": "6b1eba959b56bbeb5368b101",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1042.78,
+    "y": 1762.6
+   },
+   {
+    "id": "6b1ebc4e344a87fd5fc18501",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 2410.526,
+    "y": 2153.877
+   },
+   {
+    "id": "6b1ec8b625e082a443071001",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1302.919,
+    "y": 648.87
+   },
+   {
     "id": "6aae66e3fa25d2d61fe45201",
     "category": "任务地点",
     "floor": "-1",
@@ -7694,6 +9359,276 @@
     "task_id": "5ae448f286f77448d73c0131",
     "x": 313.83,
     "y": 1227.786
+   },
+   {
+    "id": "6b194feb27ad26aab580f401",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 996.71,
+    "y": 1173.671
+   },
+   {
+    "id": "6b1950119b4565a0bcddad01",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1044.371,
+    "y": 904.914
+   },
+   {
+    "id": "6b195035c788ce46a832c801",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1087.842,
+    "y": 954.521
+   },
+   {
+    "id": "6b195052ddf775cedd699b01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1098.899,
+    "y": 719.686
+   },
+   {
+    "id": "6b195079c20490c101bf9901",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1159.951,
+    "y": 906.929
+   },
+   {
+    "id": "6b195099299fbe534939ef01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1110.917,
+    "y": 1097.777
+   },
+   {
+    "id": "6b1950be54c1cf000cdd5a01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1494.248,
+    "y": 694.041
+   },
+   {
+    "id": "6b1950d50767d1b5b9492a01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1514.078,
+    "y": 639.96
+   },
+   {
+    "id": "6b1950edd035c0fa71de2301",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1447.058,
+    "y": 1446.658
+   },
+   {
+    "id": "6b1950fd0533b3883e61e701",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1846.77,
+    "y": 875.762
+   },
+   {
+    "id": "6b1951182a83980f1d81e401",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1588.621,
+    "y": 254.905
+   },
+   {
+    "id": "6b1951316995693456426001",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1469.103,
+    "y": 271.73
+   },
+   {
+    "id": "6b1951b3b90c535d9f24a901",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1110.242,
+    "y": 847.937
+   },
+   {
+    "id": "6b1951c4f46739fce87efa01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1297.232,
+    "y": 969.114
+   },
+   {
+    "id": "6b19521394e31e8d8ef8c501",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 175.025,
+    "y": 1213.872
+   },
+   {
+    "id": "6b19521fe1f1ac5493893001",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 214.685,
+    "y": 1139.36
+   },
+   {
+    "id": "6b19522d9202f4ddb259bd01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 208.916,
+    "y": 1305.931
+   },
+   {
+    "id": "6b195dec7b2f9664795cd801",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1567.892,
+    "y": 284.615
+   },
+   {
+    "id": "6b195e9739de36c81cd28901",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1018.068,
+    "y": 377.669
+   },
+   {
+    "id": "6b195f82cbe7383802432601",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1096.804,
+    "y": 915.327
+   },
+   {
+    "id": "6b195fdaf50a82e448a3dc01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1243.334,
+    "y": 947.627
+   },
+   {
+    "id": "6b1960792b508167604ec901",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1022.921,
+    "y": 849.559
+   },
+   {
+    "id": "6b19692643d1fdcfb3770d01",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 974.355,
+    "y": 796.672
+   },
+   {
+    "id": "6b196988b3136814a55de201",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1044.714,
+    "y": 791.906
+   },
+   {
+    "id": "6b197abc1ea3c3a5b92cd901",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 181.4,
+    "y": 1281.64
+   },
+   {
+    "id": "6b198ef1025d96775e716c01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1116.216,
+    "y": 761.426
+   },
+   {
+    "id": "6b1bfda3a2080be6c1abda01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 987.145,
+    "y": 538.425
+   },
+   {
+    "id": "6b1d884feda1244121a9f601",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1009.999,
+    "y": 914.537
+   },
+   {
+    "id": "6b1d8869f4594afebb5a1101",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1240.942,
+    "y": 841.993
+   },
+   {
+    "id": "6b1d888902d05fbd6b8f1001",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1370.554,
+    "y": 1203.144
    },
    {
     "id": "6aa624d6d95d8dcae8f56c01",
@@ -9829,6 +11764,222 @@
     "y": 182.534
    },
    {
+    "id": "6b193a6d01b50824c9c61601",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 836.687,
+    "y": 306.302
+   },
+   {
+    "id": "6b193a8591c7ee8f171e4301",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 808.599,
+    "y": 300.28
+   },
+   {
+    "id": "6b193aaf8d48fdbd3f940901",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1226.565,
+    "y": 297.098
+   },
+   {
+    "id": "6b193ac2f80213f2989ebc01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1215.533,
+    "y": 220.278
+   },
+   {
+    "id": "6b193b17f8837ccb9f79aa01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1122.925,
+    "y": 318.545
+   },
+   {
+    "id": "6b193b40b38be63e19bd6201",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1082.45,
+    "y": 686.724
+   },
+   {
+    "id": "6b193b5efb6c67f5fd90a901",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1354.248,
+    "y": 910.928
+   },
+   {
+    "id": "6b193b7642050d517cb1cc01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 517.725,
+    "y": 327.68
+   },
+   {
+    "id": "6b193ba14aa93b6591034e01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 322.229,
+    "y": 589.571
+   },
+   {
+    "id": "6b193bbdeafffc7a5ead2d01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 169.319,
+    "y": 407.182
+   },
+   {
+    "id": "6b193bd67feaf074b80c7b01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 168.346,
+    "y": 586.409
+   },
+   {
+    "id": "6b193c06825188e804cfd301",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 124.465,
+    "y": 606.798
+   },
+   {
+    "id": "6b193c289d9278648f149501",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 322.346,
+    "y": 889.603
+   },
+   {
+    "id": "6b193c4775e63e432ccd7801",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 476.735,
+    "y": 570.132
+   },
+   {
+    "id": "6b193c64aa1e8efa9ee83d01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 925.191,
+    "y": 980.88
+   },
+   {
+    "id": "6b193c7ff884efc08906c201",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 891.685,
+    "y": 942.061
+   },
+   {
+    "id": "6b198ccf97c10f8c16d5ee01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 848.663,
+    "y": 393.315
+   },
+   {
+    "id": "6b1bfdebf94a3e25b053f101",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 832.091,
+    "y": 418.327
+   },
+   {
+    "id": "6b1c25c58fe308ddcba7d301",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 182.45,
+    "y": 644.29
+   },
+   {
+    "id": "6b1d8a7d989b8f3ca393f601",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 986.81,
+    "y": 208.53
+   },
+   {
+    "id": "6b1d8b2073d4fc850f0bd901",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 918.858,
+    "y": 366.599
+   },
+   {
+    "id": "6b1d8b8377f1e3aae323a401",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 786.913,
+    "y": 347.628
+   },
+   {
+    "id": "6b1d8bc4967f262aecb49301",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 765.461,
+    "y": 374.596
+   },
+   {
+    "id": "6b1d8d08ba85cf619129fe01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 916.571,
+    "y": 965.174
+   },
+   {
     "id": "6ac25d57c40b182904c8a401",
     "category": "地图标注",
     "floor": "1",
@@ -11567,6 +13718,15 @@
     "y": 344.011
    },
    {
+    "id": "6b070cd66a4141f720fce101",
+    "category": "任务地点",
+    "floor": "1",
+    "title": "以牙还牙",
+    "task_id": "63966fd9ea19ac7ed845db30",
+    "x": 744.113,
+    "y": 837.12
+   },
+   {
     "id": "6aae09597a5e059362ba0401",
     "category": "任务地点",
     "floor": "-1",
@@ -11923,8 +14083,8 @@
     "floor": "-1",
     "title": "多鱼之漏",
     "task_id": "60896b7bfa70fc097863b8f5",
-    "x": 829.221,
-    "y": 500.185
+    "x": 856.347,
+    "y": 530.139
    },
    {
     "id": "6aa27fd7f42ff1d8dcd21101",
@@ -12258,6 +14418,492 @@
     "task_id": "639136df4b15ca31f76bc31f",
     "x": 320.938,
     "y": 320.491
+   },
+   {
+    "id": "6b1c1a72beeb5d065b9a5a01",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 882.039,
+    "y": 778.152
+   },
+   {
+    "id": "6b1c1ab7b6176afb8fb79501",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 870.419,
+    "y": 773.491
+   },
+   {
+    "id": "6b1c1ae50edb0bebe48c8501",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 748.246,
+    "y": 754.111
+   },
+   {
+    "id": "6b1c1af8f3ecbcdc70796d01",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 850.366,
+    "y": 509.484
+   },
+   {
+    "id": "6b1c1b07b0f18712a7239601",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 787.199,
+    "y": 529.097
+   },
+   {
+    "id": "6b1c1b2d88a21e5a318f7f01",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 823.109,
+    "y": 501.552
+   },
+   {
+    "id": "6b1c1b486a5471ad1f0c8d01",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 854.404,
+    "y": 532.126
+   },
+   {
+    "id": "6b1c1b61c56c0599d3f58601",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 831.906,
+    "y": 523.761
+   },
+   {
+    "id": "6b1c1b76399ab129fdcfdf01",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 851.952,
+    "y": 519.146
+   },
+   {
+    "id": "6b1c1b8fac1a4ba8c9dc6d01",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 812.292,
+    "y": 529.53
+   },
+   {
+    "id": "6b1c1ba47ece8839bb69da01",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 801.332,
+    "y": 558.806
+   },
+   {
+    "id": "6b1c1bbe7c7aa91e0de8ba01",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 842.145,
+    "y": 537.75
+   },
+   {
+    "id": "6b1c1bda7b5a6d9126994b01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 792.996,
+    "y": 209.798
+   },
+   {
+    "id": "6b1c1be41a958877cdccdf01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 756.761,
+    "y": 243.509
+   },
+   {
+    "id": "6b1c1bef8e87e732e1726701",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 758.203,
+    "y": 274.696
+   },
+   {
+    "id": "6b1c1c1dbd45f8a23c69f701",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 556.959,
+    "y": 663.254
+   },
+   {
+    "id": "6b1c1c2acb3f182acea5f601",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 512.684,
+    "y": 672.196
+   },
+   {
+    "id": "6b1c1c47db081e5d39bd4701",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 440.142,
+    "y": 470.902
+   },
+   {
+    "id": "6b1c1c63976fc92795624b01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 433.659,
+    "y": 544.522
+   },
+   {
+    "id": "6b1c1c88dd9f7d24de06d901",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 124.355,
+    "y": 531.607
+   },
+   {
+    "id": "6b1c1ca62b9360b04e894f01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 127.06,
+    "y": 206.901
+   },
+   {
+    "id": "6b1c1cc485095ff399088b01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 194.121,
+    "y": 136.667
+   },
+   {
+    "id": "6b1c1cdf65c92887f523b101",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 768.011,
+    "y": 525.657
+   },
+   {
+    "id": "6b1c1cfbcf37564b954f1d01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 679.317,
+    "y": 511.489
+   },
+   {
+    "id": "6b1c1d103d2782e50f220a01",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 723.447,
+    "y": 561.532
+   },
+   {
+    "id": "6b1c1d27141ff88f88f69a01",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 746.234,
+    "y": 497.644
+   },
+   {
+    "id": "6b1c1d4a0f5313f76a989301",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 694.837,
+    "y": 431.53
+   },
+   {
+    "id": "6b1c1d5c26bbf4733d708101",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 684.021,
+    "y": 437.876
+   },
+   {
+    "id": "6b1c1d769ae3cda649d00d01",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 933.263,
+    "y": 578.351
+   },
+   {
+    "id": "6b1c1d94cf0e64bef09ba701",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 957.918,
+    "y": 495.652
+   },
+   {
+    "id": "6b1c1dab88274bf48a2bba01",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 857.913,
+    "y": 418.826
+   },
+   {
+    "id": "6b1c1dbf094f9d0cd9fb0001",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 905.793,
+    "y": 411.47
+   },
+   {
+    "id": "6b1c1df09935466c9fb35001",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 836.857,
+    "y": 439.016
+   },
+   {
+    "id": "6b1c1e037f08933b58e43901",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 859.211,
+    "y": 523.576
+   },
+   {
+    "id": "6b1c35a711a022283aee1201",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 937.563,
+    "y": 494.6
+   },
+   {
+    "id": "6b1c35d8ac185f28f3d96101",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 793.929,
+    "y": 809.983
+   },
+   {
+    "id": "6b1c360a0f719479aa4c7401",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 844.405,
+    "y": 763.689
+   },
+   {
+    "id": "6b1c362135e5751bb201e201",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 933.099,
+    "y": 581.666
+   },
+   {
+    "id": "6b1c3650641b08ddf7df9001",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 930.214,
+    "y": 533.064
+   },
+   {
+    "id": "6b1c367a022eafe496ca1801",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 929.349,
+    "y": 436.294
+   },
+   {
+    "id": "6b1c3699f6e2bb7106354301",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 680.213,
+    "y": 411.17
+   },
+   {
+    "id": "6b1c36c7ce2d9ebea92f2a01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 153.596,
+    "y": 150.324
+   },
+   {
+    "id": "6b1c36e7db57cf8db7414f01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 677.36,
+    "y": 418.205
+   },
+   {
+    "id": "6b1c371ba802d1e7b84f9d01",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 809.573,
+    "y": 657.463
+   },
+   {
+    "id": "6b1c3746e904ecc8c714d001",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 733.392,
+    "y": 416.646
+   },
+   {
+    "id": "6b1c37714b6e90816b29d201",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 539.364,
+    "y": 740.058
+   },
+   {
+    "id": "6b1c37a955f9c3d797f46501",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 564.3,
+    "y": 474.704
+   },
+   {
+    "id": "6b1c37d0050c824e8502d401",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 442.83,
+    "y": 524.61
+   },
+   {
+    "id": "6b1c37f9c76a93f1dc42b901",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 199.147,
+    "y": 355.905
+   },
+   {
+    "id": "6b1c6768625715d387450c01",
+    "category": "塔科夫玩偶",
+    "floor": "4",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 444.043,
+    "y": 534.74
+   },
+   {
+    "id": "6b1d83006524dfaacd97ca01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 448.938,
+    "y": 607.551
+   },
+   {
+    "id": "6b1d831fc782d2f4bb886e01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 917.839,
+    "y": 394.828
+   },
+   {
+    "id": "6b1ebffc768f7505a48ca801",
+    "category": "塔科夫玩偶",
+    "floor": "5",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 860.028,
+    "y": 661.741
+   },
+   {
+    "id": "6b1ec0b4bae7bf6de4f43701",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 542.895,
+    "y": 749.02
    },
    {
     "id": "6aa448ab54ace94239994f01",
@@ -15500,6 +18146,51 @@
     "y": 414.096
    },
    {
+    "id": "6b085f94d604c448dcf76b01",
+    "category": "手术室钥匙",
+    "floor": "1",
+    "title": "手术室钥匙刷点#1",
+    "task_id": null,
+    "x": 497.791,
+    "y": 407.713
+   },
+   {
+    "id": "6b085fb6067a70c04d9f7001",
+    "category": "手术室钥匙",
+    "floor": "1",
+    "title": "手术室钥匙刷点#2",
+    "task_id": null,
+    "x": 495.204,
+    "y": 399.718
+   },
+   {
+    "id": "6b085fd435ad1cc658174b01",
+    "category": "手术室钥匙",
+    "floor": "1",
+    "title": "手术室钥匙刷点#3",
+    "task_id": null,
+    "x": 614.63,
+    "y": 314.84
+   },
+   {
+    "id": "6b085fed1a2cd82156851b01",
+    "category": "手术室钥匙",
+    "floor": "2",
+    "title": "手术室钥匙刷点#4",
+    "task_id": null,
+    "x": 660.648,
+    "y": 300.398
+   },
+   {
+    "id": "6b086014e46ea190b893e501",
+    "category": "手术室钥匙",
+    "floor": "2",
+    "title": "手术室钥匙刷点#5",
+    "task_id": null,
+    "x": 727.711,
+    "y": 397.968
+   },
+   {
     "id": "6ab8af4ccab31156e27d4001",
     "category": "剧情地点",
     "floor": "1",
@@ -16047,6 +18738,456 @@
     "task_id": "6a45208043b8d7604d00b8d5",
     "x": 556.968,
     "y": 200.084
+   },
+   {
+    "id": "6b1838cd98314f7fa3a1f601",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 422.444,
+    "y": 854.932
+   },
+   {
+    "id": "6b1838de4ca083b09676d801",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 414.556,
+    "y": 855.133
+   },
+   {
+    "id": "6b183904c1cab65e9603b201",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 532.307,
+    "y": 981.958
+   },
+   {
+    "id": "6b18391f217a7fd928cd9501",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 531.346,
+    "y": 800.003
+   },
+   {
+    "id": "6b1839403e2a664123369f01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 503.205,
+    "y": 182.527
+   },
+   {
+    "id": "6b18394ea5d8e6b5807c2e01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 516.822,
+    "y": 199.845
+   },
+   {
+    "id": "6b183973f89fcf1ae7296e01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 675.537,
+    "y": 210.257
+   },
+   {
+    "id": "6b18397ea9d21f4fc2284601",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 672.628,
+    "y": 207.217
+   },
+   {
+    "id": "6b18399c15f6cb25453b2401",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 915.961,
+    "y": 421.923
+   },
+   {
+    "id": "6b1839afe43445a9ca9d3401",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 719.54,
+    "y": 603.305
+   },
+   {
+    "id": "6b1839e9cf6e4ecae9fce201",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 631.615,
+    "y": 483.033
+   },
+   {
+    "id": "6b1839f8681badcc262aac01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 682.162,
+    "y": 452.86
+   },
+   {
+    "id": "6b183a16d458584966135d01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 629.161,
+    "y": 348.268
+   },
+   {
+    "id": "6b183a2c9135a7be95a53c01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 731.52,
+    "y": 395.702
+   },
+   {
+    "id": "6b183a42d176664a999e7001",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 646.383,
+    "y": 308.053
+   },
+   {
+    "id": "6b183a5430abd98303b96f01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 663.041,
+    "y": 300.386
+   },
+   {
+    "id": "6b183a62840529fbb15cbf01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 663.173,
+    "y": 296.816
+   },
+   {
+    "id": "6b183a7a5292b27d5e9be401",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 498.175,
+    "y": 412.699
+   },
+   {
+    "id": "6b183a9c2d29c22d64d0fd01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 502.085,
+    "y": 492.019
+   },
+   {
+    "id": "6b184a69e512f1f8fe1cfe01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 777.304,
+    "y": 1475.882
+   },
+   {
+    "id": "6b184a74253c51e37516bf01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 748.498,
+    "y": 1464.471
+   },
+   {
+    "id": "6b184a886ee557f42e226101",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 695.75,
+    "y": 1461.079
+   },
+   {
+    "id": "6b184a9134427281591e6501",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 683.588,
+    "y": 1461.079
+   },
+   {
+    "id": "6b184accd2d6ff881d00c201",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 675.763,
+    "y": 1134.955
+   },
+   {
+    "id": "6b184aebf1a5711aa99aaa01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 498.37,
+    "y": 1504.003
+   },
+   {
+    "id": "6b184b1f0d2f3bffdbb2e801",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 700.736,
+    "y": 798.073
+   },
+   {
+    "id": "6b184b40378e2b2232d7a201",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 702.984,
+    "y": 800.188
+   },
+   {
+    "id": "6b184b6478bb81b2acf1f001",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 812.11,
+    "y": 697.492
+   },
+   {
+    "id": "6b184b872492321fde63ec01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 630.236,
+    "y": 950.222
+   },
+   {
+    "id": "6b184b921c414238eb503a01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 618.338,
+    "y": 917.966
+   },
+   {
+    "id": "6b184ba9c3c845009cd6e101",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 634.599,
+    "y": 973.622
+   },
+   {
+    "id": "6b184bbb049c0267395e8e01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 627.183,
+    "y": 772.735
+   },
+   {
+    "id": "6b184bd8b1ecd5dd1411c701",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 679.987,
+    "y": 916.612
+   },
+   {
+    "id": "6b184be438d02058501eb601",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 675.889,
+    "y": 922.825
+   },
+   {
+    "id": "6b184c18745f042e5b0cd601",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 817.825,
+    "y": 854.219
+   },
+   {
+    "id": "6b184c3e1e95982967bd8501",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 663.349,
+    "y": 1146.419
+   },
+   {
+    "id": "6b184c5d65449cf367a02001",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 150.233,
+    "y": 1596.628
+   },
+   {
+    "id": "6b184c6aee9bd97836a7ba01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 235.237,
+    "y": 1545.467
+   },
+   {
+    "id": "6b184c754fc616176864f401",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 232.857,
+    "y": 1550.094
+   },
+   {
+    "id": "6b184c8fc318cacdfc856401",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 677.23,
+    "y": 1152.928
+   },
+   {
+    "id": "6b184ca6b1c3c2f9fef40e01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 679.081,
+    "y": 1150.813
+   },
+   {
+    "id": "6b184cb9dcf73081c32ee001",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 666.786,
+    "y": 1135.214
+   },
+   {
+    "id": "6b184cc2a92b9155968b6b01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 669.034,
+    "y": 1133.363
+   },
+   {
+    "id": "6b184cce7b67d8cb0d988001",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 676.569,
+    "y": 1141.03
+   },
+   {
+    "id": "6b195cb4513011f0e0484a01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 700.466,
+    "y": 340.478
+   },
+   {
+    "id": "6b195cc6d8d33abe04b6ff01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 519.069,
+    "y": 176.034
+   },
+   {
+    "id": "6b1964004591c47994521901",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 521.411,
+    "y": 401.479
+   },
+   {
+    "id": "6b1965436cfd06cfd5db0b01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 555.594,
+    "y": 1344.987
+   },
+   {
+    "id": "6b19a9cd9e0a9ef564ecf601",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 674.926,
+    "y": 1156.546
+   },
+   {
+    "id": "6b1d85254c83feea276f6601",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 677.016,
+    "y": 1460.775
    },
    {
     "id": "6aa9bab222562ee72f597901",
@@ -16734,6 +19875,15 @@
     "y": 543.942
    },
    {
+    "id": "6b06d5e43cf65674f11c8401",
+    "category": "钥匙",
+    "floor": "2",
+    "title": "Cardinal 公寓钥匙",
+    "task_id": null,
+    "x": 445.528,
+    "y": 568.019
+   },
+   {
     "id": "6a9eb4b75ee341d845f30001",
     "category": "SCAV",
     "floor": "1",
@@ -17321,7 +20471,7 @@
    {
     "id": "6abcda95021407aa06cedc01",
     "category": "钥匙",
-    "floor": "4",
+    "floor": "2",
     "title": "Primorsky 48 公寓钥匙",
     "task_id": null,
     "x": 568.423,
@@ -17756,8 +20906,8 @@
     "floor": "1",
     "title": "俄罗斯邮政快递车钥匙",
     "task_id": null,
-    "x": 614.271,
-    "y": 837.016
+    "x": 612.26,
+    "y": 830.217
    },
    {
     "id": "6a9eb05d7f424aa33b0ec301",
@@ -18498,6 +21648,15 @@
     "y": 874.039
    },
    {
+    "id": "6b06d6b0a7c8b75e9d194901",
+    "category": "钥匙",
+    "floor": "2",
+    "title": "实验室钥匙卡·黑",
+    "task_id": null,
+    "x": 455.941,
+    "y": 577.168
+   },
+   {
     "id": "6ac264662cd140457062e801",
     "category": "地图标注",
     "floor": "1",
@@ -18957,6 +22116,276 @@
     "y": 1205.24
    },
    {
+    "id": "6b1c4f7254205a99e1435401",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1013.573,
+    "y": 1392.779
+   },
+   {
+    "id": "6b1c4fb1bd267a0d40c64601",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 948.999,
+    "y": 1148.806
+   },
+   {
+    "id": "6b1c4fd6a1a452a3942beb01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 778.346,
+    "y": 745.378
+   },
+   {
+    "id": "6b1c4ff8912d21cf4976a401",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 878.022,
+    "y": 543.12
+   },
+   {
+    "id": "6b1c50338d859f86486a8a01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 824.417,
+    "y": 543.423
+   },
+   {
+    "id": "6b1c504b254a156eab493401",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 711.164,
+    "y": 505.624
+   },
+   {
+    "id": "6b1c507d57013792c3ba7101",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 777.885,
+    "y": 472.893
+   },
+   {
+    "id": "6b1c50a3de5330b4e0551501",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 536.638,
+    "y": 498.421
+   },
+   {
+    "id": "6b1c50c3ffc9b9f60d8a0a01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 445.167,
+    "y": 696.51
+   },
+   {
+    "id": "6b1c50f0fda8eadb4d3fed01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 1061.597,
+    "y": 933.9
+   },
+   {
+    "id": "6b1c5114422c8539e7f06201",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 986.928,
+    "y": 1075.673
+   },
+   {
+    "id": "6b1c514e5db57d7595c65501",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 467.031,
+    "y": 1074.577
+   },
+   {
+    "id": "6b1c5171ece78a06ef668301",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 448.384,
+    "y": 1092.171
+   },
+   {
+    "id": "6b1c51be5d71d7b0b5c3e001",
+    "category": "塔科夫玩偶",
+    "floor": "5",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 414.24,
+    "y": 913.457
+   },
+   {
+    "id": "6b1c51f7a37caec789af0c01",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 312.992,
+    "y": 944.694
+   },
+   {
+    "id": "6b1c5215706abb70751e1101",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 308.248,
+    "y": 1064.619
+   },
+   {
+    "id": "6b1c524e7a4f6804c2306301",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 131.744,
+    "y": 1322.543
+   },
+   {
+    "id": "6b1c525bb6a8fabcaa43c401",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 126.755,
+    "y": 1409.838
+   },
+   {
+    "id": "6b1d9ddc3c24f25441977301",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 538.527,
+    "y": 1292.17
+   },
+   {
+    "id": "6b1d9e68cc4a3893c85a5c01",
+    "category": "塔科夫玩偶",
+    "floor": "-1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 342.917,
+    "y": 1329.349
+   },
+   {
+    "id": "6b1d9ef31dd7809352598f01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 437.481,
+    "y": 1204.01
+   },
+   {
+    "id": "6b1d9fd34a30573516e50601",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 202.738,
+    "y": 970.012
+   },
+   {
+    "id": "6b1da04a6b5602998b4ccb01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 270.095,
+    "y": 980.224
+   },
+   {
+    "id": "6b1da0db39877a875136f201",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 565.784,
+    "y": 945.697
+   },
+   {
+    "id": "6b1da1cee3d21f361b092001",
+    "category": "塔科夫玩偶",
+    "floor": "4",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 581.944,
+    "y": 817.177
+   },
+   {
+    "id": "6b1da25e238d23429c34ac01",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 789.747,
+    "y": 714.746
+   },
+   {
+    "id": "6b1da2f0bd144f6e2bbb8801",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 926.574,
+    "y": 590.135
+   },
+   {
+    "id": "6b1da363d99460278444c801",
+    "category": "塔科夫玩偶",
+    "floor": "2",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 721.497,
+    "y": 386.139
+   },
+   {
+    "id": "6b1da3a8dba5c807c81fcb01",
+    "category": "塔科夫玩偶",
+    "floor": "3",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 781.072,
+    "y": 330.132
+   },
+   {
+    "id": "6b1da4e1bd9ba669d75de901",
+    "category": "塔科夫玩偶",
+    "floor": "1",
+    "title": "玩偶刷新点",
+    "task_id": null,
+    "x": 359.791,
+    "y": 889.25
+   },
+   {
     "id": "6abce20415ba5c7ff9c61e01",
     "category": "钥匙",
     "floor": "4",
@@ -19250,8 +22679,8 @@
     "floor": "2",
     "title": "苏共之辉",
     "task_id": "64f5aac4b63b74469b6c14c2",
-    "x": 163.799,
-    "y": 717.414
+    "x": 167.845,
+    "y": 721.825
    },
    {
     "id": "6aa1a2709d4e0630544fb701",
@@ -19259,8 +22688,8 @@
     "floor": "2",
     "title": "苏共之辉",
     "task_id": "64f5aac4b63b74469b6c14c2",
-    "x": 163.799,
-    "y": 717.414
+    "x": 158.305,
+    "y": 727.875
    },
    {
     "id": "6aa1a290907249a450ed6101",
@@ -19268,8 +22697,8 @@
     "floor": "2",
     "title": "苏共之辉",
     "task_id": "64f5aac4b63b74469b6c14c2",
-    "x": 163.799,
-    "y": 717.414
+    "x": 168.703,
+    "y": 728.546
    },
    {
     "id": "6ac2637cd3c1b5ec27f84b01",
@@ -19776,6 +23205,15 @@
     "y": 703.217
    },
    {
+    "id": "6b0f2218f3bfde89173d8501",
+    "category": "钥匙",
+    "floor": "2",
+    "title": "重新编码后的 A.P. 公寓门锁钥匙卡 (绿)",
+    "task_id": null,
+    "x": 367.059,
+    "y": 542.808
+   },
+   {
     "id": "6ac266728917ebb1baae9601",
     "category": "地图标注",
     "floor": "1",
@@ -19801,6 +23239,33 @@
     "task_id": null,
     "x": 998.019,
     "y": 1080.331
+   },
+   {
+    "id": "6b06d34746aab1d7a24d5e01",
+    "category": "钥匙",
+    "floor": "3",
+    "title": "铁门钥匙",
+    "task_id": null,
+    "x": 405.724,
+    "y": 1073.349
+   },
+   {
+    "id": "6b06d3811c2d7f9ae624d301",
+    "category": "钥匙",
+    "floor": "3",
+    "title": "铁门钥匙",
+    "task_id": null,
+    "x": 395.874,
+    "y": 1073.221
+   },
+   {
+    "id": "6b06d3a079ca770c00376401",
+    "category": "钥匙",
+    "floor": "3",
+    "title": "铁门钥匙",
+    "task_id": null,
+    "x": 395.708,
+    "y": 1067.33
    },
    {
     "id": "6ac263d3c311d4dccb841a01",
@@ -21731,6 +25196,42 @@
   ],
   "markers": [
    {
+    "id": "6ac27b8513b10ddd0f81bb01",
+    "category": "地图标注",
+    "floor": "1",
+    "title": "01",
+    "task_id": null,
+    "x": 1748.901,
+    "y": 3485.012
+   },
+   {
+    "id": "6ac27b8a9b21e9510ba13101",
+    "category": "地图标注",
+    "floor": "1",
+    "title": "02",
+    "task_id": null,
+    "x": 1748.901,
+    "y": 3362.427
+   },
+   {
+    "id": "6ac27b94130ba26e142c9c01",
+    "category": "地图标注",
+    "floor": "1",
+    "title": "03",
+    "task_id": null,
+    "x": 1249.187,
+    "y": 3485.012
+   },
+   {
+    "id": "6ac27b8e58d18e3529ed5501",
+    "category": "地图标注",
+    "floor": "1",
+    "title": "04",
+    "task_id": null,
+    "x": 1249.187,
+    "y": 3363.869
+   },
+   {
     "id": "6ac27f11577ffebc930ec601",
     "category": "地图标注",
     "floor": "3",
@@ -21855,6 +25356,105 @@
     "task_id": null,
     "x": 1248.406,
     "y": 3351.174
+   },
+   {
+    "id": "6b0eaa247b4cbc635c176e01",
+    "category": "Aceso Xpress 半自动生化分析仪",
+    "floor": "1",
+    "title": "Aceso Xpress 半自动生化分析仪",
+    "task_id": null,
+    "x": 1701.29,
+    "y": 3442.408
+   },
+   {
+    "id": "6b0eacaa6cf9c876dff21501",
+    "category": "Aceso Xpress 半自动生化分析仪",
+    "floor": "1",
+    "title": "Aceso Xpress 半自动生化分析仪",
+    "task_id": null,
+    "x": 1768.18,
+    "y": 3415.615
+   },
+   {
+    "id": "6b0eacf76081cd75db9e6701",
+    "category": "Aceso Xpress 半自动生化分析仪",
+    "floor": "1",
+    "title": "Aceso Xpress 半自动生化分析仪",
+    "task_id": null,
+    "x": 1253.559,
+    "y": 3506.834
+   },
+   {
+    "id": "6b0ead449ba49b1ea24c8101",
+    "category": "Aceso Xpress 半自动生化分析仪",
+    "floor": "1",
+    "title": "Aceso Xpress 半自动生化分析仪",
+    "task_id": null,
+    "x": 1563.203,
+    "y": 3462.949
+   },
+   {
+    "id": "6b0ead7be1bfaec9b8666e01",
+    "category": "Aceso Xpress 半自动生化分析仪",
+    "floor": "1",
+    "title": "Aceso Xpress 半自动生化分析仪",
+    "task_id": null,
+    "x": 1432.073,
+    "y": 3549.664
+   },
+   {
+    "id": "6b0eadb16366bf3046cabf01",
+    "category": "Aceso Xpress 半自动生化分析仪",
+    "floor": "1",
+    "title": "Aceso Xpress 半自动生化分析仪",
+    "task_id": null,
+    "x": 1389.244,
+    "y": 3360.371
+   },
+   {
+    "id": "6b0eb007b9c5fe973349d501",
+    "category": "Aceso Xpress 半自动生化分析仪",
+    "floor": "1",
+    "title": "Aceso Xpress 半自动生化分析仪",
+    "task_id": null,
+    "x": 1408.808,
+    "y": 3499.962
+   },
+   {
+    "id": "6b0eb1e586d08edf8ca29301",
+    "category": "Aceso Xpress 半自动生化分析仪",
+    "floor": "6",
+    "title": "Aceso Xpress 半自动生化分析仪",
+    "task_id": null,
+    "x": 1787.922,
+    "y": 3420.649
+   },
+   {
+    "id": "6b0eb4e97e792df38a2fd201",
+    "category": "Aceso Xpress 半自动生化分析仪",
+    "floor": "4",
+    "title": "Aceso Xpress 半自动生化分析仪",
+    "task_id": null,
+    "x": 1440.533,
+    "y": 3604.126
+   },
+   {
+    "id": "6b0eb52797811f4cd1904501",
+    "category": "Aceso Xpress 半自动生化分析仪",
+    "floor": "1",
+    "title": "Aceso Xpress 半自动生化分析仪",
+    "task_id": null,
+    "x": 1246.603,
+    "y": 3895.577
+   },
+   {
+    "id": "6b0eb5b78534952f40ab4b01",
+    "category": "Aceso Xpress 半自动生化分析仪",
+    "floor": "3",
+    "title": "Aceso Xpress 半自动生化分析仪",
+    "task_id": null,
+    "x": 1391.14,
+    "y": 3339.191
    },
    {
     "id": "6abd19dd65ba60c021d35801",
@@ -21992,6 +25592,87 @@
     "y": 3743.808
    },
    {
+    "id": "6b0ebedda847723ff9a37501",
+    "category": "IBX Gigachad 加密处理器",
+    "floor": "-4",
+    "title": "IBX Gigachad 加密处理器",
+    "task_id": null,
+    "x": 1460.435,
+    "y": 2283.64
+   },
+   {
+    "id": "6b0ebf1b91e6b854c7947101",
+    "category": "IBX Gigachad 加密处理器",
+    "floor": "-3",
+    "title": "IBX Gigachad 加密处理器",
+    "task_id": null,
+    "x": 1319.31,
+    "y": 2312.488
+   },
+   {
+    "id": "6b0ebf60c753185188331801",
+    "category": "IBX Gigachad 加密处理器",
+    "floor": "-4",
+    "title": "IBX Gigachad 加密处理器",
+    "task_id": null,
+    "x": 1452.132,
+    "y": 2290.492
+   },
+   {
+    "id": "6b0ebfae5fba7c6128b85d01",
+    "category": "IBX Gigachad 加密处理器",
+    "floor": "-1",
+    "title": "IBX Gigachad 加密处理器",
+    "task_id": null,
+    "x": 1498.28,
+    "y": 3497.816
+   },
+   {
+    "id": "6b0ec04371d5b9f36b961701",
+    "category": "IBX Gigachad 加密处理器",
+    "floor": "3",
+    "title": "IBX Gigachad 加密处理器",
+    "task_id": null,
+    "x": 1257.67,
+    "y": 3894.808
+   },
+   {
+    "id": "6b0ec07b8605d25e827b2301",
+    "category": "IBX Gigachad 加密处理器",
+    "floor": "5",
+    "title": "IBX Gigachad 加密处理器",
+    "task_id": null,
+    "x": 1526.084,
+    "y": 3469.499
+   },
+   {
+    "id": "6b0ec0c578394e6160e76901",
+    "category": "IBX Gigachad 加密处理器",
+    "floor": "7",
+    "title": "IBX Gigachad 加密处理器",
+    "task_id": null,
+    "x": 1578.382,
+    "y": 3481.035
+   },
+   {
+    "id": "6b0ec0f7af98babca38b7a01",
+    "category": "IBX Gigachad 加密处理器",
+    "floor": "9",
+    "title": "IBX Gigachad 加密处理器",
+    "task_id": null,
+    "x": 1439.945,
+    "y": 3741.758
+   },
+   {
+    "id": "6b0ec16415cbc402e4f89d01",
+    "category": "IBX Gigachad 加密处理器",
+    "floor": "7",
+    "title": "IBX Gigachad 加密处理器",
+    "task_id": null,
+    "x": 1572.999,
+    "y": 3608.705
+   },
+   {
     "id": "6a9eef1feddd71515a001701",
     "category": "Knight",
     "floor": "-1",
@@ -21999,6 +25680,132 @@
     "task_id": null,
     "x": 1499.527,
     "y": 3619.2
+   },
+   {
+    "id": "6b0eba78006e85017cc88101",
+    "category": "Memento 服务器内存模块",
+    "floor": "3",
+    "title": "Memento 服务器内存模块",
+    "task_id": null,
+    "x": 1206.288,
+    "y": 3597.222
+   },
+   {
+    "id": "6b0ebafd70c4741de1e15c01",
+    "category": "Memento 服务器内存模块",
+    "floor": "4",
+    "title": "Memento 服务器内存模块",
+    "task_id": null,
+    "x": 1437.247,
+    "y": 3887.823
+   },
+   {
+    "id": "6b0ebb9f27b06fdd8f3ac101",
+    "category": "Memento 服务器内存模块",
+    "floor": "7",
+    "title": "Memento 服务器内存模块",
+    "task_id": null,
+    "x": 1604.332,
+    "y": 3391.643
+   },
+   {
+    "id": "6b0ebbbde91cc7011cb79b01",
+    "category": "Memento 服务器内存模块",
+    "floor": "7",
+    "title": "Memento 服务器内存模块",
+    "task_id": null,
+    "x": 1575.991,
+    "y": 3392.489
+   },
+   {
+    "id": "6b0ebc19be189538a38a4d01",
+    "category": "Memento 服务器内存模块",
+    "floor": "-1",
+    "title": "Memento 服务器内存模块",
+    "task_id": null,
+    "x": 1591.498,
+    "y": 3282.152
+   },
+   {
+    "id": "6b0ebc45b99380ccaacdf101",
+    "category": "Memento 服务器内存模块",
+    "floor": "-1",
+    "title": "Memento 服务器内存模块",
+    "task_id": null,
+    "x": 1500.318,
+    "y": 3500.072
+   },
+   {
+    "id": "6b0ebcad0c992130b0eaa001",
+    "category": "Memento 服务器内存模块",
+    "floor": "9",
+    "title": "Memento 服务器内存模块",
+    "task_id": null,
+    "x": 1842.949,
+    "y": 3762.938
+   },
+   {
+    "id": "6b0ea7294830fb01561c9701",
+    "category": "Nooby Shield 碘化钾片",
+    "floor": "1",
+    "title": "Nooby Shield 碘化钾片",
+    "task_id": null,
+    "x": 1540.254,
+    "y": 3354.056
+   },
+   {
+    "id": "6b0ea74ab9026533e2507601",
+    "category": "Nooby Shield 碘化钾片",
+    "floor": "1",
+    "title": "Nooby Shield 碘化钾片",
+    "task_id": null,
+    "x": 1398.374,
+    "y": 3380.534
+   },
+   {
+    "id": "6b0ea77c96780fd7e823c901",
+    "category": "Nooby Shield 碘化钾片",
+    "floor": "3",
+    "title": "Nooby Shield 碘化钾片",
+    "task_id": null,
+    "x": 1202.444,
+    "y": 3354.354
+   },
+   {
+    "id": "6b0ea80da9fc5efe54f37c01",
+    "category": "Nooby Shield 碘化钾片",
+    "floor": "1",
+    "title": "Nooby Shield 碘化钾片",
+    "task_id": null,
+    "x": 1768.18,
+    "y": 3415.615
+   },
+   {
+    "id": "6b0ea89e4b218dd89a4f1101",
+    "category": "Nooby Shield 碘化钾片",
+    "floor": "4",
+    "title": "Nooby Shield 碘化钾片",
+    "task_id": null,
+    "x": 1489.054,
+    "y": 3614.231
+   },
+   {
+    "id": "6b0ea8e84dfe1293e8d6a201",
+    "category": "Nooby Shield 碘化钾片",
+    "floor": "5",
+    "title": "Nooby Shield 碘化钾片",
+    "task_id": null,
+    "x": 1430.05,
+    "y": 3466.772
+   },
+   {
+    "id": "6b0ea92b320bb7b325882b01",
+    "category": "Nooby Shield 碘化钾片",
+    "floor": "6",
+    "title": "Nooby Shield 碘化钾片",
+    "task_id": null,
+    "x": 1785.296,
+    "y": 3425.382
    },
    {
     "id": "6aa5b9324411fa4ba068b001",
@@ -22170,6 +25977,87 @@
     "task_id": null,
     "x": 1766.261,
     "y": 3182.084
+   },
+   {
+    "id": "6b0ea383a7cb3dd784b59b01",
+    "category": "Ultralink 卫星通讯模块",
+    "floor": "-4",
+    "title": "Ultralink 卫星通讯模块",
+    "task_id": null,
+    "x": 1463.896,
+    "y": 2284.268
+   },
+   {
+    "id": "6b0ea401a7c2fb0b7f551a01",
+    "category": "Ultralink 卫星通讯模块",
+    "floor": "-1",
+    "title": "Ultralink 卫星通讯模块",
+    "task_id": null,
+    "x": 1495.434,
+    "y": 3498.155
+   },
+   {
+    "id": "6b0ea44d384dbd35e5f4fe01",
+    "category": "Ultralink 卫星通讯模块",
+    "floor": "-1",
+    "title": "Ultralink 卫星通讯模块",
+    "task_id": null,
+    "x": 1354.151,
+    "y": 3389.866
+   },
+   {
+    "id": "6b0ea4a981ae6518f1c54901",
+    "category": "Ultralink 卫星通讯模块",
+    "floor": "3",
+    "title": "Ultralink 卫星通讯模块",
+    "task_id": null,
+    "x": 1204.214,
+    "y": 3598.853
+   },
+   {
+    "id": "6b0ea5154318a18694108e01",
+    "category": "Ultralink 卫星通讯模块",
+    "floor": "5",
+    "title": "Ultralink 卫星通讯模块",
+    "task_id": null,
+    "x": 1513.527,
+    "y": 3467.385
+   },
+   {
+    "id": "6b0ea55121fe060bf3dd8d01",
+    "category": "Ultralink 卫星通讯模块",
+    "floor": "7",
+    "title": "Ultralink 卫星通讯模块",
+    "task_id": null,
+    "x": 1615.197,
+    "y": 3463.989
+   },
+   {
+    "id": "6b0ea5651b8549f29b9d1601",
+    "category": "Ultralink 卫星通讯模块",
+    "floor": "7",
+    "title": "Ultralink 卫星通讯模块",
+    "task_id": null,
+    "x": 1522.582,
+    "y": 3402.097
+   },
+   {
+    "id": "6b0ea5cc50f8fd8a8da80301",
+    "category": "Ultralink 卫星通讯模块",
+    "floor": "7",
+    "title": "Ultralink 卫星通讯模块",
+    "task_id": null,
+    "x": 1321.224,
+    "y": 3411.425
+   },
+   {
+    "id": "6b0ea6496113f7c28cf8ee01",
+    "category": "Ultralink 卫星通讯模块",
+    "floor": "9",
+    "title": "Ultralink 卫星通讯模块",
+    "task_id": null,
+    "x": 1146.848,
+    "y": 3774.536
    },
    {
     "id": "6a9ef2a8a4531c8e49aa1301",
@@ -22350,42 +26238,6 @@
     "task_id": null,
     "x": 1463.859,
     "y": 3541.654
-   },
-   {
-    "id": "6ac27b8513b10ddd0f81bb01",
-    "category": "地图标注",
-    "floor": "1",
-    "title": "医疗室",
-    "task_id": null,
-    "x": 1748.901,
-    "y": 3485.012
-   },
-   {
-    "id": "6ac27b8a9b21e9510ba13101",
-    "category": "地图标注",
-    "floor": "1",
-    "title": "医疗室",
-    "task_id": null,
-    "x": 1748.901,
-    "y": 3362.427
-   },
-   {
-    "id": "6ac27b8e58d18e3529ed5501",
-    "category": "地图标注",
-    "floor": "1",
-    "title": "医疗室",
-    "task_id": null,
-    "x": 1249.187,
-    "y": 3363.869
-   },
-   {
-    "id": "6ac27b94130ba26e142c9c01",
-    "category": "地图标注",
-    "floor": "1",
-    "title": "医疗室",
-    "task_id": null,
-    "x": 1249.187,
-    "y": 3485.012
    },
    {
     "id": "6ac27ba53f6b8af3f6605c01",

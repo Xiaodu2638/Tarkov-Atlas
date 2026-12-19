@@ -22,35 +22,6 @@
     "looMaxM": 4.47
    }
   },
-  "factory": {
-   "1": {
-    "a": -0.001408,
-    "b": -0.100301,
-    "c": 87.848919,
-    "d": -0.101703,
-    "e": -0.001644,
-    "f": 82.731288
-   },
-   "stats": {
-    "anchors": 5,
-    "by": {
-     "story": 1,
-     "zone": 2,
-     "label": 2
-    },
-    "pool": 6,
-    "looMedianM": 3.58,
-    "looMaxM": 7.33,
-    "floors": [
-     "1"
-    ],
-    "floorFails": [
-     "f-1:seed <3 anchors / degenerate",
-     "f2:seed <3 anchors / degenerate",
-     "f3:LOO error median 4.8 m max 22.0 m (too large)"
-    ]
-   }
-  },
   "ground-zero": {
    "1": {
     "a": -0.504968,
@@ -139,31 +110,24 @@
    }
   },
   "streets-of-tarkov": {
-   "2": {
-    "a": -0.497577,
-    "b": -0.001219,
-    "c": 329.130403,
-    "d": -0.001219,
-    "e": 0.497577,
-    "f": -306.547586
+   "*": {
+    "a": -0.498169,
+    "b": -0.003767,
+    "c": 332.383789,
+    "d": 0.000863,
+    "e": 0.496967,
+    "f": -305.705945
    },
    "stats": {
-    "anchors": 3,
+    "anchors": 18,
     "by": {
-     "story": 1,
-     "zone": 2
+     "story": 8,
+     "zone": 7,
+     "label": 3
     },
-    "pool": 3,
-    "looMedianM": 1.06,
-    "looMaxM": 1.26,
-    "floors": [
-     "2"
-    ],
-    "floorFails": [
-     "f1:LOO error median 3.7 m max 10.6 m (too large)",
-     "f3:seed <3 anchors / degenerate",
-     "f4:seed <3 anchors / degenerate"
-    ]
+    "pool": 23,
+    "looMedianM": 2.42,
+    "looMaxM": 8.73
    }
   },
   "the-lab": {
@@ -200,6 +164,25 @@
     "floorFails": [
      "f-1:seed <3 anchors / degenerate"
     ]
+   }
+  },
+  "the-labyrinth": {
+   "*": {
+    "a": -0.000292,
+    "b": 0.10159,
+    "c": -61.121873,
+    "d": 0.101598,
+    "e": 0.000261,
+    "f": -49.832041
+   },
+   "stats": {
+    "anchors": 5,
+    "by": {
+     "story": 5
+    },
+    "pool": 5,
+    "looMedianM": 0.01,
+    "looMaxM": 0.02
    }
   },
   "woods": {
