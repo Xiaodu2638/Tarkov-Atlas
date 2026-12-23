@@ -95,7 +95,7 @@ META = {
 # Landmark label translations (community/official Chinese usage)
 LABEL_ZH = {
     "Big Red": "红厂房", "Dorms": "宿舍", "New Gas": "新加油站", "Old Gas": "老加油站",
-    "Fortress": "堡垒", "Crackhouse": "毒品屋", "Streamer House": "主播房",
+    "Fortress": "堡垒", "Crackhouse": "毒品屋", "Streamer House": "USEC 仓库",
     "Main Bridge": "主桥", "Sniper Hill": "狙击山", "Storage": "仓库区",
     "Trailer Park": "拖车停车场", "Junk Bridge": "废弃桥", "Repair Shop": "修理厂",
     "Sniper Ridge": "狙击岭", "Old Construction": "旧工地", "Skeleton": "骨架楼",
