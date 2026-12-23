@@ -246,7 +246,14 @@ def seed_settings(show_overlay: bool = True) -> None:
     悬浮窗是否随启动显示由本次要拍的步骤决定：它的创建是异步的，只拍主界面
     时若仍设成 True，它可能在 hide_overlay() 之后才出现，结果糊在截图右缘。
     """
-    path = pathlib.Path(os.environ.get("APPDATA", "")) / "TarkovAtlas" / "settings.json"
+    # 应用把可变状态放在 %APPDATA%\TarkovAtlas，但 TARKOVATLAS_DATA_DIR 会重定向
+    # 它（沙箱/受限环境里写不了 Roaming，应用会静默回退到 BaseDir\data）。
+    # 种子必须写进程序真正会读的那个目录，否则它会当你从没设置过。
+    data_dir = os.environ.get("TARKOVATLAS_DATA_DIR", "").strip()
+    if data_dir:
+        path = pathlib.Path(data_dir) / "settings.json"
+    else:
+        path = pathlib.Path(os.environ.get("APPDATA", "")) / "TarkovAtlas" / "settings.json"
     data = {}
     if path.is_file():
         try:
