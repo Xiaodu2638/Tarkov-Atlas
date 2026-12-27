@@ -40,6 +40,20 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # check.ps1 runs check_site_markers.py, which imports PIL. The repo-local
+      # tools/pyext and tools/pylibs are gitignored, so CI has to install them
+      # itself - without this the gate dies with "No module named 'PIL'".
+      - name: Install python deps into repo
+        shell: pwsh
+        run: |
+          python -m pip install --target tools/pylibs requests numpy
+          python -m pip install --target tools/pyext pillow
+          python -c "import sys; sys.path.insert(0,'tools/pylibs'); sys.path.insert(0,'tools/pyext'); import numpy, requests; from PIL import Image; print('deps ok')"
+
       # 与月度链路一致：所有缓存都留在仓库内，不写宿主 profile。
       - name: Prepare repo-local caches
         shell: pwsh
