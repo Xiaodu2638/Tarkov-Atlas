@@ -159,7 +159,7 @@ def _social_card(main_shot) -> None:
     # 副标题行
     d.text((54, 268), "截一张图，坐标与朝向自动落在地图上。", font=_font(["msyh.ttc"], 20), fill=(57, 71, 62))
     # 数据行
-    stats = [("13", "张底图"), ("52", "个楼层"), ("540", "条任务"), ("1704", "张攻略图")]
+    stats = [("13", "张底图"), ("60", "个层条目"), ("540", "条任务"), ("1704", "张攻略图")]
     x = 54
     for num, label in stats:
         d.text((x, 344), num, font=_font(["bahnschrift.ttf"], 44), fill=ink)

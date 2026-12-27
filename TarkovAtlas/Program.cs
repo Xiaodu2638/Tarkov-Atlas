@@ -7,7 +7,13 @@ namespace TarkovAtlas;
 
 internal static class Program
 {
-    private const string MutexName = "TarkovAtlas_SingleInstance";
+    // Tests and portable UI checks can run beside the installed app without
+    // stealing its focus by naming their own instance mutex. Unset = normal
+    // single-instance behaviour.
+    private static readonly string MutexName =
+        string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("TARKOVATLAS_INSTANCE_MUTEX"))
+            ? "TarkovAtlas_SingleInstance"
+            : Environment.GetEnvironmentVariable("TARKOVATLAS_INSTANCE_MUTEX")!;
     private const string WindowTitle = "Tarkov Atlas";
     private static Mutex? _mutex;
 

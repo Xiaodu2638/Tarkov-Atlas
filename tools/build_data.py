@@ -45,9 +45,7 @@ sys.path.insert(0, str(ROOT / "tools" / "pyext"))
 sys.path.insert(0, str(ROOT / "tools" / "pylibs"))
 sys.path.insert(0, str(ROOT / "tools"))
 from PIL import Image  # noqa: E402
-# One implementation of the affine correction: the producer applies it, so the
-# image rect and the content rect are both derived from the fixed matrix.
-from build_assets import sanitize_affine  # noqa: E402
+import site_geo as geo  # noqa: E402
 
 # Interactive-map key -> API map id (regular game mode)
 KEY_TO_ID = {
@@ -290,6 +288,15 @@ EXTRACT_RETIRED = {
     # consolepcgaming 2026-10-25 的全地图撤离点表也没有这一项。
     # 注意「铁路桥」(Road_at_railbridge) 是另一个点，用户确认保留。
     "shoreline": {"Alpinist", "Rock Passage", "CCP Temporary"},
+    # 塔科夫街区 Scav 的「墓穴入口」(scav_e2) 与「地下室入口」(scav_e6) 是
+    # tarkov.dev 里同一个撤离点的两条记录，坐标逐位相同 (-249.01, 243.8)、
+    # 阵营都是 scav，中文译名却不同，于是地图上同一位置叠出两行字。
+    # 游戏里只有一个 Scav 专属撤离点 "Entrance to Catacombs"（墓穴入口），
+    # 数据站 Scav 撤离点表（Tarkov Handbook / Norvinsk 等）也只有这一个，
+    # 没有独立的「地下室入口」——那是旧译名/旧 ID 残留。
+    # 按 en 名称删掉 scav_e6，保留墓穴入口；ef tarkov 标定快照同样只标了
+    # 「墓穴入口」一个点，可作旁证。注意「走私者地下室入口」是另一个点，保留。
+    "streets-of-tarkov": {"scav_e6"},
 }
 
 # Trader display names. The API only exposes object ids, and the translator table
@@ -483,11 +490,77 @@ def load(name: str):
     return json.loads((RES / "api" / name).read_text(encoding="utf-8"))["data"]
 
 
+# eftarkov.com marker category whose labels replace the tarkov.dev landmark
+# table. The site's own map page lists it as 「地图标注」 with a per-marker floor;
+# those are the labels players see on eftarkov.com, so ours come from the same
+# snapshot instead of the stale tarkov.dev SVG list.
+SITE_LABEL_CATEGORY = "地图标注"
+SITE_LABEL_SIZE = 90.0
+
+
+def site_labels(key: str, site: dict | None, entry: dict,
+                layers: list[dict]) -> list[dict]:
+    """Every eftarkov 「地图标注」, in site edit order, on its original floor.
+
+    The raw site pixels are rescaled to the app's normalised canvas and kept
+    as Px/Py for pixel-exact placement. X/Z are the legacy locator's inverse
+    at that same canvas point. There is deliberately no tarkov.dev fallback:
+    an empty site table (the Labyrinth) stays empty.
+    """
+    if not site:
+        return []
+    dims = {str(f.get("key")): (f.get("width"), f.get("height"))
+            for f in site.get("floors") or []}
+    width, height = float(entry["width"]), float(entry["height"])
+    c = {
+        "xFromX": entry["affine"][0], "xFromZ": entry["affine"][1], "originX": entry["affine"][2],
+        "yFromX": entry["affine"][3], "yFromZ": entry["affine"][4], "originY": entry["affine"][5],
+        "correctionPoints": entry.get("correctionPoints") or [],
+        "correctionPower": entry.get("correctionPower"),
+        "correctionRadius": entry.get("correctionRadius"),
+    }
+    floor_matches: dict[str, list[int]] = {}
+    for i, layer in enumerate(layers):
+        floor_matches.setdefault(str(layer.get("floorKey")), []).append(i)
+    out: list[dict] = []
+    for mk in site.get("markers", []):
+        if mk.get("category") != SITE_LABEL_CATEGORY:
+            continue
+        title = (mk.get("title") or "").strip()
+        f = str(mk.get("floor"))
+        if not title or mk.get("x") is None or mk.get("y") is None:
+            continue
+        fw, fh = dims.get(f, (width, height))
+        if not fw or not fh:
+            continue
+        px = float(mk["x"]) * width / float(fw)
+        py = float(mk["y"]) * height / float(fh)
+        xz = geo.map_to_world(c, px, py)
+        item = {
+            "x": round(xz[0], 3) if xz else 0.0,
+            "z": round(xz[1], 3) if xz else 0.0,
+            "px": round(px, 3),
+            "py": round(py, 3),
+            "floorKey": f,
+            "text": title,
+            "en": "",
+            "size": SITE_LABEL_SIZE,
+        }
+        matches = floor_matches.get(f, [])
+        if len(matches) == 1:
+            item["floor"] = matches[0]
+        out.append(item)
+    return out
+
+
 def main() -> None:
     for d in (MAPS, TRADERS):
         d.mkdir(parents=True, exist_ok=True)
 
     manifest = json.loads((MAPS / "maps.json").read_text(encoding="utf-8"))
+    # eftarkov.com map-marker snapshot: the sole source of 「地图标注」.
+    ef_markers_path = RES / "eftarkov" / "mapmarkers.json"
+    ef_markers = json.loads(ef_markers_path.read_text(encoding="utf-8")) if ef_markers_path.is_file() else None
     api_root = load("maps.json")
     api_maps = api_root["maps"]
     maps_zh = load("maps.zh.json")
@@ -543,22 +616,20 @@ def main() -> None:
         img_path = MAPS / entry["image"]
         with Image.open(img_path) as im:
             w, h = im.size
-        # build_assets.py already produced the artwork in the official in-game
-        # orientation, and the manifest affine matches it. Never rotate here:
-        # doing it in two places is what flipped the maps upside-down before.
-        aff = sanitize_affine(entry["affine"])
+        aff = entry["affine"]
 
         name_zh = META.get(key, (key, "", "", ""))[0]
         if mid and (maps_zh.get(mid + " Name")):
             name_zh = maps_zh[mid + " Name"]
         name_en = META_EN.get(key, key)
 
-        labels = []
-        for lab in entry.get("labels", []):
-            text = lab["text"]
-            zh = LABEL_ZH.get(text, text)
-            labels.append({"x": lab["x"], "z": lab["z"], "text": zh, "en": text,
-                           "size": lab.get("size", 100)})
+        # Landmark labels: the site's 「地图标注」 only, with raw site pixels
+        # rescaled onto this canvas. No fallback to the old tarkov.dev list.
+        layers_path = MAPS / "layers" / "index.json"
+        layer_index = json.loads(layers_path.read_text(encoding="utf-8")) if layers_path.is_file() else {}
+        map_layers = layer_index.get(key) or []
+        labels = site_labels(key, (ef_markers or {}).get(key), entry, map_layers)
+        print(f"    labels {key}: eftarkov 地图标注 ({len(labels)})", flush=True)
 
         extracts, bosses, spawns, transits, loot = [], [], [], [], []
         btrs = []
@@ -766,6 +837,9 @@ def main() -> None:
             "width": w,
             "height": h,
             "affine": aff,
+            "correctionPoints": entry.get("correctionPoints") or [],
+            "correctionPower": entry.get("correctionPower"),
+            "correctionRadius": entry.get("correctionRadius"),
             "bounds": entry["bounds"],
             "content": entry.get("content") or [],
             "labels": labels,

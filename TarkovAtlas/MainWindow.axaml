@@ -4,546 +4,501 @@
         xmlns:controls="using:TarkovAtlas.Controls"
         x:Class="TarkovAtlas.MainWindow"
         Title="Tarkov Atlas"
-        Width="1200" Height="760"
-        MinWidth="900" MinHeight="600"
+        Width="1240" Height="800"
+        MinWidth="960" MinHeight="620"
         WindowStartupLocation="CenterScreen"
         SystemDecorations="BorderOnly"
         Background="{StaticResource AppBg}"
         Foreground="{StaticResource TextPrimary}">
-  <Grid RowDefinitions="46,*">
-    <Border Grid.Row="0" x:Name="HeaderBar" Background="{StaticResource HeaderBg}" BorderBrush="{StaticResource DividerBg}"
-            BorderThickness="0,0,0,1" PointerPressed="HeaderBar_PointerPressed">
-      <Grid ColumnDefinitions="Auto,Auto,*,Auto">
-        <Border Width="28" Height="28" Margin="14,0,10,0" CornerRadius="6"
-                Background="{StaticResource Accent}" VerticalAlignment="Center">
-          <TextBlock Text="T" FontSize="18" FontWeight="Black" Foreground="{StaticResource TextOnAccent}"
-                     HorizontalAlignment="Center" VerticalAlignment="Center" />
-        </Border>
-        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Spacing="10">
-          <TextBlock Text="TARKOV ATLAS" FontSize="14" FontWeight="Bold" LetterSpacing="1.4" />
-          <Border Background="{StaticResource ButtonBg}" CornerRadius="4" Padding="6,2">
-            <TextBlock Text="离线地图工具" FontSize="10" Foreground="{StaticResource TextSecondary}" />
+  <Grid RowDefinitions="Auto,*">
+    <!-- Title bar: wordmark, current-map switcher, then the rare actions and
+         window buttons. Warm graphite chrome with a single amber accent. -->
+    <Border Grid.Row="0" x:Name="HeaderBar" Background="{StaticResource HeaderBg}"
+            BorderBrush="{StaticResource DividerBg}" BorderThickness="0,0,0,1"
+            PointerPressed="HeaderBar_PointerPressed">
+      <Grid ColumnDefinitions="Auto,Auto,*,Auto" Height="50">
+        <StackPanel Orientation="Horizontal" Margin="16,0,0,0" Spacing="9" VerticalAlignment="Center">
+          <Border Width="28" Height="28" CornerRadius="4" Background="{StaticResource Accent}">
+            <TextBlock Text="T" FontSize="16" FontWeight="Black"
+                       Foreground="{StaticResource TextOnAccent}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
           </Border>
+          <StackPanel VerticalAlignment="Center" Spacing="1">
+            <TextBlock Text="TARKOV ATLAS" FontSize="12" FontWeight="Bold" LetterSpacing="1.2" />
+            <TextBlock Text="离线战术地图" FontSize="10" Foreground="{StaticResource TextMuted}" LetterSpacing="0.4" />
+          </StackPanel>
         </StackPanel>
 
-        <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Center"
-                    VerticalAlignment="Center" Spacing="8">
-          <Border x:Name="RaidStatusPill" Background="{StaticResource StatusLiveBg}" BorderBrush="{StaticResource StatusLiveBorder}"
-                  BorderThickness="1" CornerRadius="12" Padding="10,4">
-            <StackPanel Orientation="Horizontal" Spacing="6">
-              <Ellipse x:Name="RaidStatusDot" Width="7" Height="7" Fill="{StaticResource Success}"
-                       VerticalAlignment="Center" />
-              <TextBlock x:Name="RaidStatusText" Text="等待战局" FontSize="11"
-                         Foreground="{StaticResource StatusLiveText}" VerticalAlignment="Center" />
+        <Button Grid.Column="1" x:Name="CurrentMapButton" AutomationProperties.AutomationId="CurrentMapButton"
+                Padding="11,4" Margin="22,0,0,0" VerticalAlignment="Center"
+                Background="{StaticResource PanelBg}" BorderBrush="{StaticResource DividerBg}" BorderThickness="1"
+                CornerRadius="4" Click="CurrentMapButton_Click" ToolTip.Tip="切换地图">
+          <Button.Flyout>
+            <Flyout Placement="BottomEdgeAlignedLeft" Opening="CurrentMapFlyout_Opening">
+              <ListBox x:Name="MapPickerList" AutomationProperties.AutomationId="MapPickerList" Width="264" MaxHeight="480"
+                       SelectionChanged="MapPickerList_SelectionChanged"
+                       ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="models:MapDefinition">
+                    <Grid ColumnDefinitions="*,Auto" Margin="6,5" ColumnSpacing="10">
+                      <StackPanel Spacing="2">
+                        <TextBlock Text="{Binding DisplayName}" FontSize="13.5" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding SecondaryName}" FontSize="11"
+                                   Foreground="{StaticResource TextMuted}" />
+                      </StackPanel>
+                      <TextBlock Grid.Column="1" Text="{Binding MetaShort}" FontSize="11"
+                                 Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" />
+                    </Grid>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </Flyout>
+          </Button.Flyout>
+          <StackPanel Orientation="Horizontal" Spacing="9">
+            <StackPanel Spacing="0">
+              <TextBlock Text="当前地图" FontSize="9.5" Foreground="{StaticResource TextMuted}" LetterSpacing="0.6" />
+              <TextBlock x:Name="CurrentMapText" AutomationProperties.AutomationId="MapTitle" Text="海关" FontSize="14" FontWeight="SemiBold" />
             </StackPanel>
-          </Border>
+            <TextBlock Text="▾" FontSize="11" Foreground="{StaticResource TextMuted}"
+                       VerticalAlignment="Center" Margin="0,8,0,0" />
+          </StackPanel>
+        </Button>
 
-          <!-- Raid-mode switch: one compact pill that opens a menu, so the header
-               still fits when the window is narrow. The drawer keeps its own
-               three-way switch; both stay in sync via UpdateQuestModeButtons(). -->
-          <Button x:Name="HeaderModeButton" Classes="ghost" Padding="0"
-                  ToolTip.Tip="切换任务模式（PVP / PVP S / PVE）——三种模式的任务进度相互独立">
-            <Button.Flyout>
-              <MenuFlyout Placement="BottomEdgeAlignedLeft">
-                <MenuItem x:Name="HeaderModePvpItem" Header="PVP" Tag="pvp" Click="QuestMode_Click" />
-                <MenuItem x:Name="HeaderModePvpsItem" Header="PVP S（含赛季任务）" Tag="pvps" Click="QuestMode_Click" />
-                <MenuItem x:Name="HeaderModePveItem" Header="PVE" Tag="pve" Click="QuestMode_Click" />
-              </MenuFlyout>
-            </Button.Flyout>
-            <Border Background="{StaticResource StatusLiveBg}" BorderBrush="{StaticResource StatusLiveBorder}"
-                    BorderThickness="1" CornerRadius="12" Padding="10,4">
-              <StackPanel Orientation="Horizontal" Spacing="6">
-                <Ellipse x:Name="HeaderModeDot" Width="7" Height="7" Fill="{StaticResource Accent}"
-                         VerticalAlignment="Center" />
-                <TextBlock x:Name="HeaderModeText" Text="PVP" FontSize="11" FontWeight="SemiBold"
-                           Foreground="{StaticResource StatusLiveText}" VerticalAlignment="Center" />
-                <TextBlock Text="▾" FontSize="9" Foreground="{StaticResource TextMuted}"
-                           VerticalAlignment="Center" />
-              </StackPanel>
-            </Border>
-          </Button>
-
-          <TextBlock x:Name="CursorCoordText" Text="X —  Z —" FontSize="11"
-                     Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" />
-        </StackPanel>
-
-        <StackPanel Grid.Column="3" Orientation="Horizontal" Margin="0,0,8,0" VerticalAlignment="Center">
-          <Button x:Name="TitleOverlayButton" Classes="ghost" Content="悬浮地图" Click="OverlayButton_Click"
+        <StackPanel Grid.Column="3" Orientation="Horizontal" Margin="0,0,10,0" Spacing="2"
+                    VerticalAlignment="Center">
+          <Button x:Name="TitleQuestsButton" AutomationProperties.AutomationId="TitleQuestsButton"
+                  Classes="ghost" Content="任务 / 剧情" Click="ToggleQuestDrawer_Click"
+                  FontSize="12.5" Padding="11,7"
+                  ToolTip.Tip="打开 / 收起任务、剧情与筛选（Ctrl+F）" />
+          <Button x:Name="TitleOverlayButton" AutomationProperties.AutomationId="TitleOverlayButton" Classes="ghost" Content="悬浮地图"
+                  Click="OverlayButton_Click" FontSize="12.5" Padding="11,7"
                   ToolTip.Tip="显示/隐藏悬浮地图（快捷键可在设置中修改）" />
-          <Button x:Name="TitleSettingsButton" Classes="ghost" Content="设置" Click="SettingsButton_Click" />
-          <Button x:Name="TitleMinButton" Classes="ghost" Content="—" FontSize="14" Width="38"
-                  Click="MinimizeButton_Click" />
-          <Button x:Name="TitleMaxButton" Classes="ghost" Content="□" FontSize="13" Width="38"
-                  Click="MaximizeButton_Click" />
-          <Button x:Name="TitleCloseButton" Classes="ghost" Content="✕" FontSize="13" Width="38"
-                  Foreground="{StaticResource DangerText}" Click="CloseButton_Click" />
+          <Button x:Name="TitleSettingsButton" AutomationProperties.AutomationId="TitleSettingsButton" Classes="ghost" Content="设置"
+                  Click="SettingsButton_Click" FontSize="12.5" Padding="11,7" />
+          <Border Width="1" Height="22" Background="{StaticResource DividerBg}" Margin="8,0,6,0"
+                  VerticalAlignment="Center" />
+          <Button x:Name="TitleMinButton" Classes="ghost" Content="—" FontSize="14" Width="32" Height="32"
+                  Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                  Click="MinimizeButton_Click" ToolTip.Tip="最小化" />
+          <Button x:Name="TitleMaxButton" Classes="ghost" Content="□" FontSize="13" Width="32" Height="32"
+                  Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                  Click="MaximizeButton_Click" ToolTip.Tip="最大化 / 还原" />
+          <Button x:Name="TitleCloseButton" Classes="ghost" Content="✕" FontSize="13" Width="32" Height="32"
+                  Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                  Foreground="{StaticResource DangerText}" Click="CloseButton_Click" ToolTip.Tip="关闭" />
         </StackPanel>
       </Grid>
     </Border>
 
-    <Grid Grid.Row="1" ColumnDefinitions="294,*,Auto">
-      <Border Grid.Column="0" Background="{StaticResource PanelBg}" BorderBrush="{StaticResource DividerBg}"
+    <!-- Main area: marker panel | the map. The task / story drawer floats over
+         the right edge of the map instead of taking a column and resizing it. -->
+    <Grid Grid.Row="1" ColumnDefinitions="Auto,*">
+      <!-- ===================== left: marker panel ============================ -->
+      <Border x:Name="MarkerPanelRail" Grid.Column="0" Width="46" IsVisible="False"
+              Background="{StaticResource PanelBg}" BorderBrush="{StaticResource DividerBg}"
               BorderThickness="0,0,1,0">
-        <Grid RowDefinitions="Auto,Auto,*,Auto,Auto">
-          <StackPanel Margin="16,16,16,10" Spacing="2">
+        <Button x:Name="ShowMarkerPanelButton" Classes="ghost" HorizontalAlignment="Center"
+                VerticalAlignment="Top" Margin="0,10,0,0" Padding="8,7" FontSize="16" Content="›"
+                Click="ToggleMarkerPanel_Click" ToolTip.Tip="展开标记面板" />
+      </Border>
+
+      <Border x:Name="MarkerPanel" Grid.Column="0" Width="264"
+              Background="{StaticResource PanelBg}" BorderBrush="{StaticResource DividerBg}"
+              BorderThickness="0,0,1,0">
+        <Grid RowDefinitions="Auto,*,Auto">
+          <Border Grid.Row="0" Padding="16,14,10,12" BorderBrush="{StaticResource DividerBg}"
+                  BorderThickness="0,0,0,1">
             <Grid ColumnDefinitions="*,Auto">
-              <TextBlock Text="行动地图" FontSize="18" FontWeight="SemiBold" />
-              <TextBlock x:Name="MapCountText" Grid.Column="1" Text="13 张" FontSize="11"
-                         Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" />
+              <StackPanel Spacing="2" VerticalAlignment="Center">
+                <TextBlock Text="标记面板" FontSize="10" Foreground="{StaticResource TextMuted}" LetterSpacing="1" />
+                <TextBlock x:Name="MarkerPanelMapName" Text="海关" FontSize="16"
+                           FontWeight="SemiBold" Margin="0,1,0,0" />
+                <TextBlock x:Name="MarkerPanelMeta" Text="" FontSize="11"
+                           Foreground="{StaticResource TextMuted}" />
+              </StackPanel>
+              <Button Grid.Column="1" x:Name="HideMarkerPanelButton" Classes="ghost"
+                      Content="‹" FontSize="16" Padding="8,4" VerticalAlignment="Top"
+                      Click="ToggleMarkerPanel_Click" ToolTip.Tip="收起标记面板" />
             </Grid>
-            <TextBlock Text="选择地图后在右侧查看；滚轮缩放、左键拖拽。"
-                       FontSize="10.5" Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" />
-          </StackPanel>
-
-          <TextBox Grid.Row="1" x:Name="MapSearchBox" Margin="14,0,14,10"
-                   Watermark="搜索地图 / 英文名" TextChanged="MapSearchBox_TextChanged" />
-
-          <ListBox Grid.Row="2" x:Name="MapList" Margin="8,0,8,4"
-                   SelectionChanged="MapList_SelectionChanged"
-                   ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-            <ListBox.ItemTemplate>
-              <DataTemplate x:DataType="models:MapDefinition">
-                <Border Padding="9,8" CornerRadius="7">
-                  <Grid ColumnDefinitions="32,*,Auto">
-                    <Border Width="26" Height="26" CornerRadius="6" Background="{StaticResource ListHoverBg}"
-                            VerticalAlignment="Top">
-                      <TextBlock Text="{Binding Order}" FontSize="11" FontWeight="Bold"
-                                 Foreground="{StaticResource Accent}"
-                                 HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    </Border>
-                    <StackPanel Grid.Column="1" Margin="8,0,6,0" Spacing="1">
-                      <TextBlock Text="{Binding DisplayName}" FontSize="13" FontWeight="SemiBold" />
-                      <TextBlock Text="{Binding SecondaryName}" FontSize="9.5"
-                                 Foreground="{StaticResource TextMuted}" />
-                      <TextBlock Text="{Binding MetaLine}" FontSize="9.5"
-                                 Foreground="{StaticResource TextSecondary}" />
-                    </StackPanel>
-                    <Border Grid.Column="2" Background="{StaticResource CardAltBg}" CornerRadius="4"
-                            Padding="5,2" VerticalAlignment="Top">
-                      <TextBlock Text="{Binding Difficulty}" FontSize="9"
-                                 Foreground="{StaticResource TextSecondary}" />
-                    </Border>
-                  </Grid>
-                </Border>
-              </DataTemplate>
-            </ListBox.ItemTemplate>
-          </ListBox>
-
-          <Border Grid.Row="3" BorderBrush="{StaticResource DividerBg}" BorderThickness="0,1,0,0" Padding="12,10">
-            <StackPanel Spacing="7">
-              <Button x:Name="QuestToggleButton" Classes="accent" Content="任务追踪"
-                      HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
-                      Click="QuestToggleButton_Click" />
-              <Grid ColumnDefinitions="*,*" ColumnSpacing="7">
-                <Button Grid.Column="0" Content="扫描截图" HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Center" Click="ScanScreenshotsButton_Click" />
-                <Button Grid.Column="1" Content="设置" HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Center" Click="SettingsButton_Click" />
-              </Grid>
-            </StackPanel>
           </Border>
 
-          <Border Grid.Row="4" Background="{StaticResource SurfaceBg}" Padding="12,8">
-            <StackPanel Spacing="2">
-              <TextBlock x:Name="LogStatusText" Text="日志：未连接" FontSize="9.5"
-                         Foreground="{StaticResource TextMuted}" TextTrimming="CharacterEllipsis" />
-              <TextBlock x:Name="ScreenshotStatusText" Text="截图：0 个坐标点" FontSize="9.5"
-                         Foreground="{StaticResource TextMuted}" />
-            </StackPanel>
+          <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="MarkerItems" Margin="8,8,8,12" Spacing="2" />
+          </ScrollViewer>
+
+          <Border Grid.Row="2" Padding="14,10" BorderBrush="{StaticResource DividerBg}"
+                  BorderThickness="0,1,0,0">
+            <TextBlock Text="点击分类显示 / 隐藏标记；支线地点需勾选任务，剧情地点需在右侧选中章节或目标"
+                       FontSize="11" Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" LineHeight="17" />
           </Border>
         </Grid>
       </Border>
 
-      <Grid Grid.Column="1" RowDefinitions="68,*,30" Background="{StaticResource SurfaceDeepBg}">
-        <Border Grid.Row="0" Background="{StaticResource SurfaceRaisedBg}" BorderBrush="{StaticResource DividerBg}" BorderThickness="0,0,0,1"
-                Padding="20,9,14,8">
-          <Grid ColumnDefinitions="*,Auto">
-            <StackPanel Spacing="1" VerticalAlignment="Center">
-              <StackPanel Orientation="Horizontal" Spacing="9">
-                <TextBlock x:Name="MapTitle" Text="海关" FontSize="20" FontWeight="Bold" />
-                <TextBlock x:Name="MapSubtitle" Text="CUSTOMS" FontSize="10"
-                           Foreground="{StaticResource Accent}" VerticalAlignment="Bottom"
-                           Margin="0,0,0,3" LetterSpacing="1.2" />
-              </StackPanel>
-              <TextBlock x:Name="MapDescription" Text="" FontSize="10.5"
-                         Foreground="{StaticResource TextSecondary}" TextTrimming="CharacterEllipsis" />
-            </StackPanel>
+      <!-- ===================== center: the map ================================ -->
+      <Grid Grid.Column="1" x:Name="MapHost">
+        <controls:MapCanvas x:Name="MapView" />
 
-            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
-              <Button Content="−" Width="34" Height="30" Padding="0" FontSize="14"
-                      HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
-                      Click="ZoomOutButton_Click" ToolTip.Tip="缩小" />
-              <Button Content="+" Width="34" Height="30" Padding="0" FontSize="14"
-                      HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
-                      Click="ZoomInButton_Click" ToolTip.Tip="放大" />
-              <Button Content="复位" Click="ResetViewButton_Click" ToolTip.Tip="适应窗口（Home）" />
-              <Button Content="图例" Click="DisplayMenuButton_Click" ToolTip.Tip="显示 / 隐藏左侧图例（各类标记开关都在图例里）" />
-              <ComboBox x:Name="LayerComboBox" Width="120" IsVisible="False"
-                        SelectionChanged="LayerComboBox_SelectionChanged"
-                        ToolTip.Tip="切换楼层" />
-              <Button x:Name="MapOverlayButton" Classes="accent" Content="悬浮" Click="OverlayButton_Click" />
-            </StackPanel>
-          </Grid>
+        <!-- floor tabs: top-left -->
+        <ScrollViewer HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12,12,0,0"
+                      HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled"
+                      MaxWidth="560">
+          <StackPanel x:Name="FloorTabs" Orientation="Horizontal" Spacing="5" />
+        </ScrollViewer>
+
+        <!-- top-right: only appears when a screenshot pin can be located -->
+        <StackPanel x:Name="MapTopTools" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top"
+                    Margin="0,12,12,0" Spacing="6">
+          <Button x:Name="LocateLatestButton" Content="我在哪" FontSize="12" Padding="12,7" CornerRadius="4"
+                  Click="LocateLatestButton_Click" IsVisible="False"
+                  ToolTip.Tip="定位最新截图" />
+          <StackPanel.Transitions>
+            <Transitions>
+              <ThicknessTransition Property="Margin" Duration="0:0:0.24" Easing="CubicEaseOut" />
+            </Transitions>
+          </StackPanel.Transitions>
+        </StackPanel>
+
+        <!-- bottom-right: zoom -->
+        <Border x:Name="MapZoomBar" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,12,12"
+                Background="{StaticResource OverlayChromeBg}"
+                BorderBrush="{StaticResource OverlayChromeBorder}" BorderThickness="1"
+                CornerRadius="6" Padding="7,5">
+          <Border.Transitions>
+            <Transitions>
+              <ThicknessTransition Property="Margin" Duration="0:0:0.24" Easing="CubicEaseOut" />
+            </Transitions>
+          </Border.Transitions>
+          <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+            <TextBlock x:Name="ZoomText" Text="100%" FontSize="11.5" Width="38" TextAlignment="Center"
+                       Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" />
+            <Button Content="−" Width="28" Height="26" Padding="0" FontSize="15" CornerRadius="4"
+                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                    Click="ZoomOutButton_Click" ToolTip.Tip="缩小" />
+            <Button Content="+" Width="28" Height="26" Padding="0" FontSize="15" CornerRadius="4"
+                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                    Click="ZoomInButton_Click" ToolTip.Tip="放大" />
+          </StackPanel>
         </Border>
 
-        <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto">
-          <!-- Legend: same toggles as the 显示 menu, as a docked panel.
-               Card rows under group headings; 90% panel opacity keeps the
-               map readable where they overlap. -->
-          <Border x:Name="LegendPanel" Grid.Column="0" Width="196" IsVisible="False"
-                  Background="{StaticResource PanelBg}" Opacity="0.92"
-                  BorderBrush="{StaticResource DividerBg}"
-                  BorderThickness="0,0,1,0" Padding="10,10">
-            <ScrollViewer VerticalScrollBarVisibility="Auto" VerticalAlignment="Center">
-              <StackPanel x:Name="LegendItems" Spacing="4" />
-            </ScrollViewer>
-          </Border>
+        <!-- hover coordinate: one quiet line bottom-left -->
+        <Border HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="12,0,0,12"
+                Background="{StaticResource OverlayChromeBg}"
+                BorderBrush="{StaticResource OverlayChromeBorder}" BorderThickness="1"
+                CornerRadius="6" Padding="10,6" IsHitTestVisible="False">
+          <TextBlock x:Name="HoverCoordText" Text="移动到地图上查看坐标" FontSize="11.5"
+                     Foreground="{StaticResource TextSecondary}"
+                     TextTrimming="CharacterEllipsis" MaxWidth="440" />
+        </Border>
 
-          <Grid Grid.Column="1">
-            <controls:MapCanvas x:Name="MapView" />
-            <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="14"
-                    Background="{StaticResource OverlayChromeBg}" BorderBrush="{StaticResource BorderStrong}" BorderThickness="1"
-                    CornerRadius="7" Padding="9,6" IsHitTestVisible="False">
-              <StackPanel Spacing="1">
-                <TextBlock x:Name="HoverCoordText" Text="移动到地图上查看坐标" FontSize="10.5"
-                           Foreground="{StaticResource TextSecondary}" />
-                <TextBlock x:Name="HoverExtraText" Text="" FontSize="9.5"
-                           Foreground="{StaticResource TextMuted}" />
-              </StackPanel>
-            </Border>
+        <!-- inferred-map correction banner (error recovery, not decoration) -->
+        <Border x:Name="GuessedMapBar" HorizontalAlignment="Center" VerticalAlignment="Top"
+                Margin="0,54,0,0" IsVisible="False"
+                Background="{StaticResource OverlayChromeBg}"
+                BorderBrush="{StaticResource BorderStrong}" BorderThickness="1"
+                CornerRadius="6" Padding="12,8">
+          <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+            <TextBlock x:Name="GuessedMapText" Text="当前地图是按坐标推断的" FontSize="11.5"
+                       Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" />
+            <ComboBox x:Name="GuessedMapBox" Width="160" FontSize="11.5" MinHeight="28"
+                      SelectionChanged="GuessedMapBox_SelectionChanged"
+                      ToolTip.Tip="推断错了就在这里改成正确的地图，截图点会跟着移过去" />
+            <Button Content="✕" Classes="ghost" FontSize="12" Padding="7,3"
+                    Click="GuessedMapDismiss_Click" ToolTip.Tip="只关掉提示，不改地图" />
+          </StackPanel>
+        </Border>
 
-            <!-- 截图文件名不带地图 ID，边界重叠时只能靠坐标推断。推断错了会让楼层、
-                 任务列表和悬浮窗一起错，所以这里给出明确的纠正入口。 -->
-            <Border x:Name="GuessedMapBar" HorizontalAlignment="Center" VerticalAlignment="Top"
-                    Margin="0,14,0,0" IsVisible="False"
-                    Background="{StaticResource OverlayChromeBg}" BorderBrush="{StaticResource BorderStrong}"
-                    BorderThickness="1" CornerRadius="7" Padding="10,6">
-              <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                <TextBlock x:Name="GuessedMapText" Text="当前地图是按坐标推断的" FontSize="10"
-                           Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" />
-                <ComboBox x:Name="GuessedMapBox" Width="150" FontSize="10" MinHeight="24"
-                          SelectionChanged="GuessedMapBox_SelectionChanged"
-                          ToolTip.Tip="推断错了就在这里改成正确的地图，截图点会跟着移过去" />
-                <Button Content="✕" Classes="ghost" FontSize="10" Padding="6,0"
-                        Click="GuessedMapDismiss_Click" ToolTip.Tip="只关掉提示，不改地图" />
-              </StackPanel>
-            </Border>
-
-            <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="14"
-                    Background="{StaticResource OverlayChromeBg}" BorderBrush="{StaticResource BorderStrong}" BorderThickness="1"
-                    CornerRadius="7" Padding="10,7">
-              <StackPanel Orientation="Horizontal" Spacing="10">
-                <TextBlock x:Name="ZoomText" Text="100%" FontSize="10.5"
-                           Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" />
-                <Button x:Name="LocateLatestButton" Content="定位最新截图" Classes="ghost" Click="LocateLatestButton_Click"
-                        IsVisible="False" />
-                <TextBlock x:Name="PinCountText" Text="0 个截图点" FontSize="10"
-                           Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" />
-              </StackPanel>
-            </Border>
-          </Grid>
-        </Grid>
-
-        <Border Grid.Row="2" Background="{StaticResource HeaderBg}" BorderBrush="{StaticResource DividerBg}" BorderThickness="0,1,0,0"
-                Padding="14,0">
-          <Grid ColumnDefinitions="*,Auto">
-            <TextBlock x:Name="HintText" Text="滚轮缩放  ·  左键拖拽  ·  双击放大  ·  0 复位"
-                       FontSize="9.5" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" />
-            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-              <TextBlock x:Name="QuestStatusText" Text="任务 0/0" FontSize="9.5"
-                         Foreground="{StaticResource TextMuted}" />
-              <TextBlock x:Name="MapSourceText" Text="" FontSize="9.5"
-                         Foreground="{StaticResource TextMuted}" />
-            </StackPanel>
-          </Grid>
+        <!-- transient toast, also the only place status messages surface -->
+        <Border x:Name="ToastBar" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                Margin="0,0,0,50" IsVisible="False"
+                Background="{StaticResource OverlayChromeBg}"
+                BorderBrush="{StaticResource OverlayChromeBorder}" BorderThickness="1"
+                CornerRadius="6" Padding="14,8" IsHitTestVisible="False">
+          <TextBlock x:Name="HintText" Text="" FontSize="12"
+                     Foreground="{StaticResource HintText}" />
         </Border>
       </Grid>
 
-      <Border Grid.Column="2" x:Name="QuestDrawer" Width="0" IsVisible="False"
-              Background="{StaticResource PanelDeepBg}" BorderBrush="{StaticResource OverlayChromeBorder}" BorderThickness="1,0,0,0">
-        <Grid RowDefinitions="52,*">
-          <Border Grid.Row="0" Background="{StaticResource PanelHeaderBg}" BorderBrush="{StaticResource OverlayChromeBorder}" BorderThickness="0,0,0,1" Padding="14,0">
-            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
-              <StackPanel VerticalAlignment="Center" Spacing="1">
-                <TextBlock Text="任务追踪" FontSize="14" FontWeight="SemiBold" />
-                <TextBlock x:Name="QuestCountText" Text="0 个任务" FontSize="9.5"
+      <!-- right: task / story drawer floating over the map (no collapsed side rail) -->
+      <Border x:Name="QuestDrawer" Grid.Column="1" HorizontalAlignment="Right" Width="400" IsVisible="True"
+              Margin="0,12,-400,12" Opacity="0" IsHitTestVisible="False"
+              CornerRadius="8" BoxShadow="0 8 26 0 #A6000000"
+              Background="{StaticResource PanelBg}" BorderBrush="{StaticResource BorderStrong}"
+              BorderThickness="1">
+        <Border.Transitions>
+          <Transitions>
+            <DoubleTransition Property="Opacity" Duration="0:0:0.24" Easing="CubicEaseOut" />
+            <ThicknessTransition Property="Margin" Duration="0:0:0.24" Easing="CubicEaseOut" />
+          </Transitions>
+        </Border.Transitions>
+        <Grid RowDefinitions="Auto,Auto,*">
+          <!-- header -->
+          <Border Grid.Row="0" Padding="16,14,12,12" BorderBrush="{StaticResource DividerBg}"
+                  BorderThickness="0,0,0,1">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="3" VerticalAlignment="Center">
+                <TextBlock x:Name="QuestPanelTitle" Text="任务与剧情" FontSize="16"
+                           FontWeight="SemiBold" />
+                <TextBlock x:Name="QuestCountText" Text="" FontSize="11.5" TextWrapping="Wrap"
                            Foreground="{StaticResource TextMuted}" />
               </StackPanel>
-              <Border Grid.Column="1" VerticalAlignment="Center" Background="{StaticResource PanelDeepBg}"
-                      BorderBrush="{StaticResource OverlayChromeBorder}" BorderThickness="1" CornerRadius="6" Padding="2">
-                <StackPanel Orientation="Horizontal" Spacing="2">
-                  <Button x:Name="QuestModePvpButton" Classes="ghost" Content="PVP" FontSize="10"
-                          Padding="8,3" Click="QuestMode_Click" Tag="pvp" />
-                  <Button x:Name="QuestModePvpsButton" Classes="ghost" Content="PVP S" FontSize="10"
-                          Padding="8,3" Click="QuestMode_Click" Tag="pvps" />
-                  <Button x:Name="QuestModePveButton" Classes="ghost" Content="PVE" FontSize="10"
-                          Padding="8,3" Click="QuestMode_Click" Tag="pve" />
-                </StackPanel>
-              </Border>
-              <Button Grid.Column="2" Classes="ghost" Content="✕" Click="CloseQuestDrawer_Click" />
+              <Button Grid.Column="1" x:Name="CloseQuestDrawerButton"
+                      AutomationProperties.AutomationId="CloseQuestDrawerButton"
+                      Classes="accent" Content="收起面板" FontSize="12" FontWeight="SemiBold"
+                      Padding="12,7" CornerRadius="4" Margin="12,0,0,0"
+                      VerticalAlignment="Top" Click="CloseQuestDrawer_Click"
+                      ToolTip.Tip="收起任务面板" />
             </Grid>
           </Border>
 
-          <TabControl Grid.Row="1" Padding="0" Background="Transparent">
-            <TabItem Header="支线任务">
-              <Grid RowDefinitions="Auto,Auto,*,222">
-                <StackPanel Grid.Row="0" Margin="12,10,12,6" Spacing="7">
-                  <TextBox x:Name="QuestSearchBox" Watermark="搜索全部任务（名称 / 英文名 / 商人）"
-                           TextChanged="QuestSearchBox_TextChanged" />
-                  <ComboBox x:Name="QuestFilterBox" SelectedIndex="0" HorizontalAlignment="Stretch"
-                            SelectionChanged="QuestFilterBox_SelectionChanged">
-                    <ComboBoxItem Content="全部任务" />
-                    <ComboBoxItem Content="未完成" />
-                    <ComboBoxItem Content="已完成" />
-                  </ComboBox>
-                  <CheckBox x:Name="QuestFollowMapCheck" Content="只显示当前地图可做的任务（搜索时自动放开）"
-                            IsChecked="True" Click="QuestFollowMapCheck_Click" FontSize="10" />
+          <!-- filters -->
+          <StackPanel Grid.Row="1" Margin="12,12,12,8" Spacing="8">
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
+              <Button x:Name="QuestSideTabButton" Content="支线任务" Tag="side"
+                      HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                      Padding="8,7" Click="QuestTab_Click"
+                      ToolTip.Tip="商人与联络人的支线任务" />
+              <Button Grid.Column="1" x:Name="QuestStoryTabButton" Content="剧情任务" Tag="story"
+                      HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                      Padding="8,7" Click="QuestTab_Click"
+                      ToolTip.Tip="主线剧情章节；选中章节或目标后才显示对应地图地点" />
+            </Grid>
+            <TextBox x:Name="QuestSearchBox" Watermark="搜索支线任务（名称 / 商人）"
+                     TextChanged="QuestSearchBox_TextChanged" FontSize="12.5" Padding="10,7" />
+            <StackPanel x:Name="QuestSideFilters" Orientation="Horizontal" Spacing="16">
+              <CheckBox x:Name="QuestFollowMapCheck" Content="只显示当前地图" FontSize="11.5"
+                        IsChecked="True" Click="QuestFollowMapCheck_Click" />
+              <CheckBox x:Name="QuestHideDoneCheck" Content="隐藏已完成支线" FontSize="11.5"
+                        Click="QuestHideDoneCheck_Click" />
+            </StackPanel>
+            <CheckBox x:Name="StoryHideDoneCheck" Content="隐藏已完成章节" FontSize="11.5"
+                      IsVisible="False" Click="StoryHideDoneCheck_Click" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+              <Border HorizontalAlignment="Left" Background="{StaticResource PanelDeepBg}"
+                      BorderBrush="{StaticResource BorderSoft}" BorderThickness="1"
+                      CornerRadius="5" Padding="3">
+                <StackPanel Orientation="Horizontal" Spacing="3">
+                  <Button x:Name="QuestModePvpButton" Classes="ghost" Content="PVP" FontSize="12"
+                          Padding="10,4" Click="QuestMode_Click" Tag="pvp" />
+                  <Button x:Name="QuestModePveButton" Classes="ghost" Content="PVE" FontSize="12"
+                          Padding="10,4" Click="QuestMode_Click" Tag="pve" />
+                  <Button x:Name="QuestModePvpsButton" Classes="ghost" Content="PVP S" FontSize="12"
+                          Padding="10,4" Click="QuestMode_Click" Tag="pvps" />
                 </StackPanel>
+              </Border>
+              <Border Grid.Column="1" HorizontalAlignment="Right" Background="{StaticResource PanelDeepBg}"
+                      BorderBrush="{StaticResource BorderSoft}" BorderThickness="1"
+                      CornerRadius="5" Padding="3">
+                <StackPanel Orientation="Horizontal" Spacing="3" VerticalAlignment="Center">
+                  <Button x:Name="QuestFactionBearButton" Classes="ghost" Content="BEAR"
+                          FontSize="12" Padding="10,4" Tag="bear" Click="QuestFaction_Click" />
+                  <Button x:Name="QuestFactionUsecButton" Classes="ghost" Content="USEC"
+                          FontSize="12" Padding="10,4" Tag="usec" Click="QuestFaction_Click" />
+                </StackPanel>
+              </Border>
+            </Grid>
+          </StackPanel>
 
-                <Border Grid.Row="1" Margin="12,0,12,6" Padding="8,5" Background="{StaticResource CardAltBg}"
-                        CornerRadius="5" IsVisible="True">
-                  <Grid ColumnDefinitions="*,Auto">
-                    <TextBlock x:Name="QuestDatabaseText" Text="离线任务库" FontSize="9"
-                               Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" />
-
-                    <!-- Faction switch: BEAR / USEC receive different task chains,
-                         and each raid mode is a separate character, so the pick is
-                         stored per mode (AppSettings.QuestFaction) while progress
-                         stays shared with the mode's checklist file. -->
-                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2"
-                                VerticalAlignment="Center">
-                      <Button x:Name="QuestFactionBearButton" Classes="ghost" Content="BEAR"
-                              FontSize="9" Padding="7,2" Tag="bear" Click="QuestFaction_Click"
-                              ToolTip.Tip="按阵营筛选任务：只显示 BEAR 专属 + 中立任务（进度不变）" />
-                      <Button x:Name="QuestFactionUsecButton" Classes="ghost" Content="USEC"
-                              FontSize="9" Padding="7,2" Tag="usec" Click="QuestFaction_Click"
-                              ToolTip.Tip="按阵营筛选任务：只显示 USEC 专属 + 中立任务（进度不变）" />
-                    </StackPanel>
-                  </Grid>
-                </Border>
-
-                <Grid Grid.Row="2">
-                <TextBlock x:Name="QuestEmptyText"
-                           Text="没有匹配的任务"
-                           FontSize="10.5"
-                           Foreground="{StaticResource TextMuted}"
-                           HorizontalAlignment="Center" VerticalAlignment="Center"
-                           TextWrapping="Wrap" MaxWidth="240" TextAlignment="Center"
-                           IsVisible="False" />
-                <ListBox x:Name="QuestList" Margin="8,0,8,4"
-                         SelectionChanged="QuestList_SelectionChanged"
-                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-                  <ListBox.ItemTemplate>
+          <!-- Two independent lists: side tasks and story chapters never mix. -->
+          <Grid Grid.Row="2">
+            <TextBlock x:Name="QuestEmptyText" Text="没有匹配的支线任务" FontSize="12"
+                       Foreground="{StaticResource TextMuted}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       TextWrapping="Wrap" MaxWidth="260" TextAlignment="Center"
+                       IsVisible="False" />
+            <TextBlock x:Name="StoryEmptyText" Text="没有匹配的剧情章节" FontSize="12"
+                       Foreground="{StaticResource TextMuted}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       TextWrapping="Wrap" MaxWidth="260" TextAlignment="Center"
+                       IsVisible="False" />
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
+              <StackPanel Margin="8,0,8,12" Spacing="2">
+                <StackPanel x:Name="QuestListHost" Spacing="2">
+                <TextBlock x:Name="QuestSectionTitle" Text="支线任务" FontSize="11.5" FontWeight="SemiBold"
+                           Foreground="{StaticResource TextMuted}" LetterSpacing="0.8" Margin="6,10,0,5" />
+                <ItemsControl x:Name="QuestList">
+                  <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="models:QuestRow">
-                      <Border Padding="8,7" CornerRadius="6">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="7">
+                      <Border Padding="10,8" CornerRadius="5">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
                           <CheckBox Grid.Column="0" IsChecked="{Binding IsTracked, Mode=TwoWay}"
-                                    VerticalAlignment="Top" Margin="0,3,0,0"
-                                    ToolTip.Tip="追踪：在地图上显示该任务的商人与目标点" />
+                                    VerticalAlignment="Top" Margin="0,1,0,0"
+                                    ToolTip.Tip="追踪：在地图上显示该任务的目标点" />
                           <StackPanel Grid.Column="1" Spacing="2">
-                            <TextBlock Text="{Binding Title}" FontSize="11.5" FontWeight="SemiBold"
-                                       TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
-                            <StackPanel Orientation="Horizontal" Spacing="5">
-                              <TextBlock Text="{Binding Giver}" FontSize="9"
+                            <TextBlock Text="{Binding Title}" FontSize="12.5" LineHeight="18"
+                                       FontWeight="SemiBold" TextWrapping="Wrap"
+                                       MaxLines="2" TextTrimming="CharacterEllipsis" />
+                            <StackPanel Orientation="Horizontal" Spacing="7" Margin="0,2,0,0">
+                              <TextBlock Text="{Binding Giver}" FontSize="11.5" FontWeight="Medium"
                                          Foreground="{StaticResource Accent}" />
-                              <TextBlock Text="{Binding MapsText}" FontSize="9"
+                              <TextBlock Text="{Binding MapsText}" FontSize="11.5"
                                          Foreground="{StaticResource TextMuted}"
                                          TextTrimming="CharacterEllipsis" />
-                              <!-- BEAR / USEC variants share a title, so the badge
-                                   is the only thing telling the two rows apart. -->
                               <Border Background="{StaticResource CardAltBg}" CornerRadius="3"
-                                      Padding="4,0" VerticalAlignment="Center"
+                                      Padding="5,1" VerticalAlignment="Center"
                                       IsVisible="{Binding HasFaction}">
-                                <TextBlock Text="{Binding FactionText}" FontSize="8.5"
+                                <TextBlock Text="{Binding FactionText}" FontSize="10.5"
                                            Foreground="{StaticResource TextSecondary}" />
-                              </Border>                            </StackPanel>
-                            <Button Content="跳转到地图 ▸" FontSize="9" Padding="4,1"
-                                    HorizontalAlignment="Left" Classes="ghost"
-                                    Tag="{Binding Id}" Click="QuestJumpButton_Click"
-                                    IsVisible="{Binding Quest.CanJump}" />
-                          </StackPanel>
-                          <TextBlock Grid.Column="2" Text="{Binding LevelText}" FontSize="9"
-                                     Foreground="{StaticResource TextMuted}" VerticalAlignment="Top" />
-                        </Grid>
-                      </Border>
-                    </DataTemplate>
-                  </ListBox.ItemTemplate>
-                </ListBox>
-                </Grid>
-
-                <Border Grid.Row="3" Background="{StaticResource CanvasBg}" BorderBrush="{StaticResource OverlayChromeBorder}" BorderThickness="0,1,0,0"
-                        Padding="12,8">
-                  <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="5">
-                    <TextBlock x:Name="QuestDetailTitle" Text="选择一个任务" FontSize="12"
-                               FontWeight="SemiBold" TextWrapping="Wrap" MaxLines="2" />
-                    <TextBlock Grid.Row="1" x:Name="QuestDetailMeta" Text=""
-                               FontSize="9.5" Foreground="{StaticResource TextMuted}" />
-                    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
-                      <ItemsControl x:Name="QuestObjectiveList">
-                        <ItemsControl.ItemTemplate>
-                          <DataTemplate>
-                            <TextBlock Text="{Binding}" FontSize="9.5"
-                                       Foreground="{StaticResource TextSecondary}"
-                                       TextWrapping="Wrap" Margin="0,1" />
-                          </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                      </ItemsControl>
-                    </ScrollViewer>
-                    <Grid Grid.Row="3" ColumnDefinitions="*,*,*" ColumnSpacing="6">
-                      <Button Grid.Column="0" Content="标记完成 / 取消" HorizontalAlignment="Stretch"
-                              HorizontalContentAlignment="Center" Click="ToggleSelectedQuestButton_Click" />
-                      <Button Grid.Column="1" x:Name="OpenQuestMapImageButton" Content="任务地点图" HorizontalAlignment="Stretch"
-                              HorizontalContentAlignment="Center" Click="OpenQuestMapImageButton_Click"
-                              ToolTip.Tip="查看该任务的本地地点标注图" />
-                      <Button Grid.Column="2" Content="打开 Wiki" HorizontalAlignment="Stretch"
-                              HorizontalContentAlignment="Center" Click="OpenWikiButton_Click"
-                              ToolTip.Tip="打开大傻哥（eftarkov.com）任务页" />
-                    </Grid>
-                  </Grid>
-                </Border>
-              </Grid>
-            </TabItem>
-
-            <TabItem Header="剧情任务">
-              <Grid RowDefinitions="Auto,*">
-                <Border Grid.Row="0" Margin="12,10,12,6" Padding="9,7" Background="{StaticResource CardAltBg}" CornerRadius="5">
-                  <StackPanel Spacing="5">
-                    <Grid ColumnDefinitions="*,Auto">
-                      <TextBlock x:Name="StoryCountText" Text="剧情进度 0/0" FontSize="10"
-                                 FontWeight="SemiBold" Foreground="{StaticResource Accent}"
-                                 VerticalAlignment="Center" />
-                      <CheckBox Grid.Column="1" x:Name="StoryHideDoneCheck" Content="隐藏已完成"
-                                FontSize="9" VerticalAlignment="Center"
-                                AutomationProperties.AutomationId="StoryHideDone"
-                                Click="StoryHideDone_Click"
-                                ToolTip.Tip="不再显示已勾选的章节（只影响列表显示，不改进度数据）" />
-                    </Grid>
-                    <ProgressBar x:Name="StoryProgressBar" Height="4" Minimum="0" Maximum="1" Value="0"
-                                 ShowProgressText="False"
-                                 Background="{StaticResource BorderSoft}"
-                                 Foreground="{StaticResource Accent}" />
-                    <TextBlock Text="勾选即标记该章已完成；进度保存在本地。" FontSize="9"
-                               Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" />
-                  </StackPanel>
-                </Border>
-
-                <ListBox Grid.Row="1" x:Name="StoryList" Margin="8,0,8,6"
-                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-                  <ListBox.ItemTemplate>
-                    <DataTemplate x:DataType="models:StoryRow">
-                      <Border Padding="8,7" CornerRadius="6" Classes="story"
-                              Classes.done="{Binding IsDone}">
-                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="7">
-                          <CheckBox Grid.Column="0" IsChecked="{Binding IsDone, Mode=TwoWay}"
-                                    VerticalAlignment="Top" Margin="0,2,0,0"
-                                    Click="StoryCheckBox_Click"
-                                    ToolTip.Tip="标记该主线章节已完成" />
-                          <StackPanel Grid.Column="1" Spacing="3">
-                            <TextBlock Text="{Binding Title}" Classes="story-title"
-                                       FontSize="11.5" FontWeight="SemiBold"
-                                       TextWrapping="Wrap" />
-                            <StackPanel Orientation="Horizontal" Spacing="6">
-                              <TextBlock Text="{Binding MapsText}" FontSize="9"
-                                         Foreground="{StaticResource Accent}" />
-                              <TextBlock Text="{Binding ObjectiveProgressText}" FontSize="9"
-                                         Foreground="{StaticResource TextMuted}" />
-                              <TextBlock Text="{Binding StatusText}" FontSize="9"
-                                         Foreground="{StaticResource Success}"
-                                         IsVisible="{Binding IsDone}" />
+                              </Border>
                             </StackPanel>
-
-                            <!-- Branch decision (e.g. 门票 · 选择你要做的结局).
-                                 The pick re-renders every dependent chapter's
-                                 objective list, so it lives above the expander. -->
-                            <Border IsVisible="{Binding HasChoice}"
-                                    Margin="0,2,0,0" Padding="7,6" CornerRadius="5"
-                                    Background="{StaticResource PanelDeepBg}"
-                                    BorderBrush="{StaticResource BorderSoft}"
-                                    BorderThickness="1">
-                              <StackPanel Spacing="5">
-                                <TextBlock Text="{Binding ChoiceTitle}" FontSize="10"
-                                           FontWeight="SemiBold"
-                                           Foreground="{StaticResource TextPrimary}"
-                                           TextWrapping="Wrap" />
-                                <TextBlock Text="{Binding ChoiceDesc}" FontSize="8.5"
-                                           Foreground="{StaticResource TextMuted}"
-                                           TextWrapping="Wrap"
-                                           IsVisible="{Binding HasChoiceDesc}" />
-                                <ItemsControl ItemsSource="{Binding ChoiceOptions}">
-                                  <ItemsControl.ItemsPanel>
-                                    <ItemsPanelTemplate>
-                                      <WrapPanel Orientation="Horizontal" />
-                                    </ItemsPanelTemplate>
-                                  </ItemsControl.ItemsPanel>
+                            <Expander Header="详情" FontSize="11" Padding="0" Foreground="{StaticResource TextSecondary}"
+                                      HorizontalAlignment="Stretch" Margin="0,4,0,0">
+                              <StackPanel Spacing="6" Margin="0,6,0,2">
+                                <ItemsControl ItemsSource="{Binding Quest.Objectives}">
                                   <ItemsControl.ItemTemplate>
-                                    <DataTemplate x:DataType="models:StoryChoiceOption">
-                                      <!-- IsChecked, not GroupName: a shared
-                                           group would uncheck options in the
-                                           OTHER chapters' cards. -->
-                                      <RadioButton Content="{Binding Title}"
-                                                   IsChecked="{Binding IsSelected, Mode=OneWay}"
-                                                   Tag="{Binding}"
-                                                   FontSize="9"
-                                                   Margin="0,0,10,2"
-                                                   Click="StoryChoice_Click"
-                                                   ToolTip.Tip="{Binding Text}" />
+                                    <DataTemplate x:DataType="models:QuestObjective">
+                                      <TextBlock Text="{Binding Text}" FontSize="11.5" LineHeight="17"
+                                                 Foreground="{StaticResource TextSecondary}"
+                                                 TextWrapping="Wrap" Margin="0,1" />
                                     </DataTemplate>
                                   </ItemsControl.ItemTemplate>
                                 </ItemsControl>
-                                <TextBlock Text="{Binding ChoiceSummary}" FontSize="8.5"
-                                           Foreground="{StaticResource Accent}"
-                                           IsVisible="{Binding HasChoiceSummary}" />
+                                <WrapPanel Orientation="Horizontal">
+                                  <Button Content="标记完成 / 取消" FontSize="11" Padding="9,5"
+                                          Margin="0,0,6,6" Tag="{Binding Id}"
+                                          Click="ToggleQuestRowButton_Click" />
+                                  <Button Content="跳转到地图" FontSize="11" Padding="9,5"
+                                          Margin="0,0,6,6" Tag="{Binding Id}"
+                                          Click="QuestJumpButton_Click"
+                                          IsVisible="{Binding Quest.CanJump}" />
+                                  <Button Content="任务地点图" FontSize="11" Padding="9,5"
+                                          Margin="0,0,6,6" Tag="{Binding Id}"
+                                          Click="QuestMapImageButton_Click" />
+                                  <Button Content="打开 Wiki" FontSize="11" Padding="9,5"
+                                          Margin="0,0,6,6" Tag="{Binding Id}"
+                                          Click="QuestWikiButton_Click" />
+                                </WrapPanel>
                               </StackPanel>
-                            </Border>
-
-                            <!-- Explains a route that differs from the default. -->
-                            <TextBlock Text="{Binding RouteNote}" FontSize="8.5"
-                                       Foreground="{StaticResource TextMuted}"
-                                       TextWrapping="Wrap"
-                                       IsVisible="{Binding HasRouteNote}" />
-
-                            <Expander Header="目标列表" FontSize="9.5"
-                                      IsExpanded="{Binding IsExpanded, Mode=TwoWay}">
-                              <ItemsControl ItemsSource="{Binding Objectives}">
-                                <ItemsControl.ItemTemplate>
-                                  <DataTemplate x:DataType="models:StoryObjective">
-                                    <Border Classes="story-obj" Classes.done="{Binding IsDone}"
-                                            IsVisible="{Binding IsVisible}"
-                                            Margin="0,1" Padding="0,1" CornerRadius="4">
-                                      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="5">
-                                        <CheckBox Grid.Column="0" IsChecked="{Binding IsDone, Mode=TwoWay}"
-                                                  VerticalAlignment="Top" Margin="0,1,0,0"
-                                                  Tag="{Binding}" Click="StoryObjectiveCheckBox_Click"
-                                                  ToolTip.Tip="标记该目标已完成" />
-                                        <StackPanel Grid.Column="1" Spacing="1">
-                                          <TextBlock Text="{Binding Text}" Classes="story-obj-text"
-                                                     FontSize="9.5" Foreground="{StaticResource TextSecondary}"
-                                                     TextWrapping="Wrap" />
-                                          <TextBlock Text="{Binding LocationText}" FontSize="8.5"
-                                                     Foreground="{StaticResource Accent}"
-                                                     IsVisible="{Binding HasLocation}" />
-                                        </StackPanel>
-                                        <Button Grid.Column="2" Content="前往 ▸" FontSize="8.5"
-                                                Padding="4,0" VerticalAlignment="Top"
-                                                Classes="ghost"
-                                                Tag="{Binding}" Click="StoryJumpButton_Click"
-                                                IsVisible="{Binding HasLocation}"
-                                                ToolTip.Tip="{Binding Tooltip}" />
-                                      </Grid>
-                                    </Border>
-                                  </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                              </ItemsControl>
                             </Expander>
                           </StackPanel>
                         </Grid>
                       </Border>
                     </DataTemplate>
-                  </ListBox.ItemTemplate>
-                </ListBox>
-              </Grid>
-            </TabItem>
-          </TabControl>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                </StackPanel>
+
+                <StackPanel x:Name="StoryListHost" Spacing="2" IsVisible="False">
+                <TextBlock x:Name="StoryLocationHint" Text="先选一个章节，地图上才会显示它的地点。"
+                           FontSize="11.5" LineHeight="17" TextWrapping="Wrap"
+                           Foreground="{StaticResource TextMuted}" Margin="6,12,6,0" />
+                <TextBlock x:Name="StorySectionTitle" Text="剧情章节" FontSize="11.5" FontWeight="SemiBold"
+                           Foreground="{StaticResource TextMuted}" LetterSpacing="0.8" Margin="6,14,0,5" />
+                <ItemsControl x:Name="StoryList">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="models:StoryRow">
+                      <Border Padding="10,8" CornerRadius="5" BorderThickness="1" BorderBrush="Transparent"
+                              Classes="story" Classes.done="{Binding IsDone}"
+                              Classes.selected="{Binding IsSelected}">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                          <CheckBox Grid.Column="0" IsChecked="{Binding IsDone, Mode=TwoWay}"
+                                    VerticalAlignment="Top" Margin="0,1,0,0"
+                                    Click="StoryCheckBox_Click"
+                                    ToolTip.Tip="标记该主线章节已完成" />
+                          <StackPanel Grid.Column="1" Spacing="2">
+                            <TextBlock Text="{Binding Title}" FontSize="12.5" LineHeight="18"
+                                       FontWeight="SemiBold" TextWrapping="Wrap"
+                                       Classes="story-title" />
+                            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,2,0,0">
+                              <TextBlock Text="{Binding MapsText}" FontSize="11.5"
+                                         Foreground="{StaticResource Accent}" />
+                              <TextBlock Text="{Binding ObjectiveProgressText}" FontSize="11.5"
+                                         Foreground="{StaticResource TextMuted}" />
+                              <TextBlock Text="{Binding StatusText}" FontSize="11.5"
+                                         Foreground="{StaticResource Success}"
+                                         IsVisible="{Binding IsDone}" />
+                            </StackPanel>
+                            <Button Content="{Binding SelectionText}" FontSize="11" Padding="9,5"
+                                    HorizontalAlignment="Left" Classes="story-pick"
+                                    Classes.selected="{Binding IsSelected}" Tag="{Binding}"
+                                    Click="StorySelectButton_Click"
+                                    ToolTip.Tip="在图上显示 / 隐藏这个章节的剧情地点" />
+                            <Expander Header="目标与分支" FontSize="11" Padding="0" Foreground="{StaticResource TextSecondary}"
+                                      HorizontalAlignment="Stretch" Margin="0,4,0,0">
+                              <StackPanel Spacing="6" Margin="0,6,0,2">
+                                <Border IsVisible="{Binding HasChoice}" Padding="10,8" CornerRadius="5"
+                                        Background="{StaticResource PanelDeepBg}"
+                                        BorderBrush="{StaticResource BorderSoft}" BorderThickness="1">
+                                  <StackPanel Spacing="6">
+                                    <TextBlock Text="{Binding ChoiceTitle}" FontSize="12" LineHeight="17"
+                                               FontWeight="SemiBold" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding ChoiceDesc}" FontSize="11" LineHeight="16"
+                                               Foreground="{StaticResource TextMuted}"
+                                               TextWrapping="Wrap"
+                                               IsVisible="{Binding HasChoiceDesc}" />
+                                    <ItemsControl ItemsSource="{Binding ChoiceOptions}">
+                                      <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                          <WrapPanel Orientation="Horizontal" />
+                                        </ItemsPanelTemplate>
+                                      </ItemsControl.ItemsPanel>
+                                      <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="models:StoryChoiceOption">
+                                          <RadioButton Content="{Binding Title}"
+                                                       IsChecked="{Binding IsSelected, Mode=OneWay}"
+                                                       Tag="{Binding}" FontSize="11.5"
+                                                       Margin="0,0,12,3" Click="StoryChoice_Click"
+                                                       ToolTip.Tip="{Binding Text}" />
+                                        </DataTemplate>
+                                      </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <TextBlock Text="{Binding ChoiceSummary}" FontSize="11"
+                                               Foreground="{StaticResource Accent}"
+                                               IsVisible="{Binding HasChoiceSummary}" />
+                                  </StackPanel>
+                                </Border>
+                                <TextBlock Text="{Binding RouteNote}" FontSize="11" LineHeight="16"
+                                           Foreground="{StaticResource TextMuted}"
+                                           TextWrapping="Wrap"
+                                           IsVisible="{Binding HasRouteNote}" />
+                                <ItemsControl ItemsSource="{Binding Objectives}">
+                                  <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="models:StoryObjective">
+                                      <Border IsVisible="{Binding IsVisible}" Margin="0,1"
+                                              Padding="2" CornerRadius="4"
+                                              BorderThickness="1" BorderBrush="Transparent"
+                                              Classes="story-obj" Classes.done="{Binding IsDone}"
+                                              Classes.selected="{Binding IsSelected}">
+                                        <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+                                          <CheckBox Grid.Column="0" IsChecked="{Binding IsDone, Mode=TwoWay}"
+                                                    VerticalAlignment="Top" Margin="0,1,0,0"
+                                                    Tag="{Binding}" Click="StoryObjectiveCheckBox_Click"
+                                                    ToolTip.Tip="标记该目标已完成" />
+                                          <StackPanel Grid.Column="1" Spacing="1">
+                                            <TextBlock Text="{Binding Text}" FontSize="11.5" LineHeight="17"
+                                                       Foreground="{StaticResource TextSecondary}"
+                                                       TextWrapping="Wrap" Classes="story-obj-text" />
+                                          </StackPanel>
+                                          <Button Grid.Column="2" Content="前往 ▸" FontSize="11"
+                                                  Padding="7,3" VerticalAlignment="Top"
+                                                  Classes="ghost" Tag="{Binding}"
+                                                  Click="StoryJumpButton_Click"
+                                                  IsVisible="{Binding HasLocation}"
+                                                  ToolTip.Tip="{Binding Tooltip}" />
+                                          <Button Grid.Column="3" Content="只看此处" FontSize="10.5"
+                                                  Padding="6,3" VerticalAlignment="Top"
+                                                  Classes="story-pick"
+                                                  Classes.selected="{Binding IsSelected}"
+                                                  Tag="{Binding}" Click="StoryObjectiveSelectButton_Click"
+                                                  ToolTip.Tip="只在地图上显示这个目标的地点" />
+                                        </Grid>
+                                      </Border>
+                                    </DataTemplate>
+                                  </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                              </StackPanel>
+                            </Expander>
+                          </StackPanel>
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                </StackPanel>
+              </StackPanel>
+            </ScrollViewer>
+          </Grid>
         </Grid>
       </Border>
     </Grid>

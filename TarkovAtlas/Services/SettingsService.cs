@@ -21,6 +21,7 @@ public static class AppPaths
     public static string MapDataPath => Path.Combine(MapsDir, MapDataFile);
     public static string HazardsPath => Path.Combine(MapsDir, HazardsFile);
     public static string MarkersPath => Path.Combine(MapsDir, MarkersFile);
+    public static string SiteMarkersPath => Path.Combine(MapsDir, "site-markers.json");
     public static string LayersIndexPath => Path.Combine(MapsDir, "layers", LayersIndexFile);
 
     private static string? _dataDir;

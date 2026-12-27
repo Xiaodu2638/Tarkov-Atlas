@@ -51,6 +51,14 @@ public sealed class MapDefinition
     /// <summary>a,b,c,d,e,f: px = a*x + b*z + c; py = d*x + e*z + f.</summary>
     public double[] Affine { get; set; } = Array.Empty<double>();
     /// <summary>
+    /// eftarkov's legacy locator: radial, inverse-distance weighted pixel
+    /// correction applied after the affine. dx/dy are in canvas pixels; the
+    /// point coordinates and radius stay in game units, exactly like upstream.
+    /// </summary>
+    public List<MapCorrectionPoint> CorrectionPoints { get; set; } = new();
+    public double? CorrectionPower { get; set; }
+    public double? CorrectionRadius { get; set; }
+    /// <summary>
     /// Optional thin-plate-spline correction over the affine: paired game and
     /// image control points. When present the canvas warps the affine result so
     /// locally-squeezed artwork (hand-calibrated maps) still lines up.
@@ -89,12 +97,17 @@ public sealed class MapDefinition
     public List<MapLayer> Layers { get; set; } = new();
     /// <summary>Minefield / sniper zones, loaded from hazards.json.</summary>
     [JsonIgnore] public List<HazardZone> Hazards { get; set; } = new();
+    /// <summary>eftarkov category tree + static map markers, loaded from site-markers.json.</summary>
+    [JsonIgnore] public SiteMapData? Site { get; set; }
     public string Source { get; set; } = "";
     public int Order { get; set; }
 
     [JsonIgnore] public string DisplayName => string.IsNullOrWhiteSpace(Name) ? Key : Name;
     [JsonIgnore] public string SecondaryName => NameEn;
     [JsonIgnore] public string MetaLine => $"{Players} 人  ·  {RaidMinutes} 分钟  ·  {Difficulty}";
+    /// <summary>Compact eftarkov-style meta: "40 分钟 · 12-16 人".</summary>
+    [JsonIgnore] public string MetaShort =>
+        string.IsNullOrWhiteSpace(Players) ? $"{RaidMinutes} 分钟" : $"{RaidMinutes} 分钟 · {Players} 人";
 
     [JsonIgnore] public double MinX => Bounds.Length >= 4 ? Math.Min(Bounds[0], Bounds[2]) : 0;
     [JsonIgnore] public double MinZ => Bounds.Length >= 4 ? Math.Min(Bounds[1], Bounds[3]) : 0;
@@ -140,9 +153,8 @@ public sealed class MapDefinition
 
     public (double X, double Y) GameToImage(double x, double z)
     {
-        if (Affine.Length != 6) return (0, 0);
-        var p = (Affine[0] * x + Affine[1] * z + Affine[2],
-                 Affine[3] * x + Affine[4] * z + Affine[5]);
+        if (!double.IsFinite(x) || !double.IsFinite(z) || Affine.Length != 6) return (0, 0);
+        var p = GameToCanvasWithoutSpline(x, z);
         if (Spline is null) return p;
         // The spline corrects the affine, so it needs the affine itself; the
         // repository injects it after load, but headless consumers (datacheck)
@@ -153,20 +165,92 @@ public sealed class MapDefinition
 
     public (double X, double Z) ImageToGame(double px, double py)
     {
-        if (Affine.Length != 6) return (0, 0);
+        if (!double.IsFinite(px) || !double.IsFinite(py) || Affine.Length != 6) return (0, 0);
         var a = Affine[0]; var b = Affine[1]; var c = Affine[2];
         var d = Affine[3]; var e = Affine[4]; var f = Affine[5];
         var det = a * e - b * d;
-        if (Math.Abs(det) < 1e-12) return (0, 0);
+        if (!double.IsFinite(det) || Math.Abs(det) < 1e-9) return (0, 0);
         var u = px - c;
         var v = py - f;
-        return ((e * u - b * v) / det, (-d * u + a * v) / det);
+        var gx = (e * u - b * v) / det;
+        var gz = (-d * u + a * v) / det;
+        if (Spline is null && CorrectionPoints.Count > 0)
+        {
+            // Same 8-step finite-difference Newton solve as the site's legacy
+            // locator. The affine inverse is the initial guess; radial
+            // correction means the inverse is not itself an affine.
+            const double h = 0.1;
+            for (var iteration = 0; iteration < 8; iteration++)
+            {
+                var baseP = GameToCanvasWithoutSpline(gx, gz);
+                var stepX = GameToCanvasWithoutSpline(gx + h, gz);
+                var stepZ = GameToCanvasWithoutSpline(gx, gz + h);
+                var ex = baseP.X - px;
+                var ey = baseP.Y - py;
+                if (Math.Sqrt(ex * ex + ey * ey) < 0.01) break;
+                var j11 = (stepX.X - baseP.X) / h;
+                var j12 = (stepZ.X - baseP.X) / h;
+                var j21 = (stepX.Y - baseP.Y) / h;
+                var j22 = (stepZ.Y - baseP.Y) / h;
+                var jdet = j11 * j22 - j12 * j21;
+                if (!double.IsFinite(jdet) || Math.Abs(jdet) < 1e-8) break;
+                gx -= (j22 * ex - j12 * ey) / jdet;
+                gz -= (-j21 * ex + j11 * ey) / jdet;
+                if (!double.IsFinite(gx) || !double.IsFinite(gz)) return (double.NaN, double.NaN);
+            }
+        }
+        return (gx, gz);
+    }
+
+    /// <summary>Affine plus eftarkov's radial correction (without any legacy spline).</summary>
+    private (double X, double Y) GameToCanvasWithoutSpline(double gx, double gz)
+    {
+        var cx = 0.0;
+        var cz = 0.0;
+        if (CorrectionPoints.Count > 0 && double.IsFinite(gx) && double.IsFinite(gz))
+        {
+            var power = Math.Max(1.0, CorrectionPower ?? 2.0);
+            var radius = CorrectionRadius is { } r && double.IsFinite(r) && r > 0 ? r : double.PositiveInfinity;
+            var total = 0.0;
+            var sx = 0.0;
+            var sy = 0.0;
+            foreach (var point in CorrectionPoints)
+            {
+                if (!double.IsFinite(point.X) || !double.IsFinite(point.Z)
+                    || !double.IsFinite(point.Dx) || !double.IsFinite(point.Dy)) continue;
+                var distance = Math.Sqrt((gx - point.X) * (gx - point.X) + (gz - point.Z) * (gz - point.Z));
+                if (distance < 0.05) return (Affine[0] * gx + Affine[1] * gz + Affine[2] + point.Dx,
+                                             Affine[3] * gx + Affine[4] * gz + Affine[5] + point.Dy);
+                if (distance > radius) continue;
+                var weight = 1.0 / Math.Pow(Math.Max(distance, 0.05), power);
+                if (!double.IsFinite(weight)) continue;
+                total += weight;
+                sx += point.Dx * weight;
+                sy += point.Dy * weight;
+            }
+            if (total > 0)
+            {
+                cx = sx / total;
+                cz = sy / total;
+            }
+        }
+        return (Affine[0] * gx + Affine[1] * gz + Affine[2] + cx,
+                Affine[3] * gx + Affine[4] * gz + Affine[5] + cz);
     }
 
     /// <summary>Direction on the image for a world-space XZ vector.</summary>
-    public (double X, double Y) GameVectorToImage(double dx, double dz)
+    public (double X, double Y) GameVectorToImage(double dx, double dz, double? atX = null, double? atZ = null)
     {
         if (Affine.Length != 6) return (0, 0);
+        if (atX is { } ax && atZ is { } az && CorrectionPoints.Count > 0)
+        {
+            const double h = 0.1;
+            var baseP = GameToCanvasWithoutSpline(ax, az);
+            var stepX = GameToCanvasWithoutSpline(ax + h, az);
+            var stepZ = GameToCanvasWithoutSpline(ax, az + h);
+            return ((stepX.X - baseP.X) / h * dx + (stepZ.X - baseP.X) / h * dz,
+                    (stepX.Y - baseP.Y) / h * dx + (stepZ.Y - baseP.Y) / h * dz);
+        }
         return (Affine[0] * dx + Affine[1] * dz, Affine[3] * dx + Affine[4] * dz);
     }
 
@@ -203,6 +287,9 @@ public sealed class LayerExtent
 public sealed class MapLayer
 {
     public string Name { get; set; } = "";
+    /// <summary>The upstream site floor key ("-1", "2", ...). It identifies
+    /// artwork, not the display order; icebreaker aliases may share one.</summary>
+    public string FloorKey { get; set; } = "";
     /// <summary>Path relative to Assets/maps.</summary>
     public string Image { get; set; } = "";
     public int Order { get; set; }
@@ -222,6 +309,26 @@ public sealed class MapLabel
     public string Text { get; set; } = "";
     public string En { get; set; } = "";
     public double Size { get; set; } = 100;
+    /// <summary>Site artwork pixel in the app's normalised canvas. Preferred
+    /// over X/Z because it is the exact source position the site displayed.</summary>
+    public double? Px { get; set; }
+    public double? Py { get; set; }
+    /// <summary>The upstream site floor key. Handles shared artwork aliases
+    /// that a single integer layer index cannot express.</summary>
+    public string FloorKey { get; set; } = "";
+    /// <summary>
+    /// Index into the map's Layers for labels that belong to one building deck
+    /// (eftarkov 「地图标注」 come per floor). Null = shown on every floor.
+    /// </summary>
+    public int? Floor { get; set; }
+}
+
+public sealed class MapCorrectionPoint
+{
+    public double X { get; set; }
+    public double Z { get; set; }
+    public double Dx { get; set; }
+    public double Dy { get; set; }
 }
 
 public sealed class ExtractPoint

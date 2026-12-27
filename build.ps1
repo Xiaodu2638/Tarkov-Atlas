@@ -84,6 +84,7 @@ $required = @(
     "Assets\maps\mapdata.json",
     "Assets\maps\hazards.json",
     "Assets\maps\layers\index.json",
+    "Assets\maps\site-markers.json",
     # Guide pictures live in a content-addressed store; without the index the
     # app still starts but every 任务地点图 button silently disables.
     "Assets\guides\index.json"
@@ -98,6 +99,17 @@ if ($missing.Count -gt 0) { throw ("missing assets in output: " + ($missing -joi
 $guideBlobs = @(Get-ChildItem (Join-Path $target "Assets\guides\_blobs") -File -Filter "*.webp" -ErrorAction SilentlyContinue)
 if ($guideBlobs.Count -lt 1000) {
     throw ("guide store carries only $($guideBlobs.Count) images; expected >=1000")
+}
+
+# The real category markers need both their bundled icons and their photo
+# previews. An incomplete copy would leave rows invisible or clicks empty.
+$siteIcons = @(Get-ChildItem (Join-Path $target "Assets\mapicons") -File -ErrorAction SilentlyContinue | Where-Object { $_.Extension -eq ".png" -or $_.Extension -eq ".webp" })
+if ($siteIcons.Count -lt 48) {
+    throw ("site icon bundle carries only $($siteIcons.Count) images; expected >=48")
+}
+$sitePhotos = @(Get-ChildItem (Join-Path $target "Assets\sitemedia") -File -Filter "*.webp" -ErrorAction SilentlyContinue)
+if ($sitePhotos.Count -lt 1330) {
+    throw ("photo bundle carries only $($sitePhotos.Count) images; expected >=1330")
 }
 
 # Personal state must never ship: the author's task checklist and settings live

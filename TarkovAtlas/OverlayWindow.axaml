@@ -25,7 +25,7 @@
          inside the rim instead of running into a transparent corner. -->
     <TextBlock x:Name="HintText" Text=""
                HorizontalAlignment="Center" VerticalAlignment="Top"
-               Margin="0,4,0,0" FontSize="9" Foreground="{StaticResource HintText}"
+               Margin="0,6,0,0" FontSize="10.5" FontWeight="Medium" Foreground="{StaticResource HintText}"
                TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
                IsHitTestVisible="False" />
   </Grid>

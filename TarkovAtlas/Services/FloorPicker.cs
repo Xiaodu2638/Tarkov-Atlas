@@ -24,8 +24,9 @@ public static class FloorPicker
     /// <summary>How far above the base layer's top a whole-map band must start
     /// before it is trusted on a map that has footprints. Keeps authoritative
     /// upper decks usable while ignoring bands that merely restate "not the
-    /// ground" -- Shoreline ships "3rd Floor: 2..1000" with no footprint at all,
-    /// and trusting that would swallow the whole surface.</summary>
+/// ground". The eftarkov build now emits the site's own ordered bands (their
+/// missing upper bound is treated as unbounded), so the old document-global
+/// trust heuristic is no longer needed.</summary>
     private const double BaseMargin = 0.5;
 
     /// <summary>How convincing a candidate is. A footprint hit is proof the
@@ -55,11 +56,6 @@ public static class FloorPicker
             // the fallback for every position no building claims.
             if (string.IsNullOrEmpty(layer.Image)) { baseLayer = layer; break; }
         }
-
-        // On a map with no footprints at all (older data, or a map upstream has
-        // not described yet) a whole-map band is the only kind there is, so it
-        // must be trusted; otherwise every answer would be the base artwork.
-        var hasFootprints = HasFootprints(layers, baseLayer);
 
         MapLayer? best = null;
         var bestMatch = Match.WholeMap;
@@ -94,7 +90,12 @@ public static class FloorPicker
 
                 if (extent.IsWholeMap)
                 {
-                    if (hasFootprints && !TrustsWholeMapBand(extent, baseLayer)) continue;
+                    // build_layers now emits the site's own ordered height bands
+                    // for these extents: they apply everywhere after the
+                    // site's zones and sample regions. There is no old
+                    // tarkov.dev "2..1000 with no footprint" band left to guard
+                    // against; the map-wide bands are the site's last resort
+                    // before its own base fallback.
                     Consider(layer, Match.WholeMap, lo, span,
                              ref best, ref hasBest, ref bestMatch, ref bestLo, ref bestSpan);
                 }
@@ -176,19 +177,6 @@ public static class FloorPicker
         return shown;
     }
 
-    private static bool HasFootprints(IReadOnlyList<MapLayer> layers, MapLayer? baseLayer)
-    {
-        foreach (var layer in layers)
-        {
-            if (ReferenceEquals(layer, baseLayer)) continue;
-            foreach (var extent in layer.Extents)
-            {
-                if (!extent.IsWholeMap) return true;
-            }
-        }
-        return false;
-    }
-
     /// <summary>True when <paramref name="y"/> falls inside the band; a missing
     /// bound means "unbounded on that side".</summary>
     private static bool Covers(double? lo, double? hi, double y) =>
@@ -211,20 +199,6 @@ public static class FloorPicker
 
     private static double Span(double? lo, double? hi) =>
         lo is null || hi is null ? double.MaxValue : hi.Value - lo.Value;
-
-    /// <summary>
-    /// A map-wide band carries no footprint, so on a map that <em>does</em> have
-    /// footprints it is only believable when it is unambiguous about being a
-    /// genuinely separate deck: entirely below the outdoor ground, or starting
-    /// clearly above it.
-    /// </summary>
-    private static bool TrustsWholeMapBand(LayerExtent extent, MapLayer? baseLayer)
-    {
-        if (baseLayer?.MinHeight is not { } baseLo) return true;
-        if (extent.MaxHeight is { } hi && hi <= baseLo + Epsilon) return true;
-        if (baseLayer.MaxHeight is not { } baseHi) return false;
-        return extent.MinHeight is { } lo && lo >= baseHi + BaseMargin;
-    }
 
     /// <summary>
     /// Stronger match kind wins; then the higher band (decks stack upward); then

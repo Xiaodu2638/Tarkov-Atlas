@@ -50,20 +50,13 @@ public partial class SettingsWindow : Window
             ShapeBox.SelectedIndex = OverlayShapes.IsCircle(Settings.OverlayShape) ? 1 : 0;
             LockedCheck.IsChecked = Settings.OverlayLocked;
             OverlayVisibleCheck.IsChecked = Settings.OverlayVisibleOnStartup;
-            ExtractsCheck.IsChecked = Settings.ShowExtracts;
-            HazardsCheck.IsChecked = Settings.ShowHazards;
             AutoLayerCheck.IsChecked = Settings.AutoLayer;
-            BossesCheck.IsChecked = Settings.ShowBosses;
-            SpawnsCheck.IsChecked = Settings.ShowSpawns;
-            TransitsCheck.IsChecked = Settings.ShowTransits;
-            QuestMarkersCheck.IsChecked = Settings.ShowQuestMarkers;
             QuestFollowMapCheck.IsChecked = Settings.QuestFollowsMap;
             AutoDetectCheck.IsChecked = Settings.AutoDetect;
             AutoSwitchCheck.IsChecked = Settings.AutoSwitchMap;
             ScanScreenshotsCheck.IsChecked = Settings.ScanScreenshots;
             ScanOnStartupCheck.IsChecked = Settings.ScanOnStartup;
             DeleteScreenshotsCheck.IsChecked = Settings.DeleteScreenshotsAfterScan;
-            LabelsCheck.IsChecked = Settings.ShowLabels;
             HotkeyErrorText.Text = _hotkeyError;
             HotkeyErrorText.IsVisible = !string.IsNullOrWhiteSpace(_hotkeyError);
             PathStatusText.Text = "日志目录: " + (GameLogService.ResolveLogDirectory(Settings.LogsPath) ?? "未找到");
@@ -218,20 +211,13 @@ public partial class SettingsWindow : Window
             : OverlayShapes.Square;
         Settings.OverlayLocked = LockedCheck.IsChecked == true;
         Settings.OverlayVisibleOnStartup = OverlayVisibleCheck.IsChecked == true;
-        Settings.ShowExtracts = ExtractsCheck.IsChecked == true;
-        Settings.ShowHazards = HazardsCheck.IsChecked == true;
         Settings.AutoLayer = AutoLayerCheck.IsChecked == true;
-        Settings.ShowBosses = BossesCheck.IsChecked == true;
-        Settings.ShowSpawns = SpawnsCheck.IsChecked == true;
-        Settings.ShowTransits = TransitsCheck.IsChecked == true;
-        Settings.ShowQuestMarkers = QuestMarkersCheck.IsChecked == true;
         Settings.QuestFollowsMap = QuestFollowMapCheck.IsChecked == true;
         Settings.AutoDetect = AutoDetectCheck.IsChecked == true;
         Settings.AutoSwitchMap = AutoSwitchCheck.IsChecked == true;
         Settings.ScanScreenshots = ScanScreenshotsCheck.IsChecked == true;
         Settings.ScanOnStartup = ScanOnStartupCheck.IsChecked == true;
         Settings.DeleteScreenshotsAfterScan = DeleteScreenshotsCheck.IsChecked == true;
-        Settings.ShowLabels = LabelsCheck.IsChecked == true;
         Close(true);
     }
 
@@ -300,7 +286,7 @@ public partial class SettingsWindow : Window
             var confirm = new Window
             {
                 Title = "导入进度",
-                Width = 420,
+                Width = 460,
                 SizeToContent = SizeToContent.Height,
                 CanResize = false,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner,
@@ -308,39 +294,40 @@ public partial class SettingsWindow : Window
                 SystemDecorations = SystemDecorations.BorderOnly,
             };
             var answer = false;
-            var yes = new Button { Content = "覆盖导入", Classes = { "accent" } };
-            var no = new Button { Content = "取消" };
+            var yes = new Button { Content = "覆盖导入", Classes = { "accent" }, Padding = new Thickness(16, 7) };
+            var no = new Button { Content = "取消", Padding = new Thickness(16, 7) };
             yes.Click += (_, _) => { answer = true; confirm.Close(); };
             no.Click += (_, _) => confirm.Close();
             confirm.Content = new StackPanel
             {
-                Margin = new Thickness(20, 16),
-                Spacing = 10,
+                Margin = new Thickness(24, 20),
+                Spacing = 12,
                 Children =
                 {
                     new TextBlock
                     {
                         Text = "将覆盖当前三种模式的任务进度",
-                        FontSize = 14, FontWeight = FontWeight.SemiBold,
+                        FontSize = 16.5, FontWeight = FontWeight.SemiBold,
                         Foreground = Palette.Brush(Palette.TextPrimary),
                     },
                     new TextBlock
                     {
                         Text = ProgressBundleService.Describe(bundle),
-                        FontSize = 11, TextWrapping = TextWrapping.Wrap,
+                        FontSize = 12.5, LineHeight = 19, TextWrapping = TextWrapping.Wrap,
                         Foreground = Palette.Brush(Palette.TextSecondary),
                     },
                     new TextBlock
                     {
                         Text = "当前进度会先备份到 %APPDATA%\\TarkovAtlas\\progress-backup-*。",
-                        FontSize = 10, TextWrapping = TextWrapping.Wrap,
+                        FontSize = 11.5, LineHeight = 17, TextWrapping = TextWrapping.Wrap,
                         Foreground = Palette.Brush(Palette.TextMuted),
                     },
                     new StackPanel
                     {
                         Orientation = Orientation.Horizontal,
                         HorizontalAlignment = HorizontalAlignment.Right,
-                        Spacing = 8,
+                        Spacing = 10,
+                        Margin = new Thickness(0, 4, 0, 0),
                         Children = { no, yes },
                     },
                 },

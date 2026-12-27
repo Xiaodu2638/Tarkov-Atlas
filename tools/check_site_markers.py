@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""Offline integrity gate for the real eftarkov category/marker/photo bundle."""
+import json, math, sys
+from pathlib import Path
+from collections import Counter
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools' / 'pyext')); sys.path.insert(0, str(ROOT / 'tools' / 'pylibs'))
+from PIL import Image
+ASSETS = ROOT / 'TarkovAtlas' / 'Assets'
+SIDE = ASSETS / 'maps' / 'site-markers.json'
+MAPDATA = ASSETS / 'maps' / 'mapdata.json'
+ICONS = ASSETS / 'mapicons'
+PHOTOS = ASSETS / 'sitemedia'
+ALLOWED_PHOTO_ROOTS = {'撤离点', '钥匙刷新点', '任务相关', '剧情相关'}
+
+def main():
+    errors = []
+    def check(ok, msg):
+        if not ok: errors.append(msg)
+    data = json.loads(SIDE.read_text(encoding='utf-8'))
+    maps = json.loads(MAPDATA.read_text(encoding='utf-8'))
+    quests = json.loads((ASSETS / 'quests.json').read_text(encoding='utf-8'))['quests']
+    quest_ids = {q['id'] for q in quests}
+    trader_slug = {str(t.get('id') or ''): str(t.get('slug') or '')
+                   for t in maps.get('traders', [])}
+    quest_trader = {str(q['id']): trader_slug.get(str(q.get('trader') or ''), '')
+                    for q in quests}
+    # The BOSS categories that have one identifiable boss portrait. Terminal's
+    # generic "BOSS" area is a random pool and intentionally stays generic.
+    import build_site_markers
+    boss_portraits = build_site_markers.BOSS_PORTRAITS
+    boss_pngs = {p.stem for p in (ASSETS / 'bosses').glob('*.png')}
+    trader_pngs = {p.stem for p in (ASSETS / 'traders').glob('*.png')}
+    check(data.get('version') == 2, 'manifest version != 2')
+    site_maps = data.get('maps', {})
+    keys = list(site_maps)
+    check(len(keys) == 13, f'expected 13 maps, got {len(keys)}')
+    icon_refs, photo_refs = set(), set()
+    total_rows = total_markers = total_areas = total_attached = total_photos_refs = total_task_markers = total_labels = 0
+    total_task_portraits = total_boss_portraits = total_exit_names = total_task_names = 0
+    for key, sm in site_maps.items():
+        md = next((x for x in maps.get('maps', []) if x.get('key') == key), None)
+        check(md is not None, f'{key}: not in mapdata')
+        if md:
+            check(isinstance(sm['mapId'], str) and sm['mapId'] != '', f'{key}: missing mapId')
+            check((sm['width'], sm['height']) == (md.get('width'), md.get('height')), f'{key}: size differs from mapdata')
+        w, h = sm['width'], sm['height']
+        check(w > 0 and h > 0, f'{key}: bad map size')
+        cats = sm['categories']; byid = {}
+        for i, c in enumerate(cats):
+            cid = c['id']
+            check(cid and cid not in byid, f'{key}: bad/duplicate category id {cid!r}')
+            byid[cid] = c
+            check(c['name'].strip() != '', f'{key}/{cid}: empty name')
+            check('玩偶' not in c['name'] and c['name'] != '通行证文件', f'{key}/{cid}: opted-out category visible: {c["name"]}')
+            if c['parentId'] is not None:
+                check(c['parentId'] in byid and cats.index(byid[c['parentId']]) < i, f'{key}/{cid}: bad parent order')
+                check(c['depth'] == byid[c['parentId']]['depth'] + 1, f'{key}/{cid}: bad depth')
+            else:
+                check(c['depth'] == 0, f'{key}/{cid}: root depth != 0')
+            icon_refs.add(c['icon'])
+        # category order is a depth-first preorder: descendants stay under one root
+        last_root = None
+        for c in cats:
+            if c['parentId'] is None: last_root = c['id']
+            else:
+                cur = c
+                while cur['parentId'] is not None: cur = byid[cur['parentId']]
+                check(cur['id'] == last_root, f'{key}/{c["id"]}: non-contiguous category tree')
+        # static whole-map counts
+        kids = Counter(c['parentId'] for c in cats if c['parentId'] is not None)
+        mcount = Counter(m['categoryId'] for m in sm['markers'])
+        check(sum(mcount.values()) == len(sm['markers']), f'{key}: marker count mismatch')
+        for c in reversed(cats):
+            own = mcount[c['id']]
+            check(c['ownCount'] == own, f'{key}/{c["id"]}: ownCount {c["ownCount"]} != {own}')
+            if c['id'] in kids: check(own == 0, f'{key}/{c["id"]}: non-leaf owns markers')
+            else: check(c['ownCount'] == c['count'] and c['count'] > 0, f'{key}/{c["id"]}: leaf count mismatch')
+            check(isinstance(c['nativeIcon'], bool) and (not c['nativeIcon'] or c['icon'] != ''), f'{key}/{c["id"]}: nativeIcon/icon mismatch')
+        # compute totals separately so sibling order cannot affect counts
+        def total(cid): return mcount[cid] + sum(total(k) for k in byid if byid[k]['parentId'] == cid)
+        for c in cats: check(c['count'] == total(c['id']), f'{key}/{c["id"]}: count != subtree total')
+        # markers
+        mids = set(); path_ok = True
+        for m in sm['markers']:
+            mid = m['id']; check(mid and mid not in mids, f'{key}: duplicate marker id {mid!r}'); mids.add(mid)
+            c = byid.get(m['categoryId']); check(c is not None, f'{key}/{mid}: missing category')
+            if not c: continue
+            expected = []; cur = c
+            while cur is not None: expected.append(cur['name']); cur = byid.get(cur['parentId'])
+            check(m['categoryPath'] == ' - '.join(reversed(expected)), f'{key}/{mid}: bad path {m["categoryPath"]!r} expected {expected}')
+            check(m['type'] in ('point','area','label'), f'{key}/{mid}: bad type')
+            is_task_root = (m['categoryPath'].split(' - ', 1)[0] == '任务相关')
+            if m.get('taskId') is not None:
+                check(isinstance(m['taskId'], str) and m['taskId'] in quest_ids, f'{key}/{mid}: unknown taskId {m["taskId"]!r}')
+                total_task_markers += 1
+                want = quest_trader.get(str(m['taskId']), '')
+                check(want in trader_pngs, f'{key}/{mid}: task {m["taskId"]} has no trader portrait')
+                check(m.get('trader') == want,
+                      f'{key}/{mid}: task portrait {m.get("trader")!r} != giver {want!r}')
+                if m.get('trader') in trader_pngs:
+                    total_task_portraits += 1
+                qname = next((str(q.get('name') or '') for q in quests if q['id'] == m['taskId']), '')
+                check(qname.strip() != '' and m.get('taskName') == qname,
+                      f'{key}/{mid}: task name {m.get("taskName")!r} != quest database {qname!r}')
+                if qname.strip() and m.get('taskName') == qname:
+                    total_task_names += 1
+            if is_task_root:
+                check(m.get('taskId') in quest_ids, f'{key}/{mid}: task marker lacks a real taskId')
+            spawn_parts = m['categoryPath'].split(' - ')
+            spawn_boss = spawn_parts[0] == '出生点' and len(spawn_parts) > 1
+            if spawn_boss and spawn_parts[1] in boss_portraits:
+                want = boss_portraits[spawn_parts[1]]
+                check(want in boss_pngs, f'{key}/{mid}: boss portrait file missing {want}')
+                check(m.get('boss') == want,
+                      f'{key}/{mid}: boss portrait {m.get("boss")!r} != {want!r} ({m["categoryPath"]})')
+                if m.get('boss') in boss_pngs:
+                    total_boss_portraits += 1
+            else:
+                check(not m.get('boss'),
+                      f'{key}/{mid}: unexpected boss portrait on {m["categoryPath"]}')
+            if m['categoryPath'].startswith('撤离点'):
+                check(str(m.get('title') or '').strip() != '',
+                      f'{key}/{mid}: extract/transit name is empty')
+                total_exit_names += 1
+            if m.get('icon'): icon_refs.add(m['icon'])
+            if m.get('photos'):
+                check(m['type'] in ('point','area'), f'{key}/{mid}: label has photos')
+                root = c
+                while root['parentId'] is not None: root = byid[root['parentId']]
+                check(root['name'] in ALLOWED_PHOTO_ROOTS, f'{key}/{mid}: photos outside four roots ({m["categoryPath"]})')
+                check(len(set(m['photos'])) == len(m['photos']), f'{key}/{mid}: duplicate photos')
+                for p in m['photos']:
+                    check('/' not in p and '\\' not in p and p.lower().endswith('.webp'), f'{key}/{mid}: unsafe photo {p!r}')
+                photo_refs.update(m['photos']); total_photos_refs += len(m['photos'])
+            if m['type'] == 'label':
+                check('area' not in m, f'{key}/{mid}: label has area')
+                check(str(m.get('title') or '').strip() != '', f'{key}/{mid}: label has no title')
+                check(m['px'] > 0 and m['py'] > 0, f'{key}/{mid}: label has no anchor')
+                total_labels += 1
+            check(all(isinstance(m.get(k),(int,float)) and math.isfinite(m[k]) for k in ('px','py')), f'{key}/{mid}: missing px/py')
+            check(0 <= m['px'] <= w and 0 <= m['py'] <= h, f'{key}/{mid}: px/py out of bounds')
+            if m['type'] == 'area':
+                pts = m.get('area', []); total_areas += 1
+                check(len(pts) >= 3, f'{key}/{mid}: area fewer than 3 points')
+                for p in pts: check(len(p) == 2 and all(isinstance(v,(int,float)) and math.isfinite(v) for v in p) and -0.01 <= p[0] <= w + 0.01 and -0.01 <= p[1] <= h + 0.01, f'{key}/{mid}: area point outside {w}x{h}: {p!r}')
+            for a in m.get('attached', []) or []:
+                total_attached += 1; pts = a.get('area', [])
+                check(len(pts) >= 3, f'{key}/{mid}/{a.get("id")}: attached fewer than 3 points')
+                for p in pts: check(len(p) == 2 and all(isinstance(v,(int,float)) and math.isfinite(v) for v in p) and -0.01 <= p[0] <= w + 0.01 and -0.01 <= p[1] <= h + 0.01, f'{key}/{mid}/{a.get("id")}: attached point outside {w}x{h}: {p!r}')
+                check(a.get('floor') is not None, f'{key}/{mid}: attached missing floor')
+        total_rows += len(cats); total_markers += len(sm['markers'])
+        print(f'  {key:18s} rows {len(cats):2d} markers {len(sm["markers"]):3d} areas {sum(m["type"]=="area" for m in sm["markers"]):3d} attached {sum(len(m.get("attached",[]) or []) for m in sm["markers"]):3d} photos {len({p for m in sm["markers"] for p in m.get("photos",[]) or []}):3d}')
+    icon_refs.discard('')
+    packaged_icons = {p.name for p in ICONS.iterdir() if p.is_file() and p.suffix.lower() in ('.png','.webp','.jpg','.jpeg','.gif')}
+    check(icon_refs == packaged_icons, f'icon set mismatch: missing={sorted(icon_refs-packaged_icons)} orphan={sorted(packaged_icons-icon_refs)}')
+    for name in sorted(icon_refs):
+        p = ICONS / name; check(p.exists(), f'missing icon {name}')
+        if p.exists():
+            try:
+                with Image.open(p) as im: im.load(); check(im.width > 0 and im.height > 0, f'empty icon {name}')
+            except Exception as e: errors.append(f'icon decode {name}: {e}')
+    packaged_photos = {p.name for p in PHOTOS.iterdir() if p.is_file() and p.suffix.lower() == '.webp'}
+    check(packaged_photos == photo_refs, f'photo set mismatch: missing={len(photo_refs-packaged_photos)} orphan={len(packaged_photos-photo_refs)}')
+    total_out = 0; maxw = maxh = 0
+    for name in sorted(photo_refs):
+        p = PHOTOS / name
+        if not p.exists(): continue
+        try:
+            with Image.open(p) as im:
+                check(im.format == 'WEBP', f'photo {name}: not WEBP ({im.format})'); im.load()
+                check(max(im.size) <= 1280, f'photo {name}: >1280 ({im.size})'); check(im.width >= 32 and im.height >= 32, f'photo {name}: too small {im.size}')
+                check(im.mode in ('RGB','RGBA'), f'photo {name}: unexpected mode {im.mode}')
+                maxw = max(maxw, im.width); maxh = max(maxh, im.height); total_out += p.stat().st_size
+        except Exception as e: errors.append(f'photo decode {name}: {e}')
+    print(f'maps {len(keys)} | rows {total_rows} | markers {total_markers} | areas {total_areas} | attached {total_attached}')
+    print(f'task-owned markers {total_task_markers} (hidden until their task is checked)')
+    print(f'task trader portraits {total_task_portraits} | boss portraits {total_boss_portraits} | extract/transit names {total_exit_names}')
+    print(f'task name captions {total_task_names}')
+    check(total_task_portraits == total_task_markers == 699,
+          f'expected 699 task markers with trader portraits, got {total_task_portraits}/{total_task_markers}')
+    check(total_boss_portraits == 61, f'expected 61 boss portrait markers, got {total_boss_portraits}')
+    check(total_exit_names == 185, f'expected 185 extract/transit names, got {total_exit_names}')
+    check(total_task_names == 699, f'expected 699 task name captions, got {total_task_names}')
+    print(f'anchored map labels {total_labels}')
+    check(total_labels == 336, f'expected 336 map labels, got {total_labels}')
+    print(f'icons referenced=present: {len(packaged_icons)} | unique photo refs={len(photo_refs)} with refs={total_photos_refs} | photos present={len(packaged_photos)} | max {maxw}x{maxh} | {total_out/1048576:.1f} MB')
+    if errors:
+        print(f'FAILED: {len(errors)} error(s)')
+        for e in errors[:50]: print(' -', e)
+        raise SystemExit(1)
+    print('site marker bundle OK')
+
+if __name__ == '__main__':
+    main()

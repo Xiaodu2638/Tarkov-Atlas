@@ -23,21 +23,21 @@ public sealed class FactionPickWindow : Window
     public FactionPickWindow(string modeLabel)
     {
         Title = "选择阵营";
-        Width = 470;
+        Width = 500;
         SizeToContent = SizeToContent.Height;
         CanResize = false;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        Background = Palette.Brush(Palette.InputBg);
+        Background = Palette.Brush(Palette.AppBg);
         Foreground = Palette.Brush(Palette.TextPrimary);
         FontFamily = new FontFamily("Microsoft YaHei UI, Segoe UI");
         SystemDecorations = SystemDecorations.BorderOnly;
 
-        var root = new StackPanel { Margin = new Thickness(20, 16), Spacing = 12 };
+        var root = new StackPanel { Margin = new Thickness(26, 22), Spacing = 14 };
 
         root.Children.Add(new TextBlock
         {
             Text = $"你的 {modeLabel} 角色是哪个阵营？",
-            FontSize = 16,
+            FontSize = 19,
             FontWeight = FontWeight.SemiBold,
             TextWrapping = TextWrapping.Wrap,
         });
@@ -46,7 +46,8 @@ public sealed class FactionPickWindow : Window
             Text = "BEAR 和 USEC 会拿到不同的任务链（枪匠 - AKM / 枪匠 - M4A1、纺织业、"
                  + "人靠衣装……同名不同线）。选了对面的阵营，列表里就会少一半你实际要做的任务。\n"
                  + "每个模式（PVP / PVP S / PVE）的角色各自独立；之后可以在任务抽屉里随时切换。",
-            FontSize = 10.5,
+            FontSize = 12.5,
+            LineHeight = 19,
             Foreground = Palette.Brush(Palette.TextSecondary),
             TextWrapping = TextWrapping.Wrap,
         });
@@ -62,20 +63,19 @@ public sealed class FactionPickWindow : Window
             var option = value;
             var button = new Button
             {
-                HorizontalAlignment = HorizontalAlignment.Stretch,
-                HorizontalContentAlignment = HorizontalAlignment.Left,
-                Padding = new Thickness(14, 10),
+                Classes = { "option" },
                 Content = new StackPanel
                 {
-                    Spacing = 2,
+                    Spacing = 3,
                     Children =
                     {
-                        new TextBlock { Text = title, FontSize = 13.5, FontWeight = FontWeight.SemiBold },
+                        new TextBlock { Text = title, FontSize = 14.5, FontWeight = FontWeight.SemiBold },
                         new TextBlock
                         {
                             Text = detail,
-                            FontSize = 9.5,
-                            Foreground = Palette.Brush(Palette.TextDim),
+                            FontSize = 11.5,
+                            LineHeight = 17,
+                            Foreground = Palette.Brush(Palette.TextMuted),
                             TextWrapping = TextWrapping.Wrap,
                         },
                     },
@@ -88,7 +88,8 @@ public sealed class FactionPickWindow : Window
         root.Children.Add(new TextBlock
         {
             Text = "直接关掉窗口会先按 BEAR 处理，随时可以在任务抽屉里改。",
-            FontSize = 9.5,
+            FontSize = 11.5,
+            LineHeight = 17,
             Foreground = Palette.Brush(Palette.TextMuted),
             TextWrapping = TextWrapping.Wrap,
         });

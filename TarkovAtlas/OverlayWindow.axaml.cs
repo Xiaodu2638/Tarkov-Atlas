@@ -115,8 +115,8 @@ public partial class OverlayWindow : Window, IOverlayState
         // circle's sagitta at that width.
         if (HintText is null) return;
         var side = Width;
-        HintText.MaxWidth = circle ? Math.Max(110, side * 0.72) : double.PositiveInfinity;
-        HintText.Margin = new Thickness(0, circle ? Math.Max(8, side * 0.09) : 4, 0, 0);
+        HintText.MaxWidth = circle ? Math.Max(120, side * 0.72) : double.PositiveInfinity;
+        HintText.Margin = new Thickness(0, circle ? Math.Max(10, side * 0.095) : 6, 0, 0);
         HintText.TextTrimming = circle
             ? Avalonia.Media.TextTrimming.CharacterEllipsis
             : Avalonia.Media.TextTrimming.None;
@@ -125,12 +125,14 @@ public partial class OverlayWindow : Window, IOverlayState
 
     private static MapDisplayOptions BuildOptions(AppSettings settings) => new()
     {
-        // 地标名（DrawLabels 的聚落标签）在 ~390px 小窗里只会糊成一片，继续关；
-        // 但撤离点 / 转移点 / BTR 站点的名字要可读（用户要求），MapCanvas 里
-        // 这三类 label 不再被 Compact 屏蔽，只受自身 zoom 门槛控制。
-        ShowLabels = false,
+        // 跟随主图的「地图标注」开关；~260 DIP 小窗的可读性由 MapCanvas 里
+        // CompactLabelRules 的缩放门槛、宽度截断与避让控制，而不是一刀切关掉。
+        // 撤离点 / 转移点 / 任务名称另受各自的门槛控制，不受这个开关影响。
+        ShowLabels = settings.ShowLabels,
         ShowExtracts = settings.ShowExtracts,
-        ExtractFilter = settings.ExtractFilter,
+        ShowPmcExtracts = settings.ShowPmcExtracts,
+        ShowScavExtracts = settings.ShowScavExtracts,
+        ShowSharedExtracts = settings.ShowSharedExtracts,
         ShowBosses = settings.ShowBosses,
         // 出生点和其它点位同一策略：跟随主图开关，而不是写死关掉。
         // 之前写死 false，导致主图勾了「PMC 出生点」小地图上依然一片空白。
@@ -145,8 +147,7 @@ public partial class OverlayWindow : Window, IOverlayState
         // 6000+ point loop ran over hidden kinds every frame.
         ShowBtrs = settings.ShowBtrs,
         ShowLoot = settings.ShowLoot,
-        LootKindsHidden = settings.HiddenLootKinds,
-        PoiKindsHidden = settings.HiddenPoiKinds,
+        ShowPois = settings.ShowPois,
     };
 
     private void PlaceWindow(AppSettings settings)
@@ -188,6 +189,12 @@ public partial class OverlayWindow : Window, IOverlayState
     {
         _map = map;
         OverlayMap.SetMap(map, bitmap);
+        // SetMap resets the canvas to 1x when the MAP REFERENCE changes. The
+        // main window reloads the bitmap on each switch, so without restoring
+        // the user's saved overlay zoom here the mini-map silently fell back
+        // to overview (below every caption gate). Re-apply _zoom before the
+        // recenter below, exactly as ApplySettings does.
+        OverlayMap.SetZoom(_zoom);
         Recenter();
     }
 
@@ -241,17 +248,17 @@ public partial class OverlayWindow : Window, IOverlayState
     private (ExtractPoint Extract, double Meters)? NearestExtract(double x, double z)
     {
         if (_map is null) return null;
-        var filter = OverlayMap.Options.ExtractFilter;
+        var opt = OverlayMap.Options;
         (ExtractPoint, double)? best = null;
         foreach (var e in _map.Extracts)
         {
-            // Respect the legend's PMC / Scav / shared filter: pointing a PMC at
-            // a Scav-only gate is worse than showing nothing.
-            var usable = filter switch
+            // Respect the per-faction extract switches: pointing a PMC at a
+            // gate the user has hidden is worse than showing nothing.
+            var usable = e.Faction switch
             {
-                "pmc" => e.Faction is "pmc" or "shared",
-                "scav" => e.Faction is "scav" or "shared",
-                "shared" => e.Faction is "shared",
+                "pmc" => opt.ShowPmcExtracts,
+                "scav" => opt.ShowScavExtracts,
+                "shared" => opt.ShowSharedExtracts,
                 _ => true,
             };
             if (!usable) continue;
@@ -275,6 +282,21 @@ public partial class OverlayWindow : Window, IOverlayState
         OverlayMap.InvalidateVisual();
     }
 
+    /// <summary>The floating map shows the same task-owned site points as the main map.</summary>
+    public void SetTrackedTaskIds(IEnumerable<string> trackedTaskIds)
+    {
+        OverlayMap.TrackedTaskIds = new HashSet<string>(trackedTaskIds, StringComparer.OrdinalIgnoreCase);
+        OverlayMap.InvalidateVisual();
+    }
+
+    /// <summary>Show only the story chapter / objective the user selected in the main window.</summary>
+    public void SetStorySelection(string chapterId, string objectiveId)
+    {
+        OverlayMap.SelectedStoryChapter = chapterId ?? "";
+        OverlayMap.SelectedStoryObjective = objectiveId ?? "";
+        OverlayMap.InvalidateVisual();
+    }
+
     public void SetPlayer(ScreenshotInfo? pin)
     {
         _player = pin;
@@ -289,7 +311,10 @@ public partial class OverlayWindow : Window, IOverlayState
     /// <summary>Mirror the main window's display toggles onto the mini-map.</summary>
     public void ApplyDisplayOptions(AppSettings settings)
     {
-        OverlayMap.Options = BuildOptions(settings);
+        var options = BuildOptions(settings);
+        if (_map is not null && settings.HiddenSiteCategories.TryGetValue(_map.Key, out var hidden) && hidden is { Count: > 0 })
+            options.HiddenCategoryIds = new HashSet<string>(hidden, StringComparer.Ordinal);
+        OverlayMap.Options = options;
         // The extract filter changed the nearest-exit answer, so refresh the line.
         UpdateHint();
         OverlayMap.InvalidateVisual();
@@ -437,6 +462,13 @@ public partial class OverlayWindow : Window, IOverlayState
             if (marker is not null)
             {
                 _owner.OpenMarkerGuide(marker, topmost: true);
+                e.Handled = true;
+                return;
+            }
+            var site = OverlayMap.HitTestSiteMarker(e.GetPosition(OverlayMap));
+            if (site is not null)
+            {
+                _owner.OpenSiteMarkerGuide(site, topmost: true);
                 e.Handled = true;
                 return;
             }

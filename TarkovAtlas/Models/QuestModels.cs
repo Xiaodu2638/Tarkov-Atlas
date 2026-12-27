@@ -148,6 +148,7 @@ public sealed class StoryObjective : INotifyPropertyChanged
 {
     private bool _isDone;
     private bool _isVisible = true;
+    private bool _isSelected;
 
     /// <summary>eftarkov objective id — the stable progress key (unique per objective).</summary>
     public string Id { get; set; } = "";
@@ -187,6 +188,19 @@ public sealed class StoryObjective : INotifyPropertyChanged
         }
     }
 
+    /// <summary>The user narrowed the story map layer to this objective.</summary>
+    [JsonIgnore]
+    public bool IsSelected
+    {
+        get => _isSelected;
+        set
+        {
+            if (_isSelected == value) return;
+            _isSelected = value;
+            OnPropertyChanged();
+        }
+    }
+
     [JsonIgnore] public bool HasLocation => !string.IsNullOrWhiteSpace(Map);
     [JsonIgnore] public string LocationText => HasLocation ? MapName : "任意地图";
     [JsonIgnore]
@@ -208,6 +222,7 @@ public sealed class StoryRow : INotifyPropertyChanged
 {
     private bool _isDone;
     private bool _isExpanded;
+    private bool _isSelected;
     private string _selectedChoice = "";
     private string _choiceHint = "";
 
@@ -343,6 +358,21 @@ public sealed class StoryRow : INotifyPropertyChanged
     }
 
     public string StatusText => _isDone ? "已完成" : "未完成";
+
+    /// <summary>This chapter is the active story map selection.</summary>
+    public bool IsSelected
+    {
+        get => _isSelected;
+        set
+        {
+            if (_isSelected == value) return;
+            _isSelected = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(SelectionText));
+        }
+    }
+
+    public string SelectionText => _isSelected ? "✓ 地图地点已显示" : "在图上显示地点";
 
     /// <summary>Ticked objectives of this chapter, e.g. "12/26 目标".</summary>
     public string ObjectiveProgressText => Chapter.Objectives.Count == 0

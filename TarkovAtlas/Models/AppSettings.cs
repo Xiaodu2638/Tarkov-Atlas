@@ -44,12 +44,14 @@ public sealed class AppSettings
 
     public bool ShowLabels { get; set; } = true;
     public bool ShowExtracts { get; set; } = true;
-    /// <summary>POI kinds to hide, as a JSON array (per-kind legend toggles).</summary>
-    public List<string> HiddenPoiKinds { get; set; } = new();
-    /// <summary>Whether the docked legend panel is visible on the map's left.</summary>
-    public bool ShowLegend { get; set; } = true;
-    /// <summary>pmc | scav | shared | all</summary>
-    public string ExtractFilter { get; set; } = "all";
+    /// <summary>Independent per-faction extract switches (eftarkov-style rows).</summary>
+    public bool ShowPmcExtracts { get; set; } = true;
+    public bool ShowScavExtracts { get; set; } = true;
+    public bool ShowSharedExtracts { get; set; } = true;
+    /// <summary>Whether the marker category panel is visible on the map's left.</summary>
+    public bool ShowMarkerPanel { get; set; } = true;
+    /// <summary>Whether the task / story panel is visible on the map's right.</summary>
+    public bool ShowQuestPanel { get; set; }
     public bool ShowBosses { get; set; } = true;
     public bool ShowSpawns { get; set; }
     /// <summary>Master switch for tracked-task markers (trader avatars). The
@@ -58,13 +60,13 @@ public sealed class AppSettings
     public bool ShowTransits { get; set; }
     /// <summary>Draw buried stash / cache spots (物资埋藏点).</summary>
     public bool ShowCaches { get; set; } = true;
-    /// <summary>Loot container sub-kinds the user has switched off in the legend.</summary>
-    public List<string> HiddenLootKinds { get; set; } = new();
     /// <summary>Master switch for loot container markers (物资点).</summary>
     public bool ShowLoot { get; set; } = true;
     /// <summary>Draw minefield / sniper danger polygons.</summary>
     public bool ShowHazards { get; set; } = true;
     public bool ShowBtrs { get; set; } = true;
+    /// <summary>Master switch for puzzle-item markers (解谜道具).</summary>
+    public bool ShowPois { get; set; } = true;
     /// <summary>Selected building level per map key ("" = automatic by player Y).</summary>
     public Dictionary<string, string> SelectedLayer { get; set; } = new();
     /// <summary>Switch the level automatically from the player's Y coordinate.</summary>
@@ -102,6 +104,52 @@ public sealed class AppSettings
     /// <summary>Hide completed chapters in the main-story tab (display only; the
     /// ticks themselves live in the progress file).</summary>
     public bool StoryHideDone { get; set; }
+    /// <summary>Story chapter whose locations are shown on the map. Empty keeps
+    /// every story location hidden until the user picks a chapter.</summary>
+    public string StorySelectedChapter { get; set; } = "";
+    /// <summary>Optional story objective that narrows the map to its locations.</summary>
+    public string StorySelectedObjective { get; set; } = "";
+    /// <summary>
+    /// Per-map list of leaf site-category ids the user switched off. Empty means
+    /// everything is visible; legacy Show* flags no longer drive the site layer.
+    /// </summary>
+    public Dictionary<string, List<string>> HiddenSiteCategories { get; set; } = new();
+
+    /// <summary>
+    /// Legacy settings file had a single ExtractFilter string (all/pmc/scav/shared).
+    /// Kept write-only so old settings migrate into the three per-faction booleans
+    /// on load; it is never written back.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("ExtractFilter")]
+    public string? LegacyExtractFilter
+    {
+        set
+        {
+            switch (value)
+            {
+                case "pmc":
+                    ShowPmcExtracts = true;
+                    ShowScavExtracts = false;
+                    ShowSharedExtracts = true;
+                    break;
+                case "scav":
+                    ShowPmcExtracts = false;
+                    ShowScavExtracts = true;
+                    ShowSharedExtracts = true;
+                    break;
+                case "shared":
+                    ShowPmcExtracts = false;
+                    ShowScavExtracts = false;
+                    ShowSharedExtracts = true;
+                    break;
+                default:
+                    ShowPmcExtracts = true;
+                    ShowScavExtracts = true;
+                    ShowSharedExtracts = true;
+                    break;
+            }
+        }
+    }
 
     public AppSettings Clone()
     {
@@ -109,12 +157,14 @@ public sealed class AppSettings
         // MemberwiseClone shares every reference, so editing a cloned lookup
         // table (the settings dialog works on a clone and is cancelled with it)
         // mutated the live settings too. Copy the mutable containers explicitly.
-        copy.HiddenPoiKinds = new List<string>(HiddenPoiKinds ?? new List<string>());
-        copy.HiddenLootKinds = new List<string>(HiddenLootKinds ?? new List<string>());
         copy.SelectedLayer = new Dictionary<string, string>(
             SelectedLayer ?? new Dictionary<string, string>(), StringComparer.OrdinalIgnoreCase);
         copy.QuestFaction = new Dictionary<string, string>(
             QuestFaction ?? new Dictionary<string, string>(), StringComparer.OrdinalIgnoreCase);
+        copy.HiddenSiteCategories = new Dictionary<string, List<string>>(
+            HiddenSiteCategories ?? new Dictionary<string, List<string>>(), StringComparer.OrdinalIgnoreCase);
+        foreach (var key in copy.HiddenSiteCategories.Keys.ToList())
+            copy.HiddenSiteCategories[key] = new List<string>(copy.HiddenSiteCategories[key] ?? new List<string>());
         return copy;
     }
 
@@ -163,9 +213,11 @@ public sealed class AppSettings
         OverlaySize = Math.Clamp(OverlaySize, 120, 900);
         OverlayZoom = Math.Clamp(OverlayZoom, 0.5, 12);
         if (OverlayAnchor is not ("top" or "middle" or "bottom")) OverlayAnchor = "middle";
-        if (ExtractFilter is not ("all" or "pmc" or "scav" or "shared")) ExtractFilter = "all";
         if (OverlayShape is not (OverlayShapes.Square or OverlayShapes.Circle)) OverlayShape = OverlayShapes.Square;
         QuestMode = QuestModes.Normalize(QuestMode);
+        StorySelectedChapter = (StorySelectedChapter ?? "").Trim();
+        StorySelectedObjective = (StorySelectedObjective ?? "").Trim();
+        if (StorySelectedChapter.Length == 0) StorySelectedObjective = "";
         // Drop junk entries but keep absent modes absent: the missing key is how
         // the first-run faction picker knows it still has to ask about a mode.
         // JSON `"questFaction": null` deserialises to a null dictionary, so
@@ -174,9 +226,14 @@ public sealed class AppSettings
             .Where(kv => QuestModes.All.Contains(kv.Key) && QuestFactions.Normalize(kv.Value).Length > 0)
             .ToDictionary(kv => kv.Key, kv => QuestFactions.Normalize(kv.Value),
                 StringComparer.OrdinalIgnoreCase);
-        HiddenPoiKinds = (HiddenPoiKinds ?? new List<string>()).Distinct().ToList();
-        HiddenLootKinds ??= new List<string>();
         SelectedLayer ??= new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        HiddenSiteCategories = (HiddenSiteCategories ?? new Dictionary<string, List<string>>())
+            .Where(kv => !string.IsNullOrWhiteSpace(kv.Key) && kv.Value is { Count: > 0 })
+            .ToDictionary(kv => kv.Key,
+                kv => kv.Value.Where(id => !string.IsNullOrWhiteSpace(id)).Distinct(StringComparer.Ordinal).ToList(),
+                StringComparer.OrdinalIgnoreCase);
+        foreach (var key in HiddenSiteCategories.Keys.ToList())
+            if (HiddenSiteCategories[key].Count == 0) HiddenSiteCategories.Remove(key);
     }
 }
 

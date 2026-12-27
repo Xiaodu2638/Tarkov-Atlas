@@ -574,6 +574,36 @@ EF_MAP_KEYS = {
 }
 
 
+def map_category_row_icons(html: str) -> dict[str, str]:
+    """Category id -> the real icon the sidebar row carries on the site.
+
+    The embedded map-config has no category icons (they are all null); the
+    server-rendered rows do. Parents without an icon are simply absent.
+    """
+    icons: dict[str, str] = {}
+    starts = list(re.finditer(r'<div class="map-category-node"\s+data-category-node="([^"]+)"', html))
+    for n, m in enumerate(starts):
+        end = starts[n + 1].start() if n + 1 < len(starts) else len(html)
+        seg = html[m.start():end]
+        button = re.search(r'<button\b[^>]*class="map-filter"[^>]*>(.*?)</button>', seg, re.S)
+        if button is None:
+            button = re.search(r'<button\b[^>]*data-category="([^"]+)"[^>]*>(.*?)</button>', seg, re.S)
+            if button is None:
+                continue
+            inner = button.group(2)
+        else:
+            inner = button.group(1)
+        for img in re.finditer(r'<img\b[^>]*>', inner):
+            tag = img.group(0)
+            if 'map-filter-marker-icon' not in tag:
+                continue
+            src = re.search(r'src="([^"]+)"', tag)
+            if src:
+                icons[m.group(1)] = src.group(1)
+            break
+    return icons
+
+
 def fetch_maps(refresh: bool, cache_only: bool) -> int:
     """Pull every /map/<id> page and keep its inline map-config JSON.
 
@@ -591,17 +621,30 @@ def fetch_maps(refresh: bool, cache_only: bool) -> int:
         j = html.find(">", i) + 1
         k = html.find("</script>", j)
         cfg = json.loads(html[j:k])
+        markers = []
+        for m in cfg.get("markers", []):
+            # Keep the whole site record (type, colour, icon, photos, polygons,
+            # attached areas, story links) for build_site_markers.py. The legacy
+            # keys floor/x/y stay numeric/string at the top level so existing
+            # consumers (site_calibrate.py, build_data.py) keep working.
+            row = dict(m)
+            row["floor"] = m.get("floor_key")
+            row["x"] = float(m["x"]) if m.get("x") not in (None, "") else None
+            row["y"] = float(m["y"]) if m.get("y") not in (None, "") else None
+            markers.append(row)
+        row_icons = map_category_row_icons(html)
+        categories = []
+        for c in cfg.get("categories", []):
+            row = dict(c)
+            row["icon"] = row_icons.get(str(c.get("id")), "")
+            categories.append(row)
         out[key] = {
             "mapId": mid,
-            "floors": [{"key": f["key"], "width": f["width"], "height": f["height"]}
-                       for f in cfg.get("floors", [])],
-            "markers": [{
-                "id": m.get("id"), "category": m.get("category"),
-                "floor": m.get("floor_key"), "title": m.get("title"),
-                "task_id": m.get("task_id"),
-                "x": float(m["x"]) if m.get("x") not in (None, "") else None,
-                "y": float(m["y"]) if m.get("y") not in (None, "") else None,
-            } for m in cfg.get("markers", [])],
+            "floors": [{"key": f["key"], "name": f.get("name", ""),
+                        "width": f["width"], "height": f["height"],
+                        "src": f.get("src", "")} for f in cfg.get("floors", [])],
+            "categories": categories,
+            "markers": markers,
         }
         log(f"  {key}: {len(out[key]['markers'])} markers / {len(out[key]['floors'])} floors")
     EF.mkdir(parents=True, exist_ok=True)

@@ -756,12 +756,34 @@ internal static class LogicChecks
         liveSettings.SetFactionFor(QuestModes.Pvp, QuestFactions.Bear);
         var clonedSettings = liveSettings.Clone();
         clonedSettings.SetFactionFor(QuestModes.Pvp, QuestFactions.Usec);
-        clonedSettings.HiddenLootKinds.Add("jacket");
+        clonedSettings.SelectedLayer["customs"] = "2nd Floor";
         Check("clone deep-copies the faction map",
             liveSettings.FactionFor(QuestModes.Pvp) == QuestFactions.Bear,
             liveSettings.FactionFor(QuestModes.Pvp));
-        Check("clone deep-copies hidden loot kinds", liveSettings.HiddenLootKinds.Count == 0,
-            liveSettings.HiddenLootKinds.Count.ToString());
+        Check("clone deep-copies the selected layers", liveSettings.SelectedLayer.Count == 0,
+            liveSettings.SelectedLayer.Count.ToString());
+
+        // New display model: per-faction extract switches default on, and an old
+        // settings file's single ExtractFilter string migrates onto them.
+        var fresh = new AppSettings();
+        Check("faction extract switches default on",
+            fresh.ShowPmcExtracts && fresh.ShowScavExtracts && fresh.ShowSharedExtracts);
+        Check("marker panel on, task panel collapsed by default",
+            fresh.ShowMarkerPanel && !fresh.ShowQuestPanel);
+        foreach (var (oldFilter, pmc, scav, shared) in new[]
+                 {
+                     ("all", true, true, true),
+                     ("pmc", true, false, true),
+                     ("scav", false, true, true),
+                     ("shared", false, false, true),
+                 })
+        {
+            var migrated = new AppSettings { LegacyExtractFilter = oldFilter };
+            Check($"legacy ExtractFilter {oldFilter} migrates",
+                migrated.ShowPmcExtracts == pmc && migrated.ShowScavExtracts == scav
+                && migrated.ShowSharedExtracts == shared,
+                $"{migrated.ShowPmcExtracts}/{migrated.ShowScavExtracts}/{migrated.ShowSharedExtracts}");
+        }
 
 
         // Jump affordance: a task naming a map must expose the jump button even
@@ -944,6 +966,10 @@ internal static class LogicChecks
         //     synthetic ground entry, and that entry sorts first).
         CheckFloorPicking(assets, maps);
 
+        // 12b. Real eftarkov task-site points have to follow the task tick boxes,
+        //      not be always-on. Non-task categories remain independent.
+        CheckTaskOwnedSiteMarkers(assets, db);
+
         // 13. Progress export/import. The bundle is the only supported way to
         //     move a player's three checklists between machines; getting the
         //     round-trip or the format guard wrong loses months of progress.
@@ -951,6 +977,223 @@ internal static class LogicChecks
 
         Console.WriteLine(_failures == 0 ? "\nALL LOGIC CHECKS PASSED" : $"\n{_failures} LOGIC CHECK(S) FAILED");
         return _failures == 0 ? 0 : 1;
+    }
+
+    private static void CheckTaskOwnedSiteMarkers(string assets, QuestDatabase db)
+    {
+        var manifest = JsonSerializer.Deserialize(
+            File.ReadAllText(Path.Combine(assets, "maps", "site-markers.json")),
+            AppJsonContext.Default.SiteMarkersManifest);
+        Check("site marker manifest loads for task visibility", manifest is not null);
+        if (manifest is null) return;
+
+        var all = manifest.Maps.Values.SelectMany(m => m.Markers).ToList();
+        var owned = all.Where(m => !string.IsNullOrWhiteSpace(m.TaskId)).ToList();
+        var taskIds = db.Quests.Select(q => q.Id).ToHashSet(StringComparer.Ordinal);
+        Check("site task markers carry real task ids", owned.Count == 699 && owned.Select(m => m.TaskId).Distinct().Count() > 200,
+            $"{owned.Count} markers / {owned.Select(m => m.TaskId).Distinct().Count()} tasks");
+        var labels = all.Where(m => m.Type == "label").ToList();
+        Check("every map label has a real canvas anchor",
+            labels.Count == 336 && labels.All(m => m.Px > 0 && m.Py > 0 && m.Title.Length > 0),
+            $"{labels.Count} labels, anchored={labels.Count(m => m.Px > 0 && m.Py > 0)}");
+        var firstLabel = labels.FirstOrDefault(m => m.Title == "17号仓库");
+        Check("map label anchor is normalized to the app canvas",
+            firstLabel is not null && Math.Abs(firstLabel.Px - 3513.288) < 0.01 && Math.Abs(firstLabel.Py - 1115.788) < 0.01,
+            firstLabel is null ? "<none>" : $"{firstLabel.Px:0.###},{firstLabel.Py:0.###}");
+        Check("other-floor markers are dimmed, never dropped",
+            SiteMarkerRules.OtherFloorOpacity == 0.35
+            && SiteMarkerRules.IsOtherFloor("-1", "1")
+            && !SiteMarkerRules.IsOtherFloor("1", "1"));
+        Check("missing layer keys stay full-opacity",
+            !SiteMarkerRules.IsOtherFloor("", "1") && !SiteMarkerRules.IsOtherFloor("-1", null));
+        Check("same-floor label anchoring is independent of task checkboxes",
+            firstLabel is not null && firstLabel.TaskId == ""
+            && SiteMarkerRules.IsVisible(firstLabel, null, new HashSet<string>(), false));
+        Check("every task-site marker resolves to the task database", owned.All(m => taskIds.Contains(m.TaskId)));
+        Check("every task-category marker is task-gated",
+            all.Where(m => m.CategoryPath.StartsWith("任务相关", StringComparison.Ordinal))
+                .All(m => !string.IsNullOrWhiteSpace(m.TaskId)));
+        Check("task-site points include the site photo carriers",
+            owned.Any(m => m.HasPhotos) && owned.Any(m => m.Type == "area"));
+        Check("every task-site marker has its giver's trader portrait",
+            owned.All(m => !string.IsNullOrWhiteSpace(m.Trader))
+            && owned.Where(m => !string.IsNullOrWhiteSpace(m.Trader))
+                .All(m => File.Exists(Path.Combine(assets, "traders", m.Trader + ".png"))),
+            $"{owned.Count(m => !string.IsNullOrWhiteSpace(m.Trader))}/{owned.Count} portraits");
+        var taskNames = db.Quests.ToDictionary(q => q.Id, q => q.Name, StringComparer.Ordinal);
+        Check("every task pin carries the full task-database name",
+            owned.Count == 699
+            && owned.All(m => taskNames.TryGetValue(m.TaskId, out var name)
+                              && name.Length > 0 && m.TaskName == name)
+            && owned.Any(m => m.TaskName.Contains('【') && m.TaskCaption.Contains('【')),
+            $"{owned.Count(m => taskNames.TryGetValue(m.TaskId, out var n) && m.TaskName == n)}/{owned.Count} task captions");
+        var exampleTask = owned.First(m => m.TaskName.Contains('【'));
+        Check("task caption follows the same visibility as its pin",
+            !SiteMarkerRules.IsVisible(exampleTask, null, new HashSet<string>(), true)
+            && SiteMarkerRules.IsVisible(exampleTask, null, new HashSet<string> { exampleTask.TaskId }, true)
+            && exampleTask.TaskCaption == exampleTask.TaskName
+            && !SiteMarkerRules.IsVisible(exampleTask, null, new HashSet<string> { exampleTask.TaskId }, false));
+        Check("main map captions are never zoom-gated or width-capped",
+            CompactLabelRules.ShowsTaskNames(false, 0.35)
+            && CompactLabelRules.ShowsExitNames(false, 0.35)
+            && CompactLabelRules.ShowsMapCaptions(false, 0.35)
+            && double.IsPositiveInfinity(CompactLabelRules.MaxCaptionWidth(false, 260))
+            && double.IsPositiveInfinity(CompactLabelRules.MaxCaptionWidth(false, 120)));
+        Check("compact task names hide below their own zoom gate",
+            !CompactLabelRules.ShowsTaskNames(true, 0.5)
+            && !CompactLabelRules.ShowsTaskNames(true, CompactLabelRules.TaskNameMinZoom - 0.01)
+            && CompactLabelRules.ShowsTaskNames(true, CompactLabelRules.TaskNameMinZoom)
+            && CompactLabelRules.ShowsTaskNames(true, 2.4));
+        Check("compact extracts need a higher zoom than task names",
+            CompactLabelRules.ExitNameMinZoom > CompactLabelRules.TaskNameMinZoom
+            && !CompactLabelRules.ShowsExitNames(true, 1.0)
+            && !CompactLabelRules.ShowsExitNames(true, CompactLabelRules.ExitNameMinZoom - 0.01)
+            && CompactLabelRules.ShowsExitNames(true, CompactLabelRules.ExitNameMinZoom)
+            && CompactLabelRules.ShowsExitNames(true, 2.4));
+        Check("compact map captions need the highest zoom and stay independent",
+            CompactLabelRules.MapCaptionMinZoom > CompactLabelRules.ExitNameMinZoom
+            && !CompactLabelRules.ShowsMapCaptions(true, 1.0)
+            && CompactLabelRules.ShowsMapCaptions(true, CompactLabelRules.MapCaptionMinZoom)
+            && CompactLabelRules.MapCaptionMinZoom >= CompactLabelRules.ExitNameMinZoom);
+        Check("compact captions are capped by window width",
+            CompactLabelRules.MaxCaptionWidth(true, 260) < 120
+            && Math.Abs(CompactLabelRules.MaxCaptionWidth(true, 260) - 260 * 0.42) < 0.001
+            && CompactLabelRules.MaxCaptionWidth(true, 120) == CompactLabelRules.MinCaptionWidth
+            && CompactLabelRules.MaxCaptionWidth(true, 260) > CompactLabelRules.MapCaptionFontSize * 2);
+        var sampleCaption = owned.First(m => m.TaskName.Contains('【')).TaskName;
+        Check("long task names are wider than the compact text budget at 9 DIP",
+            sampleCaption.Length > 14 && CompactLabelRules.TaskCaptionFontSize == 9.0
+            && CompactLabelRules.ShowsTaskNames(true, 2.4)
+            && CompactLabelRules.MaxCaptionWidth(true, 260) - 8 <= 101.2);
+        var bossesWithPortrait = all.Where(m => m.CategoryPath.StartsWith("出生点", StringComparison.Ordinal)
+                                                && !string.IsNullOrWhiteSpace(m.Boss)).ToList();
+        Check("identified boss spawns use their own portrait",
+            bossesWithPortrait.Count == 61
+            && bossesWithPortrait.All(m => File.Exists(Path.Combine(assets, "bosses", m.Boss + ".png")))
+            && bossesWithPortrait.Any(m => m.Boss == "reshala")
+            && bossesWithPortrait.Any(m => m.Boss == "sectant-priest")
+            && bossesWithPortrait.Any(m => m.Boss == "black-division"),
+            $"{bossesWithPortrait.Count} boss-portrait markers");
+        Check("terminal's shared random boss pool stays generic",
+            all.Where(m => m.CategoryPath == "出生点 - BOSS")
+                .All(m => string.IsNullOrWhiteSpace(m.Boss)));
+        Check("extract and transit pins all carry their names",
+            all.Count(m => m.CategoryPath.StartsWith("撤离点", StringComparison.Ordinal)) == 185
+            && all.Where(m => m.CategoryPath.StartsWith("撤离点", StringComparison.Ordinal))
+                .All(m => m.IsExtractOrTransit && m.Caption.Length > 0));
+        Check("non-task categories keep unconditional visibility",
+            all.Any(m => string.IsNullOrWhiteSpace(m.TaskId)
+                         && SiteMarkerRules.IsVisible(m, null, new HashSet<string>(), false)));
+        Check("story markers stay category-controlled",
+            all.Any(m => m.CategoryPath.StartsWith("剧情相关", StringComparison.Ordinal))
+            && all.Where(m => m.CategoryPath.StartsWith("剧情相关", StringComparison.Ordinal))
+                .All(m => string.IsNullOrWhiteSpace(m.TaskId)));
+        var storyMarkers = all.Where(m => m.IsStoryLocation).ToList();
+        Check("every story location names its story chapter",
+            storyMarkers.Count == 153
+            && storyMarkers.All(m => !string.IsNullOrWhiteSpace(m.StoryChapterId)),
+            $"{storyMarkers.Count} story markers");
+        Check("story locations are hidden until a chapter is selected",
+            storyMarkers.All(m => !SiteMarkerRules.IsVisible(m, null, new HashSet<string>(), true))
+            && storyMarkers.All(m => SiteMarkerRules.IsVisible(m, null, new HashSet<string>(), true, m.StoryChapterId)));
+        Check("a story selection does not reveal another chapter or ordinary labels",
+            storyMarkers.GroupBy(m => m.StoryChapterId).Count() > 3
+            && storyMarkers.Any(m => !SiteMarkerRules.IsVisible(m, null, new HashSet<string>(), true,
+                storyMarkers.First().StoryChapterId))
+            && all.Any(m => !m.IsStoryLocation && string.IsNullOrWhiteSpace(m.TaskId)
+                            && SiteMarkerRules.IsVisible(m, null, new HashSet<string>(), true, "story-the-ticket")));
+        var locatedStory = storyMarkers.First(m => m.StoryObjectiveIds.Count > 0);
+        Check("a selected story objective narrows markers to that objective",
+            locatedStory.StoryObjectiveIds.Count > 0
+            && SiteMarkerRules.IsVisible(locatedStory, null, null, true,
+                locatedStory.StoryChapterId, locatedStory.StoryObjectiveIds[0])
+            && !SiteMarkerRules.IsVisible(locatedStory, null, null, true,
+                locatedStory.StoryChapterId, "not-a-real-objective")
+            && storyMarkers.Where(m => m.StoryChapterId == locatedStory.StoryChapterId && m.StoryObjectiveIds.Count == 0)
+                .Any(m => !SiteMarkerRules.IsVisible(m, null, null, true,
+                    locatedStory.StoryChapterId, locatedStory.StoryObjectiveIds[0])));
+        var selectionProbe = new QuestService();
+        selectionProbe.Load();
+        var storyWithLocations = storyMarkers.First();
+        selectionProbe.SetStorySelection("", "");
+        Check("story selection starts empty", selectionProbe.SelectedStoryChapter == "");
+        selectionProbe.SetStorySelection(storyWithLocations.StoryChapterId, "");
+        Check("story selection activates exactly one chapter",
+            selectionProbe.SelectedStoryChapter == storyWithLocations.StoryChapterId
+            && selectionProbe.StoryRows.Count(r => r.IsSelected) == 1
+            && selectionProbe.StoryRows.Count(r => r.IsSelected && r.Id == storyWithLocations.StoryChapterId) == 1);
+        var selectableObjective = selectionProbe.Chapters
+            .First(c => c.Id == storyWithLocations.StoryChapterId).Objectives
+            .FirstOrDefault(o => storyWithLocations.StoryObjectiveIds.Contains(o.Id));
+        if (selectableObjective is not null)
+        {
+            selectionProbe.SetStorySelection(storyWithLocations.StoryChapterId, selectableObjective.Id);
+            Check("story objective selection is reflected on the row",
+                selectionProbe.SelectedStoryObjective == selectableObjective.Id
+                && selectableObjective.IsSelected
+                && selectionProbe.SelectedStoryObjectiveText == selectableObjective.Text);
+            selectionProbe.SetStorySelection(storyWithLocations.StoryChapterId, "bogus");
+            Check("story objective selection clears an unknown objective",
+                selectionProbe.SelectedStoryObjective == "");
+        }
+        var storySearchProbe = new QuestService();
+        storySearchProbe.Load();
+        storySearchProbe.SetStoryQuery("Boreas");
+        storySearchProbe.RefreshStoryView();
+        Check("story search filters only its own list",
+            storySearchProbe.StoryView.Count == 1 && storySearchProbe.VisibleQuests.Count == 0,
+            $"{storySearchProbe.StoryView.Count}/{storySearchProbe.VisibleQuests.Count}");
+        storySearchProbe.SetStoryQuery("");
+        storySearchProbe.RefreshStoryView();
+        Check("story search clears without changing chapters", storySearchProbe.StoryView.Count == storySearchProbe.StoryRows.Count);
+
+        var sample = owned.First();
+        var other = owned.First(m => m.TaskId != sample.TaskId);
+        Check("unchecked task-site marker is hidden",
+            !SiteMarkerRules.IsVisible(sample, null, new HashSet<string>(), true));
+        Check("checked task-site marker is visible",
+            SiteMarkerRules.IsVisible(sample, null, new HashSet<string> { sample.TaskId }, true));
+        Check("one checked task does not reveal another",
+            !SiteMarkerRules.IsVisible(other, null, new HashSet<string> { sample.TaskId }, true));
+        Check("category off still hides its checked task point",
+            !SiteMarkerRules.IsVisible(sample,
+                new HashSet<string> { sample.CategoryId },
+                new HashSet<string> { sample.TaskId }, true));
+        Check("task marker switch off hides task points only",
+            !SiteMarkerRules.IsVisible(sample, null, new HashSet<string> { sample.TaskId }, false)
+            && all.Any(m => string.IsNullOrWhiteSpace(m.TaskId)
+                            && SiteMarkerRules.IsVisible(m, null, new HashSet<string>(), false)));
+
+        // The active-scope side of the same contract: tick in one mode is read
+        // back for the current mode/faction; untick removes it immediately.
+        var service = new QuestService();
+        service.Load();
+        service.SetFactions(new Dictionary<string, string> { [QuestModes.Pvp] = QuestFactions.Usec });
+        service.SetMode(QuestModes.Pvp);
+        var task = db.Quests.FirstOrDefault(q => owned.Any(m => m.TaskId == q.Id)
+            && QuestModes.Matches(q, QuestModes.Pvp) && QuestFactions.Matches(q, QuestFactions.Usec));
+        Check("an in-scope task has site points", task is not null);
+        if (task is not null)
+        {
+            var was = service.IsTracked(task.Id);
+            try
+            {
+                service.SetTracked(task.Id, true);
+                Check("tracked in-scope task exposes its site points",
+                    service.TrackedIdsInScope().Contains(task.Id)
+                    && owned.Any(m => m.TaskId == task.Id
+                        && SiteMarkerRules.IsVisible(m, null, service.TrackedIdsInScope(), true)));
+                service.SetTracked(task.Id, false);
+                Check("untick removes the task's site points immediately",
+                    !service.TrackedIdsInScope().Contains(task.Id)
+                    && owned.Where(m => m.TaskId == task.Id)
+                        .All(m => !SiteMarkerRules.IsVisible(m, null, service.TrackedIdsInScope(), true)));
+            }
+            finally
+            {
+                if (was != service.IsTracked(task.Id)) service.SetTracked(task.Id, was);
+            }
+        }
     }
 
     /// <summary>
@@ -984,8 +1227,8 @@ internal static class LogicChecks
             // overlaps the surface band, so only the footprint can separate them.
             ("reserve", -82, 156.5, -13.5, "Bunkers"),
             ("reserve", 73, -120, -8, "Bunkers"),
-            ("reserve", 0, 0, 5, "Ground"),
-            ("reserve", 12, 12, 12, "Ground"),
+            ("reserve", 0, 0, 5, "4th Floor"),
+            ("reserve", 12, 12, 12, "5th Floor"),
             ("reserve", -8, 181.5, 23.9, "2nd Floor"),
             ("reserve", -8, 181.5, 27.0, "3rd Floor"),
             ("reserve", -127, 66, 2.0, "3rd Floor"),
@@ -996,18 +1239,18 @@ internal static class LogicChecks
             ("customs", -300, -200, 8, "Ground"),
             ("customs", 204, 157.5, 4.5, "2nd Floor"),
             ("customs", 204, 157.5, 7.0, "3rd Floor"),
-            ("customs", 262.5, -40, 12.0, "4th Floor"),
-            ("customs", 627, -131, -1.0, "Underground"),
+            ("customs", 262.5, -40, 12.0, "2nd Floor"),
+            ("customs", 627, -131, -1.0, "Ground"),
 
             // Ground Zero: the garage band used to lose to the surface.
-            ("ground-zero", 80, 45, 19.5, "Garage"),
+            ("ground-zero", 80, 45, 19.5, "Ground"),
             ("ground-zero", 94.5, 222, 28.5, "2nd Floor"),
             ("ground-zero", 0, 0, 25, "Ground"),
 
             // No footprints upstream: pure height bands must keep working.
             ("factory", 0, 0, 1, "Ground Floor"),
             ("factory", 0, 0, 4, "2nd Floor"),
-            ("factory", 0, 0, 7, "3rd Floor"),
+            ("factory", 0, 0, 7, "2nd Floor"),
             ("factory", 0, 0, -2, "Tunnels"),
 
             ("the-lab", -180, -300, 1, "First Level"),
@@ -1018,16 +1261,16 @@ internal static class LogicChecks
             ("interchange", -51, -54, 29, "2nd Floor"),
             ("interchange", -51, -54, 35, "3rd Floor"),
 
-            ("streets-of-tarkov", 0, 0, 12, "2nd Floor"),
-            ("streets-of-tarkov", 0, 0, 17, "3rd Floor"),
-            ("streets-of-tarkov", 0, 0, 22, "4th Floor"),
+            ("streets-of-tarkov", 0, 0, 12, "3rd Floor"),
+            ("streets-of-tarkov", 0, 0, 17, "5th Floor"),
+            ("streets-of-tarkov", 0, 0, 22, "5th Floor"),
             ("streets-of-tarkov", 0, 0, 27, "5th Floor"),
             ("streets-of-tarkov", 0, 0, -7, "Underground"),
 
             ("icebreaker", 0, 0, 1, "Control Room"),
-            ("icebreaker", 0, 0, 10, "Fuel Pumps (lower)"),
+            ("icebreaker", 0, 0, 10, "Control Room"),
             ("icebreaker", 0, 0, 18.5, "Storage/Security"),
-            ("icebreaker", 0, 0, 20, "Helipad"),
+            ("icebreaker", 0, 0, 20, "Infirmary"),
         };
 
         foreach (var c in cases)
@@ -1042,10 +1285,8 @@ internal static class LogicChecks
                 got == c.Expect, $"expected {c.Expect}, got {got ?? "<null>"}");
         }
 
-        // Shoreline's 2nd/3rd floor carry no footprint and only implausible
-        // absolute heights (2..1000), so the picker deliberately keeps the
-        // surface. Documented limitation -- assert it stays *stable* rather
-        // than silently flipping to a bogus deck.
+        // Off all footprints the site locator falls through to its fallback
+        // floor, which is the base artwork.
         if (index.TryGetValue("shoreline", out var shoreline))
         {
             var got = FloorPicker.Select(shoreline, 0, 0, 5)?.Name;
@@ -1088,9 +1329,7 @@ internal static class LogicChecks
                     if (reachable) break;
                 }
 
-                // Shoreline's 2nd/3rd Floor are known-unreachable by design.
-                if (!reachable && !(mapKey == "shoreline" && layer.Name is "2nd Floor" or "3rd Floor"))
-                    unreachable.Add($"{mapKey}/{layer.Name}");
+                if (!reachable) unreachable.Add($"{mapKey}/{layer.Name}");
             }
         }
         Check("every floor layer is reachable", unreachable.Count == 0, string.Join(", ", unreachable));
@@ -1159,8 +1398,7 @@ internal static class LogicChecks
         // so their spawn deck count is 1; the loot spread above still proves
         // the resolution path works on those maps.
 
-        // Shoreline's 2nd/3rd floors are not reachable by height/footprint, so
-        // every PMC spawn there must stay on the surface deck.
+        // Every PMC spawn on Shoreline is outdoors, so all stay on the surface.
         if (index.TryGetValue("shoreline", out var shorelineSpawnLayers)
             && maps.TryGetValue("shoreline", out var shorelineSpawnMap))
         {

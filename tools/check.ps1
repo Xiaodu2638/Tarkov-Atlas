@@ -16,6 +16,9 @@ $env:TMP = $env:TEMP
 New-Item -ItemType Directory -Force -Path $env:TEMP | Out-Null
 
 $failed = @()
+Write-Host "== site marker bundle ==" -ForegroundColor Cyan
+& python (Join-Path $PSScriptRoot "check_site_markers.py")
+if ($LASTEXITCODE -ne 0) { $failed += "site-markers" }
 foreach ($name in @("datacheck", "logiccheck", "shotcheck")) {
     Write-Host "== $name ==" -ForegroundColor Cyan
     & dotnet run --project (Join-Path $PSScriptRoot $name) -c Release

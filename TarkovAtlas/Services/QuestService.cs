@@ -22,6 +22,7 @@ public sealed class QuestService
     private readonly Dictionary<string, TraderInfo> _traders = new(StringComparer.OrdinalIgnoreCase);
 
     private string _search = "";
+    private string _storySearch = "";
     private int _filter;
     private string? _mapKey;
     private bool _followMap = true;
@@ -293,6 +294,15 @@ public sealed class QuestService
     public bool IsCompleted(string id) => _completed.TryGetValue(id, out var done) && done;
     public bool IsTracked(string id) => _tracked.Contains(id);
 
+    /// <summary>
+    /// Tick boxes that may contribute map pins in the active raid-mode and
+    /// faction scope. Saving a tracker tick in another mode must not leak its
+    /// task points onto the current map.
+    /// </summary>
+    public HashSet<string> TrackedIdsInScope() =>
+        new(_quests.Where(q => IsTracked(q.Id) && MatchesScope(q)).Select(q => q.Id),
+            StringComparer.OrdinalIgnoreCase);
+
     public void SetCompleted(string id, bool done)
     {
         _completed[id] = done;
@@ -317,6 +327,7 @@ public sealed class QuestService
     }
 
     public void SetQuery(string query) => _search = query ?? "";
+    public void SetStoryQuery(string query) => _storySearch = query ?? "";
 
     public void SetFilter(int filter) => _filter = filter;
 
@@ -582,6 +593,12 @@ public sealed class QuestService
             row.RouteNote = RouteNoteFor(chapter);
             StoryRows.Add(row);
         }
+        ValidateStorySelection();
+        foreach (var row in StoryRows) row.IsSelected = row.Id == SelectedStoryChapter;
+        foreach (var chapter in _chapters)
+            foreach (var objective in chapter.Objectives)
+                objective.IsSelected = objective.Id.Length > 0
+                    && objective.Id == SelectedStoryObjective && chapter.Id == SelectedStoryChapter;
         // StoryView is the collection the ListBox binds to once; it is rebuilt
         // in place, so no re-bind (and no change event) is needed here.
         RefreshStoryView();
@@ -591,6 +608,29 @@ public sealed class QuestService
     /// One line telling the user why this chapter's list differs from the
     /// default, e.g. "路线取决于『陨落星辰』：把加固手提箱交给Prapor".
     /// </summary>
+    private void ValidateStorySelection()
+    {
+        if (string.IsNullOrEmpty(SelectedStoryChapter))
+        {
+            SelectedStoryObjective = "";
+            SelectedStoryObjectiveText = "";
+            return;
+        }
+        var chapter = _chapters.FirstOrDefault(c => c.Id == SelectedStoryChapter);
+        if (chapter is null)
+        {
+            SelectedStoryChapter = "";
+            SelectedStoryObjective = "";
+            SelectedStoryObjectiveText = "";
+            return;
+        }
+        SelectedStoryObjectiveText = "";
+        if (SelectedStoryObjective.Length == 0) return;
+        var objective = chapter.Objectives.FirstOrDefault(o => o.Id == SelectedStoryObjective);
+        if (objective is null) SelectedStoryObjective = "";
+        else SelectedStoryObjectiveText = objective.Text;
+    }
+
     private string RouteNoteFor(StoryChapter chapter)
     {
         if (chapter.Prelude is null) return "";
@@ -617,6 +657,43 @@ public sealed class QuestService
     /// <summary>Hide ticked chapters/objectives from the story list. Display only.</summary>
     public bool HideDoneStories { get; set; }
 
+    /// <summary>Currently selected story chapter ("" = none). The map shows a
+    /// chapter's locations only while it is selected.</summary>
+    public string SelectedStoryChapter { get; private set; } = "";
+    /// <summary>Optional objective narrowing within the selected chapter.</summary>
+    public string SelectedStoryObjective { get; private set; } = "";
+    public string SelectedStoryObjectiveText { get; private set; } = "";
+
+    /// <summary>Restore the persisted story map selection; invalid ids clear.</summary>
+    public void SetStorySelection(string chapterId, string objectiveId)
+    {
+        var chapter = _chapters.FirstOrDefault(c =>
+            string.Equals(c.Id, chapterId, StringComparison.OrdinalIgnoreCase));
+        SelectedStoryChapter = chapter?.Id ?? "";
+        SelectedStoryObjective = "";
+        SelectedStoryObjectiveText = "";
+        if (chapter is not null && !string.IsNullOrWhiteSpace(objectiveId))
+        {
+            var objective = chapter.Objectives.FirstOrDefault(o =>
+                string.Equals(o.Id, objectiveId, StringComparison.Ordinal));
+            if (objective is not null)
+            {
+                SelectedStoryObjective = objective.Id;
+                SelectedStoryObjectiveText = objective.Text;
+            }
+        }
+        foreach (var row in StoryRows) row.IsSelected = row.Id == SelectedStoryChapter;
+        foreach (var chapterRow in _chapters)
+            foreach (var objective in chapterRow.Objectives)
+                objective.IsSelected = objective.Id.Length > 0
+                    && objective.Id == SelectedStoryObjective
+                    && chapterRow.Id == SelectedStoryChapter;
+    }
+
+    /// <summary>Chapter that currently owns the objective (used by map jumps).</summary>
+    public StoryChapter? FindStoryChapterForObjective(string objectiveId) =>
+        _chapters.FirstOrDefault(c => c.Objectives.Any(o => o.Id == objectiveId));
+
     /// <summary>Rebuild <see cref="StoryView"/> and re-apply the objective flags.</summary>
     public void RefreshStoryView()
     {
@@ -625,6 +702,12 @@ public sealed class QuestService
         foreach (var row in StoryRows)
         {
             if (HideDoneStories && row.IsDone) continue;
+            var query = _storySearch.Trim();
+            if (query.Length > 0
+                && !row.Title.Contains(query, StringComparison.OrdinalIgnoreCase)
+                && !row.MapsText.Contains(query, StringComparison.OrdinalIgnoreCase)
+                && !row.Objectives.Any(o => o.Text.Contains(query, StringComparison.OrdinalIgnoreCase)))
+                continue;
             StoryView.Add(row);
         }
     }

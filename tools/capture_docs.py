@@ -266,6 +266,23 @@ def seed_settings(show_overlay: bool = True) -> None:
     data["scanOnStartup"] = False
     data["autoSwitchMap"] = False    # 否则游戏日志会把当前地图自动切走
     data["autoDetect"] = False
+    # New display model: all marker categories on in the default screenshots.
+    data["showMarkerPanel"] = True
+    data["showQuestPanel"] = False
+    data["showLabels"] = True
+    data["showExtracts"] = True
+    data["showPmcExtracts"] = True
+    data["showScavExtracts"] = True
+    data["showSharedExtracts"] = True
+    data["showBosses"] = True
+    data["showHazards"] = True
+    data["showLoot"] = True
+    data["showCaches"] = True
+    data["showPois"] = True
+    data["showBtrs"] = True
+    data["showQuestMarkers"] = True
+    data["showSpawns"] = False
+    data["showTransits"] = False
     # 悬浮窗是透明窗，方形窗口里宽幅地图上下会留透明带。把它摆到主窗口
     # 地图画布的黑色区域（而不是标题栏/桌面上），透明带就隐入黑底，截图干净。
     data["overlayScreenX"] = 1450
@@ -316,14 +333,21 @@ def invoke_by_name(name: str) -> bool:
 
 
 def select_map(display: str) -> bool:
-    """在地图列表里点选指定地图。
-
-    不能用 UIA 的 SelectionItemPattern.Select()：列表是虚拟化的，它对已实现行
-    有 off-by-one（点「海关」实际选中了「中心区」）。改为取行的屏幕矩形，再发
-    一次真实鼠标点击。
-    """
+    """Open the map picker flyout in the title bar and click the row for
+    `display`. The list only exists in the visual tree while the flyout is
+    open, so this opens it first and waits for it to appear."""
+    # Open the flyout via the title-bar map button.
+    if ps(
+        "$c = New-Object System.Windows.Automation.PropertyCondition($prop, 'CurrentMapButton')\n"
+        "$el = $root.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $c)\n"
+        "if ($el -eq $null) { Write-Output 'MISSING'; exit }\n"
+        "$el.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()\n"
+        "Write-Output 'OK'\n") != "OK":
+        print(f"  select {display}: no CurrentMapButton")
+        return False
+    time.sleep(0.6)
     rect = ps(
-        "$c = New-Object System.Windows.Automation.PropertyCondition($prop, \"MapList\")\n"
+        "$c = New-Object System.Windows.Automation.PropertyCondition($prop, 'MapPickerList')\n"
         "$list = $root.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $c)\n"
         "if ($list -eq $null) { Write-Output 'NOLIST'; exit }\n"
         "$li = New-Object System.Windows.Automation.PropertyCondition(\n"
@@ -351,6 +375,7 @@ def select_map(display: str) -> bool:
     time.sleep(0.09)
     user32.mouse_event(0x0004, 0, 0, 0, 0)
     print(f"  select {display}: clicked {x + w // 2},{y + hh // 2}")
+    time.sleep(0.5)
     return True
 
 
@@ -409,7 +434,7 @@ def main() -> None:
     if "main" in steps:
         select_map("海关")             # 保险：seed 万一没生效，这里显式点选
         time.sleep(1.5)
-        invoke_by_name("复位")         # 别用键盘 HOME：焦点在列表上时会跳回第一项
+        # No reset button any more; restart/select already fits the map in MapCanvas.SetMap.
         time.sleep(2.0)
         title = current_map_title()
         print(f"  current map: {title}")
@@ -422,10 +447,10 @@ def main() -> None:
         # 日志识别可能在启动时把地图自动切走，所以这里显式选。
         select_map("海关")
         time.sleep(1.5)
-        invoke("QuestToggleButton")
+        invoke("TitleQuestsButton")
         time.sleep(2.5)
         grab(h, DOCS / "quests.png")
-        invoke("QuestToggleButton")      # 收起，别影响后续
+        invoke("CloseQuestDrawerButton")      # 收起，别影响后续
         time.sleep(1.0)
 
     if "settings" in steps:

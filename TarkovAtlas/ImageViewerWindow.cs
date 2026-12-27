@@ -58,20 +58,31 @@ public sealed class ImageViewerWindow : Window
         _status = new TextBlock
         {
             Text = "正在加载…",
-            FontSize = 11,
+            FontSize = 12,
             Foreground = Palette.Brush(Palette.TextSecondary),
             VerticalAlignment = VerticalAlignment.Center,
+            Margin = new Thickness(14, 0, 0, 0),
             TextTrimming = TextTrimming.CharacterEllipsis,
         };
 
-        _prev = new Button { Content = "‹", Width = 32, IsEnabled = false };
-        _next = new Button { Content = "›", Width = 32, IsEnabled = false };
+        _prev = new Button
+        {
+            Content = "‹", Width = 36, Height = 32, Padding = new Thickness(0), FontSize = 16,
+            HorizontalContentAlignment = HorizontalAlignment.Center,
+            VerticalContentAlignment = VerticalAlignment.Center, IsEnabled = false,
+        };
+        _next = new Button
+        {
+            Content = "›", Width = 36, Height = 32, Padding = new Thickness(0), FontSize = 16,
+            HorizontalContentAlignment = HorizontalAlignment.Center,
+            VerticalContentAlignment = VerticalAlignment.Center, IsEnabled = false,
+        };
         _pager = new TextBlock
         {
-            FontSize = 10,
+            FontSize = 12,
             Foreground = Palette.Brush(Palette.TextSecondary),
             VerticalAlignment = VerticalAlignment.Center,
-            Margin = new Thickness(8, 0),
+            Margin = new Thickness(10, 0),
         };
         _prev.Click += (_, _) => ShowIndex(_index - 1);
         _next.Click += (_, _) => ShowIndex(_index + 1);
@@ -107,7 +118,7 @@ public sealed class ImageViewerWindow : Window
         var subtitle = new TextBlock
         {
             Text = _urls.Count > 0 ? Path.GetFileName(_urls[0]) : "",
-            FontSize = 9.5,
+            FontSize = 12,
             Foreground = Palette.Brush(Palette.TextMuted),
             TextTrimming = TextTrimming.CharacterEllipsis,
         };
@@ -115,19 +126,19 @@ public sealed class ImageViewerWindow : Window
 
         var header = new Border
         {
-            Background = Palette.Brush(Palette.CardBg),
-            BorderBrush = Palette.Brush(Palette.BorderPanel),
+            Background = Palette.Brush(Palette.HeaderBg),
+            BorderBrush = Palette.Brush(Palette.DividerBg),
             BorderThickness = new Thickness(0, 0, 0, 1),
-            Padding = new Thickness(16, 10),
+            Padding = new Thickness(20, 14),
             Child = new StackPanel
             {
-                Spacing = 2,
+                Spacing = 3,
                 Children =
                 {
                     new TextBlock
                     {
                         Text = _caption,
-                        FontSize = 14,
+                        FontSize = 16,
                         FontWeight = FontWeight.SemiBold,
                         Foreground = Palette.Brush(Palette.TextPrimary),
                     },
@@ -139,23 +150,28 @@ public sealed class ImageViewerWindow : Window
 
         var stage = new Border
         {
-            Background = Palette.Brush(Palette.CanvasBg),
-            Padding = new Thickness(8),
+            Background = Palette.Brush(Palette.SurfaceDeepBg),
+            BorderBrush = Palette.Brush(Palette.BorderDim),
+            BorderThickness = new Thickness(1),
+            CornerRadius = new CornerRadius(6),
+            ClipToBounds = true,
+            Padding = new Thickness(14),
+            Margin = new Thickness(16, 14, 16, 4),
             Child = _image,
         };
         Grid.SetRow(stage, 1);
         root.Children.Add(stage);
 
-        var reload = new Button { Content = "重新加载" };
+        var reload = new Button { Content = "重新加载", Padding = new Thickness(14, 7) };
         reload.Click += async (_, _) => await LoadAsync();
-        var browser = new Button { Content = "在浏览器打开" };
+        var browser = new Button { Content = "在浏览器打开", Padding = new Thickness(14, 7) };
         browser.Click += (_, _) => OpenInBrowser();
 
         var buttons = new StackPanel
         {
             Orientation = Orientation.Horizontal,
-            Spacing = 6,
-            Margin = new Thickness(16, 0),
+            Spacing = 8,
+            Margin = new Thickness(20, 10, 0, 10),
             VerticalAlignment = VerticalAlignment.Center,
             Children = { reload, browser, _prev, _pager, _next },
         };
@@ -163,21 +179,21 @@ public sealed class ImageViewerWindow : Window
         var footerGrid = new Grid
         {
             ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto"),
-            Margin = new Thickness(0, 8, 16, 8),
+            ColumnSpacing = 10,
         };
         footerGrid.Children.Add(buttons);
         Grid.SetColumn(_status, 1);
         footerGrid.Children.Add(_status);
 
-        var close = new Button { Content = "关闭" };
+        var close = new Button { Content = "关闭", Padding = new Thickness(16, 7), Margin = new Thickness(0, 0, 20, 0) };
         close.Click += (_, _) => Close();
         Grid.SetColumn(close, 2);
         footerGrid.Children.Add(close);
 
         var footer = new Border
         {
-            Background = Palette.Brush(Palette.PanelBg),
-            BorderBrush = Palette.Brush(Palette.BorderPanel),
+            Background = Palette.Brush(Palette.HeaderBg),
+            BorderBrush = Palette.Brush(Palette.DividerBg),
             BorderThickness = new Thickness(0, 1, 0, 0),
             Child = footerGrid,
         };

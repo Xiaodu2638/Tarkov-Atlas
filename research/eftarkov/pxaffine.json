@@ -1,25 +1,52 @@
 {
- "_note": "eftarkov.com interactive-map SVG pixel -> game-meter affine, keyed per map then per floor ('*' = one transform for the whole map). Fit by tools/site_calibrate.py (storyline points seed, task-zone joins, same-name labels only by consensus). Leave-one-out median<=5m max<=10m; floors/maps that miss the bar get no transform. Regenerate: python tools/fetch_eftarkov.py --maps && python tools/site_calibrate.py",
+ "_note": "eftarkov.com interactive-map SVG pixel -> game-meter affine, keyed per map then per floor ('*' = one transform for the whole map). Fit by tools/site_calibrate.py (storyline points seed, task-zone joins only; labels are no longer independent anchors now they come from the same site). Leave-one-out median<=5m max<=10m; floors/maps that miss the bar get no transform. Regenerate: python tools/fetch_eftarkov.py --maps && python tools/site_calibrate.py",
  "maps": {
   "customs": {
    "*": {
-    "a": -0.500122,
-    "b": 0.000976,
-    "c": 799.167888,
-    "d": 0.000145,
-    "e": 0.498744,
-    "f": -298.78999
+    "a": -0.501482,
+    "b": -0.001031,
+    "c": 802.649602,
+    "d": 0.000764,
+    "e": 0.501143,
+    "f": -301.775649
    },
    "stats": {
-    "anchors": 24,
+    "anchors": 17,
     "by": {
      "story": 7,
-     "zone": 10,
-     "label": 7
+     "zone": 10
     },
-    "pool": 26,
-    "looMedianM": 1.51,
-    "looMaxM": 4.47
+    "pool": 18,
+    "looMedianM": 0.74,
+    "looMaxM": 2.55
+   }
+  },
+  "factory": {
+   "1": {
+    "a": -0.002205,
+    "b": -0.097696,
+    "c": 87.083708,
+    "d": -0.097696,
+    "e": 0.002205,
+    "f": 74.952675
+   },
+   "stats": {
+    "anchors": 3,
+    "by": {
+     "story": 1,
+     "zone": 2
+    },
+    "pool": 3,
+    "looMedianM": 1.56,
+    "looMaxM": 2.06,
+    "floors": [
+     "1"
+    ],
+    "floorFails": [
+     "f-1:seed <3 anchors / degenerate",
+     "f2:seed <3 anchors / degenerate",
+     "f3:LOO error median 4.8 m max 22.0 m (too large)"
+    ]
    }
   },
   "ground-zero": {
@@ -36,7 +63,7 @@
     "by": {
      "zone": 3
     },
-    "pool": 4,
+    "pool": 3,
     "looMedianM": 4.32,
     "looMaxM": 6.79,
     "floors": [
@@ -62,82 +89,79 @@
      "story": 3,
      "zone": 3
     },
-    "pool": 8,
+    "pool": 7,
     "looMedianM": 2.23,
     "looMaxM": 4.53
    }
   },
   "lighthouse": {
    "*": {
-    "a": -1.003691,
-    "b": 0.002387,
-    "c": 550.428695,
-    "d": -0.001166,
-    "e": 0.998687,
-    "f": -1047.042264
+    "a": -1.004126,
+    "b": 0.002401,
+    "c": 550.769057,
+    "d": -0.00164,
+    "e": 0.997933,
+    "f": -1046.593204
    },
    "stats": {
-    "anchors": 16,
+    "anchors": 14,
     "by": {
      "story": 5,
-     "zone": 9,
-     "label": 2
+     "zone": 9
     },
-    "pool": 18,
-    "looMedianM": 2.77,
-    "looMaxM": 6.47
+    "pool": 16,
+    "looMedianM": 2.63,
+    "looMaxM": 6.42
    }
   },
   "shoreline": {
    "*": {
-    "a": -0.998127,
-    "b": 0.00046,
-    "c": 567.481197,
-    "d": 0.00027,
-    "e": 0.994387,
-    "f": -448.025268
+    "a": -0.997622,
+    "b": 0.000838,
+    "c": 567.365214,
+    "d": 6.2e-05,
+    "e": 0.995817,
+    "f": -449.03646
    },
    "stats": {
-    "anchors": 31,
+    "anchors": 25,
     "by": {
      "story": 12,
-     "zone": 13,
-     "label": 6
+     "zone": 13
     },
-    "pool": 36,
-    "looMedianM": 1.21,
-    "looMaxM": 9.27
+    "pool": 27,
+    "looMedianM": 0.75,
+    "looMaxM": 5.01
    }
   },
   "streets-of-tarkov": {
    "*": {
-    "a": -0.498169,
-    "b": -0.003767,
-    "c": 332.383789,
-    "d": 0.000863,
-    "e": 0.496967,
-    "f": -305.705945
+    "a": -0.498495,
+    "b": -0.001676,
+    "c": 330.814176,
+    "d": 0.001558,
+    "e": 0.496454,
+    "f": -305.498445
    },
    "stats": {
-    "anchors": 18,
+    "anchors": 15,
     "by": {
      "story": 8,
-     "zone": 7,
-     "label": 3
+     "zone": 7
     },
-    "pool": 23,
-    "looMedianM": 2.42,
-    "looMaxM": 8.73
+    "pool": 17,
+    "looMedianM": 2.13,
+    "looMaxM": 8.71
    }
   },
   "the-lab": {
    "1": {
-    "a": -0.010001,
-    "b": 0.099222,
-    "c": -277.445329,
-    "d": 0.07927,
-    "e": 0.001264,
-    "f": -444.411646
+    "a": -0.010848,
+    "b": 0.098587,
+    "c": -275.427627,
+    "d": 0.078791,
+    "e": 0.000905,
+    "f": -443.271762
    },
    "2": {
     "a": -0.000372,
@@ -148,13 +172,12 @@
     "f": -461.260577
    },
    "stats": {
-    "anchors": 10,
+    "anchors": 9,
     "by": {
      "story": 7,
-     "zone": 2,
-     "label": 1
+     "zone": 2
     },
-    "pool": 13,
+    "pool": 10,
     "looMedianM": 2.83,
     "looMaxM": 4.37,
     "floors": [
@@ -187,23 +210,22 @@
   },
   "woods": {
    "*": {
-    "a": -0.502656,
-    "b": 0.001096,
-    "c": 602.032857,
-    "d": 0.000558,
-    "e": 0.501681,
-    "f": -922.448887
+    "a": -0.502665,
+    "b": 0.00107,
+    "c": 602.071355,
+    "d": 0.000712,
+    "e": 0.502139,
+    "f": -923.149946
    },
    "stats": {
-    "anchors": 19,
+    "anchors": 18,
     "by": {
      "story": 8,
-     "zone": 10,
-     "label": 1
+     "zone": 10
     },
-    "pool": 28,
-    "looMedianM": 1.46,
-    "looMaxM": 5.38
+    "pool": 24,
+    "looMedianM": 1.18,
+    "looMaxM": 5.32
    }
   }
  }

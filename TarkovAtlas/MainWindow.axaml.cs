@@ -25,10 +25,6 @@ public partial class MainWindow : Window
     private readonly GameLogService _logs = new();
     private readonly GlobalHotkeyService _hotkeys = new();
     private readonly LocalGuideService _localGuides = new();
-    // ObservableCollection, not List<T>: the ListBox is bound once and only sees
-    // the items that exist at binding time, so a plain List left the sidebar
-    // empty (the filter filled it afterwards without any change notification).
-    private readonly ObservableCollection<MapDefinition> _visibleMaps = new();
     private readonly Dictionary<string, List<ScreenshotInfo>> _shotsByMap = new(StringComparer.OrdinalIgnoreCase);
     // Imported screenshot ledger: the game name has only minute precision and
     // delete-after-import lets the same name return as a fresh capture, so
@@ -43,8 +39,13 @@ public partial class MainWindow : Window
     private double _lastPlayerZ;
     private double _lastPlayerY;
     private bool _suppressLayerSelection;
+    private bool _suppressMapPicker;
     private bool _hasPlayerPosition;
     private bool _manualLayerPick;
+    /// <summary>Index into _floorLayers currently selected (-1 = none).</summary>
+    private int _selectedFloorIndex = -1;
+    /// <summary>Map-only mode: title bar and both panels hidden (F11 / Esc).</summary>
+    private bool _mapOnlyMode;
 
     private AppSettings _settings = new();
     private MapDefinition? _currentMap;
@@ -53,12 +54,13 @@ public partial class MainWindow : Window
     private string? _detectedMapKey;
     private bool _initialized;
     private bool _shuttingDown;
-    private bool _suppressMapSelection;
     private bool _suppressQuestEvents;
     private TrayIcon? _tray;
     private DispatcherTimer? _persistTimer;
     private DispatcherTimer? _toastTimer;
-    private readonly string _defaultHint = "滚轮缩放  ·  左键拖拽  ·  双击放大  ·  0 复位";
+    private bool _questDrawerOpen;
+    /// <summary>Which list the task drawer shows: "side" or "story".</summary>
+    private string _questTab = "side";
 
     public MainWindow()
     {
@@ -76,6 +78,7 @@ public partial class MainWindow : Window
         MapView.CursorGameMoved += OnCursorGameMoved;
         MapView.PinClicked += OnPinClicked;
         MapView.MarkerClicked += OnMarkerClicked;
+        MapView.SiteMarkerActivated += OnSiteMarkerActivated;
         MapView.ViewChanged += (_, _) => UpdateZoomText();
         _quests.ProgressChanged += (_, _) => Dispatcher.UIThread.Post(RefreshQuestRowStates);
     }
@@ -96,17 +99,15 @@ public partial class MainWindow : Window
             _quests.SetMode(_settings.QuestMode);
             _quests.Load();
 
-            MapCountText.Text = $"{_repo.Maps.Count} 张";
-            MapList.ItemsSource = _visibleMaps;
-            ApplyMapFilter("");
-            MapView.PoiKindsHidden = _settings.HiddenPoiKinds;
+            MapPickerList.ItemsSource = _repo.Maps;
             ApplyDisplayOptions();
 
             _suppressQuestEvents = true;
             try
             {
-                QuestFilterBox.SelectedIndex = Math.Clamp(_settings.QuestFilter, 0, 2);
                 QuestFollowMapCheck.IsChecked = _settings.QuestFollowsMap;
+                QuestHideDoneCheck.IsChecked = _settings.QuestFilter == 1;
+                StoryHideDoneCheck.IsChecked = _settings.StoryHideDone;
             }
             finally
             {
@@ -115,20 +116,25 @@ public partial class MainWindow : Window
 
             QuestList.ItemsSource = _quests.VisibleQuests;
             _quests.HideDoneStories = _settings.StoryHideDone;
-            StoryHideDoneCheck.IsChecked = _settings.StoryHideDone;
             _quests.RefreshStoryView();
             StoryList.ItemsSource = _quests.StoryView;
+            _quests.SetStorySelection(_settings.StorySelectedChapter, _settings.StorySelectedObjective);
+            ApplyQuestTab();
             UpdateQuestModeButtons();
             UpdateQuestFactionButtons();
             RefreshQuestCounts();
-            _quests.SetFilter(_settings.QuestFilter);
+            _quests.SetFilter(_settings.QuestFilter == 2 ? 2 : _settings.QuestFilter == 1 ? 1 : 0);
             _quests.SetQuery("");
             _quests.SetMap(_settings.SelectedMap, _settings.QuestFollowsMap);
+
+            // Restore the two collapsible panels before the map is chosen so
+            // the canvas gets its final width from the start.
+            ApplyPanelVisibility();
 
             var initial = _repo.FindByKey(_settings.SelectedMap) ?? _repo.Maps.FirstOrDefault();
             if (initial is not null)
             {
-                SelectMapListItem(initial);
+                SyncMapPickerSelection(initial);
                 await SelectMapAsync(initial, remember: false);
             }
 
@@ -165,30 +171,21 @@ public partial class MainWindow : Window
                 _settings.LogsPath = logDir;
                 _logs.MapDetected += OnMapDetected;
                 _logs.Start(logDir);
-                LogStatusText.Text = "日志：" + logDir;
             }
             else
             {
-                LogStatusText.Text = "日志：未找到，请在设置中指定";
-                RaidStatusText.Text = "日志未连接";
-                RaidStatusDot.Fill = Palette.Brush(Palette.StatusErrorText);
+                ShowToast("未找到游戏日志，请在设置中指定目录");
             }
-        }
-        else
-        {
-            RaidStatusText.Text = "自动识别已关闭";
-            RaidStatusDot.Fill = Palette.Brush(Palette.TextDim);
         }
 
         var shotDir = ResolveScreenshotDir();
         if (shotDir is not null)
         {
             _screenshots.StartWatching(shotDir, info => Dispatcher.UIThread.Post(() => _ = OnNewScreenshotAsync(info)));
-            ScreenshotStatusText.Text = "截图：" + shotDir;
         }
         else
         {
-            ScreenshotStatusText.Text = "截图：目录不存在";
+            ShowToast("截图目录不存在，请在设置中指定");
         }
 
         if (_settings.ScanOnStartup) _ = ScanScreenshotsAsync(quiet: true);
@@ -214,15 +211,11 @@ public partial class MainWindow : Window
             var map = _repo.FindByKey(e.MapKey);
             if (map is null) return;
 
-            RaidStatusText.Text = "战局 · " + map.DisplayName;
-            RaidStatusPill.Background = Palette.Brush(Palette.StatusLiveBg);
-            RaidStatusPill.BorderBrush = Palette.Brush(Palette.StatusLiveBorder);
-            RaidStatusDot.Fill = Palette.Brush(Palette.Success);
-            LogStatusText.Text = "日志：已识别 " + e.LocationId;
+            ShowToast("战局 · " + map.DisplayName);
 
             if (_settings.AutoSwitchMap)
             {
-                SelectMapListItem(map);
+                SyncMapPickerSelection(map);
                 await SelectMapAsync(map, remember: true);
             }
 
@@ -240,42 +233,46 @@ public partial class MainWindow : Window
     }
 
     // ------------------------------------------------------------------
-    // map selection
+    // map selection (the map picker flyout in the cold title bar)
 
-    private void ApplyMapFilter(string query)
+    private void CurrentMapButton_Click(object? sender, RoutedEventArgs e)
     {
-        query = (query ?? "").Trim();
-        _visibleMaps.Clear();
-        foreach (var map in _repo.Maps)
-        {
-            if (query.Length == 0 ||
-                map.DisplayName.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                map.NameEn.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                map.Subtitle.Contains(query, StringComparison.OrdinalIgnoreCase))
-            {
-                _visibleMaps.Add(map);
-            }
-        }
-        MapCountText.Text = query.Length == 0 ? $"{_repo.Maps.Count} 张" : $"{_visibleMaps.Count} / {_repo.Maps.Count}";
+        if (_currentMap is not null) SyncMapPickerSelection(_currentMap);
     }
 
-    private void SelectMapListItem(MapDefinition map)
+    /// <summary>Select the map in the picker flyout without re-entering
+    /// SelectMapAsync (programmatic sync).</summary>
+    private void SyncMapPickerSelection(MapDefinition map)
     {
-        if (!_visibleMaps.Contains(map))
+        _suppressMapPicker = true;
+        try
         {
-            ApplyMapFilter("");
+            MapPickerList.SelectedItem = map;
+            MapPickerList.ScrollIntoView(map);
+            CurrentMapText.Text = map.DisplayName;
         }
-        _suppressMapSelection = true;
-        MapList.SelectedItem = map;
-        MapList.ScrollIntoView(map);
-        _suppressMapSelection = false;
+        finally
+        {
+            _suppressMapPicker = false;
+        }
     }
 
-    private async void MapList_SelectionChanged(object? sender, SelectionChangedEventArgs e)
+    /// <summary>Clear the selection when the picker opens so picking the map
+    /// that is already current still raises SelectionChanged and closes the
+    /// flyout (clicking the selected row is a no-op otherwise).</summary>
+    private void CurrentMapFlyout_Opening(object? sender, EventArgs e)
     {
-        if (!_initialized || _suppressMapSelection) return;
-        if (MapList.SelectedItem is MapDefinition map)
+        if (sender is Flyout flyout && flyout.Content is ListBox list) list.SelectedItem = null;
+    }
+
+    private async void MapPickerList_SelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        if (!_initialized || _suppressMapPicker) return;
+        if (MapPickerList.SelectedItem is MapDefinition map)
+        {
+            CurrentMapButton.Flyout?.Hide();
             await SelectMapAsync(map, remember: true);
+        }
     }
 
     private async Task SelectMapAsync(MapDefinition map, bool remember)
@@ -295,10 +292,9 @@ public partial class MainWindow : Window
             _manualLayerPick = false;
         }
 
-        MapTitle.Text = map.DisplayName;
-        MapSubtitle.Text = map.NameEn.ToUpperInvariant();
-        MapDescription.Text = map.Description;
-        MapSourceText.Text = $"{map.Extracts.Count} 撤离点  ·  {map.Bosses.Count} Boss";
+        CurrentMapText.Text = map.DisplayName;
+        MarkerPanelMapName.Text = map.DisplayName;
+        MarkerPanelMeta.Text = map.MetaShort;
 
         if (mapChanged)
         {
@@ -308,7 +304,6 @@ public partial class MainWindow : Window
                 if (_currentMap?.Key != map.Key) return;
                 MapView.SetMap(map, bitmap);
                 MapView.ClearFocusPin();
-                MapView.PoiKindsHidden = _settings.HiddenPoiKinds;
                 MapView.Opacity = 0;
                 UiFx.FadeIn(MapView, UiFx.Normal);
                 LoadFloorLayers(map);
@@ -326,7 +321,7 @@ public partial class MainWindow : Window
         UpdatePinsForCurrentMap();
         RefreshQuestScope();
         SyncOverlayPlayer();
-        RebuildLegend();
+        ApplyDisplayOptions();
 
         if (remember) RememberMap(map);
     }
@@ -342,6 +337,90 @@ public partial class MainWindow : Window
     /// selected one to the canvas. Levels are baked into the base image's pixel
     /// grid, so no extra transform is needed.
     /// </summary>
+    /// <summary>Short label for a building level, eftarkov style (1层 / 2层 /
+    /// 地下1层). Falls back to the layer's own name for named decks (the
+    /// Icebreaker decks, the Lab's Technical level).</summary>
+    private static string FloorTabLabel(MapLayer layer)
+    {
+        var name = (layer.Name ?? "").Trim();
+        var lower = name.ToLowerInvariant();
+        if (lower.StartsWith("ground")) return "1层";
+        if (lower.StartsWith("first level")) return "1层";
+        if (lower.StartsWith("deck")) return "甲板";
+        if (lower.StartsWith("second level")) return "2层";
+        if (lower.StartsWith("third level")) return "3层";
+        if (lower.StartsWith("underground") || lower.StartsWith("technical")
+            || lower.StartsWith("tunnels") || lower.StartsWith("bunkers"))
+            return "地下1层";
+        if (lower.StartsWith("garage")) return "地下1层";
+        if (lower.StartsWith("basement")) return "地下1层";
+        var m = System.Text.RegularExpressions.Regex.Match(lower, @"^(\d+)(?:st|nd|rd|th)");
+        if (m.Success)
+        {
+            var n = int.Parse(m.Groups[1].Value);
+            return n <= 1 ? "1层" : $"{n}层";
+        }
+        return name;
+    }
+
+    private void RebuildFloorTabs()
+    {
+        FloorTabs.Children.Clear();
+        for (var i = 0; i < _floorLayers.Count; i++)
+        {
+            var index = i;
+            var view = _floorLayers[i];
+            var active = i == _selectedFloorIndex;
+            var button = new Button
+            {
+                Content = FloorTabLabel(view.Source ?? new MapLayer { Name = view.Name }),
+                FontSize = 12,
+                FontWeight = active ? FontWeight.SemiBold : FontWeight.Normal,
+                Padding = new Thickness(12, 6),
+                CornerRadius = new CornerRadius(4),
+                Background = active
+                    ? Palette.Brush(Palette.Accent)
+                    : Palette.Brush(Palette.PanelHeaderBg),
+                Foreground = active
+                    ? Palette.Brush(Palette.TextOnAccent)
+                    : Palette.Brush(Palette.TextSecondary),
+                BorderThickness = new Thickness(1),
+                BorderBrush = active
+                    ? Palette.Brush(Palette.Accent)
+                    : Palette.Brush(Palette.OverlayChromeBorder),
+                Tag = index,
+            };
+            ToolTip.SetTip(button, view.Name);
+            button.Click += (_, _) => SelectFloorTab(index);
+            FloorTabs.Children.Add(button);
+        }
+        FloorTabs.IsVisible = _floorLayers.Count > 1;
+    }
+
+    private void SelectFloorTab(int index)
+    {
+        if (_suppressLayerSelection) return;
+        if (index < 0 || index >= _floorLayers.Count || index == _selectedFloorIndex) return;
+
+        // A deliberate pick disables auto-layer until the user switches map (or
+        // re-enables it), otherwise the next screenshot would yank the view back.
+        _manualLayerPick = true;
+        _selectedFloorIndex = index;
+        RebuildFloorTabs();
+        ApplySelectedFloor();
+        SyncOverlayFloor();
+
+        if (_currentMap is not null)
+        {
+            var name = _floorLayers[index].Name;
+            if (!string.IsNullOrWhiteSpace(name))
+            {
+                _settings.SelectedLayer[_currentMap.Key] = name;
+                Persist();
+            }
+        }
+    }
+
     private void LoadFloorLayers(MapDefinition map)
     {
         try
@@ -349,18 +428,15 @@ public partial class MainWindow : Window
             if (map.Layers.Count == 0)
             {
                 _floorLayers = new List<FloorLayerView>();
+                _selectedFloorIndex = -1;
                 MapView.Layers = Array.Empty<FloorLayerView>();
-                if (LayerComboBox is not null)
-                {
-                    LayerComboBox.ItemsSource = null;
-                    LayerComboBox.IsVisible = false;
-                }
+                RebuildFloorTabs();
                 return;
             }
 
             // Decoding every floor PNG up-front is what made switching to a
             // multi-deck map (Icebreaker has 16 x 4120x5255 images) feel frozen.
-            // Only the label + height range is needed for the combo box; the
+            // Only the label + height range is needed for the tabs; the
             // bitmap is fetched on demand by ApplySelectedFloor().
             var views = map.Layers
                 .OrderBy(l => l.Order)
@@ -375,10 +451,6 @@ public partial class MainWindow : Window
                 .ToList();
 
             _floorLayers = views;
-            if (LayerComboBox is null) return;
-
-            LayerComboBox.ItemsSource = views.Select(v => v.Name).ToList();
-            LayerComboBox.IsVisible = views.Count > 1;
 
             // Auto-layer (on by default) wins over a remembered pick, so a fresh
             // screenshot immediately shows the floor the player is actually on.
@@ -404,38 +476,18 @@ public partial class MainWindow : Window
             _suppressLayerSelection = true;
             try
             {
-                LayerComboBox.SelectedIndex = preferred is null ? -1 : views.IndexOf(preferred);
+                _selectedFloorIndex = preferred is null ? -1 : views.IndexOf(preferred);
             }
             finally
             {
                 _suppressLayerSelection = false;
             }
+            RebuildFloorTabs();
             ApplySelectedFloor();
         }
         catch (Exception ex)
         {
             AppPaths.LogCrash(ex);
-        }
-    }
-
-    /// <summary>Manual floor switch: remember the choice for this map.</summary>
-    private void LayerComboBox_SelectionChanged(object? sender, SelectionChangedEventArgs e)
-    {
-        if (_suppressLayerSelection) return;
-
-        // A deliberate pick disables auto-layer for this map until the user
-        // switches map (or re-enables it), otherwise the next screenshot would
-        // yank the view back to another floor.
-        _manualLayerPick = true;
-        ApplySelectedFloor();
-        SyncOverlayFloor();
-
-        if (_currentMap is null || LayerComboBox.SelectedIndex < 0) return;
-        var name = LayerComboBox.SelectedItem as string;
-        if (!string.IsNullOrWhiteSpace(name))
-        {
-            _settings.SelectedLayer[_currentMap.Key] = name;
-            Persist();
         }
     }
 
@@ -453,7 +505,6 @@ public partial class MainWindow : Window
         _hasPlayerPosition = true;
 
         if (!_settings.AutoLayer || _manualLayerPick || _currentMap is null || _floorLayers.Count < 2) return;
-        if (LayerComboBox is null) return;
 
         var picked = FloorPicker.Select(_currentMap.Layers, x, z, y);
         if (picked is null) return;
@@ -462,17 +513,18 @@ public partial class MainWindow : Window
         if (match is null) return;
 
         var index = _floorLayers.IndexOf(match);
-        if (index < 0 || index == LayerComboBox.SelectedIndex) return;
+        if (index < 0 || index == _selectedFloorIndex) return;
 
         _suppressLayerSelection = true;
         try
         {
-            LayerComboBox.SelectedIndex = index;
+            _selectedFloorIndex = index;
         }
         finally
         {
             _suppressLayerSelection = false;
         }
+        RebuildFloorTabs();
         ApplySelectedFloor();
         SyncOverlayFloor();
     }
@@ -481,7 +533,7 @@ public partial class MainWindow : Window
     private void SyncOverlayFloor()
     {
         if (_overlay is null) return;
-        var index = LayerComboBox?.SelectedIndex ?? -1;
+        var index = _selectedFloorIndex;
         _overlay.SetFloor(index >= 0 && index < _floorLayers.Count ? _floorLayers[index] : null);
     }
 
@@ -490,13 +542,13 @@ public partial class MainWindow : Window
     {
         if (_currentMap is null) { MapView.Layers = Array.Empty<FloorLayerView>(); return; }
 
-        var index = LayerComboBox.SelectedIndex;
+        var index = _selectedFloorIndex;
         var view = index >= 0 && index < _floorLayers.Count ? _floorLayers[index] : null;
         if (view is null)
         {
             MapView.Layers = Array.Empty<FloorLayerView>();
             MapView.InvalidateVisual();
-            RebuildLegend();
+            RebuildMarkerPanel();
             return;
         }
 
@@ -515,11 +567,14 @@ public partial class MainWindow : Window
                 AppPaths.LogCrash(ex);
             }
         }
+        // A rapid second switch may have moved on while this bitmap decoded.
+        if (_selectedFloorIndex != index || !ReferenceEquals(_floorLayers.ElementAtOrDefault(_selectedFloorIndex), view))
+            return;
         MapView.Layers = new[] { view };
         MapView.InvalidateVisual();
-        // Legend counts follow the deck that is actually drawn, so they have to
+        // Panel counts follow the deck that is actually drawn, so they have to
         // wait for the same decode the artwork waits for.
-        RebuildLegend();
+        RebuildMarkerPanel();
     }
 
     private void UpdatePinsForCurrentMap()
@@ -527,7 +582,6 @@ public partial class MainWindow : Window
         if (_currentMap is null)
         {
             MapView.Pins = Array.Empty<ScreenshotInfo>();
-            PinCountText.Text = "0 个截图点";
             LocateLatestButton.IsVisible = false;
             UpdateGuessedMapBanner();
             return;
@@ -557,14 +611,11 @@ public partial class MainWindow : Window
     {
         var text = $"X {point.X,8:0.0}   Z {point.Z,8:0.0}";
         HoverCoordText.Text = "游戏坐标  " + text;
-        CursorCoordText.Text = text;
-        HoverExtraText.Text = _currentMap is null ? "" : $"{_currentMap.DisplayName} · {_currentMap.Difficulty}难度";
     }
 
     private void OnPinClicked(object? sender, ScreenshotInfo pin)
     {
-        HoverExtraText.Text = $"{pin.FileName}  ·  {pin.TimeText}  ·  朝向 {pin.HeadingDegrees:0}°";
-        HoverCoordText.Text = $"X {pin.X:0.0}   Y {pin.Y:0.0}   Z {pin.Z:0.0}";
+        HoverCoordText.Text = $"{pin.FileName}  ·  {pin.TimeText}  ·  朝向 {pin.HeadingDegrees:0}°  ·  X {pin.X:0.0}  Y {pin.Y:0.0}  Z {pin.Z:0.0}";
         MapView.ActivePin = pin;
         MapView.InvalidateVisual();
         SyncOverlayPlayer();
@@ -579,7 +630,9 @@ public partial class MainWindow : Window
         {
             ShowLabels = _settings.ShowLabels,
             ShowExtracts = _settings.ShowExtracts,
-            ExtractFilter = _settings.ExtractFilter,
+            ShowPmcExtracts = _settings.ShowPmcExtracts,
+            ShowScavExtracts = _settings.ShowScavExtracts,
+            ShowSharedExtracts = _settings.ShowSharedExtracts,
             ShowBosses = _settings.ShowBosses,
             ShowSpawns = _settings.ShowSpawns,
             ShowTransits = _settings.ShowTransits,
@@ -588,84 +641,152 @@ public partial class MainWindow : Window
             ShowHazards = _settings.ShowHazards,
             ShowBtrs = _settings.ShowBtrs,
             ShowLoot = _settings.ShowLoot,
-            LootKindsHidden = _settings.HiddenLootKinds,
-            PoiKindsHidden = _settings.HiddenPoiKinds,
+            ShowPois = _settings.ShowPois,
+            HiddenCategoryIds = HiddenLeafIds(),
         };
         MapView.Hazards = _currentMap?.Hazards ?? new List<HazardZone>();
         MapView.InvalidateVisual();
         _overlay?.ApplyDisplayOptions(_settings);
-        RebuildLegend();
+        RebuildMarkerPanel();
     }
 
     // ------------------------------------------------------------------
-    // legend panel
+    // marker panel (eftarkov-style category rows on the map's left)
 
-    /// <summary>One checkable row in the legend: swatch + label + count.</summary>
-    private sealed class LegendRow
+    /// <summary>One row in the marker list: label + right-aligned count, optional
+    /// indented sub-rows (the three extract factions) and a single on/off.</summary>
+    /// <summary>Leaf categories currently switched off for the selected map.</summary>
+    private HashSet<string> HiddenLeafIds()
     {
-        public required string Label { get; init; }
-        public required IBrush Swatch { get; init; }
-        /// <summary>Toolbox artwork icon (Assets/legend/{Icon}.png); wins over the swatch dot when set.</summary>
-        public string? Icon { get; init; }
-        public required Func<bool> Get { get; init; }
-        public required Action<bool> Set { get; init; }
-        public int Count { get; init; }
-        /// <summary>Group heading the row renders under (点位 / 物资 / 环境 / 道具).</summary>
-        public required string Group { get; init; }
-        /// <summary>Nested mutually-exclusive choices rendered under the row.</summary>
-        public IReadOnlyList<LegendChoice>? Choices { get; init; }
+        var hidden = new HashSet<string>(StringComparer.Ordinal);
+        var site = _currentMap?.Site;
+        if (site is null || _currentMap is null) return hidden;
+        if (!_settings.HiddenSiteCategories.TryGetValue(_currentMap.Key, out var list) || list is null) return hidden;
+        var parents = new HashSet<string>(site.Categories.Where(c => c.ParentId is not null).Select(c => c.ParentId!), StringComparer.Ordinal);
+        foreach (var id in list) if (!parents.Contains(id)) hidden.Add(id);
+        return hidden;
     }
 
-    /// <summary>A mutually-exclusive sub-option of a legend row.</summary>
-    private sealed class LegendChoice
+    private List<SiteCategory> DescendantLeaves(SiteMapData site, SiteCategory node)
     {
-        public required string Key { get; init; }
-        public required string Label { get; init; }
-        public required Func<bool> IsSelected { get; init; }
-        public required Action Select { get; init; }
+        var result = new List<SiteCategory>();
+        void Visit(SiteCategory c)
+        {
+            var kids = site.Categories.Where(k => k.ParentId == c.Id).ToList();
+            if (kids.Count == 0) { result.Add(c); return; }
+            foreach (var k in kids) Visit(k);
+        }
+        Visit(node);
+        return result;
     }
 
-    /// <summary>POI kind → display name (kept in sync with build_data's kinds).</summary>
-    private static readonly Dictionary<string, string> PoiKindLabels = new()
+    /// <summary>The left map panel is the real eftarkov category tree: original names,
+    /// order, icons and whole-map static totals. Parents are tri-state switches.</summary>
+    private void RebuildMarkerPanel()
     {
-        ["钥匙"] = "钥匙",
-        ["解除陷阱"] = "密室陷阱",
-        ["喷灯"] = "BBQ-S43 喷灯",
-        ["阀门手轮"] = "阀门手轮",
-    };
+        if (MarkerPanel is null) return;
+        MarkerItems.Children.Clear();
+        if (_currentMap is null) return;
+        MarkerPanelMapName.Text = _currentMap.DisplayName;
+        MarkerPanelMeta.Text = _currentMap.MetaShort;
+        var site = _currentMap.Site;
+        if (site is null) return;
+        var hidden = HiddenLeafIds();
+        foreach (var row in site.Categories)
+        {
+            var leaves = DescendantLeaves(site, row);
+            var shown = leaves.Count(l => !hidden.Contains(l.Id));
+            var isLeaf = leaves.Count == 1 && ReferenceEquals(leaves[0], row);
+            bool on;
+            if (isLeaf) on = shown == 1;
+            else on = shown > 0;
+            var partial = !isLeaf && shown > 0 && shown < leaves.Count;
+            var bmp = LoadLegendIcon(row.Icon);
+            // Never present a fabricated icon: rows are backed by a packaged site file.
+            if (bmp is null) continue;
+            var card = new Border
+            {
+                CornerRadius = new CornerRadius(4),
+                Padding = new Thickness(8 + row.Depth * 18, isLeaf ? 6 : 7, 8, isLeaf ? 6 : 7),
+                Background = Avalonia.Media.Brushes.Transparent,
+                Cursor = new Cursor(StandardCursorType.Hand),
+                Tag = row,
+            };
+            var grid = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto,Auto") };
+            grid.Children.Add(new Image { Source = bmp, Width = isLeaf ? 17 : 19, Height = isLeaf ? 17 : 19,
+                Opacity = on ? 1.0 : 0.42, VerticalAlignment = VerticalAlignment.Center });
+            var label = new TextBlock
+            {
+                Text = row.Name,
+                FontSize = isLeaf ? 12.5 : 13,
+                FontWeight = isLeaf ? FontWeight.Normal : FontWeight.SemiBold,
+                VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(9, 0, 4, 0),
+                Foreground = on ? Palette.Brush(Palette.TextPrimary) : Palette.Brush(Palette.TextMuted),
+            };
+            Grid.SetColumn(label, 1); grid.Children.Add(label);
+            var badge = new TextBlock
+            {
+                Text = row.Count.ToString(),
+                FontSize = 11.5,
+                VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(4, 0, 6, 0),
+                Foreground = on ? Palette.Brush(Palette.TextMuted) : Palette.Brush(Palette.TextDim),
+            };
+            Grid.SetColumn(badge, 2); grid.Children.Add(badge);
+            var state = new TextBlock
+            {
+                Text = partial ? "−" : (on ? "✓" : "□"),
+                FontSize = 12,
+                Width = 16,
+                TextAlignment = TextAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center,
+                Foreground = on ? Palette.Brush(Palette.Accent) : Palette.Brush(Palette.TextDim),
+            };
+            Grid.SetColumn(state, 3); grid.Children.Add(state);
+            card.Child = grid;
+            card.PointerEntered += (_, _) => card.Background = Palette.Brush(Palette.ListHoverBg);
+            card.PointerExited += (_, _) => card.Background = Avalonia.Media.Brushes.Transparent;
+            card.PointerReleased += (_, _) =>
+            {
+                if (_currentMap is null || _currentMap.Site is null) return;
+                var current = HiddenLeafIds();
+                var leafNodes = DescendantLeaves(_currentMap.Site, row);
+                var anyShown = leafNodes.Any(l => !current.Contains(l.Id));
+                if (anyShown) foreach (var l in leafNodes) current.Add(l.Id);
+                else foreach (var l in leafNodes) current.Remove(l.Id);
+                if (current.Count == 0) _settings.HiddenSiteCategories.Remove(_currentMap.Key);
+                else _settings.HiddenSiteCategories[_currentMap.Key] = current.OrderBy(x => x, StringComparer.Ordinal).ToList();
+                ApplyDisplayOptions();
+                Persist();
+            };
+            MarkerItems.Children.Add(card);
+        }
+    }
 
-    /// <summary>Chinese display label for a loot container normalizedName.</summary>
-    private static string LootKindLabel(string kind) => kind switch
+    private Dictionary<string, Bitmap?> _legendIconCache = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Loads a legacy legend swatch (stem) or a real packaged site icon (file name).</summary>
+    private Bitmap? LoadLegendIcon(string stem)
     {
-        "duffle-bag" => "旅行包",
-        "weapon-box" => "武器箱",
-        "weapon-rack" => "武器架",
-        "jacket" => "夹克",
-        "drawer" => "抽屉",
-        "filing-cabinet" => "档案柜",
-        "safe" => "保险箱",
-        "bank-safe" => "银行保险柜",
-        "medcase" => "医疗箱",
-        "medbag" => "医疗包",
-        "toolbox" => "工具箱",
-        "wooden-crate" => "木箱",
-        "wooden-ammo-box" => "弹药箱",
-        "grenade-box" => "手榴弹箱",
-        "dead-scav" => "尸体(Scav)",
-        "civilian-body" => "尸体(平民)",
-        "pmc-body" => "尸体(PMC)",
-        "cash-register" => "收银机",
-        "bank-cash-register" => "银行收银机",
-        "plastic-suitcase" => "塑料手提箱",
-        "technical-supply-crate" => "技术物资箱",
-        "medical-supply-crate" => "医疗物资箱",
-        "ration-supply-crate" => "配给物资箱",
-        "pc-block" => "电脑机箱",
-        "shturmans-stash" => "Shturman 藏匿点",
-        _ => kind,
-    };
+        if (_legendIconCache.TryGetValue(stem, out var cached)) return cached;
+        Bitmap? bmp = null;
+        try
+        {
+            var safe = Path.GetFileName(stem);
+            var path = Path.Combine(AppContext.BaseDirectory, "Assets", "mapicons", safe);
+            if (!File.Exists(path)) path = Path.Combine(AppContext.BaseDirectory, "Assets", "legend", stem + ".png");
+            if (File.Exists(path))
+            {
+                using var stream = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+                bmp = new Bitmap(stream);
+            }
+        }
+        catch { bmp = null; }
+        _legendIconCache[stem] = bmp;
+        return bmp;
+    }
 
-    /// <summary>Icon stem for each loot container kind (Assets/legend/*.png).</summary>
     private static string LootKindIcon(string kind) => kind switch
     {
         "duffle-bag" => "loot-duffle-bag",
@@ -687,20 +808,10 @@ public partial class MainWindow : Window
         _ => "loot-toolbox",
     };
 
-    /// <summary>Icon stem for a POI kind (Assets/legend/*.png); null = dot only.</summary>
-    private static string? PoiKindIcon(string kind) => kind switch
-    {
-        "钥匙" => "key-cultist-1",
-        "解除陷阱" => "lock",
-        "喷灯" => "loot-toolbox",
-        "阀门手轮" => "loot-toolbox",
-        _ => null,
-    };
-
     /// <summary>
     /// Index of the floor deck the canvas is actually drawing, or -1 while the
-    /// whole map is shown. Counts follow this, not the combo selection: the
-    /// floor bitmap decodes asynchronously and the combo changes first.
+    /// whole map is shown. Counts follow this, not the tab selection: the
+    /// floor bitmap decodes asynchronously and the selection changes first.
     /// </summary>
     private int ActiveFloorIndex()
     {
@@ -714,424 +825,55 @@ public partial class MainWindow : Window
         => FloorPicker.CountShown(
             points, FloorPicker.ResolveMarkerLayers(map.Layers, points), activeFloor);
 
-    /// <summary>Per-kind loot counts for the drawn floor; kinds absent on this
-    /// floor are missing (callers read 0), so the legend badge drops to blank
-    /// while the row stays available to switch that kind back on.</summary>
-    private static Dictionary<string, int> CountLootOnFloor(MapDefinition map, int activeFloor)
+    /// <summary>Left vs right panel visibility, including the map-only mode.</summary>
+    private void ApplyPanelVisibility()
     {
-        var counts = new Dictionary<string, int>(StringComparer.Ordinal);
-        var floors = FloorPicker.ResolveMarkerLayers(map.Layers, map.Loot);
-        for (var i = 0; i < map.Loot.Count; i++)
-        {
-            if (!FloorPicker.ShowsOnFloor(floors, i, activeFloor)) continue;
-            var kind = map.Loot[i].Kind;
-            counts[kind] = counts.TryGetValue(kind, out var n) ? n + 1 : 1;
-        }
-        return counts;
+        var showMarkers = !_mapOnlyMode && _settings.ShowMarkerPanel;
+        var showTasks = !_mapOnlyMode && _settings.ShowQuestPanel;
+        MarkerPanel.IsVisible = showMarkers;
+        MarkerPanelRail.IsVisible = !_mapOnlyMode && !_settings.ShowMarkerPanel;
+        SyncQuestDrawer(showTasks);
+        // The drawer floats over the map now. Move the map's own top-right and
+        // bottom-right chrome clear of it. Their Margin transitions follow the
+        // drawer in (and back out) instead of jumping.
+        // 12px edge gap + 400px drawer + 8px gap between map chrome and drawer.
+        MapTopTools.Margin = showTasks ? new Thickness(0, 12, 420, 0) : new Thickness(0, 12, 12, 0);
+        MapZoomBar.Margin = showTasks ? new Thickness(0, 0, 420, 12) : new Thickness(0, 0, 12, 12);
+        HeaderBar.IsVisible = !_mapOnlyMode;
     }
 
-    /// <summary>Collect the legend rows for the current map's display state.</summary>
-    private List<LegendRow> CollectLegendRows()
+    /// <summary>
+    /// The quest drawer is laid out inside the 400px column at the map's right
+    /// edge but is drawn over the map. It stays in the layout tree even when
+    /// closed (transparent, parked past the right edge, hit-test disabled), so
+    /// all its rows are realised at startup. Opening is then only a 240ms
+    /// slide/fade transition — no list construction on the click path.
+    /// </summary>
+    private void SyncQuestDrawer(bool show)
     {
-        var map = _currentMap;
-        var activeFloor = ActiveFloorIndex();
-        const string points = "点位";
-        const string env = "环境";
-        const string items = "道具";
-        const string loot = "物资";
-        // Only offer toggles for marker sets this map actually has — a BTR
-        // toggle on The Lab or a cache toggle on Factory is dead weight.
-        var rows = new List<LegendRow>();
-        if (map is null || map.Extracts.Count > 0)
-        {
-            rows.Add(new()
-            {
-                Label = "撤离点", Swatch = MapCanvas.PaletteBrush(MapCanvas.SwatchKind.ExtractPmc),
-                Icon = "extract-pmc", Group = points,
-                Get = () => _settings.ShowExtracts, Set = v => _settings.ShowExtracts = v, Count = map?.Extracts.Count ?? 0,
-                Choices = new[]
-                {
-                    new LegendChoice { Key = "all", Label = "全部",
-                        IsSelected = () => _settings.ExtractFilter == "all",
-                        Select = () => { _settings.ExtractFilter = "all"; ApplyDisplayOptions(); Persist(); } },
-                    new LegendChoice { Key = "pmc", Label = "PMC",
-                        IsSelected = () => _settings.ExtractFilter == "pmc",
-                        Select = () => { _settings.ExtractFilter = "pmc"; ApplyDisplayOptions(); Persist(); } },
-                    new LegendChoice { Key = "scav", Label = "Scav",
-                        IsSelected = () => _settings.ExtractFilter == "scav",
-                        Select = () => { _settings.ExtractFilter = "scav"; ApplyDisplayOptions(); Persist(); } },
-                    new LegendChoice { Key = "shared", Label = "共享",
-                        IsSelected = () => _settings.ExtractFilter == "shared",
-                        Select = () => { _settings.ExtractFilter = "shared"; ApplyDisplayOptions(); Persist(); } },
-                },
-            });
-        }
-        if (map is null || map.Bosses.Count > 0)
-        {
-            rows.Add(new()
-            {
-                Label = "Boss 刷点", Swatch = MapCanvas.PaletteBrush(MapCanvas.SwatchKind.Boss),
-                Icon = "boss-shturman",
-                Group = points,
-                Get = () => _settings.ShowBosses, Set = v => _settings.ShowBosses = v, Count = map?.Bosses.Sum(b => b.Points.Count) ?? 0,
-            });
-        }
-        if (map is null || map.Spawns.Count > 0)
-        {
-            rows.Add(new()
-            {
-                Label = "PMC 出生点", Swatch = MapCanvas.PaletteBrush(MapCanvas.SwatchKind.SpawnPmc),
-                Icon = "spawn-pmc",
-                Group = points,
-                Get = () => _settings.ShowSpawns, Set = v => _settings.ShowSpawns = v,
-                Count = map is null ? 0 : CountOnFloor(map, map.Spawns, activeFloor),
-            });
-        }
-        if (map is null || map.Transits.Count > 0)
-        {
-            rows.Add(new()
-            {
-                Label = "转移点", Swatch = MapCanvas.PaletteBrush(MapCanvas.SwatchKind.Transit),
-                Icon = "transit", Group = points,
-                Get = () => _settings.ShowTransits, Set = v => _settings.ShowTransits = v, Count = map?.Transits.Count ?? 0,
-            });
-        }
-        if (map is null || map.Btrs.Count > 0)
-        {
-            rows.Add(new()
-            {
-                Label = "BTR 站点", Swatch = MapCanvas.PaletteBrush(MapCanvas.SwatchKind.Transit),
-                Icon = "btr-model",
-                Group = points,
-                Get = () => _settings.ShowBtrs, Set = v => _settings.ShowBtrs = v, Count = map?.Btrs.Count ?? 0,
-            });
-        }
-        // Tracked-task markers: the row is only offered once at least one task
-        // is tracked, so the toggle never reads as a broken no-op.
-        if (_quests.TrackedCount > 0)
-        {
-            var trackedCount = _quests.TrackedCount;
-            rows.Add(new()
-            {
-                Label = "任务标记", Swatch = MapCanvas.PaletteBrush(MapCanvas.SwatchKind.QuestMarkerStroke),
-                Group = points,
-                Get = () => _settings.ShowQuestMarkers, Set = v => { _settings.ShowQuestMarkers = v; SyncQuestMarkers(); },
-                Count = _currentMap is null ? 0 : _quests.BuildMarkers(_currentMap.Key).Count,
-                Choices = trackedCount > 0
-                    ? new[]
-                    {
-                        new LegendChoice { Key = "tracked", Label = $"追踪 {trackedCount}",
-                            IsSelected = () => true,
-                            Select = () => { if (QuestDrawer is { IsVisible: false }) ToggleQuestDrawer(); } },
-                    }
-                    : null,
-            });
-        }
-        // Buried caches belong to the loot group: they are room-level detail
-        // like containers, share the per-map zoom gate (4x outdoors, 2x on
-        // small maps), and sat oddly among the always-visible 点位 rows.
-        if (map is null || map.Caches.Count > 0)
-        {
-            rows.Add(new()
-            {
-                Label = "物资埋藏点", Swatch = MapCanvas.PaletteBrush(MapCanvas.SwatchKind.CacheStroke),
-                Icon = "loot-ammo-box",
-                Group = loot,
-                Get = () => _settings.ShowCaches, Set = v => _settings.ShowCaches = v,
-                Count = map is null ? 0 : CountOnFloor(map, map.Caches, activeFloor),
-            });
-        }
-        if (map is not null)
-        {
-            // Loot containers: one row per container category present on the map,
-            // so e.g. weapon boxes can be shown while jackets stay hidden. Row
-            // membership and order stay map-wide (a kind does not vanish because
-            // the current floor has none); only the badge follows the floor.
-            var lootOnFloor = CountLootOnFloor(map, activeFloor);
-            foreach (var group in map.Loot.GroupBy(l => l.Kind).OrderByDescending(g => g.Count()))
-            {
-                var kind = group.Key;
-                var count = group.Count();
-                if (count < 3) continue;  // single stray containers are noise
-                var k = kind;
-                rows.Add(new()
-                {
-                    Label = LootKindLabel(kind),
-                    Swatch = MapCanvas.LootBrushFor(kind),
-                    Icon = LootKindIcon(kind),
-                    Group = loot,
-                    Get = () => !_settings.HiddenLootKinds.Contains(k),
-                    Set = v =>
-                    {
-                        if (v) _settings.HiddenLootKinds.Remove(k);
-                        else if (!_settings.HiddenLootKinds.Contains(k)) _settings.HiddenLootKinds.Add(k);
-                    },
-                    Count = lootOnFloor.GetValueOrDefault(kind),
-                });
-            }
-        }
-        if (map is null || map.Hazards.Count > 0)
-        {
-            rows.Add(new()
-            {
-                Label = "危险区", Swatch = MapCanvas.PaletteBrush(MapCanvas.SwatchKind.MinefieldStroke),
-                Icon = "hazard",
-                Group = env,
-                Get = () => _settings.ShowHazards, Set = v => _settings.ShowHazards = v, Count = map?.Hazards.Count ?? 0,
-            });
-        }
-        if (map is null || map.Labels.Count > 0)
-        {
-            rows.Add(new()
-            {
-                Label = "地名", Swatch = MapCanvas.PaletteBrush(MapCanvas.SwatchKind.Label),
-                Icon = "label",
-                Group = env,
-                Get = () => _settings.ShowLabels, Set = v => _settings.ShowLabels = v, Count = map?.Labels.Count ?? 0,
-            });
-        }
-
-        if (map is not null && map.Pois.Count > 0)
-        {
-            foreach (var group in map.Pois.GroupBy(p => p.Kind).OrderBy(g => g.Key, StringComparer.CurrentCulture))
-            {
-                var kind = group.Key;
-                var label = PoiKindLabels.GetValueOrDefault(kind, kind);
-                rows.Add(new LegendRow
-                {
-                    Label = label,
-                    Swatch = MapCanvas.PaletteBrush(MapCanvas.SwatchKind.QuestMarkerStroke),
-                    Icon = PoiKindIcon(kind),
-                    Group = items,
-                    Get = () => !_settings.HiddenPoiKinds.Contains(kind),
-                    Set = v =>
-                    {
-                        if (v) _settings.HiddenPoiKinds.Remove(kind);
-                        else if (!_settings.HiddenPoiKinds.Contains(kind)) _settings.HiddenPoiKinds.Add(kind);
-                        MapView.PoiKindsHidden = _settings.HiddenPoiKinds;
-                        _overlay?.ApplyDisplayOptions(_settings);
-                    },
-                    Count = group.Count(),
-                });
-            }
-        }
-        return rows;
+        if (show == _questDrawerOpen) return;
+        _questDrawerOpen = show;
+        // Always visible in the layout tree so the list stays pre-warmed;
+        // the closed state is fully transparent, off-edge and click-through.
+        QuestDrawer.IsVisible = true;
+        QuestDrawer.IsHitTestVisible = show;
+        QuestDrawer.Opacity = show ? 1 : 0;
+        QuestDrawer.Margin = show ? new Thickness(0, 12, 12, 12) : new Thickness(0, 12, -400, 12);
     }
 
-    /// <summary>Re-render the docked legend from the current display state.
-    /// Card rows (whole-row click target, icon left, count pill right) under
-    /// group headings; closed categories fade to 40% opacity instead of an
-    /// empty checkbox.</summary>
-    private void RebuildLegend()
+    private void ToggleMarkerPanel_Click(object? sender, RoutedEventArgs e)
     {
-        var show = _settings.ShowLegend && _currentMap is not null;
-        if (show && !LegendPanel.IsVisible)
-        {
-            UiFx.FadeIn(LegendPanel, UiFx.Normal);
-        }
-        else if (!show && LegendPanel.IsVisible)
-        {
-            UiFx.FadeOutAndCollapse(LegendPanel, UiFx.Normal);
-        }
-        if (!LegendPanel.IsVisible) { LegendItems.Children.Clear(); return; }
-
-        var rows = CollectLegendRows();
-        LegendItems.Children.Clear();
-        var lastGroup = "";
-        foreach (var row in rows)
-        {
-            if (row.Group != lastGroup)
-            {
-                lastGroup = row.Group;
-                LegendItems.Children.Add(new TextBlock
-                {
-                    Text = lastGroup,
-                    FontSize = 9.5,
-                    FontWeight = FontWeight.SemiBold,
-                    LetterSpacing = 1.2,
-                    Foreground = Palette.Brush(Palette.TextMuted),
-                    Margin = new Thickness(2, 8, 0, 3),
-                });
-            }
-
-            var card = new Border
-            {
-                CornerRadius = new CornerRadius(6),
-                Padding = new Thickness(8, 6),
-                Background = Palette.Brush(Palette.CardAltBg),
-                MinHeight = 32,
-            };
-            var on = row.Get();
-            card.Opacity = on ? 1.0 : 0.4;
-
-            var panel = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto") };
-            var iconBitmap = row.Icon is null ? null : LoadLegendIcon(row.Icon);
-            Control icon;
-            if (iconBitmap is not null)
-            {
-                icon = new Border
-                {
-                    // thin outline around the artwork so mixed icon styles sit
-                    // on one even baseline
-                    BorderBrush = Palette.Brush(Palette.BorderStrong),
-                    BorderThickness = new Thickness(1),
-                    CornerRadius = new CornerRadius(4),
-                    Padding = new Thickness(1),
-                    Child = new Image
-                    {
-                        Source = iconBitmap, Width = 17, Height = 17,
-                        Stretch = Stretch.Uniform,
-                    },
-                };
-            }
-            else
-            {
-                icon = new Border
-                {
-                    Width = 12, Height = 12, CornerRadius = new CornerRadius(6),
-                    Background = row.Swatch,
-                    BorderBrush = Palette.Brush(Palette.BorderStrong),
-                    BorderThickness = new Thickness(1),
-                    VerticalAlignment = VerticalAlignment.Center,
-                };
-            }
-            Grid.SetColumn(icon, 0);
-            icon.VerticalAlignment = VerticalAlignment.Center;
-            panel.Children.Add(icon);
-
-            var label = new TextBlock
-            {
-                Text = row.Label, FontSize = 11.5,
-                VerticalAlignment = VerticalAlignment.Center,
-                Margin = new Thickness(8, 0, 0, 0),
-                TextTrimming = TextTrimming.CharacterEllipsis,
-            };
-            Grid.SetColumn(label, 1);
-            panel.Children.Add(label);
-
-            if (row.Count > 0)
-            {
-                var badge = new Border
-                {
-                    CornerRadius = new CornerRadius(8),
-                    Padding = new Thickness(7, 1),
-                    Background = Palette.Brush(Palette.ButtonBg),
-                    VerticalAlignment = VerticalAlignment.Center,
-                    Child = new TextBlock
-                    {
-                        Text = row.Count.ToString(), FontSize = 9.5,
-                        Foreground = Palette.Brush(Palette.TextMuted),
-                    },
-                };
-                Grid.SetColumn(badge, 2);
-                panel.Children.Add(badge);
-            }
-
-            card.Child = panel;
-            card.Cursor = new Cursor(StandardCursorType.Hand);
-            card.PointerEntered += (_, _) => card.Background = Palette.Brush(Palette.ListHoverBg);
-            card.PointerExited += (_, _) => card.Background = Palette.Brush(Palette.CardAltBg);
-            card.PointerReleased += (_, _) =>
-            {
-                row.Set(!row.Get());
-                RebuildLegend();   // re-render: opacity + badge states refresh
-                ApplyDisplayOptions();
-                Persist();
-            };
-            LegendItems.Children.Add(card);
-
-            // Nested mutually-exclusive choices (e.g. 撤离点类型) render as a
-            // compact chip row directly under the parent card.
-            if (row.Choices is { Count: > 0 } choices)
-            {
-                var chips = new StackPanel
-                {
-                    Orientation = Orientation.Horizontal,
-                    Spacing = 4,
-                    Margin = new Thickness(10, 2, 0, 2),
-                };
-                foreach (var choice in choices)
-                {
-                    var selected = choice.IsSelected();
-                    var chip = new Border
-                    {
-                        CornerRadius = new CornerRadius(9),
-                        Padding = new Thickness(9, 2),
-                        Background = selected
-                            ? Palette.Brush(Palette.Accent)
-                            : Palette.Brush(Palette.ButtonBg),
-                        Cursor = new Cursor(StandardCursorType.Hand),
-                        Child = new TextBlock
-                        {
-                            Text = choice.Label,
-                            FontSize = 9.5,
-                            Foreground = selected
-                                ? Palette.Brush(Palette.TextOnAccent)
-                                : Palette.Brush(Palette.TextSecondary),
-                        },
-                    };
-                    chip.PointerReleased += (_, _) =>
-                    {
-                        choice.Select();
-                        RebuildLegend();
-                    };
-                    chips.Children.Add(chip);
-                }
-                LegendItems.Children.Add(chips);
-            }
-        }
-    }
-
-    private Dictionary<string, Bitmap?> _legendIconCache = new(StringComparer.OrdinalIgnoreCase);
-
-    private Bitmap? LoadLegendIcon(string stem)
-    {
-        if (_legendIconCache.TryGetValue(stem, out var cached)) return cached;
-        Bitmap? bmp = null;
-        try
-        {
-            var path = Path.Combine(AppContext.BaseDirectory, "Assets", "legend", stem + ".png");
-            if (File.Exists(path))
-            {
-                using var stream = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read);
-                bmp = new Bitmap(stream);
-            }
-        }
-        catch
-        {
-            bmp = null;
-        }
-        _legendIconCache[stem] = bmp;
-        return bmp;
-    }
-
-    /// <summary>Top-right "图例" button: toggles the docked legend on/off.
-    /// Every marker switch now lives inside the legend itself.</summary>
-    private void DisplayMenuButton_Click(object? sender, RoutedEventArgs e)
-    {
-        _settings.ShowLegend = !_settings.ShowLegend;
-        ApplyDisplayOptions();
+        _settings.ShowMarkerPanel = !_settings.ShowMarkerPanel;
+        ApplyPanelVisibility();
+        RebuildMarkerPanel();
         Persist();
     }
 
-    /// <summary>Same as <see cref="ToggleItem"/> but keeps the menu open on click.</summary>
-    private static MenuItem ToggleMenuItem(string header, bool isChecked, Action<bool> onChange)
+    private void ToggleMapOnlyMode(bool on)
     {
-        var item = ToggleItem(header, isChecked, onChange);
-        item.StaysOpenOnClick = true;
-        return item;
-    }
-
-    private static MenuItem ToggleItem(string header, bool isChecked, Action<bool> onChange)
-    {
-        var item = new MenuItem
-        {
-            Header = header,
-            ToggleType = MenuItemToggleType.CheckBox,
-            IsChecked = isChecked,
-        };
-        item.Click += (_, _) => onChange(item.IsChecked);
-        return item;
+        if (_mapOnlyMode == on) return;
+        _mapOnlyMode = on;
+        ApplyPanelVisibility();
     }
 
     /// <summary>
@@ -1164,7 +906,6 @@ public partial class MainWindow : Window
         var dir = ResolveScreenshotDir();
         if (dir is null)
         {
-            ScreenshotStatusText.Text = "截图：目录不存在";
             if (!quiet) ShowToast("未找到截图目录，请在设置中指定");
             return;
         }
@@ -1222,7 +963,7 @@ public partial class MainWindow : Window
         // SelectMapAsync and only trusts a height applied afterwards.
         if (latestMap is not null && _settings.AutoSwitchMap && latestMap.Key != _currentMap?.Key)
         {
-            SelectMapListItem(latestMap);
+            SyncMapPickerSelection(latestMap);
             await SelectMapAsync(latestMap, remember: true);
         }
 
@@ -1321,7 +1062,7 @@ public partial class MainWindow : Window
         ScreenshotService.RememberLatest(_shotsByMap, latest);
         _guessedBannerDismissed = true;
 
-        SelectMapListItem(target);
+        SyncMapPickerSelection(target);
         await SelectMapAsync(target, remember: true);
         AutoSelectLayerForPosition(latest.X, latest.Z, latest.Y);
         SyncOverlayPlayer();
@@ -1361,7 +1102,7 @@ public partial class MainWindow : Window
             var map = _repo.FindByKey(info.MapKey);
             if (map is not null)
             {
-                SelectMapListItem(map);
+                SyncMapPickerSelection(map);
                 await SelectMapAsync(map, remember: true);
             }
         }
@@ -1382,11 +1123,12 @@ public partial class MainWindow : Window
 
     private void UpdateScreenshotCount()
     {
-        var count = _shotsByMap.Values.Sum(v => v.Count);
-        ScreenshotStatusText.Text = $"截图：{count} 个坐标点";
+        // Counts live in the hover line and the locate button; no persistent
+        // status strip anymore.
     }
 
     private void ScanScreenshotsButton_Click(object? sender, RoutedEventArgs e) => _ = ScanScreenshotsAsync();
+
 
     private void LocateLatestButton_Click(object? sender, RoutedEventArgs e)
     {
@@ -1490,36 +1232,33 @@ public partial class MainWindow : Window
     {
         var visible = _overlay is { IsVisible: true };
         TitleOverlayButton.Content = visible ? "隐藏悬浮" : "悬浮地图";
-        MapOverlayButton.Content = visible ? "隐藏悬浮" : "悬浮";
     }
 
     // ------------------------------------------------------------------
     // quests
 
-    private void QuestToggleButton_Click(object? sender, RoutedEventArgs e) => ToggleQuestDrawer();
-
-    private void ToggleQuestDrawer()
-    {
-        var open = !QuestDrawer.IsVisible || QuestDrawer.Width < 200;
-        if (open)
-        {
-            _deferQuestSort = false;
-            RefreshQuestScope();
-            UiFx.AnimateWidth(QuestDrawer, 400);
-            UiFx.FadeIn(QuestDrawer, UiFx.Normal);
-            QuestSearchBox.Focus();
-        }
-        else
-        {
-            UiFx.AnimateWidth(QuestDrawer, 0);
-            UiFx.FadeOutAndCollapse(QuestDrawer, UiFx.Normal);
-        }
-    }
-
     private void CloseQuestDrawer_Click(object? sender, RoutedEventArgs e)
     {
-        UiFx.AnimateWidth(QuestDrawer, 0);
-        UiFx.FadeOutAndCollapse(QuestDrawer, UiFx.Normal);
+        _settings.ShowQuestPanel = false;
+        ApplyPanelVisibility();
+        Persist();
+    }
+
+    private void ToggleQuestDrawer_Click(object? sender, RoutedEventArgs e)
+    {
+        _settings.ShowQuestPanel = !_settings.ShowQuestPanel;
+        ApplyPanelVisibility();
+        if (_settings.ShowQuestPanel)
+        {
+            _deferQuestSort = false;
+            // Focus after the first slide frame has had a chance to paint; it
+            // is not on the critical path for starting the transition.
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (_settings.ShowQuestPanel && !_mapOnlyMode) QuestSearchBox.Focus();
+            }, DispatcherPriority.Background);
+        }
+        Persist();
     }
 
     private void QuestSearchBox_TextChanged(object? sender, TextChangedEventArgs e)
@@ -1529,10 +1268,66 @@ public partial class MainWindow : Window
         RefreshQuestScope();
     }
 
-    private void QuestFilterBox_SelectionChanged(object? sender, SelectionChangedEventArgs e)
+    /// <summary>Two independent lists in the drawer: side tasks and main-story chapters.</summary>
+    private void QuestTab_Click(object? sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { Tag: string tab }) return;
+        if (tab != "side" && tab != "story") return;
+        if (_questTab == tab) return;
+        _questTab = tab;
+        _suppressQuestEvents = true;
+        try { QuestSearchBox.Text = ""; }
+        finally { _suppressQuestEvents = false; }
+        ApplyQuestTab();
+        if (_initialized)
+        {
+            _deferQuestSort = false;
+            RefreshQuestScope();
+        }
+    }
+
+    private void ApplyQuestTab()
+    {
+        var side = _questTab != "story";
+        QuestListHost.IsVisible = side;
+        StoryListHost.IsVisible = !side;
+        QuestSideFilters.IsVisible = side;
+        StoryHideDoneCheck.IsVisible = !side;
+        QuestSearchBox.Watermark = side
+            ? "搜索支线任务（名称 / 商人）"
+            : "搜索剧情章节 / 目标";
+        StyleTab(QuestSideTabButton, side);
+        StyleTab(QuestStoryTabButton, !side);
+        RefreshQuestCounts();
+    }
+
+    private static void StyleTab(Button button, bool active)
+    {
+        button.Background = active
+            ? Palette.Brush(Palette.Accent)
+            : Palette.Brush(Palette.ButtonBg);
+        button.Foreground = active
+            ? Palette.Brush(Palette.TextOnAccent)
+            : Palette.Brush(Palette.TextSecondary);
+        button.FontWeight = active ? FontWeight.SemiBold : FontWeight.Normal;
+    }
+
+    private void StoryHideDoneCheck_Click(object? sender, RoutedEventArgs e)
     {
         if (!_initialized || _suppressQuestEvents) return;
-        _settings.QuestFilter = Math.Clamp(QuestFilterBox.SelectedIndex, 0, 2);
+        _settings.StoryHideDone = StoryHideDoneCheck.IsChecked == true;
+        _quests.HideDoneStories = _settings.StoryHideDone;
+        _quests.RefreshStoryView();
+        Persist();
+        RefreshQuestCounts();
+        SyncQuestMarkers();
+    }
+
+    private void QuestHideDoneCheck_Click(object? sender, RoutedEventArgs e)
+    {
+        if (!_initialized || _suppressQuestEvents) return;
+        var hide = QuestHideDoneCheck.IsChecked == true;
+        _settings.QuestFilter = hide ? 1 : 0;
         Persist();
         _deferQuestSort = false;
         RefreshQuestScope();
@@ -1554,16 +1349,7 @@ public partial class MainWindow : Window
     /// </summary>
     private void QuestMode_Click(object? sender, RoutedEventArgs e)
     {
-        // Reached from the header flyout (MenuItem.Tag) and the drawer buttons
-        // (Button.Tag); both carry the mode string in Tag.
-        var mode = sender switch
-        {
-            Button b => b.Tag as string,
-            MenuItem m => m.Tag as string,
-            _ => null,
-        };
-        if (mode is null) return;
-
+        if (sender is not Button { Tag: string mode }) return;
         var normalized = QuestModes.Normalize(mode);
         if (normalized == _settings.QuestMode) return;
 
@@ -1582,43 +1368,10 @@ public partial class MainWindow : Window
         _ = EnsureFactionChosenAsync();
     }
 
-    /// <summary>
-    /// Reflect the active raid mode on both switchers: the header pill (with its
-    /// flyout menu) and the drawer's three-way button row.
-    /// </summary>
+    /// <summary>Reflect the active raid mode on the panel's three-way switch.</summary>
     private void UpdateQuestModeButtons()
     {
         var active = QuestModes.Normalize(_settings.QuestMode);
-
-        // Header pill: label + dot.
-        if (HeaderModeText is not null) HeaderModeText.Text = QuestModes.Label(active);
-        if (HeaderModeDot is not null)
-        {
-            HeaderModeDot.Fill = Palette.Brush(active switch
-            {
-                QuestModes.Pve => Palette.Success,
-                QuestModes.Pvps => Palette.Accent,
-                _ => Palette.Accent,
-            });
-        }
-        if (HeaderModeButton is not null)
-        {
-            var faction = QuestFactions.Label(_settings.FactionFor(active));
-            ToolTip.SetTip(HeaderModeButton,
-                $"当前任务模式：{QuestModes.Label(active)} · {faction}（切换后任务进度独立保存）");
-        }
-        foreach (var (item, mode) in new[]
-                 {
-                     (HeaderModePvpItem, QuestModes.Pvp),
-                     (HeaderModePvpsItem, QuestModes.Pvps),
-                     (HeaderModePveItem, QuestModes.Pve),
-                 })
-        {
-            if (item is null) continue;
-            item.FontWeight = mode == active ? FontWeight.SemiBold : FontWeight.Normal;
-        }
-
-        // Drawer three-way switch.
         foreach (var (button, mode) in new[]
                  {
                      (QuestModePvpButton, QuestModes.Pvp),
@@ -1629,15 +1382,15 @@ public partial class MainWindow : Window
             if (button is null) continue;
             var on = mode == active;
             button.FontWeight = on ? FontWeight.SemiBold : FontWeight.Normal;
-            button.Opacity = on ? 1.0 : 0.55;
+            button.Opacity = 1.0;
             button.Background = on
                 ? Palette.Brush(Palette.Accent)
                 : Avalonia.Media.Brushes.Transparent;
             button.Foreground = on
                 ? Palette.Brush(Palette.TextOnAccent)
-                : Palette.Brush(Palette.TextMuted);
+                : Palette.Brush(Palette.TextSecondary);
+            ToolTip.SetTip(button, $"切换任务模式（{QuestModes.Label(mode)}）");
         }
-
         UpdateQuestFactionButtons();
     }
 
@@ -1657,13 +1410,13 @@ public partial class MainWindow : Window
             if (button is null) continue;
             var on = faction == active;
             button.FontWeight = on ? FontWeight.SemiBold : FontWeight.Normal;
-            button.Opacity = on ? 1.0 : 0.5;
+            button.Opacity = 1.0;
             button.Background = on
                 ? Palette.Brush(Palette.Accent)
                 : Avalonia.Media.Brushes.Transparent;
             button.Foreground = on
                 ? Palette.Brush(Palette.TextOnAccent)
-                : Palette.Brush(Palette.TextMuted);
+                : Palette.Brush(Palette.TextSecondary);
         }
     }
 
@@ -1742,8 +1495,17 @@ public partial class MainWindow : Window
         if (_currentMap is null) return;
         var query = QuestSearchBox.Text ?? "";
         _quests.SetMap(_currentMap.Key, _settings.QuestFollowsMap);
-        _quests.SetQuery(query);
-        _quests.SetFilter(Math.Clamp(QuestFilterBox.SelectedIndex, 0, 2));
+        if (_questTab == "story")
+        {
+            _quests.SetStoryQuery(query);
+            _quests.RefreshStoryView();
+        }
+        else
+        {
+            _quests.SetStoryQuery("");
+            _quests.SetQuery(query);
+        }
+        _quests.SetFilter(_settings.QuestFilter == 2 ? 2 : _settings.QuestFilter);
         if (_deferQuestSort)
         {
             // Keep row order: just re-bind tracking/completion state.
@@ -1771,16 +1533,6 @@ public partial class MainWindow : Window
         if (_quests.HideDoneStories) Dispatcher.UIThread.Post(_quests.RefreshStoryView);
     }
 
-    /// <summary>「隐藏已完成」：只过滤剧情列表，不改任何进度数据。</summary>
-    private void StoryHideDone_Click(object? sender, RoutedEventArgs e)
-    {
-        if (sender is not CheckBox box) return;
-        _quests.HideDoneStories = box.IsChecked == true;
-        _settings.StoryHideDone = _quests.HideDoneStories;
-        _quests.RefreshStoryView();
-        Persist();
-    }
-
     /// <summary>
     /// Branch option clicked (门票 · 选择你要做的结局). Writing the row's pick
     /// persists it and re-resolves every dependent chapter's objective list.
@@ -1804,6 +1556,9 @@ public partial class MainWindow : Window
         }
 
         row.SelectedChoice = option.Value;
+        _settings.StorySelectedObjective = _quests.SelectedStoryObjective;
+        Persist();
+        SyncQuestMarkers();
         RefreshQuestCounts();
     }
 
@@ -1821,39 +1576,114 @@ public partial class MainWindow : Window
 
     private void RefreshQuestCounts()
     {
-        if (QuestEmptyText is not null)
-            QuestEmptyText.IsVisible = _quests.VisibleQuests.Count == 0;
         var total = _quests.TotalCount;
         var completed = _quests.CompletedCount;
         var shown = _quests.VisibleQuests.Count;
+        var storyShown = _quests.StoryView.Count;
+        var storyTab = _questTab == "story";
+        if (QuestEmptyText is not null) QuestEmptyText.IsVisible = !storyTab && shown == 0;
+        if (StoryEmptyText is not null) StoryEmptyText.IsVisible = storyTab && storyShown == 0;
         var scope = _quests.Searching || !_settings.QuestFollowsMap
             ? "全部地图"
             : _currentMap?.DisplayName ?? "全部地图";
-        QuestCountText.Text = $"{scope} · 显示 {shown} · 已完成 {completed}/{total}";
-        QuestStatusText.Text = $"任务 {completed}/{total} · 追踪 {_quests.TrackedCount}";
-        // DatabaseDate is the stamp written into quests.json at build time; the
-        // literal that used to live here was stuck on 2026-10-27 while the
-        // shipped snapshot was a month newer.
-        var stamp = string.IsNullOrWhiteSpace(_quests.DatabaseDate) ? "" : $"{_quests.DatabaseDate} · ";
-        QuestDatabaseText.Text = $"{total} 个任务 · {stamp}本地化";
-        if (StoryCountText is not null)
-            StoryCountText.Text = $"剧情进度 {_quests.StoryDoneCount}/{_quests.Chapters.Count}";
-        if (StoryProgressBar is not null)
-        {
-            StoryProgressBar.Maximum = Math.Max(1, _quests.Chapters.Count);
-            StoryProgressBar.Value = _quests.StoryDoneCount;
-        }
+        QuestPanelTitle.Text = storyTab ? "剧情任务" : "支线任务";
+        QuestSectionTitle.Text = $"支线任务  {shown}";
+        StorySectionTitle.Text = $"剧情章节  {storyShown}";
+        QuestCountText.Text = storyTab
+            ? $"主线章节 · {_quests.StoryDoneCount}/{_quests.Chapters.Count} 章已完成 · 目标 {_quests.StoryObjectiveDoneCount} 个已完成"
+            : $"{scope} · 显示 {shown} · 已完成 {completed}/{total} · 按商人发布";
+        StoryLocationHint.Text = StorySelectionHint();
+    }
+
+    private string StorySelectionHint()
+    {
+        var chapter = _quests.SelectedStoryChapter;
+        if (chapter.Length == 0) return "先选一个章节，地图上才会显示它的地点。";
+        var title = _quests.Chapters.FirstOrDefault(c =>
+            string.Equals(c.Id, chapter, StringComparison.OrdinalIgnoreCase))?.Title ?? chapter;
+        var objective = _quests.SelectedStoryObjective;
+        return objective.Length == 0
+            ? $"地图范围：{title} 的章节地点。点目标上的「只看此处」可进一步缩小。"
+            : $"地图范围：{title} · 仅显示所选目标“{_quests.SelectedStoryObjectiveText}”的地点。";
+    }
+
+    /// <summary>Selecting a story chapter shows only that chapter's locations on the map.</summary>
+    private void StorySelectButton_Click(object? sender, RoutedEventArgs e)
+    {
+        if (sender is not Control { Tag: StoryRow row }) return;
+        var next = _quests.SelectedStoryChapter == row.Id ? "" : row.Id;
+        _quests.SetStorySelection(next, "");
+        _settings.StorySelectedChapter = _quests.SelectedStoryChapter;
+        _settings.StorySelectedObjective = "";
+        Persist();
+        RefreshQuestCounts();
+        SyncQuestMarkers();
+    }
+
+    /// <summary>Narrow the story map layer to one objective of the selected chapter.</summary>
+    private void StoryObjectiveSelectButton_Click(object? sender, RoutedEventArgs e)
+    {
+        if (sender is not Control { Tag: StoryObjective objective }) return;
+        var chapter = _quests.FindStoryChapterForObjective(objective.Id)?.Id ?? "";
+        if (chapter.Length == 0) return;
+        var next = _quests.SelectedStoryChapter == chapter && _quests.SelectedStoryObjective == objective.Id
+            ? ""
+            : objective.Id;
+        _quests.SetStorySelection(chapter, next);
+        _settings.StorySelectedChapter = chapter;
+        _settings.StorySelectedObjective = _quests.SelectedStoryObjective;
+        Persist();
+        RefreshQuestCounts();
+        SyncQuestMarkers();
+        if (next.Length > 0 && !StorySelectionHasMarker())
+            ShowToast("该目标没有可显示的地图地点标记；已选中的地点可能属于其他章节步骤");
+    }
+
+    private bool StorySelectionHasMarker()
+    {
+        if (string.IsNullOrEmpty(_quests.SelectedStoryChapter)) return true;
+        var site = _currentMap?.Site;
+        if (site is null) return true;
+        var hidden = HiddenLeafIds();
+        return site.Markers.Any(m => m.IsStoryLocation && SiteMarkerRules.IsVisible(
+            m, hidden, null, _settings.ShowQuestMarkers,
+            _quests.SelectedStoryChapter, _quests.SelectedStoryObjective));
     }
 
     private void SyncQuestMarkers()
     {
+        // Task-owned site points use the same tick boxes (and the same mode /
+        // faction scope) as the older avatar marker layer. An unchecked task
+        // never contributes a site pin, while every non-task category keeps
+        // its own map switches.
+        var trackedTaskIds = _settings.ShowQuestMarkers
+            ? _quests.TrackedIdsInScope()
+            : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        MapView.TrackedTaskIds = trackedTaskIds;
+        _overlay?.SetTrackedTaskIds(trackedTaskIds);
+
         // Tracked-task markers belong to the current map; the mini-map renders
         // the same set so the overlay is not a blind copy of the base artwork.
         var markers = _currentMap is null || !_settings.ShowQuestMarkers
             ? Array.Empty<QuestMarker>()
             : _quests.BuildMarkers(_currentMap.Key);
+        // A checked task that has real site points is already drawn by the
+        // authentic site layer (with real icon and site photos). Do not stack
+        // a legacy trader avatar on top. Keep the avatar fallback only where
+        // the site has no task point for this task / the category is switched off.
+        if (_currentMap?.Site is { } site)
+        {
+            var coveredBySite = site.Markers
+                .Where(m => !string.IsNullOrWhiteSpace(m.TaskId))
+                .Select(m => m.TaskId)
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+            if (coveredBySite.Count > 0)
+                markers = markers.Where(m => !coveredBySite.Contains(m.QuestId)).ToList();
+        }
         MapView.QuestMarkers = markers;
         _overlay?.SetQuestMarkers(markers);
+        MapView.StorySelection = (_quests.SelectedStoryChapter, _quests.SelectedStoryObjective);
+        _overlay?.SetStorySelection(_quests.SelectedStoryChapter, _quests.SelectedStoryObjective);
         MapView.InvalidateVisual();
     }
 
@@ -1869,63 +1699,44 @@ public partial class MainWindow : Window
         SyncQuestMarkers();
     }
 
-    private void QuestList_SelectionChanged(object? sender, SelectionChangedEventArgs e)
+    /// <summary>Per-row "标记完成 / 取消": reads the quest id from the button
+    /// tag and flips completion through the same path the old fixed detail
+    /// panel used.</summary>
+    private void ToggleQuestRowButton_Click(object? sender, RoutedEventArgs e)
     {
-        if (QuestList.SelectedItem is not QuestRow row)
-        {
-            _selectedQuest = null;
-            QuestDetailTitle.Text = "选择一个任务";
-            QuestDetailMeta.Text = "";
-            QuestObjectiveList.ItemsSource = null;
-            SetQuestMapButtonState(null);
-            return;
-        }
-
-        _selectedQuest = row.Quest;
-        QuestDetailTitle.Text = row.Title;
-        QuestDetailMeta.Text = $"{row.Giver}  ·  {row.LevelText}  ·  {row.MapsText}";
-        SetQuestMapButtonState(row.Quest);
-        QuestObjectiveList.ItemsSource = row.Quest.Objectives
-            .Select(o =>
-            {
-                var maps = o.Zones.Select(z => z.Map).Distinct().ToList();
-                var prefix = maps.Count == 0 ? "" : $"[{string.Join("/", maps.Select(MapName))}] ";
-                return prefix + o.Text;
-            })
-            .ToList();
-    }
-
-    /// <summary>Enable the 任务地点图 button only when the quest ships local
-    /// artwork; the tooltip says why it is disabled (or how many pages). No
-    /// click-to-discover.</summary>
-    private void SetQuestMapButtonState(Quest? quest)
-    {
-        if (OpenQuestMapImageButton is null) return;
-        var has = quest is not null && _localGuides.HasLocalImages(quest.Id);
-        OpenQuestMapImageButton.IsEnabled = has;
-        ToolTip.SetTip(OpenQuestMapImageButton, quest is null
-            ? "先选择一个任务"
-            : has
-                ? "查看该任务的地点标注图"
-                : "该任务没有本地地点图");
-    }
-
-    private string MapName(string key) => _repo.FindByKey(key)?.DisplayName ?? key;
-
-    private void ToggleSelectedQuestButton_Click(object? sender, RoutedEventArgs e)
-    {
-        if (_selectedQuest is null) return;
-        var row = _quests.VisibleQuests.FirstOrDefault(r => r.Id == _selectedQuest.Id);
+        if (sender is not Control { Tag: string questId }) return;
+        var quest = _quests.FindById(questId);
+        if (quest is null) return;
+        _selectedQuest = quest;
+        var row = _quests.VisibleQuests.FirstOrDefault(r => r.Id == questId);
         if (row is not null)
             row.IsCompleted = !row.IsCompleted;
         else
-            _quests.SetCompleted(_selectedQuest.Id, !_quests.IsCompleted(_selectedQuest.Id));
+            _quests.SetCompleted(questId, !_quests.IsCompleted(questId));
 
         // Re-run the active filter/sort: otherwise a task completed while the
-        // "未完成" filter is on stays in the list and the click looks ignored.
+        // hide-done filter is on stays in the list and the click looks ignored.
         _deferQuestSort = false;
         RefreshQuestScope();
     }
+
+    private void QuestMapImageButton_Click(object? sender, RoutedEventArgs e)
+    {
+        if (sender is not Control { Tag: string questId }) return;
+        var quest = _quests.FindById(questId);
+        if (quest is null) return;
+        _selectedQuest = quest;
+        OpenQuestMapImage();
+    }
+
+    private void QuestWikiButton_Click(object? sender, RoutedEventArgs e)
+    {
+        if (sender is not Control { Tag: string questId }) return;
+        _selectedQuest = _quests.FindById(questId);
+        OpenQuestPage();
+    }
+
+    private string MapName(string key) => _repo.FindByKey(key)?.DisplayName ?? key;
 
     /// <summary>Jump to the task's map (prompt when it spans several maps).</summary>
     private async void QuestJumpButton_Click(object? sender, RoutedEventArgs e)
@@ -2019,6 +1830,19 @@ public partial class MainWindow : Window
             return;
         }
 
+        // Following a story step is also the pick that reveals its map layer.
+        var chapter = _quests.FindStoryChapterForObjective(objective.Id);
+        if (chapter is not null
+            && (_quests.SelectedStoryChapter != chapter.Id || _quests.SelectedStoryObjective != objective.Id))
+        {
+            _quests.SetStorySelection(chapter.Id, objective.Id);
+            _settings.StorySelectedChapter = _quests.SelectedStoryChapter;
+            _settings.StorySelectedObjective = _quests.SelectedStoryObjective;
+            Persist();
+            RefreshQuestCounts();
+            SyncQuestMarkers();
+        }
+
         await NavigateToAsync(target, remember: true);
 
         if (objective.HasCoordinates)
@@ -2040,7 +1864,7 @@ public partial class MainWindow : Window
     /// </summary>
     private async Task NavigateToAsync(MapDefinition map, bool remember)
     {
-        SelectMapListItem(map);
+        SyncMapPickerSelection(map);
         await SelectMapAsync(map, remember);
     }
 
@@ -2056,9 +1880,6 @@ public partial class MainWindow : Window
     private const string WikiPageBase = "https://www.eftarkov.com/task/";
 
     private void OpenWikiButton_Click(object? sender, RoutedEventArgs e) => OpenQuestPage();
-
-    /// <summary>Show the task's annotated location map inside the app.</summary>
-    private void OpenQuestMapImageButton_Click(object? sender, RoutedEventArgs e) => OpenQuestMapImage();
 
     private void OpenQuestPage()
     {
@@ -2111,11 +1932,36 @@ public partial class MainWindow : Window
         if (quest is null) return;
 
         _selectedQuest = quest;
-        QuestDetailTitle.Text = quest.Title;
-        QuestDetailMeta.Text = $"{quest.Trader}  ·  {quest.LevelText}  ·  {quest.MapsText}";
-        SetQuestMapButtonState(quest);
 
         OpenMarkerGuide(marker);
+    }
+
+    /// <summary>Site point/area click: bundled WebP photographs are local-only; no network fetch.</summary>
+    private void OnSiteMarkerActivated(object? sender, SiteMarker marker) => OpenSiteMarkerGuide(marker);
+
+    internal void OpenSiteMarkerGuide(SiteMarker marker, bool topmost = false)
+    {
+        if (marker is null) return;
+        var local = new List<string>();
+        if (marker.Photos is { Count: > 0 })
+        {
+            foreach (var photo in marker.Photos)
+            {
+                var name = Path.GetFileName(photo);
+                if (string.IsNullOrWhiteSpace(name)) continue;
+                var path = Path.Combine(AppContext.BaseDirectory, "Assets", "sitemedia", name);
+                if (File.Exists(path)) local.Add(path);
+            }
+        }
+        if (local.Count == 0)
+        {
+            ShowToast(string.IsNullOrWhiteSpace(marker.Title) ? "这个地点暂无本地照片" : marker.Title + " · 暂无本地照片");
+            return;
+        }
+        var caption = string.IsNullOrWhiteSpace(marker.Title) ? "地点照片" : "地点照片 · " + marker.Title;
+        var viewer = new ImageViewerWindow(caption, local) { Topmost = topmost };
+        WindowChrome.Attach(viewer);
+        viewer.Show(this);
     }
 
     /// <summary>
@@ -2202,11 +2048,6 @@ public partial class MainWindow : Window
         _logs.MapDetected -= OnMapDetected;
         _logs.MapDetected += OnMapDetected;
         if (_settings.AutoDetect) _logs.Start(_settings.LogsPath);
-        else
-        {
-            RaidStatusText.Text = "自动识别已关闭";
-            RaidStatusDot.Fill = Palette.Brush(Palette.TextDim);
-        }
 
         _screenshots.StopWatching();
         var shotDir = ResolveScreenshotDir();
@@ -2255,14 +2096,6 @@ public partial class MainWindow : Window
 
     private void CloseButton_Click(object? sender, RoutedEventArgs e) => Close();
 
-    private void MapSearchBox_TextChanged(object? sender, TextChangedEventArgs e)
-    {
-        if (!_initialized) return;
-        ApplyMapFilter(MapSearchBox.Text ?? "");
-    }
-
-    private void ResetViewButton_Click(object? sender, RoutedEventArgs e) => MapView.ResetView();
-
     private void ZoomInButton_Click(object? sender, RoutedEventArgs e) => MapView.ZoomIn();
 
     private void ZoomOutButton_Click(object? sender, RoutedEventArgs e) => MapView.ZoomOut();
@@ -2271,14 +2104,20 @@ public partial class MainWindow : Window
     {
         if (e.KeyModifiers.HasFlag(KeyModifiers.Control) && e.Key == Key.F)
         {
-            MapSearchBox.Focus();
-            MapSearchBox.SelectAll();
+            _settings.ShowQuestPanel = true;
+            ApplyPanelVisibility();
+            QuestSearchBox.Focus();
+            QuestSearchBox.SelectAll();
             e.Handled = true;
         }
-        else if (e.Key == Key.Escape && QuestDrawer.IsVisible)
+        else if (e.Key == Key.Escape && _mapOnlyMode)
         {
-            UiFx.AnimateWidth(QuestDrawer, 0);
-            UiFx.FadeOutAndCollapse(QuestDrawer, UiFx.Normal);
+            ToggleMapOnlyMode(false);
+            e.Handled = true;
+        }
+        else if (e.Key == Key.F11)
+        {
+            ToggleMapOnlyMode(!_mapOnlyMode);
             e.Handled = true;
         }
     }
@@ -2288,21 +2127,21 @@ public partial class MainWindow : Window
     private void UpdatePinLabels()
     {
         if (_currentMap is null) return;
-        LocateLatestButton.IsVisible = GetLatestPin(_currentMap.Key) is not null;
-        PinCountText.Text = $"{GetPins(_currentMap.Key).Count} 个截图点";
+        var hasPin = GetLatestPin(_currentMap.Key) is not null;
+        LocateLatestButton.IsVisible = hasPin;
     }
 
     private void ShowToast(string message)
     {
         HintText.Text = message;
-        UiFx.FadeIn(HintText, UiFx.Fast);
+        ToastBar.IsVisible = true;
         if (_toastTimer is null)
         {
             _toastTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(4.5) };
             _toastTimer.Tick += (_, _) =>
             {
                 _toastTimer?.Stop();
-                HintText.Text = _defaultHint;
+                ToastBar.IsVisible = false;
             };
         }
         _toastTimer.Stop();

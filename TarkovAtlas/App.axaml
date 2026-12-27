@@ -2,53 +2,66 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="TarkovAtlas.App"
              RequestedThemeVariant="Dark">
+  <!-- Warm neutral graphite + bone-white type, single amber accent.
+       Keep these values in sync with Palette.cs. -->
   <Application.Resources>
-    <SolidColorBrush x:Key="AppBg" Color="#080C11" />
-    <SolidColorBrush x:Key="PanelBg" Color="#0E141B" />
-    <SolidColorBrush x:Key="PanelBg2" Color="#111922" />
-    <SolidColorBrush x:Key="CardBg" Color="#141C25" />
-    <SolidColorBrush x:Key="BorderSoft" Color="#25313D" />
-    <SolidColorBrush x:Key="BorderStrong" Color="#3A4856" />
-    <SolidColorBrush x:Key="TextPrimary" Color="#E8EDF2" />
-    <SolidColorBrush x:Key="TextSecondary" Color="#9EAEBB" />
-    <SolidColorBrush x:Key="TextMuted" Color="#6D7D8B" />
+    <SolidColorBrush x:Key="AppBg" Color="#090A0B" />
+    <SolidColorBrush x:Key="PanelBg" Color="#131415" />
+    <SolidColorBrush x:Key="PanelBg2" Color="#18191B" />
+    <SolidColorBrush x:Key="CardBg" Color="#18191B" />
+    <SolidColorBrush x:Key="BorderSoft" Color="#2B2D30" />
+    <SolidColorBrush x:Key="BorderStrong" Color="#3E4145" />
+    <SolidColorBrush x:Key="BorderDim" Color="#1E2022" />
+    <SolidColorBrush x:Key="TextPrimary" Color="#ECEAE4" />
+    <SolidColorBrush x:Key="TextSecondary" Color="#B4B1A9" />
+    <SolidColorBrush x:Key="TextMuted" Color="#86847C" />
+    <SolidColorBrush x:Key="TextDim" Color="#77756E" />
     <SolidColorBrush x:Key="Accent" Color="#D6A84B" />
-    <SolidColorBrush x:Key="AccentSoft" Color="#3B3220" />
-    <SolidColorBrush x:Key="AccentHover" Color="#E6BB60" />
-    <SolidColorBrush x:Key="Danger" Color="#D85B4A" />
-    <SolidColorBrush x:Key="Success" Color="#6FBF8B" />
-    <SolidColorBrush x:Key="HeaderBg" Color="#0B1117" />
-    <SolidColorBrush x:Key="DividerBg" Color="#1C2732" />
-    <SolidColorBrush x:Key="ButtonBg" Color="#18212B" />
-    <SolidColorBrush x:Key="ButtonHoverBg" Color="#22303D" />
-    <SolidColorBrush x:Key="ButtonPressedBg" Color="#0C1117" />
-    <SolidColorBrush x:Key="SurfaceBg" Color="#0A0F14" />
-    <SolidColorBrush x:Key="SurfaceDeepBg" Color="#090D12" />
-    <SolidColorBrush x:Key="PanelDeepBg" Color="#0C1219" />
-    <SolidColorBrush x:Key="PanelHeaderBg" Color="#101822" />
-    <SolidColorBrush x:Key="ListHoverBg" Color="#17212B" />
-    <SolidColorBrush x:Key="ListSelectedBg" Color="#232D35" />
-    <SolidColorBrush x:Key="ListSelectedHoverBg" Color="#28343E" />
-    <SolidColorBrush x:Key="TextOnAccent" Color="#171207" />
-    <SolidColorBrush x:Key="OverlayChromeBg" Color="#D90B1017" />
-    <SolidColorBrush x:Key="OverlayChromeBorder" Color="#26333F" />
-    <SolidColorBrush x:Key="DangerBg" Color="#2A1715" />
-    <SolidColorBrush x:Key="DangerBorder" Color="#5A2B24" />
-    <SolidColorBrush x:Key="CanvasBg" Color="#0A0F15" />
-    <SolidColorBrush x:Key="CardAltBg" Color="#131B24" />
-    <SolidColorBrush x:Key="SurfaceRaisedBg" Color="#0D131A" />
+    <SolidColorBrush x:Key="AccentSoft" Color="#33291A" />
+    <SolidColorBrush x:Key="AccentHover" Color="#E7BC64" />
+    <SolidColorBrush x:Key="Danger" Color="#D4665A" />
+    <SolidColorBrush x:Key="Success" Color="#7CBF92" />
+    <SolidColorBrush x:Key="HeaderBg" Color="#0E0F10" />
+    <SolidColorBrush x:Key="DividerBg" Color="#222426" />
+    <SolidColorBrush x:Key="ButtonBg" Color="#1E2022" />
+    <SolidColorBrush x:Key="ButtonHoverBg" Color="#2A2D30" />
+    <SolidColorBrush x:Key="ButtonPressedBg" Color="#151617" />
+    <SolidColorBrush x:Key="SurfaceBg" Color="#0D0E0F" />
+    <SolidColorBrush x:Key="SurfaceDeepBg" Color="#08090A" />
+    <SolidColorBrush x:Key="PanelDeepBg" Color="#0C0D0E" />
+    <SolidColorBrush x:Key="InputBg" Color="#0E0F10" />
+    <SolidColorBrush x:Key="PanelHeaderBg" Color="#1A1C1E" />
+    <SolidColorBrush x:Key="ListHoverBg" Color="#202224" />
+    <SolidColorBrush x:Key="ListSelectedBg" Color="#2B2E31" />
+    <SolidColorBrush x:Key="ListSelectedHoverBg" Color="#33363A" />
+    <SolidColorBrush x:Key="TextOnAccent" Color="#1A1408" />
+    <SolidColorBrush x:Key="OverlayChromeBg" Color="#EB111213" />
+    <SolidColorBrush x:Key="OverlayChromeBorder" Color="#3A3D41" />
+    <SolidColorBrush x:Key="DangerBg" Color="#2A1917" />
+    <SolidColorBrush x:Key="DangerBorder" Color="#5A2F29" />
+    <SolidColorBrush x:Key="CanvasBg" Color="#070808" />
+    <SolidColorBrush x:Key="CardAltBg" Color="#26282B" />
+    <SolidColorBrush x:Key="SurfaceRaisedBg" Color="#1B1D1F" />
+    <SolidColorBrush x:Key="TooltipBg" Color="#F7141516" />
     <SolidColorBrush x:Key="GripBg" Color="#59000000" />
-    <SolidColorBrush x:Key="GripStroke" Color="#C8D4E0" />
-    <SolidColorBrush x:Key="HintText" Color="#B3D7E1E8" />
-    <SolidColorBrush x:Key="DangerText" Color="#E08A7C" />
-    <SolidColorBrush x:Key="StatusLiveBg" Color="#17231D" />
-    <SolidColorBrush x:Key="StatusLiveBorder" Color="#2E4A37" />
-    <SolidColorBrush x:Key="StatusLiveText" Color="#A9CEB8" />
-    <SolidColorBrush x:Key="StatusIdleText" Color="#8FA0AE" />
+    <SolidColorBrush x:Key="GripStroke" Color="#D4D1C8" />
+    <SolidColorBrush x:Key="HintText" Color="#E6EBE8E1" />
+    <SolidColorBrush x:Key="DangerText" Color="#E79588" />
+    <SolidColorBrush x:Key="StatusLiveBg" Color="#16241B" />
+    <SolidColorBrush x:Key="StatusLiveBorder" Color="#2C4736" />
+    <SolidColorBrush x:Key="StatusLiveText" Color="#A9D0B6" />
+    <SolidColorBrush x:Key="StatusIdleText" Color="#A09E96" />
   </Application.Resources>
 
   <Application.Styles>
-    <FluentTheme />
+    <!-- The theme's control templates read accent colours from this palette
+         (slider tracks, check marks, default focus chrome). Keep it on the
+         same warm amber as Palette.cs so no default Fluent blue leaks in. -->
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Dark" Accent="#D6A84B" RegionColor="#131415" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
 
     <Style Selector="Window">
       <Setter Property="FontFamily" Value="Microsoft YaHei UI, Segoe UI" />
@@ -60,14 +73,16 @@
       <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
     </Style>
 
+    <!-- Controls share one quiet shape language: 4 px corners, 1 px warm
+         graphite borders, slightly larger type for comfortable reading. -->
     <Style Selector="Button">
       <Setter Property="Background" Value="{StaticResource ButtonBg}" />
       <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
       <Setter Property="BorderBrush" Value="{StaticResource BorderSoft}" />
       <Setter Property="BorderThickness" Value="1" />
-      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="CornerRadius" Value="4" />
       <Setter Property="Padding" Value="12,7" />
-      <Setter Property="FontSize" Value="12" />
+      <Setter Property="FontSize" Value="12.5" />
       <Setter Property="Cursor" Value="Hand" />
     </Style>
     <Style Selector="Button:pointerover /template/ ContentPresenter">
@@ -89,10 +104,31 @@
     <Style Selector="Button.ghost">
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="BorderThickness" Value="0" />
-      <Setter Property="Padding" Value="8,6" />
+      <Setter Property="Padding" Value="9,6" />
+      <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
     </Style>
     <Style Selector="Button.ghost:pointerover /template/ ContentPresenter">
       <Setter Property="Background" Value="{StaticResource ListHoverBg}" />
+    </Style>
+    <Style Selector="Button.ghost:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource ButtonPressedBg}" />
+    </Style>
+    <!-- Large tappable choices used by the map / faction picker dialogs. -->
+    <Style Selector="Button.option">
+      <Setter Property="Background" Value="{StaticResource PanelBg}" />
+      <Setter Property="BorderBrush" Value="{StaticResource BorderSoft}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+      <Setter Property="Padding" Value="16,12" />
+    </Style>
+    <Style Selector="Button.option:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource ButtonHoverBg}" />
+      <Setter Property="BorderBrush" Value="{StaticResource BorderStrong}" />
+    </Style>
+    <Style Selector="Button.option:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource ButtonPressedBg}" />
     </Style>
     <Style Selector="Button.danger">
       <Setter Property="Background" Value="{StaticResource DangerBg}" />
@@ -101,13 +137,13 @@
     </Style>
 
     <Style Selector="TextBox">
-      <Setter Property="Background" Value="{StaticResource HeaderBg}" />
+      <Setter Property="Background" Value="{StaticResource InputBg}" />
       <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
       <Setter Property="BorderBrush" Value="{StaticResource BorderSoft}" />
       <Setter Property="BorderThickness" Value="1" />
-      <Setter Property="CornerRadius" Value="6" />
-      <Setter Property="Padding" Value="10,7" />
-      <Setter Property="FontSize" Value="12" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="Padding" Value="9,6" />
+      <Setter Property="FontSize" Value="12.5" />
       <Setter Property="SelectionBrush" Value="{StaticResource Accent}" />
     </Style>
     <Style Selector="TextBox:focus /template/ Border">
@@ -121,8 +157,8 @@
     <Style Selector="ListBoxItem">
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="Padding" Value="0" />
-      <Setter Property="Margin" Value="0,0,0,4" />
-      <Setter Property="CornerRadius" Value="7" />
+      <Setter Property="Margin" Value="0,0,0,3" />
+      <Setter Property="CornerRadius" Value="4" />
     </Style>
     <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter">
       <Setter Property="Background" Value="{StaticResource ListHoverBg}" />
@@ -135,6 +171,10 @@
     </Style>
 
     <Style Selector="CheckBox">
+      <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="RadioButton">
       <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
       <Setter Property="FontSize" Value="12" />
     </Style>
@@ -154,6 +194,10 @@
     <Style Selector="Border.story.done">
       <Setter Property="Opacity" Value="0.45" />
     </Style>
+    <Style Selector="Border.story.selected">
+      <Setter Property="Background" Value="{StaticResource AccentSoft}" />
+      <Setter Property="BorderBrush" Value="{StaticResource Accent}" />
+    </Style>
     <Style Selector="Border.story.done TextBlock.story-title">
       <Setter Property="TextDecorations" Value="Strikethrough" />
       <Setter Property="Foreground" Value="{StaticResource TextMuted}" />
@@ -161,15 +205,32 @@
     <Style Selector="Border.story-obj.done">
       <Setter Property="Opacity" Value="0.5" />
     </Style>
+    <Style Selector="Border.story-obj.selected">
+      <Setter Property="Background" Value="{StaticResource AccentSoft}" />
+      <Setter Property="BorderBrush" Value="{StaticResource Accent}" />
+    </Style>
+    <Style Selector="Button.story-pick">
+      <Setter Property="Background" Value="{StaticResource ButtonBg}" />
+      <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
+      <Setter Property="BorderBrush" Value="{StaticResource BorderSoft}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="4" />
+    </Style>
+    <Style Selector="Button.story-pick.selected">
+      <Setter Property="Background" Value="{StaticResource Accent}" />
+      <Setter Property="Foreground" Value="{StaticResource TextOnAccent}" />
+      <Setter Property="BorderBrush" Value="{StaticResource Accent}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
     <Style Selector="Border.story-obj.done TextBlock.story-obj-text">
       <Setter Property="TextDecorations" Value="Strikethrough" />
       <Setter Property="Foreground" Value="{StaticResource TextMuted}" />
     </Style>
     <Style Selector="ComboBox">
-      <Setter Property="Background" Value="{StaticResource HeaderBg}" />
+      <Setter Property="Background" Value="{StaticResource InputBg}" />
       <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
       <Setter Property="BorderBrush" Value="{StaticResource BorderSoft}" />
-      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="CornerRadius" Value="4" />
       <Setter Property="FontSize" Value="12" />
       <Setter Property="Padding" Value="8,5" />
     </Style>
@@ -180,10 +241,12 @@
       <Setter Property="Background" Value="Transparent" />
     </Style>
     <Style Selector="ToolTip">
-      <Setter Property="Background" Value="{StaticResource OverlayChromeBg}" />
+      <Setter Property="Background" Value="{StaticResource TooltipBg}" />
       <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
       <Setter Property="BorderBrush" Value="{StaticResource BorderStrong}" />
-      <Setter Property="FontSize" Value="11" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="Padding" Value="8,5" />
+      <Setter Property="FontSize" Value="11.5" />
     </Style>
     <Style Selector="Separator">
       <Setter Property="Background" Value="{StaticResource BorderSoft}" />

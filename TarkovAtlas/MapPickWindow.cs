@@ -15,11 +15,11 @@ public sealed class MapPickWindow : Window
     public MapPickWindow(string questName, IReadOnlyList<MapDefinition> maps)
     {
         Title = "选择地图";
-        Width = 440;
-        Height = Math.Min(560, 170 + maps.Count * 54);
+        Width = 460;
+        Height = Math.Min(600, 176 + maps.Count * 66);
         CanResize = false;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        Background = Palette.Brush(Palette.InputBg);
+        Background = Palette.Brush(Palette.AppBg);
         Foreground = Palette.Brush(Palette.TextPrimary);
         FontFamily = new FontFamily("Microsoft YaHei UI, Segoe UI");
         SystemDecorations = SystemDecorations.BorderOnly;
@@ -27,44 +27,43 @@ public sealed class MapPickWindow : Window
         var root = new Grid
         {
             RowDefinitions = new RowDefinitions("Auto,*,Auto"),
-            Margin = new Thickness(18, 14),
+            Margin = new Thickness(24, 20, 24, 16),
         };
 
-        var header = new StackPanel { Spacing = 3 };
+        var header = new StackPanel { Spacing = 4 };
         header.Children.Add(new TextBlock
         {
             Text = "这个任务涉及多张地图",
-            FontSize = 16,
+            FontSize = 19,
             FontWeight = FontWeight.SemiBold,
         });
         header.Children.Add(new TextBlock
         {
             Text = questName,
-            FontSize = 11,
+            FontSize = 12.5,
+            LineHeight = 19,
             Foreground = Palette.Brush(Palette.TextSecondary),
             TextWrapping = TextWrapping.Wrap,
         });
         root.Children.Add(header);
 
-        var list = new StackPanel { Spacing = 6, Margin = new Thickness(0, 12, 0, 12) };
+        var list = new StackPanel { Spacing = 8, Margin = new Thickness(0, 14, 0, 14) };
         foreach (var map in maps)
         {
             var button = new Button
             {
-                HorizontalAlignment = HorizontalAlignment.Stretch,
-                HorizontalContentAlignment = HorizontalAlignment.Left,
-                Padding = new Thickness(12, 9),
+                Classes = { "option" },
                 Content = new StackPanel
                 {
-                    Spacing = 1,
+                    Spacing = 3,
                     Children =
                     {
-                        new TextBlock { Text = map.DisplayName, FontSize = 12.5, FontWeight = FontWeight.SemiBold },
+                        new TextBlock { Text = map.DisplayName, FontSize = 14.5, FontWeight = FontWeight.SemiBold },
                         new TextBlock
                         {
                             Text = $"{map.NameEn}  ·  {map.Subtitle}",
-                            FontSize = 9.5,
-                            Foreground = Palette.Brush(Palette.TextDim),
+                            FontSize = 11.5,
+                            Foreground = Palette.Brush(Palette.TextMuted),
                         },
                     },
                 },
@@ -89,6 +88,7 @@ public sealed class MapPickWindow : Window
         {
             Content = "取消",
             HorizontalAlignment = HorizontalAlignment.Right,
+            Padding = new Thickness(18, 7),
         };
         cancel.Click += (_, _) => Close(null);
         Grid.SetRow(cancel, 2);

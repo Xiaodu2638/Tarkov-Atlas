@@ -18,11 +18,6 @@ Anchor sources per map floor (all site pixel space <-> game space we already tru
   2. 任务地点 markers     site task-location markers with a task_id whose zone is
                          UNIQUE on that map in the tarkov.dev overlay (one
                          candidate point -> unambiguous game position)
-  3. 地图标注 labels      site label markers whose title equals a mapdata.json
-                         label. Label residuals run 13-34 m on their own (our
-                         labels come from approximate tarkov.dev positions), so
-                         they are consensus candidates, never seeds.
-
 Seeds (1,2) start the fit; candidates join when they agree within 10 m, then
 re-fit. The result must pass leave-one-out: median error <= 5 m and max <= 10 m
 (the story-calibration bar), else that map floor gets no transform.
@@ -269,7 +264,6 @@ def main() -> int:
     markers = load(EF / "mapmarkers.json")
     zh_raw = load(RES / "story" / "zh-raw.json")
     coords = load(RES / "story" / "coords.json")
-    mapdata = load(ASSETS / "maps" / "mapdata.json")["maps"]
     td_tasks = load(RES / "api" / "tasks.json")["data"]["tasks"]
 
     from build_data import KEY_TO_ID  # local import: id<->key table lives there
@@ -329,27 +323,7 @@ def main() -> int:
             continue
         add(hit[0], hit[1], "story", hit[2], hit[3], game["x"], game["z"])
 
-    # 2. same-name labels. Generic names ("仓库", "村庄") repeat on both sides
-    # and pair wrong, so only names unique within the map on BOTH tables count.
-    labels_by_map = {}
-    for m in mapdata:
-        by_name: dict[str, list[tuple[float, float]]] = {}
-        for l in m.get("labels") or []:
-            by_name.setdefault(norm_title(l["text"]), []).append((l["x"], l["z"]))
-        labels_by_map[m["key"]] = {k: v[0] for k, v in by_name.items() if len(v) == 1}
-    for key, m in markers.items():
-        table = labels_by_map.get(key, {})
-        site_names: dict[str, list[dict]] = {}
-        for mk in m["markers"]:
-            if mk["category"] == "地图标注" and mk.get("x") is not None:
-                site_names.setdefault(norm_title(mk["title"]), []).append(mk)
-        for name, lst in site_names.items():
-            if len(lst) != 1 or name not in table:
-                continue
-            mk = lst[0]
-            add(key, mk["floor"], "label", mk["x"], mk["y"], table[name][0], table[name][1])
-
-    # 3. task-zone cross anchors. Require the pairing to be 1:1 on this map:
+    # 2. task-zone cross anchors. Require the pairing to be 1:1 on this map:
     # one site marker for the task AND one unique td zone point for it.
     for key, m in markers.items():
         task_marker_count: dict[str, int] = {}
@@ -370,8 +344,8 @@ def main() -> int:
 
     out = {"_note": "eftarkov.com interactive-map SVG pixel -> game-meter affine, keyed per "
                     "map then per floor ('*' = one transform for the whole map). Fit by "
-                    "tools/site_calibrate.py (storyline points seed, task-zone joins, "
-                    "same-name labels only by consensus). Leave-one-out median<=5m "
+                    "tools/site_calibrate.py (storyline points seed, task-zone joins only; "
+                    "labels are no longer independent anchors now they come from the same site). Leave-one-out median<=5m "
                     "max<=10m; floors/maps that miss the bar get no transform. Regenerate: "
                     "python tools/fetch_eftarkov.py --maps && python tools/site_calibrate.py",
            "maps": {}}

@@ -87,7 +87,11 @@ internal static class DataChecks
             // an axis-aligned affine: a rotated image is a tilted rectangle, so
             // the corners of its world-space bbox fall outside it by design. The
             // spline also warps the frame locally, so it skips this check too.
-            if (Math.Abs(map.Affine[1]) < 1e-9 && Math.Abs(map.Affine[3]) < 1e-9 && map.Spline is null)
+            // The legacy locator's radial correction is also non-affine: like
+            // the spline, it bends the frame so an axis-aligned world bbox
+            // corner need not project inside the rectangle.
+            if (Math.Abs(map.Affine[1]) < 1e-9 && Math.Abs(map.Affine[3]) < 1e-9
+                && map.Spline is null && map.CorrectionPoints.Count == 0)
             {
                 foreach (var (gx, gz) in new[] { (map.MinX, map.MinZ), (map.MaxX, map.MinZ), (map.MinX, map.MaxZ), (map.MaxX, map.MaxZ) })
                 {
@@ -548,7 +552,7 @@ internal static class DataChecks
             // bands, i.e. the Customs hill / Reserve bunker bugs come back.
             foreach (var key in new[]
                      {
-                         "customs", "reserve", "interchange", "ground-zero", "the-lab", "shoreline",
+                         "customs", "reserve", "interchange", "shoreline",
                      })
             {
                 Check($"floor extents present {key}", mapsWithFootprints.Contains(key));

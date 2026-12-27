@@ -14,6 +14,7 @@
   <ItemGroup>
     <Compile Include="Program.cs" />
     <Compile Include="..\..\TarkovAtlas\Models\MapModels.cs" Link="Models\MapModels.cs" />
+    <Compile Include="..\..\TarkovAtlas\Models\SiteMarkerModels.cs" Link="Models\SiteMarkerModels.cs" />
     <Compile Include="..\..\TarkovAtlas\Models\QuestModels.cs" Link="Models\QuestModels.cs" />
     <Compile Include="..\..\TarkovAtlas\Models\AppSettings.cs" Link="Models\AppSettings.cs" />
     <Compile Include="..\..\TarkovAtlas\Models\MapNames.cs" Link="Models\MapNames.cs" />

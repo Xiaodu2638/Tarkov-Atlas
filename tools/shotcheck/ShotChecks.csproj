@@ -17,6 +17,7 @@
     <Compile Include="..\..\TarkovAtlas\Models\ScreenshotInfo.cs" Link="ScreenshotInfo.cs" />
     <Compile Include="..\..\TarkovAtlas\Models\AppSettings.cs" Link="AppSettings.cs" />
     <Compile Include="..\..\TarkovAtlas\Models\MapModels.cs" Link="MapModels.cs" />
+    <Compile Include="..\..\TarkovAtlas\Models\SiteMarkerModels.cs" Link="SiteMarkerModels.cs" />
     <Compile Include="..\..\TarkovAtlas\Models\MapNames.cs" Link="MapModels\MapNames.cs" />
     <Compile Include="..\..\TarkovAtlas\Models\QuestModels.cs" Link="QuestModels.cs" />
     <Compile Include="..\..\TarkovAtlas\Services\SettingsService.cs" Link="SettingsService.cs" />

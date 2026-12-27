@@ -4,32 +4,23 @@
    "name": "Ground",
    "image": "",
    "order": 0,
-   "minHeight": -1000.0,
-   "maxHeight": 26.0
+   "floorKey": "1",
+   "minHeight": 16.52,
+   "maxHeight": 27.69,
+   "extents": []
   },
   {
    "name": "2nd Floor",
    "image": "layers/ground-zero/0_2nd-floor.png",
    "order": 1,
-   "minHeight": 26,
-   "maxHeight": 32.3,
+   "floorKey": "2",
+   "minHeight": 27.69,
+   "maxHeight": 32.75,
    "extents": [
     {
-     "minHeight": 28.0,
-     "maxHeight": 32.3,
+     "minHeight": 27.69,
+     "maxHeight": 32.75,
      "bounds": []
-    },
-    {
-     "minHeight": 26.0,
-     "maxHeight": 31.0,
-     "bounds": [
-      [
-       91.0,
-       216.0,
-       98.0,
-       228.0
-      ]
-     ]
     }
    ]
   },
@@ -37,12 +28,13 @@
    "name": "3rd Floor",
    "image": "layers/ground-zero/1_3rd-floor.png",
    "order": 2,
-   "minHeight": 32.3,
-   "maxHeight": 1000,
+   "floorKey": "3",
+   "minHeight": 32.75,
+   "maxHeight": 10000.0,
    "extents": [
     {
-     "minHeight": 32.3,
-     "maxHeight": 1000.0,
+     "minHeight": 32.75,
+     "maxHeight": 10000.0,
      "bounds": []
     }
    ]
@@ -51,26 +43,14 @@
    "name": "Garage",
    "image": "layers/ground-zero/2_garage.png",
    "order": 3,
-   "minHeight": -1000,
-   "maxHeight": 21,
+   "floorKey": "-1",
+   "minHeight": -10000.0,
+   "maxHeight": 16.52,
    "extents": [
     {
-     "minHeight": -1000.0,
-     "maxHeight": 21.0,
-     "bounds": [
-      [
-       43.0,
-       -100.0,
-       117.0,
-       190.0
-      ],
-      [
-       117.0,
-       49.0,
-       143.0,
-       80.0
-      ]
-     ]
+     "minHeight": -10000.0,
+     "maxHeight": 16.52,
+     "bounds": []
     }
    ]
   }
@@ -80,151 +60,64 @@
    "name": "Ground",
    "image": "",
    "order": 0,
-   "minHeight": -1000.0,
-   "maxHeight": 2.7
+   "floorKey": "1",
+   "minHeight": -10000.0,
+   "maxHeight": 10000.0,
+   "extents": []
   },
   {
    "name": "2nd Floor",
    "image": "layers/customs/0_2nd-floor.png",
    "order": 1,
-   "minHeight": 2.7,
-   "maxHeight": 1000,
+   "floorKey": "2",
+   "minHeight": 3.3,
+   "maxHeight": 10000.0,
    "extents": [
     {
-     "minHeight": 2.7,
-     "maxHeight": 6.5,
+     "minHeight": 3.5,
+     "maxHeight": 10000.0,
      "bounds": [
       [
-       165.0,
-       125.0,
-       243.0,
-       190.0
-      ],
-      [
-       72.0,
-       -170.0,
-       116.0,
-       -83.0
-      ],
-      [
-       341.0,
-       -84.0,
-       356.0,
-       -30.0
-      ],
-      [
-       321.0,
-       -59.0,
-       334.0,
-       -52.0
-      ],
-      [
-       577.0,
-       -1.0,
-       589.0,
-       10.0
-      ],
-      [
-       532.0,
-       -134.0,
-       580.0,
-       -104.0
-      ],
-      [
-       599.0,
-       -139.0,
-       625.0,
-       -120.0
+       25,
+       -200,
+       125,
+       -100
       ]
      ]
     },
     {
-     "minHeight": 5.7,
-     "maxHeight": 1000.0,
+     "minHeight": 4.0,
+     "maxHeight": 10000.0,
      "bounds": [
       [
-       532.0,
-       -134.0,
-       580.0,
-       -104.0
-      ],
-      [
-       -223.0,
-       -131.0,
-       -199.0,
-       -90.0
-      ],
-      [
-       169.0,
-       -160.0,
-       239.0,
-       3.0
-      ],
-      [
-       316.0,
-       -95.0,
-       336.0,
-       -56.0
-      ],
-      [
-       556.0,
-       -92.0,
-       584.0,
-       -46.0
-      ],
-      [
-       65.0,
-       -22.0,
-       93.0,
-       0.0
+       160,
+       -90,
+       270,
+       35
       ]
      ]
     },
     {
-     "minHeight": 14.0,
-     "maxHeight": 15.0,
+     "minHeight": 3.3,
+     "maxHeight": 4.99,
      "bounds": [
       [
-       450.0,
-       -90.0,
-       497.0,
-       -44.0
+       155,
+       135,
+       216,
+       197
       ]
      ]
     },
     {
-     "minHeight": 3.9,
-     "maxHeight": 7.6,
+     "minHeight": 3.3,
+     "maxHeight": 4.99,
      "bounds": [
       [
-       22.0,
-       -38.0,
-       73.0,
-       57.0
-      ]
-     ]
-    },
-    {
-     "minHeight": 4.4,
-     "maxHeight": 6.5,
-     "bounds": [
-      [
-       100.0,
-       -57.0,
-       119.0,
-       -42.0
-      ]
-     ]
-    },
-    {
-     "minHeight": 4.6,
-     "maxHeight": 7.9,
-     "bounds": [
-      [
-       246.0,
-       -79.0,
-       279.0,
-       -1.4
+       222,
+       118,
+       253,
+       180
       ]
      ]
     }
@@ -234,75 +127,19 @@
    "name": "3rd Floor",
    "image": "layers/customs/1_3rd-floor.png",
    "order": 2,
-   "minHeight": 5.7,
-   "maxHeight": 1000,
+   "floorKey": "3",
+   "minHeight": 5.0,
+   "maxHeight": 10000.0,
    "extents": [
     {
-     "minHeight": 5.7,
-     "maxHeight": 1000.0,
+     "minHeight": 5.0,
+     "maxHeight": 10000.0,
      "bounds": [
       [
-       165.0,
-       125.0,
-       243.0,
-       190.0
-      ]
-     ]
-    },
-    {
-     "minHeight": 7.7,
-     "maxHeight": 11.3,
-     "bounds": [
-      [
-       22.0,
-       -73.0,
-       73.0,
-       -38.0
-      ]
-     ]
-    },
-    {
-     "minHeight": 6.7,
-     "maxHeight": 11.6,
-     "bounds": [
-      [
-       88.0,
-       -64.0,
-       126.0,
-       -35.0
-      ]
-     ]
-    },
-    {
-     "minHeight": 8.0,
-     "maxHeight": 11.1,
-     "bounds": [
-      [
-       246.0,
-       -79.0,
-       279.0,
-       -1.4
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "name": "4th Floor",
-   "image": "layers/customs/2_4th-floor.png",
-   "order": 3,
-   "minHeight": 11.2,
-   "maxHeight": 54.7,
-   "extents": [
-    {
-     "minHeight": 11.2,
-     "maxHeight": 54.7,
-     "bounds": [
-      [
-       246.0,
-       -79.0,
-       279.0,
-       -1.4
+       125,
+       95,
+       255,
+       225
       ]
      ]
     }
@@ -311,49 +148,20 @@
   {
    "name": "Underground",
    "image": "layers/customs/3_underground.png",
-   "order": 4,
-   "minHeight": -1000,
+   "order": 3,
+   "floorKey": "-1",
+   "minHeight": -10000.0,
    "maxHeight": 0.5,
    "extents": [
     {
-     "minHeight": -1000.0,
+     "minHeight": -10000.0,
      "maxHeight": 0.5,
      "bounds": [
       [
-       620.0,
-       -137.0,
-       635.0,
-       -125.0
-      ],
-      [
-       458.0,
-       -122.0,
-       473.0,
-       -110.0
-      ],
-      [
-       308.0,
-       -184.0,
-       314.0,
-       -173.0
-      ],
-      [
-       323.0,
-       -88.0,
-       349.0,
-       -32.0
-      ],
-      [
-       193.0,
-       -158.0,
-       219.0,
-       -137.0
-      ],
-      [
-       88.0,
-       -61.0,
-       122.0,
-       -40.0
+       145,
+       -190,
+       250,
+       -95
       ]
      ]
     }
@@ -365,19 +173,22 @@
    "name": "Ground Floor",
    "image": "",
    "order": 0,
-   "minHeight": -1.0,
-   "maxHeight": 3.0
+   "floorKey": "1",
+   "minHeight": 0.4,
+   "maxHeight": 3.51,
+   "extents": []
   },
   {
    "name": "2nd Floor",
    "image": "layers/factory/0_2nd-floor.png",
    "order": 1,
-   "minHeight": 3,
-   "maxHeight": 6,
+   "floorKey": "2",
+   "minHeight": 3.51,
+   "maxHeight": 7.38,
    "extents": [
     {
-     "minHeight": 3.0,
-     "maxHeight": 6.0,
+     "minHeight": 3.51,
+     "maxHeight": 7.38,
      "bounds": []
     }
    ]
@@ -386,11 +197,12 @@
    "name": "3rd Floor",
    "image": "layers/factory/1_3rd-floor.png",
    "order": 2,
-   "minHeight": 6,
-   "maxHeight": 10000,
+   "floorKey": "3",
+   "minHeight": 7.38,
+   "maxHeight": 10000.0,
    "extents": [
     {
-     "minHeight": 6.0,
+     "minHeight": 7.38,
      "maxHeight": 10000.0,
      "bounds": []
     }
@@ -400,13 +212,71 @@
    "name": "Tunnels",
    "image": "layers/factory/2_tunnels.png",
    "order": 3,
-   "minHeight": -10000,
-   "maxHeight": -1,
+   "floorKey": "-1",
+   "minHeight": -10000.0,
+   "maxHeight": 0.4,
    "extents": [
     {
      "minHeight": -10000.0,
-     "maxHeight": -1.0,
+     "maxHeight": 0.4,
      "bounds": []
+    }
+   ]
+  }
+ ],
+ "woods": [
+  {
+   "name": "Ground",
+   "image": "",
+   "order": 0,
+   "floorKey": "1",
+   "minHeight": -10000.0,
+   "maxHeight": 10000.0,
+   "extents": []
+  },
+  {
+   "name": "地下1层",
+   "image": "layers/woods/1_1.png",
+   "order": 1,
+   "floorKey": "-1",
+   "minHeight": -10.0,
+   "maxHeight": 30.0,
+   "extents": [
+    {
+     "minHeight": -10.0,
+     "maxHeight": 5.2,
+     "bounds": [
+      [
+       -391.35,
+       12.46,
+       -386.51,
+       24.56
+      ]
+     ]
+    },
+    {
+     "minHeight": -10.0,
+     "maxHeight": 5.2,
+     "bounds": [
+      [
+       -393,
+       20,
+       -390.2,
+       25.5
+      ]
+     ]
+    },
+    {
+     "minHeight": -10.0,
+     "maxHeight": 30.0,
+     "bounds": [
+      [
+       -340,
+       -475,
+       -220,
+       -345
+      ]
+     ]
     }
    ]
   }
@@ -416,25 +286,28 @@
    "name": "Ground Floor",
    "image": "",
    "order": 0,
-   "minHeight": -1000.0,
-   "maxHeight": 25.0
+   "floorKey": "1",
+   "minHeight": -10000.0,
+   "maxHeight": 10000.0,
+   "extents": []
   },
   {
    "name": "2nd Floor",
    "image": "layers/interchange/0_2nd-floor.png",
    "order": 1,
-   "minHeight": 25,
-   "maxHeight": 34,
+   "floorKey": "2",
+   "minHeight": 25.5,
+   "maxHeight": 33.0,
    "extents": [
     {
-     "minHeight": 25.0,
-     "maxHeight": 34.0,
+     "minHeight": 25.5,
+     "maxHeight": 33.0,
      "bounds": [
       [
-       -222.0,
-       -327.0,
-       120.0,
-       218.0
+       -200,
+       -340,
+       140,
+       240
       ]
      ]
     }
@@ -444,18 +317,19 @@
    "name": "3rd Floor",
    "image": "layers/interchange/1_3rd-floor.png",
    "order": 2,
-   "minHeight": 34,
-   "maxHeight": 1000,
+   "floorKey": "3",
+   "minHeight": 33.0,
+   "maxHeight": 10000.0,
    "extents": [
     {
-     "minHeight": 34.0,
-     "maxHeight": 1000.0,
+     "minHeight": 33.0,
+     "maxHeight": 10000.0,
      "bounds": [
       [
-       -222.0,
-       -327.0,
-       120.0,
-       218.0
+       -200,
+       -240,
+       140,
+       140
       ]
      ]
     }
@@ -467,20 +341,30 @@
    "name": "Ground",
    "image": "",
    "order": 0,
-   "minHeight": -0.9,
-   "maxHeight": 2.0
+   "floorKey": "1",
+   "minHeight": -10000.0,
+   "maxHeight": 10000.0,
+   "extents": []
   },
   {
    "name": "2nd Floor",
    "image": "layers/shoreline/0_2nd-floor.png",
    "order": 1,
-   "minHeight": -1,
-   "maxHeight": 2,
+   "floorKey": "2",
+   "minHeight": -0.5,
+   "maxHeight": 2.1,
    "extents": [
     {
-     "minHeight": -1.0,
-     "maxHeight": 2.0,
-     "bounds": []
+     "minHeight": -0.5,
+     "maxHeight": 2.1,
+     "bounds": [
+      [
+       -330,
+       -130,
+       -150,
+       -50
+      ]
+     ]
     }
    ]
   },
@@ -488,13 +372,21 @@
    "name": "3rd Floor",
    "image": "layers/shoreline/1_3rd-floor.png",
    "order": 2,
-   "minHeight": 2,
-   "maxHeight": 1000,
+   "floorKey": "3",
+   "minHeight": 2.1,
+   "maxHeight": 10000.0,
    "extents": [
     {
-     "minHeight": 2.0,
-     "maxHeight": 1000.0,
-     "bounds": []
+     "minHeight": 2.1,
+     "maxHeight": 10000.0,
+     "bounds": [
+      [
+       -330,
+       -130,
+       -150,
+       -50
+      ]
+     ]
     }
    ]
   },
@@ -502,24 +394,19 @@
    "name": "Underground",
    "image": "layers/shoreline/2_underground.png",
    "order": 3,
-   "minHeight": -1000,
-   "maxHeight": -5,
+   "floorKey": "-1",
+   "minHeight": -10000.0,
+   "maxHeight": -3.0,
    "extents": [
     {
-     "minHeight": -1000.0,
-     "maxHeight": -5.0,
+     "minHeight": -10000.0,
+     "maxHeight": -3.0,
      "bounds": [
       [
-       -237.0,
-       -104.0,
-       -137.0,
-       -68.0
-      ],
-      [
-       -268.0,
-       -163.0,
-       -234.0,
-       -134.0
+       -330,
+       -130,
+       -150,
+       -50
       ]
      ]
     }
@@ -531,151 +418,117 @@
    "name": "Ground",
    "image": "",
    "order": 0,
-   "minHeight": -1000.0,
-   "maxHeight": 18.0
+   "floorKey": "1",
+   "minHeight": -8.0,
+   "maxHeight": -3.71,
+   "extents": []
   },
   {
    "name": "2nd Floor",
    "image": "layers/reserve/0_2nd-floor.png",
    "order": 1,
-   "minHeight": -4.3,
-   "maxHeight": 25.7,
+   "floorKey": "2",
+   "minHeight": -3.71,
+   "maxHeight": 25.5,
    "extents": [
     {
-     "minHeight": 22.1,
-     "maxHeight": 25.7,
+     "minHeight": -3.71,
+     "maxHeight": -0.92,
+     "bounds": []
+    },
+    {
+     "minHeight": 22.0,
+     "maxHeight": 25.5,
      "bounds": [
       [
-       -17.0,
-       164.0,
-       1.0,
-       199.0
+       -45,
+       158,
+       8,
+       192
       ]
      ]
     },
     {
-     "minHeight": -3.5,
-     "maxHeight": -0.64,
+     "minHeight": 23.560000000000002,
+     "maxHeight": 24.36,
      "bounds": [
       [
-       -177.0,
-       26.0,
-       -77.0,
-       106.0
-      ],
-      [
-       51.0,
-       59.0,
-       62.0,
-       108.0
+       -45.9,
+       133.22,
+       22.1,
+       201.22
       ]
      ]
     },
     {
-     "minHeight": -3.5,
-     "maxHeight": -0.64,
+     "minHeight": 23.41,
+     "maxHeight": 24.209999999999997,
      "bounds": [
       [
-       -177.0,
-       -37.0,
-       -104.0,
-       5.0
+       -43.6,
+       167.53,
+       24.4,
+       235.53
       ]
      ]
     },
     {
-     "minHeight": -3.9,
-     "maxHeight": -0.6,
+     "minHeight": -0.21000000000000002,
+     "maxHeight": 0.5900000000000001,
      "bounds": [
       [
-       -85.0,
-       -47.0,
-       -47.0,
-       -18.0
+       145.71,
+       -200.12,
+       213.71,
+       -132.12
       ]
      ]
     },
     {
-     "minHeight": -4.3,
-     "maxHeight": -2.2,
+     "minHeight": -0.19000000000000003,
+     "maxHeight": 0.61,
      "bounds": [
       [
-       -78.0,
-       -13.0,
-       -19.91,
-       39.0
+       110.5,
+       -186.38,
+       178.5,
+       -118.38
       ]
      ]
     },
     {
-     "minHeight": -3.8,
-     "maxHeight": -1.1,
+     "minHeight": -0.15000000000000002,
+     "maxHeight": 0.65,
      "bounds": [
       [
-       -2.0,
-       -50.0,
-       99.0,
-       7.0
+       115.30000000000001,
+       -164.15,
+       183.3,
+       -96.15
       ]
      ]
     },
     {
-     "minHeight": -1.9,
-     "maxHeight": 11.3,
+     "minHeight": -0.23,
+     "maxHeight": 0.5700000000000001,
      "bounds": [
       [
-       137.0,
-       -175.0,
-       191.0,
-       -120.0
+       153.08,
+       -174.74,
+       221.08,
+       -106.74000000000001
       ]
      ]
     },
     {
-     "minHeight": 1.0,
-     "maxHeight": 8.0,
+     "minHeight": -0.27,
+     "maxHeight": 0.53,
      "bounds": [
       [
-       -119.0,
-       -156.0,
-       -109.0,
-       -147.0
-      ],
-      [
-       289.0,
-       -92.0,
-       299.0,
-       -82.0
-      ],
-      [
-       -7.0,
-       -210.0,
-       3.0,
-       -200.0
-      ],
-      [
-       185.0,
-       -260.0,
-       195.0,
-       -250.0
-      ],
-      [
-       266.0,
-       17.0,
-       276.0,
-       27.0
-      ]
-     ]
-    },
-    {
-     "minHeight": -4.1,
-     "maxHeight": -1.2,
-     "bounds": [
-      [
-       -146.0,
-       -139.0,
-       -128.0,
-       -120.0
+       143.22,
+       -193.62,
+       211.22,
+       -125.62
       ]
      ]
     }
@@ -685,78 +538,72 @@
    "name": "3rd Floor",
    "image": "layers/reserve/1_3rd-floor.png",
    "order": 2,
-   "minHeight": -2.2,
-   "maxHeight": 29.3,
+   "floorKey": "3",
+   "minHeight": -0.92,
+   "maxHeight": 29.0,
    "extents": [
     {
-     "minHeight": 25.7,
-     "maxHeight": 29.3,
+     "minHeight": -0.92,
+     "maxHeight": 2.15,
+     "bounds": []
+    },
+    {
+     "minHeight": 25.5,
+     "maxHeight": 29.0,
      "bounds": [
       [
-       -17.0,
-       164.0,
-       1.0,
-       199.0
+       -45,
+       158,
+       8,
+       192
       ]
      ]
     },
     {
-     "minHeight": -0.64,
-     "maxHeight": 2.23,
+     "minHeight": 1.5,
+     "maxHeight": 5.5,
      "bounds": [
       [
-       -177.0,
-       26.0,
-       -77.0,
-       106.0
+       135,
+       -180,
+       175,
+       -135
       ]
      ]
     },
     {
-     "minHeight": -0.64,
-     "maxHeight": 2.23,
+     "minHeight": 2.97,
+     "maxHeight": 3.77,
      "bounds": [
       [
-       -177.0,
-       -37.0,
-       -104.0,
-       5.0
+       121.44,
+       -191.78,
+       189.44,
+       -123.78
       ]
      ]
     },
     {
-     "minHeight": -0.6,
-     "maxHeight": 10.0,
+     "minHeight": 26.96,
+     "maxHeight": 27.759999999999998,
      "bounds": [
       [
-       -85.0,
-       -47.0,
-       -47.0,
-       -18.0
+       -45.94,
+       133.31,
+       22.060000000000002,
+       201.31
       ]
      ]
     },
     {
-     "minHeight": -2.2,
-     "maxHeight": 2.14,
+     "minHeight": 27.03,
+     "maxHeight": 27.83,
      "bounds": [
       [
-       -78.0,
-       -13.0,
-       -19.91,
-       39.0
-      ]
-     ]
-    },
-    {
-     "minHeight": -1.1,
-     "maxHeight": 1.6,
-     "bounds": [
-      [
-       -2.0,
-       -50.0,
-       99.0,
-       7.0
+       -34.53,
+       163.56,
+       33.47,
+       231.56
       ]
      ]
     }
@@ -766,54 +613,36 @@
    "name": "4th Floor",
    "image": "layers/reserve/2_4th-floor.png",
    "order": 3,
-   "minHeight": 1.6,
-   "maxHeight": 36,
+   "floorKey": "4",
+   "minHeight": 2.15,
+   "maxHeight": 34.5,
    "extents": [
     {
-     "minHeight": 29.3,
-     "maxHeight": 36.0,
-     "bounds": [
-      [
-       -17.0,
-       164.0,
-       1.0,
-       199.0
-      ]
-     ]
-    },
-    {
-     "minHeight": 2.23,
-     "maxHeight": 5.0,
-     "bounds": [
-      [
-       -177.0,
-       26.0,
-       -77.0,
-       106.0
-      ]
-     ]
-    },
-    {
      "minHeight": 2.15,
-     "maxHeight": 6.6,
+     "maxHeight": 5.31,
+     "bounds": []
+    },
+    {
+     "minHeight": 29.0,
+     "maxHeight": 34.5,
      "bounds": [
       [
-       -78.0,
-       -13.0,
-       -19.91,
-       39.0
+       -45,
+       158,
+       8,
+       192
       ]
      ]
     },
     {
-     "minHeight": 1.6,
-     "maxHeight": 4.7,
+     "minHeight": 30.700000000000003,
+     "maxHeight": 31.5,
      "bounds": [
       [
-       -2.0,
-       -50.0,
-       99.0,
-       7.0
+       -34.1,
+       145.62,
+       33.9,
+       213.62
       ]
      ]
     }
@@ -823,18 +652,36 @@
    "name": "5th Floor",
    "image": "layers/reserve/3_5th-floor.png",
    "order": 4,
-   "minHeight": 5,
-   "maxHeight": 9.5,
+   "floorKey": "5",
+   "minHeight": 5.31,
+   "maxHeight": 10000.0,
    "extents": [
     {
-     "minHeight": 5.0,
-     "maxHeight": 9.5,
+     "minHeight": 5.31,
+     "maxHeight": 10000.0,
+     "bounds": []
+    },
+    {
+     "minHeight": 33.81,
+     "maxHeight": 34.61,
      "bounds": [
       [
-       -177.0,
-       26.0,
-       -77.0,
-       106.0
+       -47.88,
+       135.67,
+       20.119999999999997,
+       203.67
+      ]
+     ]
+    },
+    {
+     "minHeight": 33.88,
+     "maxHeight": 34.68,
+     "bounds": [
+      [
+       -35.46,
+       142.79,
+       32.54,
+       210.79
       ]
      ]
     }
@@ -844,78 +691,108 @@
    "name": "Bunkers",
    "image": "layers/reserve/4_bunkers.png",
    "order": 5,
-   "minHeight": -10000,
-   "maxHeight": 18,
+   "floorKey": "-1",
+   "minHeight": -10000.0,
+   "maxHeight": 17.5,
    "extents": [
     {
      "minHeight": -10000.0,
-     "maxHeight": -7.27,
+     "maxHeight": -8.0,
+     "bounds": []
+    },
+    {
+     "minHeight": -20.0,
+     "maxHeight": 17.5,
      "bounds": [
       [
-       18.0,
-       -208.0,
-       128.0,
-       -33.0
-      ],
-      [
-       -176.0,
-       -42.0,
-       -46.0,
-       127.0
+       -72,
+       168,
+       -45,
+       193
       ]
      ]
     },
     {
-     "minHeight": -10000.0,
-     "maxHeight": -12.0,
+     "minHeight": -15.0,
+     "maxHeight": -4.5,
      "bounds": [
       [
-       -124.0,
-       124.0,
-       -40.0,
-       189.0
+       -115,
+       65,
+       -65,
+       115
       ]
      ]
     },
     {
-     "minHeight": -10000.0,
-     "maxHeight": 18.0,
+     "minHeight": -8.03,
+     "maxHeight": -7.2299999999999995,
      "bounds": [
       [
-       -65.0,
-       173.0,
-       23.0,
-       189.0
+       -120.19,
+       54.790000000000006,
+       -52.19,
+       122.79
       ]
      ]
     },
     {
-     "minHeight": -7.27,
-     "maxHeight": -3.2,
+     "minHeight": -6.62,
+     "maxHeight": -5.819999999999999,
      "bounds": [
       [
-       19.0,
-       -196.0,
-       74.0,
-       -149.0
+       -97.58,
+       144.73,
+       -29.58,
+       212.73
       ]
      ]
     },
     {
-     "minHeight": -11.0,
-     "maxHeight": -4.6,
+     "minHeight": -3.23,
+     "maxHeight": -2.43,
      "bounds": [
       [
-       -274.0,
-       -79.0,
-       -246.0,
-       -53.0
-      ],
+       -87.84,
+       143.34,
+       -19.840000000000003,
+       211.34
+      ]
+     ]
+    },
+    {
+     "minHeight": 0.15000000000000002,
+     "maxHeight": 0.9500000000000001,
+     "bounds": [
       [
-       126.0,
-       -26.0,
-       238.0,
-       45.0
+       -93.13,
+       151.86,
+       -25.130000000000003,
+       219.86
+      ]
+     ]
+    },
+    {
+     "minHeight": 6.909999999999999,
+     "maxHeight": 7.71,
+     "bounds": [
+      [
+       -87.64,
+       143.83,
+       -19.64,
+       211.83
+      ]
+     ]
+    },
+    {
+     "minHeight": 13.77,
+     "maxHeight": 14.57,
+     "bounds": [
+      [
+       -88.15,
+       146.56,
+       -20.15,
+       214.56
       ]
      ]
     }
@@ -927,27 +804,23 @@
    "name": "First Level",
    "image": "",
    "order": 0,
-   "minHeight": -0.9,
-   "maxHeight": 3.0
+   "floorKey": "1",
+   "minHeight": -0.5,
+   "maxHeight": 3.8,
+   "extents": []
   },
   {
    "name": "Second Level",
    "image": "layers/the-lab/0_second-level.png",
    "order": 1,
-   "minHeight": 3,
-   "maxHeight": 10000,
+   "floorKey": "2",
+   "minHeight": 3.8,
+   "maxHeight": 10000.0,
    "extents": [
     {
-     "minHeight": 3.0,
+     "minHeight": 3.8,
      "maxHeight": 10000.0,
-     "bounds": [
-      [
-       -271.0,
-       -422.0,
-       -101.0,
-       -270.0
-      ]
-     ]
+     "bounds": []
     }
    ]
   },
@@ -955,13 +828,341 @@
    "name": "Technical",
    "image": "layers/the-lab/1_technical.png",
    "order": 2,
-   "minHeight": -10000,
-   "maxHeight": -0.9,
+   "floorKey": "-1",
+   "minHeight": -10000.0,
+   "maxHeight": -0.5,
    "extents": [
     {
      "minHeight": -10000.0,
-     "maxHeight": -0.9,
+     "maxHeight": -0.5,
      "bounds": []
+    }
+   ]
+  }
+ ],
+ "lighthouse": [
+  {
+   "name": "Ground",
+   "image": "",
+   "order": 0,
+   "floorKey": "1",
+   "minHeight": -10000.0,
+   "maxHeight": 10000.0,
+   "extents": []
+  },
+  {
+   "name": "地下2层",
+   "image": "layers/lighthouse/1_2.png",
+   "order": 1,
+   "floorKey": "-2",
+   "minHeight": 32.0,
+   "maxHeight": 35.9,
+   "extents": [
+    {
+     "minHeight": 32.0,
+     "maxHeight": 35.9,
+     "bounds": [
+      [
+       -115.3,
+       77.8,
+       -101.3,
+       110
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "地下1层",
+   "image": "layers/lighthouse/2_1.png",
+   "order": 2,
+   "floorKey": "-1",
+   "minHeight": -10000.0,
+   "maxHeight": 40.3,
+   "extents": [
+    {
+     "minHeight": -10000.0,
+     "maxHeight": 15.0,
+     "bounds": [
+      [
+       -70.5,
+       313,
+       -46,
+       337.5
+      ]
+     ]
+    },
+    {
+     "minHeight": -10000.0,
+     "maxHeight": 15.0,
+     "bounds": [
+      [
+       -93,
+       334.5,
+       -54,
+       352
+      ]
+     ]
+    },
+    {
+     "minHeight": -10000.0,
+     "maxHeight": 15.0,
+     "bounds": [
+      [
+       -84.5,
+       348.5,
+       -74.5,
+       373.5
+      ]
+     ]
+    },
+    {
+     "minHeight": -10000.0,
+     "maxHeight": 15.0,
+     "bounds": [
+      [
+       -121.5,
+       364,
+       -74.5,
+       380.5
+      ]
+     ]
+    },
+    {
+     "minHeight": -10000.0,
+     "maxHeight": 15.0,
+     "bounds": [
+      [
+       -122.5,
+       374,
+       -101.5,
+       403
+      ]
+     ]
+    },
+    {
+     "minHeight": -10000.0,
+     "maxHeight": 15.0,
+     "bounds": [
+      [
+       -166.5,
+       394,
+       -103,
+       424.5
+      ]
+     ]
+    },
+    {
+     "minHeight": 36.0,
+     "maxHeight": 40.3,
+     "bounds": [
+      [
+       -131.5,
+       69,
+       -109,
+       115.8
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "2层",
+   "image": "layers/lighthouse/3_2.png",
+   "order": 3,
+   "floorKey": "2",
+   "minHeight": -10000.0,
+   "maxHeight": 10000.0,
+   "extents": [
+    {
+     "minHeight": -10000.0,
+     "maxHeight": 10000.0,
+     "bounds": [
+      [
+       123.06,
+       268.18,
+       139.08,
+       303.94
+      ]
+     ]
+    },
+    {
+     "minHeight": 43.0,
+     "maxHeight": 60.0,
+     "bounds": [
+      [
+       -124.8,
+       81.8,
+       -117,
+       91.8
+      ]
+     ]
+    },
+    {
+     "minHeight": 21.6,
+     "maxHeight": 24.7,
+     "bounds": [
+      [
+       -88.5,
+       -95,
+       -70.2,
+       -54
+      ]
+     ]
+    },
+    {
+     "minHeight": 7.8,
+     "maxHeight": 13.0,
+     "bounds": [
+      [
+       27,
+       -662.5,
+       57.8,
+       -588.3
+      ]
+     ]
+    },
+    {
+     "minHeight": 8.4,
+     "maxHeight": 13.0,
+     "bounds": [
+      [
+       -133,
+       -757.8,
+       -62.5,
+       -727.3
+      ]
+     ]
+    },
+    {
+     "minHeight": 8.0,
+     "maxHeight": 13.0,
+     "bounds": [
+      [
+       -201,
+       -702,
+       -171,
+       -628
+      ]
+     ]
+    },
+    {
+     "minHeight": 15.4,
+     "maxHeight": 22.0,
+     "bounds": [
+      [
+       -193,
+       -212.8,
+       -182,
+       -198.6
+      ]
+     ]
+    },
+    {
+     "minHeight": 15.2,
+     "maxHeight": 22.0,
+     "bounds": [
+      [
+       -141.3,
+       -218.2,
+       -132,
+       -211.2
+      ]
+     ]
+    },
+    {
+     "minHeight": 9.8,
+     "maxHeight": 16.5,
+     "bounds": [
+      [
+       -79.5,
+       -298.3,
+       -68.8,
+       -274.5
+      ]
+     ]
+    },
+    {
+     "minHeight": 5.0,
+     "maxHeight": 9.5,
+     "bounds": [
+      [
+       319,
+       477.3,
+       351.2,
+       528.2
+      ]
+     ]
+    },
+    {
+     "minHeight": 18.5,
+     "maxHeight": 25.5,
+     "bounds": [
+      [
+       349.2,
+       524.8,
+       418.5,
+       563.8
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "3层",
+   "image": "layers/lighthouse/4_3.png",
+   "order": 4,
+   "floorKey": "3",
+   "minHeight": 13.0,
+   "maxHeight": 10000.0,
+   "extents": [
+    {
+     "minHeight": 24.7,
+     "maxHeight": 29.5,
+     "bounds": [
+      [
+       -86.2,
+       -79.3,
+       -81.2,
+       -70.3
+      ]
+     ]
+    },
+    {
+     "minHeight": 13.0,
+     "maxHeight": 10000.0,
+     "bounds": [
+      [
+       27,
+       -662.5,
+       57.8,
+       -588.3
+      ]
+     ]
+    },
+    {
+     "minHeight": 13.0,
+     "maxHeight": 10000.0,
+     "bounds": [
+      [
+       -133,
+       -757.8,
+       -62.5,
+       -727.3
+      ]
+     ]
+    },
+    {
+     "minHeight": 13.0,
+     "maxHeight": 10000.0,
+     "bounds": [
+      [
+       -201,
+       -702,
+       -171,
+       -628
+      ]
+     ]
     }
    ]
   }
@@ -971,20 +1172,71 @@
    "name": "Ground",
    "image": "",
    "order": 0,
-   "minHeight": -1000.0,
-   "maxHeight": 10.0
+   "floorKey": "1",
+   "minHeight": -10000.0,
+   "maxHeight": 6.1,
+   "extents": []
   },
   {
    "name": "2nd Floor",
    "image": "layers/streets-of-tarkov/0_2nd-floor.png",
    "order": 1,
-   "minHeight": 10,
-   "maxHeight": 15,
+   "floorKey": "2",
+   "minHeight": 2.8,
+   "maxHeight": 9.6,
    "extents": [
     {
-     "minHeight": 10.0,
-     "maxHeight": 15.0,
+     "minHeight": 6.1,
+     "maxHeight": 9.6,
      "bounds": []
+    },
+    {
+     "minHeight": 2.8,
+     "maxHeight": 6.1,
+     "bounds": [
+      [
+       170,
+       100,
+       205,
+       145
+      ]
+     ]
+    },
+    {
+     "minHeight": 4.6,
+     "maxHeight": 6.1,
+     "bounds": [
+      [
+       215,
+       155,
+       250,
+       195
+      ]
+     ]
+    },
+    {
+     "minHeight": 7.99,
+     "maxHeight": 8.790000000000001,
+     "bounds": [
+      [
+       150.62,
+       256.19,
+       234.62,
+       340.19
+      ]
+     ]
+    },
+    {
+     "minHeight": 7.46,
+     "maxHeight": 8.26,
+     "bounds": [
+      [
+       164.25,
+       354.35,
+       248.25,
+       438.35
+      ]
+     ]
     }
    ]
   },
@@ -992,13 +1244,26 @@
    "name": "3rd Floor",
    "image": "layers/streets-of-tarkov/1_3rd-floor.png",
    "order": 2,
-   "minHeight": 15,
-   "maxHeight": 20,
+   "floorKey": "3",
+   "minHeight": 9.6,
+   "maxHeight": 12.1,
    "extents": [
     {
-     "minHeight": 15.0,
-     "maxHeight": 20.0,
+     "minHeight": 9.6,
+     "maxHeight": 12.1,
      "bounds": []
+    },
+    {
+     "minHeight": 10.49,
+     "maxHeight": 11.290000000000001,
+     "bounds": [
+      [
+       163.83,
+       354.2,
+       247.83,
+       438.2
+      ]
+     ]
     }
    ]
   },
@@ -1006,13 +1271,50 @@
    "name": "4th Floor",
    "image": "layers/streets-of-tarkov/2_4th-floor.png",
    "order": 3,
-   "minHeight": 20,
-   "maxHeight": 25,
+   "floorKey": "4",
+   "minHeight": 9.5,
+   "maxHeight": 14.2,
    "extents": [
     {
-     "minHeight": 20.0,
-     "maxHeight": 25.0,
+     "minHeight": 12.1,
+     "maxHeight": 14.2,
      "bounds": []
+    },
+    {
+     "minHeight": 9.5,
+     "maxHeight": 12.2,
+     "bounds": [
+      [
+       30,
+       205,
+       90,
+       265
+      ]
+     ]
+    },
+    {
+     "minHeight": 10.389999999999999,
+     "maxHeight": 11.19,
+     "bounds": [
+      [
+       16.78,
+       193.09,
+       100.78,
+       277.09000000000003
+      ]
+     ]
+    },
+    {
+     "minHeight": 12.87,
+     "maxHeight": 13.67,
+     "bounds": [
+      [
+       7.43,
+       96.33000000000001,
+       91.43,
+       180.33
+      ]
+     ]
     }
    ]
   },
@@ -1020,13 +1322,26 @@
    "name": "5th Floor",
    "image": "layers/streets-of-tarkov/3_5th-floor.png",
    "order": 4,
-   "minHeight": 25,
-   "maxHeight": 10000,
+   "floorKey": "5",
+   "minHeight": 14.2,
+   "maxHeight": 10000.0,
    "extents": [
     {
-     "minHeight": 25.0,
+     "minHeight": 14.2,
      "maxHeight": 10000.0,
      "bounds": []
+    },
+    {
+     "minHeight": 14.65,
+     "maxHeight": 15.450000000000001,
+     "bounds": [
+      [
+       84.53,
+       102.47,
+       168.53,
+       186.47
+      ]
+     ]
     }
    ]
   },
@@ -1034,15 +1349,81 @@
    "name": "Underground",
    "image": "layers/streets-of-tarkov/4_underground.png",
    "order": 5,
-   "minHeight": -10000,
-   "maxHeight": -6,
+   "floorKey": "-1",
+   "minHeight": -8.0,
+   "maxHeight": 2.5,
    "extents": [
     {
-     "minHeight": -10000.0,
-     "maxHeight": -6.0,
-     "bounds": []
+     "minHeight": -8.0,
+     "maxHeight": 2.5,
+     "bounds": [
+      [
+       -35,
+       -40,
+       50,
+       45
+      ]
+     ]
+    },
+    {
+     "minHeight": -5.0,
+     "maxHeight": 2.5,
+     "bounds": [
+      [
+       180,
+       360,
+       250,
+       430
+      ]
+     ]
+    },
+    {
+     "minHeight": -2.55,
+     "maxHeight": -1.75,
+     "bounds": [
+      [
+       -33.81,
+       -38.56,
+       50.19,
+       45.44
+      ]
+     ]
+    },
+    {
+     "minHeight": -0.13,
+     "maxHeight": 0.67,
+     "bounds": [
+      [
+       175.4,
+       355.78,
+       259.4,
+       439.78
+      ]
+     ]
     }
    ]
+  }
+ ],
+ "the-labyrinth": [
+  {
+   "name": "底层",
+   "image": "",
+   "order": 0,
+   "floorKey": "1",
+   "minHeight": -10000.0,
+   "maxHeight": 10000.0,
+   "extents": []
+  }
+ ],
+ "terminal": [
+  {
+   "name": "底层",
+   "image": "",
+   "order": 0,
+   "floorKey": "1",
+   "minHeight": -10000.0,
+   "maxHeight": 10000.0,
+   "extents": []
   }
  ],
  "icebreaker": [
@@ -1050,19 +1431,22 @@
    "name": "Deck",
    "image": "",
    "order": 0,
-   "minHeight": -10000.0,
-   "maxHeight": 18.92
+   "floorKey": "1",
+   "minHeight": 19.15,
+   "maxHeight": 21.81,
+   "extents": []
   },
   {
    "name": "Infirmary",
    "image": "layers/icebreaker/0_infirmary.png",
    "order": 1,
-   "minHeight": 18.92,
-   "maxHeight": 19.56,
+   "floorKey": "1",
+   "minHeight": 19.15,
+   "maxHeight": 21.81,
    "extents": [
     {
-     "minHeight": 18.92,
-     "maxHeight": 19.56,
+     "minHeight": 19.15,
+     "maxHeight": 21.81,
      "bounds": []
     }
    ]
@@ -1071,12 +1455,13 @@
    "name": "Helipad",
    "image": "layers/icebreaker/1_helipad.png",
    "order": 2,
-   "minHeight": 19.57,
-   "maxHeight": 22.1,
+   "floorKey": "2",
+   "minHeight": 21.81,
+   "maxHeight": 23.98,
    "extents": [
     {
-     "minHeight": 19.57,
-     "maxHeight": 22.1,
+     "minHeight": 21.81,
+     "maxHeight": 23.98,
      "bounds": []
     }
    ]
@@ -1085,12 +1470,13 @@
    "name": "Gym/Canteen",
    "image": "layers/icebreaker/2_gym-canteen.png",
    "order": 3,
-   "minHeight": 22.2,
-   "maxHeight": 25.2,
+   "floorKey": "3",
+   "minHeight": 23.98,
+   "maxHeight": 26.69,
    "extents": [
     {
-     "minHeight": 22.2,
-     "maxHeight": 25.2,
+     "minHeight": 23.98,
+     "maxHeight": 26.69,
      "bounds": []
     }
    ]
@@ -1099,12 +1485,13 @@
    "name": "Accommodation (lower)",
    "image": "layers/icebreaker/3_accommodation-lower.png",
    "order": 4,
-   "minHeight": 25.3,
-   "maxHeight": 28.2,
+   "floorKey": "4",
+   "minHeight": 26.69,
+   "maxHeight": 29.37,
    "extents": [
     {
-     "minHeight": 25.3,
-     "maxHeight": 28.2,
+     "minHeight": 26.69,
+     "maxHeight": 29.37,
      "bounds": []
     }
    ]
@@ -1113,12 +1500,13 @@
    "name": "Accommodation (mid)",
    "image": "layers/icebreaker/4_accommodation-mid.png",
    "order": 5,
-   "minHeight": 28.3,
-   "maxHeight": 31.3,
+   "floorKey": "5",
+   "minHeight": 29.37,
+   "maxHeight": 32.04,
    "extents": [
     {
-     "minHeight": 28.3,
-     "maxHeight": 31.3,
+     "minHeight": 29.37,
+     "maxHeight": 32.04,
      "bounds": []
     }
    ]
@@ -1127,12 +1515,13 @@
    "name": "Accommodation (upper)",
    "image": "layers/icebreaker/5_accommodation-upper.png",
    "order": 6,
-   "minHeight": 31.4,
-   "maxHeight": 34.4,
+   "floorKey": "6",
+   "minHeight": 32.04,
+   "maxHeight": 34.77,
    "extents": [
     {
-     "minHeight": 31.4,
-     "maxHeight": 34.4,
+     "minHeight": 32.04,
+     "maxHeight": 34.77,
      "bounds": []
     }
    ]
@@ -1141,12 +1530,13 @@
    "name": "Officers' Deck",
    "image": "layers/icebreaker/6_officers-deck.png",
    "order": 7,
-   "minHeight": 34.5,
-   "maxHeight": 37.5,
+   "floorKey": "7",
+   "minHeight": 34.77,
+   "maxHeight": 37.49,
    "extents": [
     {
-     "minHeight": 34.5,
-     "maxHeight": 37.5,
+     "minHeight": 34.77,
+     "maxHeight": 37.49,
      "bounds": []
     }
    ]
@@ -1155,12 +1545,13 @@
    "name": "Stairs (blocked)",
    "image": "layers/icebreaker/7_stairs-blocked.png",
    "order": 8,
-   "minHeight": 37.6,
-   "maxHeight": 40.6,
+   "floorKey": "8",
+   "minHeight": 37.49,
+   "maxHeight": 40.2,
    "extents": [
     {
-     "minHeight": 37.6,
-     "maxHeight": 40.6,
+     "minHeight": 37.49,
+     "maxHeight": 40.2,
      "bounds": []
     }
    ]
@@ -1169,12 +1560,13 @@
    "name": "Bridge",
    "image": "layers/icebreaker/8_bridge.png",
    "order": 9,
-   "minHeight": 40.7,
-   "maxHeight": 43.7,
+   "floorKey": "9",
+   "minHeight": 40.2,
+   "maxHeight": 43.21,
    "extents": [
     {
-     "minHeight": 40.7,
-     "maxHeight": 43.7,
+     "minHeight": 40.2,
+     "maxHeight": 43.21,
      "bounds": []
     }
    ]
@@ -1183,11 +1575,12 @@
    "name": "Bridge Roof",
    "image": "layers/icebreaker/9_bridge-roof.png",
    "order": 10,
-   "minHeight": 43.8,
-   "maxHeight": 10000,
+   "floorKey": "10",
+   "minHeight": 43.21,
+   "maxHeight": 10000.0,
    "extents": [
     {
-     "minHeight": 43.8,
+     "minHeight": 43.21,
      "maxHeight": 10000.0,
      "bounds": []
     }
@@ -1197,12 +1590,13 @@
    "name": "Control Room",
    "image": "layers/icebreaker/10_control-room.png",
    "order": 11,
-   "minHeight": -10000,
-   "maxHeight": 3.5,
+   "floorKey": "-4",
+   "minHeight": -10000.0,
+   "maxHeight": 10.51,
    "extents": [
     {
      "minHeight": -10000.0,
-     "maxHeight": 3.5,
+     "maxHeight": 10.51,
      "bounds": []
     }
    ]
@@ -1211,12 +1605,13 @@
    "name": "Engine Room",
    "image": "layers/icebreaker/11_engine-room.png",
    "order": 12,
-   "minHeight": 3.6,
-   "maxHeight": 5.6,
+   "floorKey": "-3",
+   "minHeight": 10.51,
+   "maxHeight": 11.855,
    "extents": [
     {
-     "minHeight": 3.6,
-     "maxHeight": 5.6,
+     "minHeight": 10.51,
+     "maxHeight": 11.855,
      "bounds": []
     }
    ]
@@ -1225,12 +1620,13 @@
    "name": "Engine Room (upper)",
    "image": "layers/icebreaker/12_engine-room-upper.png",
    "order": 13,
-   "minHeight": 5.7,
-   "maxHeight": 8.7,
+   "floorKey": "-3",
+   "minHeight": 11.855,
+   "maxHeight": 13.2,
    "extents": [
     {
-     "minHeight": 5.7,
-     "maxHeight": 8.7,
+     "minHeight": 11.855,
+     "maxHeight": 13.2,
      "bounds": []
     }
    ]
@@ -1239,12 +1635,13 @@
    "name": "Fuel Pumps (lower)",
    "image": "layers/icebreaker/13_fuel-pumps-lower.png",
    "order": 14,
-   "minHeight": 8.8,
-   "maxHeight": 11.8,
+   "floorKey": "-2",
+   "minHeight": 13.2,
+   "maxHeight": 14.559999999999999,
    "extents": [
     {
-     "minHeight": 8.8,
-     "maxHeight": 11.8,
+     "minHeight": 13.2,
+     "maxHeight": 14.559999999999999,
      "bounds": []
     }
    ]
@@ -1253,12 +1650,13 @@
    "name": "Fuel Pumps",
    "image": "layers/icebreaker/14_fuel-pumps.png",
    "order": 15,
-   "minHeight": 11.9,
-   "maxHeight": 14.9,
+   "floorKey": "-2",
+   "minHeight": 14.559999999999999,
+   "maxHeight": 15.92,
    "extents": [
     {
-     "minHeight": 11.9,
-     "maxHeight": 14.9,
+     "minHeight": 14.559999999999999,
+     "maxHeight": 15.92,
      "bounds": []
     }
    ]
@@ -1267,12 +1665,13 @@
    "name": "Storage/Security",
    "image": "layers/icebreaker/15_storage-security.png",
    "order": 16,
-   "minHeight": 15,
-   "maxHeight": 18.93,
+   "floorKey": "-1",
+   "minHeight": 15.92,
+   "maxHeight": 19.15,
    "extents": [
     {
-     "minHeight": 15.0,
-     "maxHeight": 18.93,
+     "minHeight": 15.92,
+     "maxHeight": 19.15,
      "bounds": []
     }
    ]

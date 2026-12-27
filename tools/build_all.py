@@ -83,7 +83,10 @@ def main() -> None:
         run("build_data.py", [])
         run("build_story.py", [])
 
-    # 4. Optional gates: the three self-check suites + map coverage.
+    # 4. Site category tree / markers / icon sidecar (offline from the snapshot).
+    run("build_site_markers.py", [])
+
+    # 5. Optional gates: the three self-check suites + map coverage.
     if check:
         print("\n=== check.ps1 ===", flush=True)
         r = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass",

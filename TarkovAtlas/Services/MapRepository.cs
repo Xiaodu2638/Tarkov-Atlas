@@ -83,6 +83,7 @@ public sealed class MapRepository
             throw new InvalidDataException("mapdata.json 中没有地图。");
 
         LoadMarkers();
+        LoadSite();
         LoadLayers();
         LoadHazards();
     }
@@ -111,6 +112,24 @@ public sealed class MapRepository
                 map.Btrs = pts.Btrs;
                 map.Loot = pts.Loot;
             }
+        }
+        catch (Exception ex)
+        {
+            AppPaths.LogCrash(ex);
+        }
+    }
+
+    /// <summary>Attach the eftarkov category tree / static markers (site-markers.json).</summary>
+    private void LoadSite()
+    {
+        try
+        {
+            if (!File.Exists(AppPaths.SiteMarkersPath)) return;
+            var data = JsonSerializer.Deserialize(File.ReadAllText(AppPaths.SiteMarkersPath),
+                AppJsonContext.Default.SiteMarkersManifest);
+            if (data is null) return;
+            foreach (var map in _maps)
+                if (data.Maps.TryGetValue(map.Key, out var site)) map.Site = site;
         }
         catch (Exception ex)
         {
