@@ -197,12 +197,12 @@
      {
       "value": "keep",
       "title": "自己留着加固手提箱",
-      "text": "对话选择：箱子留在我这里\n\n经验值 80000\n\nPrapor 好感 -0.7\n\n解锁成就“在商言商”（该成就是隐藏成就，PVE模式没有隐藏成就）"
+      "text": "对话选择：箱子留在我这里\n\n\n经验值 80000\n\n\nPrapor 好感 -0.7\n\n\n解锁成就“在商言商”（该成就是隐藏成就，PVE模式没有隐藏成就）"
      },
      {
       "value": "handover",
       "title": "把加固手提箱交给Prapor",
-      "text": "对话选择：我找到箱子了\n\n经验值 80000\n\n奖励卢布 1,500,000\n\n解锁成就“一诺千金”（该成就是隐藏成就，PVE模式没有隐藏成就）"
+      "text": "对话选择：我找到箱子了\n\n\n经验值 80000\n\n\n奖励卢布 1,500,000\n\n\n解锁成就“一诺千金”（该成就是隐藏成就，PVE模式没有隐藏成就）"
      }
     ]
    }
@@ -561,6 +561,15 @@
      "hasCoordinates": false
     },
     {
+     "id": "6aba0b9e8f7de6d27c8a7003",
+     "text": "将钥匙卡插入对讲机读卡器",
+     "map": "",
+     "mapName": "",
+     "x": 0.0,
+     "z": 0.0,
+     "hasCoordinates": false
+    },
+    {
      "id": "6aea5f5be53ca10802b1c002",
      "text": "将钥匙卡插入对讲机读卡器",
      "map": "",
@@ -669,7 +678,7 @@
      "hasCoordinates": false
     }
    ],
-   "objectiveCount": 22,
+   "objectiveCount": 23,
    "choice": {
     "key": "case_choice2",
     "title": "选择你要做的结局",
@@ -798,6 +807,15 @@
       {
        "id": "6aba0b9e394dfc1d5dac3c02",
        "text": "抵达港口码头的入口通道",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aba0b9e8f7de6d27c8a7003",
+       "text": "将钥匙卡插入对讲机读卡器",
        "map": "",
        "mapName": "",
        "x": 0.0,
@@ -1117,6 +1135,15 @@
       {
        "id": "6aba0b9e394dfc1d5dac3c02",
        "text": "抵达港口码头的入口通道",
+       "map": "",
+       "mapName": "",
+       "x": 0.0,
+       "z": 0.0,
+       "hasCoordinates": false
+      },
+      {
+       "id": "6aba0b9e8f7de6d27c8a7003",
+       "text": "将钥匙卡插入对讲机读卡器",
        "map": "",
        "mapName": "",
        "x": 0.0,
