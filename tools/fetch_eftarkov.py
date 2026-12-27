@@ -166,11 +166,14 @@ def parse_task(tid: str, html: str) -> dict:
     m = re.search(r"等级\s*(\d+)\s*\+", html)
     rec["level"] = int(m.group(1)) if m else 0
 
-    # Map chips: "<i class='fas fa-map'></i>海关". "不限制地图" means no map.
+    # Map chips: "<i class='fas fa-map mr-1'></i>海关". "不限制地图" means no map.
+    # Do NOT match "fa-map-marker-alt" (the per-objective "在互动地图上查看位置"
+    # link): the old loose regex swallowed that button's <span> and polluted
+    # maps with a fake "在互动地图上查看位置" entry for most tasks.
     maps = []
-    for chip in re.findall(r'<i class="fas fa-map[^"]*"></i>([\s\S]*?)</span>', html):
+    for chip in re.findall(r'<i class="fas fa-map(?:\s[^"]*)?"></i>([\s\S]*?)</span>', html):
         name = text_of(chip)
-        if not name or "不限制" in name:
+        if not name or "不限制" in name or "互动地图" in name:
             continue
         for part in re.split(r"[/、,，]", name):
             part = part.strip()

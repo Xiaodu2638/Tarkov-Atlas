@@ -311,12 +311,12 @@
     "id": "6a9c8f00ff2443630ae2b401",
     "map_id": "653e6760052c01c1c805532f",
     "parent_id": null,
-    "name": "通行证文件",
+    "name": "第一赛季通行证文件",
     "icon": "",
     "sort_order": 8,
     "status": 1,
     "created_at": "2026-09-06 05:52:00",
-    "updated_at": "2026-12-07 14:49:44"
+    "updated_at": "2026-12-27 11:56:49"
    }
   ],
   "markers": [
@@ -1950,7 +1950,7 @@
     "image_url": "/uploads/infoImg/202609061704598835.webp",
     "area_points": [],
     "category_key": "6a9c8f22cbc16e0fa6651601",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -1991,7 +1991,7 @@
     "image_url": "/uploads/infoImg/202609061712457393.webp",
     "area_points": [],
     "category_key": "6a9c8f22cbc16e0fa6651601",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -2032,7 +2032,7 @@
     "image_url": "/uploads/infoImg/202609061713544074.webp",
     "area_points": [],
     "category_key": "6a9c8f22cbc16e0fa6651601",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -2073,7 +2073,7 @@
     "image_url": "/uploads/infoImg/202609061715312697.webp",
     "area_points": [],
     "category_key": "6a9c8f22cbc16e0fa6651601",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -2114,7 +2114,7 @@
     "image_url": "/uploads/infoImg/202609061717182691.webp",
     "area_points": [],
     "category_key": "6a9c8f22cbc16e0fa6651601",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -2155,7 +2155,7 @@
     "image_url": "/uploads/infoImg/202609061718481563.webp",
     "area_points": [],
     "category_key": "6a9c8f22cbc16e0fa6651601",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -2196,7 +2196,7 @@
     "image_url": "/uploads/infoImg/202609061719243209.webp",
     "area_points": [],
     "category_key": "6a9c8f22cbc16e0fa6651601",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -2237,7 +2237,7 @@
     "image_url": "/uploads/infoImg/202609061720307364.webp",
     "area_points": [],
     "category_key": "6a9c8f22cbc16e0fa6651601",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -2278,7 +2278,7 @@
     "image_url": "/uploads/infoImg/202609061721057298.webp",
     "area_points": [],
     "category_key": "6a9c8f22cbc16e0fa6651601",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -2319,7 +2319,7 @@
     "image_url": "/uploads/infoImg/202609061722444841.webp",
     "area_points": [],
     "category_key": "6a9c8f22cbc16e0fa6651601",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "-1"
    },
@@ -2360,7 +2360,7 @@
     "image_url": "/uploads/infoImg/202609061723394216.webp",
     "area_points": [],
     "category_key": "6a9c8f22cbc16e0fa6651601",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "-1"
    },
@@ -2401,7 +2401,7 @@
     "image_url": "/uploads/infoImg/202609061724355791.webp",
     "area_points": [],
     "category_key": "6a9c8f22cbc16e0fa6651601",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -2442,7 +2442,7 @@
     "image_url": "/uploads/infoImg/202609061725095646.webp",
     "area_points": [],
     "category_key": "6a9c8f22cbc16e0fa6651601",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -2483,7 +2483,7 @@
     "image_url": "/uploads/infoImg/202609061725446060.webp",
     "area_points": [],
     "category_key": "6a9c8f22cbc16e0fa6651601",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -2524,7 +2524,7 @@
     "image_url": "/uploads/infoImg/202609061726129123.webp",
     "area_points": [],
     "category_key": "6a9c8f22cbc16e0fa6651601",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -2606,7 +2606,7 @@
     "image_url": "/uploads/infoImg/202609061728057608.webp",
     "area_points": [],
     "category_key": "6a9c8f2e1b8c96a420fa6e01",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -2647,7 +2647,7 @@
     "image_url": "/uploads/infoImg/202609061729031207.webp",
     "area_points": [],
     "category_key": "6a9c8f2e1b8c96a420fa6e01",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -2688,7 +2688,7 @@
     "image_url": "/uploads/infoImg/202609061730132838.webp",
     "area_points": [],
     "category_key": "6a9c8f2e1b8c96a420fa6e01",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -2729,7 +2729,7 @@
     "image_url": "/uploads/infoImg/202609061730597812.webp",
     "area_points": [],
     "category_key": "6a9c8f2e1b8c96a420fa6e01",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -2770,7 +2770,7 @@
     "image_url": "/uploads/infoImg/202609061731596368.webp",
     "area_points": [],
     "category_key": "6a9c8f2e1b8c96a420fa6e01",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -2811,7 +2811,7 @@
     "image_url": "/uploads/infoImg/202609061732428571.webp",
     "area_points": [],
     "category_key": "6a9c8f2e1b8c96a420fa6e01",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -2852,7 +2852,7 @@
     "image_url": "/uploads/infoImg/202609061734002831.webp",
     "area_points": [],
     "category_key": "6a9c8f2e1b8c96a420fa6e01",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -2893,7 +2893,7 @@
     "image_url": "/uploads/infoImg/202609061735072199.webp",
     "area_points": [],
     "category_key": "6a9c8f2e1b8c96a420fa6e01",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -2934,7 +2934,7 @@
     "image_url": "/uploads/infoImg/202609061736009302.webp",
     "area_points": [],
     "category_key": "6a9c8f2e1b8c96a420fa6e01",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -2975,7 +2975,7 @@
     "image_url": "/uploads/infoImg/202609061736285177.webp",
     "area_points": [],
     "category_key": "6a9c8f2e1b8c96a420fa6e01",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -3016,7 +3016,7 @@
     "image_url": "/uploads/infoImg/202609061737021356.webp",
     "area_points": [],
     "category_key": "6a9c8f2e1b8c96a420fa6e01",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -3057,7 +3057,7 @@
     "image_url": "/uploads/infoImg/202609061737463396.webp",
     "area_points": [],
     "category_key": "6a9c8f2e1b8c96a420fa6e01",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -3098,7 +3098,7 @@
     "image_url": "/uploads/infoImg/202609061738596845.webp",
     "area_points": [],
     "category_key": "6a9c8f2e1b8c96a420fa6e01",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -3139,7 +3139,7 @@
     "image_url": "/uploads/infoImg/202609061739303507.webp",
     "area_points": [],
     "category_key": "6a9c8f2e1b8c96a420fa6e01",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -3180,7 +3180,7 @@
     "image_url": "/uploads/infoImg/202609061739573598.webp",
     "area_points": [],
     "category_key": "6a9c8f2e1b8c96a420fa6e01",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -7013,12 +7013,12 @@
     "id": "6a9c916aa71e6e1d681f9401",
     "map_id": "56f40101d2720b2a4d8b45d6",
     "parent_id": null,
-    "name": "通行证文件",
+    "name": "第一赛季通行证文件",
     "icon": "",
     "sort_order": 7,
     "status": 1,
     "created_at": "2026-09-06 06:02:18",
-    "updated_at": "2026-09-24 07:54:15"
+    "updated_at": "2026-12-27 11:56:57"
    }
   ],
   "markers": [
@@ -7341,6 +7341,47 @@
     ],
     "category_key": "6a9c9145620e30398df24001",
     "category_path": "出生点 - Knight",
+    "floor": "1"
+   },
+   {
+    "id": "6b307abb35802b1ea889a201",
+    "map_id": "56f40101d2720b2a4d8b45d6",
+    "floor_key": "1",
+    "category": "任务地点",
+    "category_id": "6a9c915cdeea5132ee307d01",
+    "title": "No One Walks Away from This Business",
+    "description": "在海关使用 MS2000 指示器标记 拖车停车场 撤离点",
+    "about_html": null,
+    "image": null,
+    "images_json": "[\"202612271040417696\"]",
+    "task_id": "6afff81825e7cd0e1237ed7f",
+    "key_item_id": null,
+    "item_id": null,
+    "item_ids_json": "[]",
+    "boss_id": null,
+    "marker_type": "point",
+    "area_points_json": null,
+    "parent_marker_id": "",
+    "x": 2258.606,
+    "y": 147.421,
+    "icon": "/uploads/mapIcon/quest_objective.png",
+    "color": "#01e59b",
+    "display_title": false,
+    "sort_order": 0,
+    "status": 1,
+    "created_at": "2026-12-27 10:40:59",
+    "updated_at": "2026-12-27 10:40:59",
+    "story_relations": [],
+    "story_unlock_ids": [],
+    "story_objective_ids": [],
+    "image_urls": [
+     "/uploads/infoImg/202612271040417696.webp"
+    ],
+    "image_url": "/uploads/infoImg/202612271040417696.webp",
+    "area_points": [],
+    "category_key": "6a9c915cdeea5132ee307d01",
+    "category_path": "任务相关 - 任务地点",
+    "attached_areas": [],
     "floor": "1"
    },
    {
@@ -8823,6 +8864,47 @@
     "area_points": [],
     "category_key": "6a9c90efcbcf823d8ea1ce01",
     "category_path": "撤离点 - SCAV",
+    "attached_areas": [],
+    "floor": "1"
+   },
+   {
+    "id": "6b3083a80e72e49e8f146801",
+    "map_id": "56f40101d2720b2a4d8b45d6",
+    "floor_key": "1",
+    "category": "任务地点",
+    "category_id": "6a9c915cdeea5132ee307d01",
+    "title": "The Guiding Hand - Trails",
+    "description": "在海关地图的储备站转移点旁找到Povodoyr的痕迹",
+    "about_html": null,
+    "image": null,
+    "images_json": "[\"202612271115312837\"]",
+    "task_id": "6afff81825e7cd0e1237ebbb",
+    "key_item_id": null,
+    "item_id": null,
+    "item_ids_json": "[]",
+    "boss_id": null,
+    "marker_type": "point",
+    "area_points_json": null,
+    "parent_marker_id": "",
+    "x": 284.05,
+    "y": 842.415,
+    "icon": "/uploads/mapIcon/quest_objective.png",
+    "color": "#01e59b",
+    "display_title": false,
+    "sort_order": 0,
+    "status": 1,
+    "created_at": "2026-12-27 11:19:04",
+    "updated_at": "2026-12-27 11:19:04",
+    "story_relations": [],
+    "story_unlock_ids": [],
+    "story_objective_ids": [],
+    "image_urls": [
+     "/uploads/infoImg/202612271115312837.webp"
+    ],
+    "image_url": "/uploads/infoImg/202612271115312837.webp",
+    "area_points": [],
+    "category_key": "6a9c915cdeea5132ee307d01",
+    "category_path": "任务相关 - 任务地点",
     "attached_areas": [],
     "floor": "1"
    },
@@ -18361,7 +18443,7 @@
     "image_url": "/uploads/infoImg/202609062115139894.webp",
     "area_points": [],
     "category_key": "6a9c918d614c2fe80c487201",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -18402,7 +18484,7 @@
     "image_url": "/uploads/infoImg/202609062121066238.webp",
     "area_points": [],
     "category_key": "6a9c918d614c2fe80c487201",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -18443,7 +18525,7 @@
     "image_url": "/uploads/infoImg/202609062131359123.webp",
     "area_points": [],
     "category_key": "6a9c918d614c2fe80c487201",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "3"
    },
@@ -18484,7 +18566,7 @@
     "image_url": "/uploads/infoImg/202609062130262159.webp",
     "area_points": [],
     "category_key": "6a9c918d614c2fe80c487201",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -18525,7 +18607,7 @@
     "image_url": "/uploads/infoImg/202609062132475078.webp",
     "area_points": [],
     "category_key": "6a9c918d614c2fe80c487201",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -18566,7 +18648,7 @@
     "image_url": "/uploads/infoImg/202609062133513489.webp",
     "area_points": [],
     "category_key": "6a9c918d614c2fe80c487201",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "3"
    },
@@ -18607,7 +18689,7 @@
     "image_url": "/uploads/infoImg/202609062134474757.webp",
     "area_points": [],
     "category_key": "6a9c918d614c2fe80c487201",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -18648,7 +18730,7 @@
     "image_url": "/uploads/infoImg/202609062135393112.webp",
     "area_points": [],
     "category_key": "6a9c918d614c2fe80c487201",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -18689,7 +18771,7 @@
     "image_url": "/uploads/infoImg/202609062136551496.webp",
     "area_points": [],
     "category_key": "6a9c918d614c2fe80c487201",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -18730,7 +18812,7 @@
     "image_url": "/uploads/infoImg/202609062137594757.webp",
     "area_points": [],
     "category_key": "6a9c918d614c2fe80c487201",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -18771,7 +18853,7 @@
     "image_url": "/uploads/infoImg/202609062139089706.webp",
     "area_points": [],
     "category_key": "6a9c918d614c2fe80c487201",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -18812,7 +18894,7 @@
     "image_url": "/uploads/infoImg/202609062140106600.webp",
     "area_points": [],
     "category_key": "6a9c918d614c2fe80c487201",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -18853,7 +18935,7 @@
     "image_url": "/uploads/infoImg/202609062143175360.webp",
     "area_points": [],
     "category_key": "6a9c918d614c2fe80c487201",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "3"
    },
@@ -18894,7 +18976,7 @@
     "image_url": "/uploads/infoImg/202609062145357077.webp",
     "area_points": [],
     "category_key": "6a9c918d614c2fe80c487201",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -18935,7 +19017,7 @@
     "image_url": "/uploads/infoImg/202609062146256813.webp",
     "area_points": [],
     "category_key": "6a9c918d614c2fe80c487201",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -20206,7 +20288,7 @@
     "image_url": "/uploads/infoImg/202609062157475731.webp",
     "area_points": [],
     "category_key": "6a9c919be6c226898e8d2201",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -20247,7 +20329,7 @@
     "image_url": "/uploads/infoImg/202609062158264704.webp",
     "area_points": [],
     "category_key": "6a9c919be6c226898e8d2201",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -20288,7 +20370,7 @@
     "image_url": "/uploads/infoImg/202609062159462556.webp",
     "area_points": [],
     "category_key": "6a9c919be6c226898e8d2201",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -20329,7 +20411,7 @@
     "image_url": "/uploads/infoImg/202609062200282064.webp",
     "area_points": [],
     "category_key": "6a9c919be6c226898e8d2201",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -20370,7 +20452,7 @@
     "image_url": "/uploads/infoImg/202609062201125132.webp",
     "area_points": [],
     "category_key": "6a9c919be6c226898e8d2201",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -20411,7 +20493,7 @@
     "image_url": "/uploads/infoImg/202609062202058273.webp",
     "area_points": [],
     "category_key": "6a9c919be6c226898e8d2201",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -20452,7 +20534,7 @@
     "image_url": "/uploads/infoImg/202609062203181381.webp",
     "area_points": [],
     "category_key": "6a9c919be6c226898e8d2201",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "3"
    },
@@ -20493,7 +20575,7 @@
     "image_url": "/uploads/infoImg/202609062203513964.webp",
     "area_points": [],
     "category_key": "6a9c919be6c226898e8d2201",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -20534,7 +20616,7 @@
     "image_url": "/uploads/infoImg/202609062204195632.webp",
     "area_points": [],
     "category_key": "6a9c919be6c226898e8d2201",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -20575,7 +20657,7 @@
     "image_url": "/uploads/infoImg/202609062204521445.webp",
     "area_points": [],
     "category_key": "6a9c919be6c226898e8d2201",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -20616,7 +20698,7 @@
     "image_url": "/uploads/infoImg/202609062205296046.webp",
     "area_points": [],
     "category_key": "6a9c919be6c226898e8d2201",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -20657,7 +20739,7 @@
     "image_url": "/uploads/infoImg/202609062206084673.webp",
     "area_points": [],
     "category_key": "6a9c919be6c226898e8d2201",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -20698,7 +20780,7 @@
     "image_url": "/uploads/infoImg/202609062206516000.webp",
     "area_points": [],
     "category_key": "6a9c919be6c226898e8d2201",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -20739,7 +20821,7 @@
     "image_url": "/uploads/infoImg/202609062207249744.webp",
     "area_points": [],
     "category_key": "6a9c919be6c226898e8d2201",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -20780,7 +20862,7 @@
     "image_url": "/uploads/infoImg/202609062208012356.webp",
     "area_points": [],
     "category_key": "6a9c919be6c226898e8d2201",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "2"
    }
@@ -21087,12 +21169,12 @@
     "id": "6a9c90406669c533903b9001",
     "map_id": "55f2d3fd4bdc2d5f408b4567",
     "parent_id": null,
-    "name": "通行证文件",
+    "name": "第一赛季通行证文件",
     "icon": "",
     "sort_order": 7,
     "status": 1,
     "created_at": "2026-09-06 05:57:20",
-    "updated_at": "2026-10-22 01:59:36"
+    "updated_at": "2026-12-27 11:56:52"
    }
   ],
   "markers": [
@@ -26555,7 +26637,7 @@
     "image_url": "/uploads/infoImg/202609061924229116.webp",
     "area_points": [],
     "category_key": "6a9c90d5de49b52e237c7001",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "-1"
    },
@@ -26596,7 +26678,7 @@
     "image_url": "/uploads/infoImg/202609061925541329.webp",
     "area_points": [],
     "category_key": "6a9c90d5de49b52e237c7001",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "-1"
    },
@@ -26637,7 +26719,7 @@
     "image_url": "/uploads/infoImg/202609061926342543.webp",
     "area_points": [],
     "category_key": "6a9c90d5de49b52e237c7001",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -26678,7 +26760,7 @@
     "image_url": "/uploads/infoImg/202609061926591877.webp",
     "area_points": [],
     "category_key": "6a9c90d5de49b52e237c7001",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -26719,7 +26801,7 @@
     "image_url": "/uploads/infoImg/202609061927299888.webp",
     "area_points": [],
     "category_key": "6a9c90d5de49b52e237c7001",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -26760,7 +26842,7 @@
     "image_url": "/uploads/infoImg/202609061929372966.webp",
     "area_points": [],
     "category_key": "6a9c90d5de49b52e237c7001",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -26801,7 +26883,7 @@
     "image_url": "/uploads/infoImg/202609061930241709.webp",
     "area_points": [],
     "category_key": "6a9c90d5de49b52e237c7001",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -26842,7 +26924,7 @@
     "image_url": "/uploads/infoImg/202609061930574912.webp",
     "area_points": [],
     "category_key": "6a9c90d5de49b52e237c7001",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -26883,7 +26965,7 @@
     "image_url": "/uploads/infoImg/202609061931256525.webp",
     "area_points": [],
     "category_key": "6a9c90d5de49b52e237c7001",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -26924,7 +27006,7 @@
     "image_url": "/uploads/infoImg/202609061932059587.webp",
     "area_points": [],
     "category_key": "6a9c90d5de49b52e237c7001",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -26965,7 +27047,7 @@
     "image_url": "/uploads/infoImg/202609061932288311.webp",
     "area_points": [],
     "category_key": "6a9c90d5de49b52e237c7001",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -27006,7 +27088,7 @@
     "image_url": "/uploads/infoImg/202609061932557899.webp",
     "area_points": [],
     "category_key": "6a9c90d5de49b52e237c7001",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "3"
    },
@@ -27047,7 +27129,7 @@
     "image_url": "/uploads/infoImg/202609061933411125.webp",
     "area_points": [],
     "category_key": "6a9c90d5de49b52e237c7001",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "3"
    },
@@ -27088,7 +27170,7 @@
     "image_url": "/uploads/infoImg/202609061934574495.webp",
     "area_points": [],
     "category_key": "6a9c90d5de49b52e237c7001",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "3"
    },
@@ -27129,7 +27211,7 @@
     "image_url": "/uploads/infoImg/202609061935362162.webp",
     "area_points": [],
     "category_key": "6a9c90d5de49b52e237c7001",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "3"
    },
@@ -27827,7 +27909,7 @@
     "image_url": "/uploads/infoImg/202609061853422817.webp",
     "area_points": [],
     "category_key": "6a9c90cdb00c95a81bfe2001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "3"
    },
@@ -27868,7 +27950,7 @@
     "image_url": "/uploads/infoImg/202609061854467611.webp",
     "area_points": [],
     "category_key": "6a9c90cdb00c95a81bfe2001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "3"
    },
@@ -27909,7 +27991,7 @@
     "image_url": "/uploads/infoImg/202609061855242329.webp",
     "area_points": [],
     "category_key": "6a9c90cdb00c95a81bfe2001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "3"
    },
@@ -27950,7 +28032,7 @@
     "image_url": "/uploads/infoImg/202609061915294934.webp",
     "area_points": [],
     "category_key": "6a9c90cdb00c95a81bfe2001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "3"
    },
@@ -27991,7 +28073,7 @@
     "image_url": "/uploads/infoImg/202609061916001945.webp",
     "area_points": [],
     "category_key": "6a9c90cdb00c95a81bfe2001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -28032,7 +28114,7 @@
     "image_url": "/uploads/infoImg/202609061916414906.webp",
     "area_points": [],
     "category_key": "6a9c90cdb00c95a81bfe2001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -28073,7 +28155,7 @@
     "image_url": "/uploads/infoImg/202609061917232814.webp",
     "area_points": [],
     "category_key": "6a9c90cdb00c95a81bfe2001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -28114,7 +28196,7 @@
     "image_url": "/uploads/infoImg/202609061917571386.webp",
     "area_points": [],
     "category_key": "6a9c90cdb00c95a81bfe2001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -28155,7 +28237,7 @@
     "image_url": "/uploads/infoImg/202609061918465978.webp",
     "area_points": [],
     "category_key": "6a9c90cdb00c95a81bfe2001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -28196,7 +28278,7 @@
     "image_url": "/uploads/infoImg/202609061919183676.webp",
     "area_points": [],
     "category_key": "6a9c90cdb00c95a81bfe2001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -28237,7 +28319,7 @@
     "image_url": "/uploads/infoImg/202609061920066181.webp",
     "area_points": [],
     "category_key": "6a9c90cdb00c95a81bfe2001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -28278,7 +28360,7 @@
     "image_url": "/uploads/infoImg/202609061920368359.webp",
     "area_points": [],
     "category_key": "6a9c90cdb00c95a81bfe2001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -28319,7 +28401,7 @@
     "image_url": "/uploads/infoImg/202609061921054146.webp",
     "area_points": [],
     "category_key": "6a9c90cdb00c95a81bfe2001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -28360,7 +28442,7 @@
     "image_url": "/uploads/infoImg/202609061921541906.webp",
     "area_points": [],
     "category_key": "6a9c90cdb00c95a81bfe2001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "-1"
    },
@@ -28401,7 +28483,7 @@
     "image_url": "/uploads/infoImg/202609061922268666.webp",
     "area_points": [],
     "category_key": "6a9c90cdb00c95a81bfe2001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "-1"
    },
@@ -28861,12 +28943,12 @@
     "id": "6a9c924c6fd502ed4e9e2901",
     "map_id": "5704e3c2d2720bac5b8b4567",
     "parent_id": null,
-    "name": "通行证文件",
+    "name": "第一赛季通行证文件",
     "icon": "",
     "sort_order": 8,
     "status": 1,
     "created_at": "2026-09-06 06:06:04",
-    "updated_at": "2026-12-08 03:08:26"
+    "updated_at": "2026-12-27 11:57:01"
    }
   ],
   "markers": [
@@ -30680,6 +30762,47 @@
     "area_points": [],
     "category_key": "6ab2f0cec3ccf99e1c530a01",
     "category_path": "可互动 - 钥匙",
+    "attached_areas": [],
+    "floor": "1"
+   },
+   {
+    "id": "6b30835ae71675686ca9f901",
+    "map_id": "5704e3c2d2720bac5b8b4567",
+    "floor_key": "1",
+    "category": "任务地点",
+    "category_id": "6a9c923748c336dfdfb83d01",
+    "title": "The Guiding Hand - Trails",
+    "description": "在森林地图的灯塔转移点旁找到Povodoyr的痕迹",
+    "about_html": null,
+    "image": null,
+    "images_json": "[\"202612271115244790\"]",
+    "task_id": "6afff81825e7cd0e1237ebbb",
+    "key_item_id": null,
+    "item_id": null,
+    "item_ids_json": "[]",
+    "boss_id": null,
+    "marker_type": "point",
+    "area_points_json": null,
+    "parent_marker_id": "",
+    "x": 235.689,
+    "y": 2484.979,
+    "icon": "/uploads/mapIcon/quest_objective.png",
+    "color": "#f59e0b",
+    "display_title": false,
+    "sort_order": 0,
+    "status": 1,
+    "created_at": "2026-12-27 11:17:46",
+    "updated_at": "2026-12-27 11:17:46",
+    "story_relations": [],
+    "story_unlock_ids": [],
+    "story_objective_ids": [],
+    "image_urls": [
+     "/uploads/infoImg/202612271115244790.webp"
+    ],
+    "image_url": "/uploads/infoImg/202612271115244790.webp",
+    "area_points": [],
+    "category_key": "6a9c923748c336dfdfb83d01",
+    "category_path": "任务相关 - 任务地点",
     "attached_areas": [],
     "floor": "1"
    },
@@ -34197,7 +34320,7 @@
     "image_url": "/uploads/infoImg/202609070146382248.webp",
     "area_points": [],
     "category_key": "6a9c9267d0ae2864c8186201",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -34238,7 +34361,7 @@
     "image_url": "/uploads/infoImg/202609070147534580.webp",
     "area_points": [],
     "category_key": "6a9c9267d0ae2864c8186201",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -34279,7 +34402,7 @@
     "image_url": "/uploads/infoImg/202609070149546339.webp",
     "area_points": [],
     "category_key": "6a9c9267d0ae2864c8186201",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -34320,7 +34443,7 @@
     "image_url": "/uploads/infoImg/202609070150315502.webp",
     "area_points": [],
     "category_key": "6a9c9267d0ae2864c8186201",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -34362,7 +34485,7 @@
     "image_url": "/uploads/infoImg/202609070151129615.webp",
     "area_points": [],
     "category_key": "6a9c9267d0ae2864c8186201",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -34403,7 +34526,7 @@
     "image_url": "/uploads/infoImg/202609070152117459.webp",
     "area_points": [],
     "category_key": "6a9c9267d0ae2864c8186201",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -34444,7 +34567,7 @@
     "image_url": "/uploads/infoImg/202609070153476991.webp",
     "area_points": [],
     "category_key": "6a9c9267d0ae2864c8186201",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -34485,7 +34608,7 @@
     "image_url": "/uploads/infoImg/202609070154178758.webp",
     "area_points": [],
     "category_key": "6a9c9267d0ae2864c8186201",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "-1"
    },
@@ -34526,7 +34649,7 @@
     "image_url": "/uploads/infoImg/202609070155029496.webp",
     "area_points": [],
     "category_key": "6a9c9267d0ae2864c8186201",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -34567,7 +34690,7 @@
     "image_url": "/uploads/infoImg/202609070155559572.webp",
     "area_points": [],
     "category_key": "6a9c9267d0ae2864c8186201",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -34608,7 +34731,7 @@
     "image_url": "/uploads/infoImg/202609070156182330.webp",
     "area_points": [],
     "category_key": "6a9c9267d0ae2864c8186201",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -34649,7 +34772,7 @@
     "image_url": "/uploads/infoImg/202609070157121007.webp",
     "area_points": [],
     "category_key": "6a9c9267d0ae2864c8186201",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -34690,7 +34813,7 @@
     "image_url": "/uploads/infoImg/202609070157453590.webp",
     "area_points": [],
     "category_key": "6a9c9267d0ae2864c8186201",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -34731,7 +34854,7 @@
     "image_url": "/uploads/infoImg/202609070158185215.webp",
     "area_points": [],
     "category_key": "6a9c9267d0ae2864c8186201",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -34772,7 +34895,7 @@
     "image_url": "/uploads/infoImg/202609070158385167.webp",
     "area_points": [],
     "category_key": "6a9c9267d0ae2864c8186201",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -35360,7 +35483,7 @@
     "image_url": "/uploads/infoImg/202609070102227511.webp",
     "area_points": [],
     "category_key": "6a9c925e323155036259e901",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -35401,7 +35524,7 @@
     "image_url": "/uploads/infoImg/202609070103466168.webp",
     "area_points": [],
     "category_key": "6a9c925e323155036259e901",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -35442,7 +35565,7 @@
     "image_url": "/uploads/infoImg/202609070105115541.webp",
     "area_points": [],
     "category_key": "6a9c925e323155036259e901",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -35483,7 +35606,7 @@
     "image_url": "/uploads/infoImg/202609070105545915.webp",
     "area_points": [],
     "category_key": "6a9c925e323155036259e901",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -35524,7 +35647,7 @@
     "image_url": "/uploads/infoImg/202609070106241571.webp",
     "area_points": [],
     "category_key": "6a9c925e323155036259e901",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -35565,7 +35688,7 @@
     "image_url": "/uploads/infoImg/202609070107371089.webp",
     "area_points": [],
     "category_key": "6a9c925e323155036259e901",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -35606,7 +35729,7 @@
     "image_url": "/uploads/infoImg/202609070108244539.webp",
     "area_points": [],
     "category_key": "6a9c925e323155036259e901",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -35647,7 +35770,7 @@
     "image_url": "/uploads/infoImg/202609070109054932.webp",
     "area_points": [],
     "category_key": "6a9c925e323155036259e901",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -35688,7 +35811,7 @@
     "image_url": "/uploads/infoImg/202609070110102642.webp",
     "area_points": [],
     "category_key": "6a9c925e323155036259e901",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -35729,7 +35852,7 @@
     "image_url": "/uploads/infoImg/202609070110498470.webp",
     "area_points": [],
     "category_key": "6a9c925e323155036259e901",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -35770,7 +35893,7 @@
     "image_url": "/uploads/infoImg/202609070111185658.webp",
     "area_points": [],
     "category_key": "6a9c925e323155036259e901",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -35811,7 +35934,7 @@
     "image_url": "/uploads/infoImg/202609070112134558.webp",
     "area_points": [],
     "category_key": "6a9c925e323155036259e901",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -35852,7 +35975,7 @@
     "image_url": "/uploads/infoImg/202609070112542070.webp",
     "area_points": [],
     "category_key": "6a9c925e323155036259e901",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -35893,7 +36016,7 @@
     "image_url": "/uploads/infoImg/202609070113523018.webp",
     "area_points": [],
     "category_key": "6a9c925e323155036259e901",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -35934,7 +36057,7 @@
     "image_url": "/uploads/infoImg/202609070114172573.webp",
     "area_points": [],
     "category_key": "6a9c925e323155036259e901",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -41308,12 +41431,12 @@
     "id": "6a9c949ac9f92e1069e78e01",
     "map_id": "5714dbc024597771384a510d",
     "parent_id": null,
-    "name": "通行证文件",
+    "name": "第一赛季通行证文件",
     "icon": "",
     "sort_order": 8,
     "status": 1,
     "created_at": "2026-09-06 06:15:54",
-    "updated_at": "2026-12-09 20:51:37"
+    "updated_at": "2026-12-27 11:57:12"
    }
   ],
   "markers": [
@@ -47702,7 +47825,7 @@
     "image_url": "/uploads/infoImg/202609070537421600.webp",
     "area_points": [],
     "category_key": "6a9c94b9d730a121bf01de01",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -47743,7 +47866,7 @@
     "image_url": "/uploads/infoImg/202609070538116277.webp",
     "area_points": [],
     "category_key": "6a9c94b9d730a121bf01de01",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -47784,7 +47907,7 @@
     "image_url": "/uploads/infoImg/202609070539148741.webp",
     "area_points": [],
     "category_key": "6a9c94b9d730a121bf01de01",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -47825,7 +47948,7 @@
     "image_url": "/uploads/infoImg/202609070539283485.webp",
     "area_points": [],
     "category_key": "6a9c94b9d730a121bf01de01",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -47866,7 +47989,7 @@
     "image_url": "/uploads/infoImg/202609070540496934.webp",
     "area_points": [],
     "category_key": "6a9c94b9d730a121bf01de01",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -47907,7 +48030,7 @@
     "image_url": "/uploads/infoImg/202609070541209827.webp",
     "area_points": [],
     "category_key": "6a9c94b9d730a121bf01de01",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -47948,7 +48071,7 @@
     "image_url": "/uploads/infoImg/202609070542121391.webp",
     "area_points": [],
     "category_key": "6a9c94b9d730a121bf01de01",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -47989,7 +48112,7 @@
     "image_url": "/uploads/infoImg/202609070542455081.webp",
     "area_points": [],
     "category_key": "6a9c94b9d730a121bf01de01",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -48030,7 +48153,7 @@
     "image_url": "/uploads/infoImg/202609070543372280.webp",
     "area_points": [],
     "category_key": "6a9c94b9d730a121bf01de01",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -48071,7 +48194,7 @@
     "image_url": "/uploads/infoImg/202609070544238518.webp",
     "area_points": [],
     "category_key": "6a9c94b9d730a121bf01de01",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -48112,7 +48235,7 @@
     "image_url": "/uploads/infoImg/202609070545324242.webp",
     "area_points": [],
     "category_key": "6a9c94b9d730a121bf01de01",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -48153,7 +48276,7 @@
     "image_url": "/uploads/infoImg/202609070546412258.webp",
     "area_points": [],
     "category_key": "6a9c94b9d730a121bf01de01",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -48194,7 +48317,7 @@
     "image_url": "/uploads/infoImg/202609070547069495.webp",
     "area_points": [],
     "category_key": "6a9c94b9d730a121bf01de01",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -48235,7 +48358,7 @@
     "image_url": "/uploads/infoImg/202609070547513183.webp",
     "area_points": [],
     "category_key": "6a9c94b9d730a121bf01de01",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -48276,7 +48399,7 @@
     "image_url": "/uploads/infoImg/202609070548157100.webp",
     "area_points": [],
     "category_key": "6a9c94b9d730a121bf01de01",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -48618,7 +48741,7 @@
     "image_url": "/uploads/infoImg/202609070519547774.webp",
     "area_points": [],
     "category_key": "6a9c94a5468c69a804a51b01",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -48659,7 +48782,7 @@
     "image_url": "/uploads/infoImg/202609070524013663.webp",
     "area_points": [],
     "category_key": "6a9c94a5468c69a804a51b01",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -48700,7 +48823,7 @@
     "image_url": "/uploads/infoImg/202609070524265051.webp",
     "area_points": [],
     "category_key": "6a9c94a5468c69a804a51b01",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -48741,7 +48864,7 @@
     "image_url": "/uploads/infoImg/202609070525178356.webp",
     "area_points": [],
     "category_key": "6a9c94a5468c69a804a51b01",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -48782,7 +48905,7 @@
     "image_url": "/uploads/infoImg/202609070526401234.webp",
     "area_points": [],
     "category_key": "6a9c94a5468c69a804a51b01",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -48823,7 +48946,7 @@
     "image_url": "/uploads/infoImg/202609070527279487.webp",
     "area_points": [],
     "category_key": "6a9c94a5468c69a804a51b01",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -48864,7 +48987,7 @@
     "image_url": "/uploads/infoImg/202609070527496095.webp",
     "area_points": [],
     "category_key": "6a9c94a5468c69a804a51b01",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -48905,7 +49028,7 @@
     "image_url": "/uploads/infoImg/202609070528582246.webp",
     "area_points": [],
     "category_key": "6a9c94a5468c69a804a51b01",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -48946,7 +49069,7 @@
     "image_url": "/uploads/infoImg/202609070529314712.webp",
     "area_points": [],
     "category_key": "6a9c94a5468c69a804a51b01",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -48987,7 +49110,7 @@
     "image_url": "/uploads/infoImg/202609070530314051.webp",
     "area_points": [],
     "category_key": "6a9c94a5468c69a804a51b01",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -49028,7 +49151,7 @@
     "image_url": "/uploads/infoImg/202609070531065849.webp",
     "area_points": [],
     "category_key": "6a9c94a5468c69a804a51b01",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -49069,7 +49192,7 @@
     "image_url": "/uploads/infoImg/202609070532036874.webp",
     "area_points": [],
     "category_key": "6a9c94a5468c69a804a51b01",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -49110,7 +49233,7 @@
     "image_url": "/uploads/infoImg/202609070534336723.webp",
     "area_points": [],
     "category_key": "6a9c94a5468c69a804a51b01",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -49151,7 +49274,7 @@
     "image_url": "/uploads/infoImg/202609070535101135.webp",
     "area_points": [],
     "category_key": "6a9c94a5468c69a804a51b01",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -49192,7 +49315,7 @@
     "image_url": "/uploads/infoImg/202609070536116310.webp",
     "area_points": [],
     "category_key": "6a9c94a5468c69a804a51b01",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "3"
    },
@@ -49233,7 +49356,7 @@
     "image_url": "/uploads/infoImg/202609070536396842.webp",
     "area_points": [],
     "category_key": "6a9c94a5468c69a804a51b01",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "3"
    },
@@ -50311,12 +50434,12 @@
     "id": "6a9c93f1463c60b92a223b01",
     "map_id": "5704e554d2720bac5b8b456e",
     "parent_id": null,
-    "name": "通行证文件",
+    "name": "第一赛季通行证文件",
     "icon": "",
     "sort_order": 8,
     "status": 1,
     "created_at": "2026-09-06 06:13:05",
-    "updated_at": "2026-12-09 19:21:57"
+    "updated_at": "2026-12-27 11:57:09"
    }
   ],
   "markers": [
@@ -50696,6 +50819,88 @@
     "area_points": [],
     "category_key": "6ac5abb580f2e550c51f3e01",
     "category_path": "钥匙刷新点 - Knossos LLC 设施钥匙",
+    "attached_areas": [],
+    "floor": "1"
+   },
+   {
+    "id": "6b307b3973a9caf927219b01",
+    "map_id": "5704e554d2720bac5b8b456e",
+    "floor_key": "1",
+    "category": "任务地点",
+    "category_id": "6a9c93e188d1def6a479b901",
+    "title": "No One Walks Away from This Business",
+    "description": "在海岸线使用 MS2000 指示器标记 通往海关的路 撤离点",
+    "about_html": null,
+    "image": null,
+    "images_json": "[\"202612271042415827\"]",
+    "task_id": "6afff81825e7cd0e1237ed7f",
+    "key_item_id": null,
+    "item_id": null,
+    "item_ids_json": "[]",
+    "boss_id": null,
+    "marker_type": "point",
+    "area_points_json": null,
+    "parent_marker_id": "",
+    "x": 1420.055,
+    "y": 453.683,
+    "icon": "/uploads/mapIcon/quest_objective.png",
+    "color": "#f59e0b",
+    "display_title": false,
+    "sort_order": 0,
+    "status": 1,
+    "created_at": "2026-12-27 10:43:05",
+    "updated_at": "2026-12-27 10:43:05",
+    "story_relations": [],
+    "story_unlock_ids": [],
+    "story_objective_ids": [],
+    "image_urls": [
+     "/uploads/infoImg/202612271042415827.webp"
+    ],
+    "image_url": "/uploads/infoImg/202612271042415827.webp",
+    "area_points": [],
+    "category_key": "6a9c93e188d1def6a479b901",
+    "category_path": "任务相关 - 任务地点",
+    "attached_areas": [],
+    "floor": "1"
+   },
+   {
+    "id": "6b307bbf94e91286ee52e701",
+    "map_id": "5704e554d2720bac5b8b456e",
+    "floor_key": "1",
+    "category": "任务地点",
+    "category_id": "6a9c93e188d1def6a479b901",
+    "title": "No One Walks Away from This Business",
+    "description": "找到并获取由GPS标记的Ragman箱子\r\n需要别墅后门钥匙开门",
+    "about_html": null,
+    "image": null,
+    "images_json": "[\"202612271044198901\"]",
+    "task_id": "6afff81825e7cd0e1237ed7f",
+    "key_item_id": null,
+    "item_id": null,
+    "item_ids_json": "[]",
+    "boss_id": null,
+    "marker_type": "point",
+    "area_points_json": null,
+    "parent_marker_id": "",
+    "x": 474.779,
+    "y": 563.682,
+    "icon": "/uploads/mapIcon/quest_objective.png",
+    "color": "#f59e0b",
+    "display_title": false,
+    "sort_order": 0,
+    "status": 1,
+    "created_at": "2026-12-27 10:45:19",
+    "updated_at": "2026-12-27 10:45:19",
+    "story_relations": [],
+    "story_unlock_ids": [],
+    "story_objective_ids": [],
+    "image_urls": [
+     "/uploads/infoImg/202612271044198901.webp"
+    ],
+    "image_url": "/uploads/infoImg/202612271044198901.webp",
+    "area_points": [],
+    "category_key": "6a9c93e188d1def6a479b901",
+    "category_path": "任务相关 - 任务地点",
     "attached_areas": [],
     "floor": "1"
    },
@@ -51948,6 +52153,47 @@
     "category_path": "钥匙刷新点 - TerraGroup 集团公寓钥匙",
     "attached_areas": [],
     "floor": "3"
+   },
+   {
+    "id": "6b308a2fc02419fab3d3fd01",
+    "map_id": "5704e554d2720bac5b8b456e",
+    "floor_key": "1",
+    "category": "任务地点",
+    "category_id": "6a9c93e188d1def6a479b901",
+    "title": "The Guiding Hand - The Mark",
+    "description": "把杀手的刀埋藏在海岸线攀岩者之路撤离点河对面的树上",
+    "about_html": null,
+    "image": null,
+    "images_json": "[\"202612271146094485\"]",
+    "task_id": "6afff81825e7cd0e1237ebd3",
+    "key_item_id": null,
+    "item_id": null,
+    "item_ids_json": "[]",
+    "boss_id": null,
+    "marker_type": "point",
+    "area_points_json": null,
+    "parent_marker_id": "",
+    "x": 752.239,
+    "y": 78.213,
+    "icon": "/uploads/mapIcon/quest_objective.png",
+    "color": "#f59e0b",
+    "display_title": false,
+    "sort_order": 0,
+    "status": 1,
+    "created_at": "2026-12-27 11:46:55",
+    "updated_at": "2026-12-27 11:46:55",
+    "story_relations": [],
+    "story_unlock_ids": [],
+    "story_objective_ids": [],
+    "image_urls": [
+     "/uploads/infoImg/202612271146094485.webp"
+    ],
+    "image_url": "/uploads/infoImg/202612271146094485.webp",
+    "area_points": [],
+    "category_key": "6a9c93e188d1def6a479b901",
+    "category_path": "任务相关 - 任务地点",
+    "attached_areas": [],
+    "floor": "1"
    },
    {
     "id": "6abcaa75f674d51c937f3601",
@@ -55699,7 +55945,7 @@
     "image_url": "/uploads/infoImg/202609070403136742.webp",
     "area_points": [],
     "category_key": "6a9c941094dd164f0f8f9e01",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -55740,7 +55986,7 @@
     "image_url": "/uploads/infoImg/202609070404374094.webp",
     "area_points": [],
     "category_key": "6a9c941094dd164f0f8f9e01",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -55781,7 +56027,7 @@
     "image_url": "/uploads/infoImg/202609070405038512.webp",
     "area_points": [],
     "category_key": "6a9c941094dd164f0f8f9e01",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -55822,7 +56068,7 @@
     "image_url": "/uploads/infoImg/202609070405311801.webp",
     "area_points": [],
     "category_key": "6a9c941094dd164f0f8f9e01",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -55863,7 +56109,7 @@
     "image_url": "/uploads/infoImg/202609070406073104.webp",
     "area_points": [],
     "category_key": "6a9c941094dd164f0f8f9e01",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -55904,7 +56150,7 @@
     "image_url": "/uploads/infoImg/202609070406343789.webp",
     "area_points": [],
     "category_key": "6a9c941094dd164f0f8f9e01",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -55945,7 +56191,7 @@
     "image_url": "/uploads/infoImg/202609070407025167.webp",
     "area_points": [],
     "category_key": "6a9c941094dd164f0f8f9e01",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -55986,7 +56232,7 @@
     "image_url": "/uploads/infoImg/202609070407262076.webp",
     "area_points": [],
     "category_key": "6a9c941094dd164f0f8f9e01",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -56027,7 +56273,7 @@
     "image_url": "/uploads/infoImg/202609070407558407.webp",
     "area_points": [],
     "category_key": "6a9c941094dd164f0f8f9e01",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -56068,7 +56314,7 @@
     "image_url": "/uploads/infoImg/202609070408451684.webp",
     "area_points": [],
     "category_key": "6a9c941094dd164f0f8f9e01",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -56109,7 +56355,7 @@
     "image_url": "/uploads/infoImg/202609070409296813.webp",
     "area_points": [],
     "category_key": "6a9c941094dd164f0f8f9e01",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -56150,7 +56396,7 @@
     "image_url": "/uploads/infoImg/202609070410023321.webp",
     "area_points": [],
     "category_key": "6a9c941094dd164f0f8f9e01",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "3"
    },
@@ -56191,7 +56437,7 @@
     "image_url": "/uploads/infoImg/202609070410337977.webp",
     "area_points": [],
     "category_key": "6a9c941094dd164f0f8f9e01",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -56232,7 +56478,7 @@
     "image_url": "/uploads/infoImg/202609070411172512.webp",
     "area_points": [],
     "category_key": "6a9c941094dd164f0f8f9e01",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -56273,7 +56519,7 @@
     "image_url": "/uploads/infoImg/202609070411456323.webp",
     "area_points": [],
     "category_key": "6a9c941094dd164f0f8f9e01",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "3"
    },
@@ -56896,7 +57142,7 @@
     "image_url": "/uploads/infoImg/202609070345326237.webp",
     "area_points": [],
     "category_key": "6a9c94022053c020167cc401",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -56937,7 +57183,7 @@
     "image_url": "/uploads/infoImg/202609070348019420.webp",
     "area_points": [],
     "category_key": "6a9c94022053c020167cc401",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -56978,7 +57224,7 @@
     "image_url": "/uploads/infoImg/202609070348311200.webp",
     "area_points": [],
     "category_key": "6a9c94022053c020167cc401",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -57019,7 +57265,7 @@
     "image_url": "/uploads/infoImg/202609070349112710.webp",
     "area_points": [],
     "category_key": "6a9c94022053c020167cc401",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -57060,7 +57306,7 @@
     "image_url": "/uploads/infoImg/202609070350149884.webp",
     "area_points": [],
     "category_key": "6a9c94022053c020167cc401",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -57101,7 +57347,7 @@
     "image_url": "/uploads/infoImg/202609070351226558.webp",
     "area_points": [],
     "category_key": "6a9c94022053c020167cc401",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -57142,7 +57388,7 @@
     "image_url": "/uploads/infoImg/202609070352056364.webp",
     "area_points": [],
     "category_key": "6a9c94022053c020167cc401",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -57183,7 +57429,7 @@
     "image_url": "/uploads/infoImg/202609070353469154.webp",
     "area_points": [],
     "category_key": "6a9c94022053c020167cc401",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -57224,7 +57470,7 @@
     "image_url": "/uploads/infoImg/202609070354212174.webp",
     "area_points": [],
     "category_key": "6a9c94022053c020167cc401",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -57265,7 +57511,7 @@
     "image_url": "/uploads/infoImg/202609070355174137.webp",
     "area_points": [],
     "category_key": "6a9c94022053c020167cc401",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -57306,7 +57552,7 @@
     "image_url": "/uploads/infoImg/202609070355339771.webp",
     "area_points": [],
     "category_key": "6a9c94022053c020167cc401",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -57347,7 +57593,7 @@
     "image_url": "/uploads/infoImg/202609070358242156.webp",
     "area_points": [],
     "category_key": "6a9c94022053c020167cc401",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "3"
    },
@@ -57388,7 +57634,7 @@
     "image_url": "/uploads/infoImg/202609070400037813.webp",
     "area_points": [],
     "category_key": "6a9c94022053c020167cc401",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -57429,7 +57675,7 @@
     "image_url": "/uploads/infoImg/202609070401204433.webp",
     "area_points": [],
     "category_key": "6a9c94022053c020167cc401",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -57470,7 +57716,7 @@
     "image_url": "/uploads/infoImg/202609070401537571.webp",
     "area_points": [],
     "category_key": "6a9c94022053c020167cc401",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "3"
    },
@@ -62751,12 +62997,12 @@
     "id": "6a9c9565fc7d8ef25503a601",
     "map_id": "5704e5fad2720bc05b8b4567",
     "parent_id": null,
-    "name": "通行证文件",
+    "name": "第一赛季通行证文件",
     "icon": "",
     "sort_order": 8,
     "status": 1,
     "created_at": "2026-09-06 06:19:17",
-    "updated_at": "2026-12-11 23:41:35"
+    "updated_at": "2026-12-27 11:57:16"
    }
   ],
   "markers": [
@@ -64069,7 +64315,7 @@
     "image_url": "/uploads/infoImg/202609071948514483.webp",
     "area_points": [],
     "category_key": "6a9c95835d32b1ed6509c101",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "1"
    },
@@ -64110,7 +64356,7 @@
     "image_url": "/uploads/infoImg/202609071949514498.webp",
     "area_points": [],
     "category_key": "6a9c95835d32b1ed6509c101",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "1"
    },
@@ -64151,7 +64397,7 @@
     "image_url": "/uploads/infoImg/202609071950148446.webp",
     "area_points": [],
     "category_key": "6a9c95835d32b1ed6509c101",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "1"
    },
@@ -64192,7 +64438,7 @@
     "image_url": "/uploads/infoImg/202609071951312246.webp",
     "area_points": [],
     "category_key": "6a9c95835d32b1ed6509c101",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "1"
    },
@@ -64233,7 +64479,7 @@
     "image_url": "/uploads/infoImg/202609071952108721.webp",
     "area_points": [],
     "category_key": "6a9c95835d32b1ed6509c101",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "1"
    },
@@ -64274,7 +64520,7 @@
     "image_url": "/uploads/infoImg/202609071952478109.webp",
     "area_points": [],
     "category_key": "6a9c95835d32b1ed6509c101",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "2"
    },
@@ -64315,7 +64561,7 @@
     "image_url": "/uploads/infoImg/202609071956277688.webp",
     "area_points": [],
     "category_key": "6a9c95835d32b1ed6509c101",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "3"
    },
@@ -64356,7 +64602,7 @@
     "image_url": "/uploads/infoImg/202609071957209063.webp",
     "area_points": [],
     "category_key": "6a9c95835d32b1ed6509c101",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "3"
    },
@@ -64397,7 +64643,7 @@
     "image_url": "/uploads/infoImg/202609071958095070.webp",
     "area_points": [],
     "category_key": "6a9c95835d32b1ed6509c101",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "4"
    },
@@ -64438,7 +64684,7 @@
     "image_url": "/uploads/infoImg/202609071958348404.webp",
     "area_points": [],
     "category_key": "6a9c95835d32b1ed6509c101",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "2"
    },
@@ -64479,7 +64725,7 @@
     "image_url": "/uploads/infoImg/202609071959312451.webp",
     "area_points": [],
     "category_key": "6a9c95835d32b1ed6509c101",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "2"
    },
@@ -64520,7 +64766,7 @@
     "image_url": "/uploads/infoImg/202609072000164692.webp",
     "area_points": [],
     "category_key": "6a9c95835d32b1ed6509c101",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "2"
    },
@@ -64561,7 +64807,7 @@
     "image_url": "/uploads/infoImg/202609072001194221.webp",
     "area_points": [],
     "category_key": "6a9c95835d32b1ed6509c101",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "3"
    },
@@ -64602,7 +64848,7 @@
     "image_url": "/uploads/infoImg/202609072001535680.webp",
     "area_points": [],
     "category_key": "6a9c95835d32b1ed6509c101",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "3"
    },
@@ -64643,7 +64889,7 @@
     "image_url": "/uploads/infoImg/202609072002581630.webp",
     "area_points": [],
     "category_key": "6a9c95835d32b1ed6509c101",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "-1"
    },
@@ -64684,7 +64930,7 @@
     "image_url": "/uploads/infoImg/202609072003566864.webp",
     "area_points": [],
     "category_key": "6a9c95835d32b1ed6509c101",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "-1"
    },
@@ -67069,6 +67315,170 @@
     "area_points": [],
     "category_key": "6a9c94fdd91bc00a1ec83601",
     "category_path": "撤离点 - SCAV",
+    "attached_areas": [],
+    "floor": "1"
+   },
+   {
+    "id": "6b307ee43ba8922acf84d101",
+    "map_id": "5704e5fad2720bc05b8b4567",
+    "floor_key": "1",
+    "category": "任务地点",
+    "category_id": "6a9c954ad181c3d44fc50e01",
+    "title": "The Guiding Hand - Failed Retreat",
+    "description": "在储备站调查森林转移点",
+    "about_html": null,
+    "image": null,
+    "images_json": "[\"202612271057306027\"]",
+    "task_id": "6afff81825e7cd0e1237ebb5",
+    "key_item_id": null,
+    "item_id": null,
+    "item_ids_json": "[]",
+    "boss_id": null,
+    "marker_type": "point",
+    "area_points_json": null,
+    "parent_marker_id": "",
+    "x": 87.305,
+    "y": 206.17,
+    "icon": "/uploads/mapIcon/quest_objective.png",
+    "color": "#f59e0b",
+    "display_title": false,
+    "sort_order": 0,
+    "status": 1,
+    "created_at": "2026-12-27 10:58:44",
+    "updated_at": "2026-12-27 10:58:53",
+    "story_relations": [],
+    "story_unlock_ids": [],
+    "story_objective_ids": [],
+    "image_urls": [
+     "/uploads/infoImg/202612271057306027.webp"
+    ],
+    "image_url": "/uploads/infoImg/202612271057306027.webp",
+    "area_points": [],
+    "category_key": "6a9c954ad181c3d44fc50e01",
+    "category_path": "任务相关 - 任务地点",
+    "attached_areas": [],
+    "floor": "1"
+   },
+   {
+    "id": "6b307f43e764e6973b363a01",
+    "map_id": "5704e5fad2720bc05b8b4567",
+    "floor_key": "1",
+    "category": "任务地点",
+    "category_id": "6a9c954ad181c3d44fc50e01",
+    "title": "The Guiding Hand - Failed Retreat",
+    "description": "在储备站调查第一营房",
+    "about_html": null,
+    "image": null,
+    "images_json": "[\"202612271100014098\"]",
+    "task_id": "6afff81825e7cd0e1237ebb5",
+    "key_item_id": null,
+    "item_id": null,
+    "item_ids_json": "[]",
+    "boss_id": null,
+    "marker_type": "point",
+    "area_points_json": null,
+    "parent_marker_id": "",
+    "x": 120.938,
+    "y": 196.268,
+    "icon": "/uploads/mapIcon/quest_objective.png",
+    "color": "#f59e0b",
+    "display_title": false,
+    "sort_order": 0,
+    "status": 1,
+    "created_at": "2026-12-27 11:00:19",
+    "updated_at": "2026-12-27 11:00:19",
+    "story_relations": [],
+    "story_unlock_ids": [],
+    "story_objective_ids": [],
+    "image_urls": [
+     "/uploads/infoImg/202612271100014098.webp"
+    ],
+    "image_url": "/uploads/infoImg/202612271100014098.webp",
+    "area_points": [],
+    "category_key": "6a9c954ad181c3d44fc50e01",
+    "category_path": "任务相关 - 任务地点",
+    "attached_areas": [],
+    "floor": "1"
+   },
+   {
+    "id": "6b307f5dcd05302ae81b7401",
+    "map_id": "5704e5fad2720bc05b8b4567",
+    "floor_key": "1",
+    "category": "任务地点",
+    "category_id": "6a9c954ad181c3d44fc50e01",
+    "title": "The Guiding Hand - Failed Retreat",
+    "description": "在储备站调查第二营房",
+    "about_html": null,
+    "image": null,
+    "images_json": "[\"202612271100413038\"]",
+    "task_id": "6afff81825e7cd0e1237ebb5",
+    "key_item_id": null,
+    "item_id": null,
+    "item_ids_json": "[]",
+    "boss_id": null,
+    "marker_type": "point",
+    "area_points_json": null,
+    "parent_marker_id": "",
+    "x": 176.366,
+    "y": 145.695,
+    "icon": "/uploads/mapIcon/quest_objective.png",
+    "color": "#f59e0b",
+    "display_title": false,
+    "sort_order": 0,
+    "status": 1,
+    "created_at": "2026-12-27 11:00:45",
+    "updated_at": "2026-12-27 11:00:45",
+    "story_relations": [],
+    "story_unlock_ids": [],
+    "story_objective_ids": [],
+    "image_urls": [
+     "/uploads/infoImg/202612271100413038.webp"
+    ],
+    "image_url": "/uploads/infoImg/202612271100413038.webp",
+    "area_points": [],
+    "category_key": "6a9c954ad181c3d44fc50e01",
+    "category_path": "任务相关 - 任务地点",
+    "attached_areas": [],
+    "floor": "1"
+   },
+   {
+    "id": "6b3089f83887f5d772c80301",
+    "map_id": "5704e5fad2720bc05b8b4567",
+    "floor_key": "1",
+    "category": "任务地点",
+    "category_id": "6a9c954ad181c3d44fc50e01",
+    "title": "The Guiding Hand - The Mark",
+    "description": "把杀手的刀埋藏在储备站峭壁斜坡撤离点旁的红色箱子上",
+    "about_html": null,
+    "image": null,
+    "images_json": "[\"202612271145195591\"]",
+    "task_id": "6afff81825e7cd0e1237ebd3",
+    "key_item_id": null,
+    "item_id": null,
+    "item_ids_json": "[]",
+    "boss_id": null,
+    "marker_type": "point",
+    "area_points_json": null,
+    "parent_marker_id": "",
+    "x": 705.297,
+    "y": 903.162,
+    "icon": "/uploads/mapIcon/quest_objective.png",
+    "color": "#f59e0b",
+    "display_title": false,
+    "sort_order": 0,
+    "status": 1,
+    "created_at": "2026-12-27 11:46:00",
+    "updated_at": "2026-12-27 11:46:00",
+    "story_relations": [],
+    "story_unlock_ids": [],
+    "story_objective_ids": [],
+    "image_urls": [
+     "/uploads/infoImg/202612271145195591.webp"
+    ],
+    "image_url": "/uploads/infoImg/202612271145195591.webp",
+    "area_points": [],
+    "category_key": "6a9c954ad181c3d44fc50e01",
+    "category_path": "任务相关 - 任务地点",
     "attached_areas": [],
     "floor": "1"
    },
@@ -74581,7 +74991,7 @@
     "image_url": "/uploads/infoImg/202609071929048887.webp",
     "area_points": [],
     "category_key": "6a9c957dcb08b69362b58001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -74622,7 +75032,7 @@
     "image_url": "/uploads/infoImg/202609071933109877.webp",
     "area_points": [],
     "category_key": "6a9c957dcb08b69362b58001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -74663,7 +75073,7 @@
     "image_url": "/uploads/infoImg/202609071935246647.webp",
     "area_points": [],
     "category_key": "6a9c957dcb08b69362b58001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "3"
    },
@@ -74704,7 +75114,7 @@
     "image_url": "/uploads/infoImg/202609071937033008.webp",
     "area_points": [],
     "category_key": "6a9c957dcb08b69362b58001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -74745,7 +75155,7 @@
     "image_url": "/uploads/infoImg/202609071937264870.webp",
     "area_points": [],
     "category_key": "6a9c957dcb08b69362b58001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "3"
    },
@@ -74786,7 +75196,7 @@
     "image_url": "/uploads/infoImg/202609071938034062.webp",
     "area_points": [],
     "category_key": "6a9c957dcb08b69362b58001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -74827,7 +75237,7 @@
     "image_url": "/uploads/infoImg/202609071939182600.webp",
     "area_points": [],
     "category_key": "6a9c957dcb08b69362b58001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "4"
    },
@@ -74868,7 +75278,7 @@
     "image_url": "/uploads/infoImg/202609071940247219.webp",
     "area_points": [],
     "category_key": "6a9c957dcb08b69362b58001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -74909,7 +75319,7 @@
     "image_url": "/uploads/infoImg/202609071940495264.webp",
     "area_points": [],
     "category_key": "6a9c957dcb08b69362b58001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -74950,7 +75360,7 @@
     "image_url": "/uploads/infoImg/202609071941454121.webp",
     "area_points": [],
     "category_key": "6a9c957dcb08b69362b58001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -74991,7 +75401,7 @@
     "image_url": "/uploads/infoImg/202609071942213399.webp",
     "area_points": [],
     "category_key": "6a9c957dcb08b69362b58001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -75032,7 +75442,7 @@
     "image_url": "/uploads/infoImg/202609071944495513.webp",
     "area_points": [],
     "category_key": "6a9c957dcb08b69362b58001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "3"
    },
@@ -75073,7 +75483,7 @@
     "image_url": "/uploads/infoImg/202609071945071550.webp",
     "area_points": [],
     "category_key": "6a9c957dcb08b69362b58001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "3"
    },
@@ -75114,7 +75524,7 @@
     "image_url": "/uploads/infoImg/202609071946221511.webp",
     "area_points": [],
     "category_key": "6a9c957dcb08b69362b58001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "-1"
    },
@@ -75155,7 +75565,7 @@
     "image_url": "/uploads/infoImg/202609071946535564.webp",
     "area_points": [],
     "category_key": "6a9c957dcb08b69362b58001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "-1"
    },
@@ -75196,7 +75606,7 @@
     "image_url": "/uploads/infoImg/202609072013491779.webp",
     "area_points": [],
     "category_key": "6a9c957dcb08b69362b58001",
-    "category_path": "通行证文件 - 项目文件",
+    "category_path": "第一赛季通行证文件 - 项目文件",
     "attached_areas": [],
     "floor": "3"
    },
@@ -75580,12 +75990,12 @@
     "id": "6a9c96b536d497f0feaa6601",
     "map_id": "5b0fc42d86f7744a585f9105",
     "parent_id": null,
-    "name": "通行证文件",
+    "name": "第一赛季通行证文件",
     "icon": "",
     "sort_order": 7,
     "status": 1,
     "created_at": "2026-09-06 06:24:53",
-    "updated_at": "2026-09-24 07:52:40"
+    "updated_at": "2026-12-27 11:57:24"
    }
   ],
   "markers": [
@@ -77770,7 +78180,7 @@
     "image_url": "/uploads/infoImg/202609080005173284.webp",
     "area_points": [],
     "category_key": "6a9c96bf2c570054f281ff01",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -77811,7 +78221,7 @@
     "image_url": "/uploads/infoImg/202609080006225232.webp",
     "area_points": [],
     "category_key": "6a9c96bf2c570054f281ff01",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -77852,7 +78262,7 @@
     "image_url": "/uploads/infoImg/202609080006586730.webp",
     "area_points": [],
     "category_key": "6a9c96bf2c570054f281ff01",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -77893,7 +78303,7 @@
     "image_url": "/uploads/infoImg/202609080007306866.webp",
     "area_points": [],
     "category_key": "6a9c96bf2c570054f281ff01",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -77934,7 +78344,7 @@
     "image_url": "/uploads/infoImg/202609080008043225.webp",
     "area_points": [],
     "category_key": "6a9c96bf2c570054f281ff01",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -77975,7 +78385,7 @@
     "image_url": "/uploads/infoImg/202609080008473426.webp",
     "area_points": [],
     "category_key": "6a9c96bf2c570054f281ff01",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -78016,7 +78426,7 @@
     "image_url": "/uploads/infoImg/202609080009175323.webp",
     "area_points": [],
     "category_key": "6a9c96bf2c570054f281ff01",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -78057,7 +78467,7 @@
     "image_url": "/uploads/infoImg/202609080009357590.webp",
     "area_points": [],
     "category_key": "6a9c96bf2c570054f281ff01",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -78098,7 +78508,7 @@
     "image_url": "/uploads/infoImg/202609080010443438.webp",
     "area_points": [],
     "category_key": "6a9c96bf2c570054f281ff01",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -78139,7 +78549,7 @@
     "image_url": "/uploads/infoImg/202609080011514579.webp",
     "area_points": [],
     "category_key": "6a9c96bf2c570054f281ff01",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -78180,7 +78590,7 @@
     "image_url": "/uploads/infoImg/202609080012195435.webp",
     "area_points": [],
     "category_key": "6a9c96bf2c570054f281ff01",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -78221,7 +78631,7 @@
     "image_url": "/uploads/infoImg/202609080012413450.webp",
     "area_points": [],
     "category_key": "6a9c96bf2c570054f281ff01",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -78262,7 +78672,7 @@
     "image_url": "/uploads/infoImg/202609080013231466.webp",
     "area_points": [],
     "category_key": "6a9c96bf2c570054f281ff01",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -78303,7 +78713,7 @@
     "image_url": "/uploads/infoImg/202609080014175696.webp",
     "area_points": [],
     "category_key": "6a9c96bf2c570054f281ff01",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -78344,7 +78754,7 @@
     "image_url": "/uploads/infoImg/202609080014346454.webp",
     "area_points": [],
     "category_key": "6a9c96bf2c570054f281ff01",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -78385,7 +78795,7 @@
     "image_url": "/uploads/infoImg/202609080015204613.webp",
     "area_points": [],
     "category_key": "6a9c96bf2c570054f281ff01",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -78426,7 +78836,7 @@
     "image_url": "/uploads/infoImg/202609080016198182.webp",
     "area_points": [],
     "category_key": "6a9c96bf2c570054f281ff01",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -78467,7 +78877,7 @@
     "image_url": "/uploads/infoImg/202609080016333900.webp",
     "area_points": [],
     "category_key": "6a9c96bf2c570054f281ff01",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -78899,7 +79309,7 @@
     "image_url": "/uploads/infoImg/202609080018122497.webp",
     "area_points": [],
     "category_key": "6a9c96c67a4d824f4f657401",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -78940,7 +79350,7 @@
     "image_url": "/uploads/infoImg/202609080018373182.webp",
     "area_points": [],
     "category_key": "6a9c96c67a4d824f4f657401",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -78981,7 +79391,7 @@
     "image_url": "/uploads/infoImg/202609080019587503.webp",
     "area_points": [],
     "category_key": "6a9c96c67a4d824f4f657401",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -79022,7 +79432,7 @@
     "image_url": "/uploads/infoImg/202609080022571914.webp",
     "area_points": [],
     "category_key": "6a9c96c67a4d824f4f657401",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -79063,7 +79473,7 @@
     "image_url": "/uploads/infoImg/202609080023333461.webp",
     "area_points": [],
     "category_key": "6a9c96c67a4d824f4f657401",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -79104,7 +79514,7 @@
     "image_url": "/uploads/infoImg/202609080024191046.webp",
     "area_points": [],
     "category_key": "6a9c96c67a4d824f4f657401",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -79145,7 +79555,7 @@
     "image_url": "/uploads/infoImg/202609080025383721.webp",
     "area_points": [],
     "category_key": "6a9c96c67a4d824f4f657401",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -79186,7 +79596,7 @@
     "image_url": "/uploads/infoImg/202609080026087247.webp",
     "area_points": [],
     "category_key": "6a9c96c67a4d824f4f657401",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -79227,7 +79637,7 @@
     "image_url": "/uploads/infoImg/202609080026447057.webp",
     "area_points": [],
     "category_key": "6a9c96c67a4d824f4f657401",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -79268,7 +79678,7 @@
     "image_url": "/uploads/infoImg/202609080027186641.webp",
     "area_points": [],
     "category_key": "6a9c96c67a4d824f4f657401",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -79309,7 +79719,7 @@
     "image_url": "/uploads/infoImg/202609080028205870.webp",
     "area_points": [],
     "category_key": "6a9c96c67a4d824f4f657401",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -79350,7 +79760,7 @@
     "image_url": "/uploads/infoImg/202609080028354510.webp",
     "area_points": [],
     "category_key": "6a9c96c67a4d824f4f657401",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -79391,7 +79801,7 @@
     "image_url": "/uploads/infoImg/202609080029103128.webp",
     "area_points": [],
     "category_key": "6a9c96c67a4d824f4f657401",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -79432,7 +79842,7 @@
     "image_url": "/uploads/infoImg/202609080029548570.webp",
     "area_points": [],
     "category_key": "6a9c96c67a4d824f4f657401",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -79473,7 +79883,7 @@
     "image_url": "/uploads/infoImg/202609080030193456.webp",
     "area_points": [],
     "category_key": "6a9c96c67a4d824f4f657401",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -79514,7 +79924,7 @@
     "image_url": "/uploads/infoImg/202609080031018826.webp",
     "area_points": [],
     "category_key": "6a9c96c67a4d824f4f657401",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -79555,7 +79965,7 @@
     "image_url": "/uploads/infoImg/202609080031341805.webp",
     "area_points": [],
     "category_key": "6a9c96c67a4d824f4f657401",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -79596,7 +80006,7 @@
     "image_url": "/uploads/infoImg/202609080031514252.webp",
     "area_points": [],
     "category_key": "6a9c96c67a4d824f4f657401",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -85365,12 +85775,12 @@
     "id": "6a9c932b6d73fe92f35b2f01",
     "map_id": "5704e4dad2720bb55b8b4567",
     "parent_id": null,
-    "name": "通行证文件",
+    "name": "第一赛季通行证文件",
     "icon": "",
     "sort_order": 9,
     "status": 1,
     "created_at": "2026-09-06 06:09:47",
-    "updated_at": "2026-12-09 01:00:01"
+    "updated_at": "2026-12-27 11:57:05"
    }
   ],
   "markers": [
@@ -85763,7 +86173,7 @@
     "image_url": "/uploads/infoImg/202609130415253386.webp",
     "area_points": [],
     "category_key": "6a9c934c70bfd53bd25faf01",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "2"
    },
@@ -85804,7 +86214,7 @@
     "image_url": "/uploads/infoImg/202609130416192161.webp",
     "area_points": [],
     "category_key": "6a9c934c70bfd53bd25faf01",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "1"
    },
@@ -85845,7 +86255,7 @@
     "image_url": "/uploads/infoImg/202609130417022124.webp",
     "area_points": [],
     "category_key": "6a9c934c70bfd53bd25faf01",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "1"
    },
@@ -85886,7 +86296,7 @@
     "image_url": "/uploads/infoImg/202609130417567091.webp",
     "area_points": [],
     "category_key": "6a9c934c70bfd53bd25faf01",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "1"
    },
@@ -85927,7 +86337,7 @@
     "image_url": "/uploads/infoImg/202609130418125136.webp",
     "area_points": [],
     "category_key": "6a9c934c70bfd53bd25faf01",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "1"
    },
@@ -85968,7 +86378,7 @@
     "image_url": "/uploads/infoImg/202609130419449505.webp",
     "area_points": [],
     "category_key": "6a9c934c70bfd53bd25faf01",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "1"
    },
@@ -86009,7 +86419,7 @@
     "image_url": "/uploads/infoImg/202609130420479955.webp",
     "area_points": [],
     "category_key": "6a9c934c70bfd53bd25faf01",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "1"
    },
@@ -86050,7 +86460,7 @@
     "image_url": "/uploads/infoImg/202609130421554010.webp",
     "area_points": [],
     "category_key": "6a9c934c70bfd53bd25faf01",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "2"
    },
@@ -86091,7 +86501,7 @@
     "image_url": "/uploads/infoImg/202609130422467289.webp",
     "area_points": [],
     "category_key": "6a9c934c70bfd53bd25faf01",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "2"
    },
@@ -86132,7 +86542,7 @@
     "image_url": "/uploads/infoImg/202609130423056594.webp",
     "area_points": [],
     "category_key": "6a9c934c70bfd53bd25faf01",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "2"
    },
@@ -86173,7 +86583,7 @@
     "image_url": "/uploads/infoImg/202609130423539263.webp",
     "area_points": [],
     "category_key": "6a9c934c70bfd53bd25faf01",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "1"
    },
@@ -86214,7 +86624,7 @@
     "image_url": "/uploads/infoImg/202609130424509971.webp",
     "area_points": [],
     "category_key": "6a9c934c70bfd53bd25faf01",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "1"
    },
@@ -86255,7 +86665,7 @@
     "image_url": "/uploads/infoImg/202609130425175890.webp",
     "area_points": [],
     "category_key": "6a9c934c70bfd53bd25faf01",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "2"
    },
@@ -86296,7 +86706,7 @@
     "image_url": "/uploads/infoImg/202609130426026717.webp",
     "area_points": [],
     "category_key": "6a9c934c70bfd53bd25faf01",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "1"
    },
@@ -86337,7 +86747,7 @@
     "image_url": "/uploads/infoImg/202609130426496822.webp",
     "area_points": [],
     "category_key": "6a9c934c70bfd53bd25faf01",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "2"
    },
@@ -86378,7 +86788,7 @@
     "image_url": "/uploads/infoImg/202609130427439797.webp",
     "area_points": [],
     "category_key": "6a9c934c70bfd53bd25faf01",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "1"
    },
@@ -86925,6 +87335,88 @@
     "area_points": [],
     "category_key": "6ac257588b97a24798f22501",
     "category_path": "地图标注",
+    "floor": "1"
+   },
+   {
+    "id": "6b3089ac2bf6fda4c0185101",
+    "map_id": "5704e4dad2720bb55b8b4567",
+    "floor_key": "1",
+    "category": "任务地点",
+    "category_id": "6a9c931b8cf5984614356c01",
+    "title": "The Guiding Hand - The Mark",
+    "description": "把杀手的刀埋藏在灯塔山间小路撤离点旁的沙袋上",
+    "about_html": null,
+    "image": null,
+    "images_json": "[\"202612271143312100\"]",
+    "task_id": "6afff81825e7cd0e1237ebd3",
+    "key_item_id": null,
+    "item_id": null,
+    "item_ids_json": "[]",
+    "boss_id": null,
+    "marker_type": "point",
+    "area_points_json": null,
+    "parent_marker_id": "",
+    "x": 729.468,
+    "y": 975.363,
+    "icon": "/uploads/mapIcon/quest_objective.png",
+    "color": "#ebebeb",
+    "display_title": false,
+    "sort_order": 0,
+    "status": 1,
+    "created_at": "2026-12-27 11:44:44",
+    "updated_at": "2026-12-27 11:44:44",
+    "story_relations": [],
+    "story_unlock_ids": [],
+    "story_objective_ids": [],
+    "image_urls": [
+     "/uploads/infoImg/202612271143312100.webp"
+    ],
+    "image_url": "/uploads/infoImg/202612271143312100.webp",
+    "area_points": [],
+    "category_key": "6a9c931b8cf5984614356c01",
+    "category_path": "任务相关 - 任务地点",
+    "attached_areas": [],
+    "floor": "1"
+   },
+   {
+    "id": "6b30829e85e9b740fa450501",
+    "map_id": "5704e4dad2720bb55b8b4567",
+    "floor_key": "1",
+    "category": "任务地点",
+    "category_id": "6a9c931b8cf5984614356c01",
+    "title": "The Guiding Hand - Trails",
+    "description": "在灯塔地图的海岸线转移点旁找到Povodoyr的痕迹",
+    "about_html": null,
+    "image": null,
+    "images_json": "[\"202612271113446594\"]",
+    "task_id": "6afff81825e7cd0e1237ebbb",
+    "key_item_id": null,
+    "item_id": null,
+    "item_ids_json": "[]",
+    "boss_id": null,
+    "marker_type": "point",
+    "area_points_json": null,
+    "parent_marker_id": "",
+    "x": 835.359,
+    "y": 905.347,
+    "icon": "/uploads/mapIcon/quest_objective.png",
+    "color": "#ebebeb",
+    "display_title": false,
+    "sort_order": 0,
+    "status": 1,
+    "created_at": "2026-12-27 11:14:38",
+    "updated_at": "2026-12-27 11:14:38",
+    "story_relations": [],
+    "story_unlock_ids": [],
+    "story_objective_ids": [],
+    "image_urls": [
+     "/uploads/infoImg/202612271113446594.webp"
+    ],
+    "image_url": "/uploads/infoImg/202612271113446594.webp",
+    "area_points": [],
+    "category_key": "6a9c931b8cf5984614356c01",
+    "category_path": "任务相关 - 任务地点",
+    "attached_areas": [],
     "floor": "1"
    },
    {
@@ -89677,7 +90169,7 @@
     "image_url": "/uploads/infoImg/202609130358559364.webp",
     "area_points": [],
     "category_key": "6a9c9345387bccf7892a3401",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -89718,7 +90210,7 @@
     "image_url": "/uploads/infoImg/202609130359296147.webp",
     "area_points": [],
     "category_key": "6a9c9345387bccf7892a3401",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -89759,7 +90251,7 @@
     "image_url": "/uploads/infoImg/202609130402581466.webp",
     "area_points": [],
     "category_key": "6a9c9345387bccf7892a3401",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -89800,7 +90292,7 @@
     "image_url": "/uploads/infoImg/202609130403364769.webp",
     "area_points": [],
     "category_key": "6a9c9345387bccf7892a3401",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -89841,7 +90333,7 @@
     "image_url": "/uploads/infoImg/202609130404002108.webp",
     "area_points": [],
     "category_key": "6a9c9345387bccf7892a3401",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -89882,7 +90374,7 @@
     "image_url": "/uploads/infoImg/202609130404448406.webp",
     "area_points": [],
     "category_key": "6a9c9345387bccf7892a3401",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "3"
    },
@@ -89923,7 +90415,7 @@
     "image_url": "/uploads/infoImg/202609130405084063.webp",
     "area_points": [],
     "category_key": "6a9c9345387bccf7892a3401",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -89964,7 +90456,7 @@
     "image_url": "/uploads/infoImg/202609130406336391.webp",
     "area_points": [],
     "category_key": "6a9c9345387bccf7892a3401",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -90005,7 +90497,7 @@
     "image_url": "/uploads/infoImg/202609130407421474.webp",
     "area_points": [],
     "category_key": "6a9c9345387bccf7892a3401",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -90046,7 +90538,7 @@
     "image_url": "/uploads/infoImg/202609130409041024.webp",
     "area_points": [],
     "category_key": "6a9c9345387bccf7892a3401",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -90087,7 +90579,7 @@
     "image_url": "/uploads/infoImg/202609130409483099.webp",
     "area_points": [],
     "category_key": "6a9c9345387bccf7892a3401",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -90128,7 +90620,7 @@
     "image_url": "/uploads/infoImg/202609130410235263.webp",
     "area_points": [],
     "category_key": "6a9c9345387bccf7892a3401",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -90169,7 +90661,7 @@
     "image_url": "/uploads/infoImg/202609130411171851.webp",
     "area_points": [],
     "category_key": "6a9c9345387bccf7892a3401",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -90210,7 +90702,7 @@
     "image_url": "/uploads/infoImg/202609130412224557.webp",
     "area_points": [],
     "category_key": "6a9c9345387bccf7892a3401",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "3"
    },
@@ -90251,7 +90743,7 @@
     "image_url": "/uploads/infoImg/202609130412579148.webp",
     "area_points": [],
     "category_key": "6a9c9345387bccf7892a3401",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -90292,7 +90784,7 @@
     "image_url": "/uploads/infoImg/202609130413421589.webp",
     "area_points": [],
     "category_key": "6a9c9345387bccf7892a3401",
-    "category_path": "通行证文件 - 技术文档",
+    "category_path": "第一赛季通行证文件 - 技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -97229,12 +97721,12 @@
     "id": "6a9c960e73406b32d84c8201",
     "map_id": "5714dc692459777137212e12",
     "parent_id": null,
-    "name": "通行证文件",
+    "name": "第一赛季通行证文件",
     "icon": "",
     "sort_order": 9,
     "status": 1,
     "created_at": "2026-09-06 06:22:06",
-    "updated_at": "2026-12-12 03:26:42"
+    "updated_at": "2026-12-27 11:57:20"
    }
   ],
   "markers": [
@@ -103756,7 +104248,7 @@
     "image_url": "/uploads/infoImg/202609072246024207.webp",
     "area_points": [],
     "category_key": "6a9c9628eaa39952d4987701",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -103797,7 +104289,7 @@
     "image_url": "/uploads/infoImg/202609072247321584.webp",
     "area_points": [],
     "category_key": "6a9c9628eaa39952d4987701",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -103838,7 +104330,7 @@
     "image_url": "/uploads/infoImg/202609072248368108.webp",
     "area_points": [],
     "category_key": "6a9c9628eaa39952d4987701",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -103879,7 +104371,7 @@
     "image_url": "/uploads/infoImg/202609072249151958.webp",
     "area_points": [],
     "category_key": "6a9c9628eaa39952d4987701",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -103920,7 +104412,7 @@
     "image_url": "/uploads/infoImg/202609072250067944.webp",
     "area_points": [],
     "category_key": "6a9c9628eaa39952d4987701",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -103961,7 +104453,7 @@
     "image_url": "/uploads/infoImg/202609072250406552.webp",
     "area_points": [],
     "category_key": "6a9c9628eaa39952d4987701",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -104002,7 +104494,7 @@
     "image_url": "/uploads/infoImg/202609072251235469.webp",
     "area_points": [],
     "category_key": "6a9c9628eaa39952d4987701",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -104043,7 +104535,7 @@
     "image_url": "/uploads/infoImg/202609072251593776.webp",
     "area_points": [],
     "category_key": "6a9c9628eaa39952d4987701",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -104084,7 +104576,7 @@
     "image_url": "/uploads/infoImg/202609072252407060.webp",
     "area_points": [],
     "category_key": "6a9c9628eaa39952d4987701",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -104125,7 +104617,7 @@
     "image_url": "/uploads/infoImg/202609072253184493.webp",
     "area_points": [],
     "category_key": "6a9c9628eaa39952d4987701",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -104166,7 +104658,7 @@
     "image_url": "/uploads/infoImg/202609072253548903.webp",
     "area_points": [],
     "category_key": "6a9c9628eaa39952d4987701",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -104207,7 +104699,7 @@
     "image_url": "/uploads/infoImg/202609072254285934.webp",
     "area_points": [],
     "category_key": "6a9c9628eaa39952d4987701",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -104248,7 +104740,7 @@
     "image_url": "/uploads/infoImg/202609072255056380.webp",
     "area_points": [],
     "category_key": "6a9c9628eaa39952d4987701",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -104289,7 +104781,7 @@
     "image_url": "/uploads/infoImg/202609072255543481.webp",
     "area_points": [],
     "category_key": "6a9c9628eaa39952d4987701",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -104330,7 +104822,7 @@
     "image_url": "/uploads/infoImg/202609072334521202.webp",
     "area_points": [],
     "category_key": "6a9c9628eaa39952d4987701",
-    "category_path": "通行证文件 - 员工文档",
+    "category_path": "第一赛季通行证文件 - 员工文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -111814,7 +112306,7 @@
     "image_url": "/uploads/infoImg/202609072231319286.webp",
     "area_points": [],
     "category_key": "6a9c9624187364f910e9a101",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "3"
    },
@@ -111855,7 +112347,7 @@
     "image_url": "/uploads/infoImg/202609072233485349.webp",
     "area_points": [],
     "category_key": "6a9c9624187364f910e9a101",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -111896,7 +112388,7 @@
     "image_url": "/uploads/infoImg/202609072235018520.webp",
     "area_points": [],
     "category_key": "6a9c9624187364f910e9a101",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -111937,7 +112429,7 @@
     "image_url": "/uploads/infoImg/202609072236034245.webp",
     "area_points": [],
     "category_key": "6a9c9624187364f910e9a101",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -111978,7 +112470,7 @@
     "image_url": "/uploads/infoImg/202609072237267018.webp",
     "area_points": [],
     "category_key": "6a9c9624187364f910e9a101",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -112019,7 +112511,7 @@
     "image_url": "/uploads/infoImg/202609072237592210.webp",
     "area_points": [],
     "category_key": "6a9c9624187364f910e9a101",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -112060,7 +112552,7 @@
     "image_url": "/uploads/infoImg/202609072238395772.webp",
     "area_points": [],
     "category_key": "6a9c9624187364f910e9a101",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -112101,7 +112593,7 @@
     "image_url": "/uploads/infoImg/202609072239052398.webp",
     "area_points": [],
     "category_key": "6a9c9624187364f910e9a101",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -112142,7 +112634,7 @@
     "image_url": "/uploads/infoImg/202609072241271151.webp",
     "area_points": [],
     "category_key": "6a9c9624187364f910e9a101",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -112183,7 +112675,7 @@
     "image_url": "/uploads/infoImg/202609072240493600.webp",
     "area_points": [],
     "category_key": "6a9c9624187364f910e9a101",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -112224,7 +112716,7 @@
     "image_url": "/uploads/infoImg/202609072242217887.webp",
     "area_points": [],
     "category_key": "6a9c9624187364f910e9a101",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -112265,7 +112757,7 @@
     "image_url": "/uploads/infoImg/202609072243079616.webp",
     "area_points": [],
     "category_key": "6a9c9624187364f910e9a101",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -112306,7 +112798,7 @@
     "image_url": "/uploads/infoImg/202609072244152372.webp",
     "area_points": [],
     "category_key": "6a9c9624187364f910e9a101",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -112347,7 +112839,7 @@
     "image_url": "/uploads/infoImg/202609072244584490.webp",
     "area_points": [],
     "category_key": "6a9c9624187364f910e9a101",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "2"
    },
@@ -112388,7 +112880,7 @@
     "image_url": "/uploads/infoImg/202609072335547148.webp",
     "area_points": [],
     "category_key": "6a9c9624187364f910e9a101",
-    "category_path": "通行证文件 - 财务文件",
+    "category_path": "第一赛季通行证文件 - 财务文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -114774,17 +115266,6 @@
     "updated_at": "2026-10-15 17:40:10"
    },
    {
-    "id": "6a9c9833a26746e1dfc6ab01",
-    "map_id": "6733700029c367a3d40b02af",
-    "parent_id": null,
-    "name": "通行证文件",
-    "icon": "",
-    "sort_order": 7,
-    "status": 1,
-    "created_at": "2026-09-06 06:31:15",
-    "updated_at": "2026-09-24 07:48:23"
-   },
-   {
     "id": "6a9c9a99541889e58d547a01",
     "map_id": "6733700029c367a3d40b02af",
     "parent_id": null,
@@ -114796,15 +115277,26 @@
     "updated_at": "2026-10-15 17:40:17"
    },
    {
+    "id": "6a9c9833a26746e1dfc6ab01",
+    "map_id": "6733700029c367a3d40b02af",
+    "parent_id": null,
+    "name": "第一赛季通行证文件",
+    "icon": "",
+    "sort_order": 9,
+    "status": 1,
+    "created_at": "2026-09-06 06:31:15",
+    "updated_at": "2026-12-27 11:58:28"
+   },
+   {
     "id": "6ab50b309df9b83fb6597901",
     "map_id": "6733700029c367a3d40b02af",
     "parent_id": null,
     "name": "一号密室解密",
     "icon": "",
-    "sort_order": 9,
+    "sort_order": 10,
     "status": 1,
     "created_at": "2026-09-24 19:36:16",
-    "updated_at": "2026-10-15 17:40:52"
+    "updated_at": "2026-12-27 11:58:42"
    },
    {
     "id": "6ab50b3ecbf41bb2b8cd9d01",
@@ -114812,10 +115304,10 @@
     "parent_id": null,
     "name": "二号密室解密",
     "icon": "",
-    "sort_order": 10,
+    "sort_order": 11,
     "status": 1,
     "created_at": "2026-09-24 19:36:30",
-    "updated_at": "2026-10-15 17:40:42"
+    "updated_at": "2026-12-27 11:58:41"
    },
    {
     "id": "6ab50b44584c814c8b930701",
@@ -114823,10 +115315,10 @@
     "parent_id": null,
     "name": "三号密室解密",
     "icon": "",
-    "sort_order": 11,
+    "sort_order": 12,
     "status": 1,
     "created_at": "2026-09-24 19:36:36",
-    "updated_at": "2026-10-15 17:40:37"
+    "updated_at": "2026-12-27 11:58:40"
    },
    {
     "id": "6ab50b51cfd5efd713d5ae01",
@@ -114834,10 +115326,10 @@
     "parent_id": null,
     "name": "四号密室解密",
     "icon": "",
-    "sort_order": 12,
+    "sort_order": 13,
     "status": 1,
     "created_at": "2026-09-24 19:36:49",
-    "updated_at": "2026-10-15 17:40:34"
+    "updated_at": "2026-12-27 11:58:39"
    },
    {
     "id": "6ab50b5afc96b126b5dc3b01",
@@ -114845,10 +115337,10 @@
     "parent_id": null,
     "name": "五号密室解密",
     "icon": "",
-    "sort_order": 13,
+    "sort_order": 14,
     "status": 1,
     "created_at": "2026-09-24 19:36:58",
-    "updated_at": "2026-10-15 17:40:30"
+    "updated_at": "2026-12-27 11:58:38"
    }
   ],
   "markers": [
@@ -117021,7 +117513,7 @@
     "image_url": "/uploads/infoImg/202609080202412803.webp",
     "area_points": [],
     "category_key": "6a9c984493d42eb784624201",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -117062,7 +117554,7 @@
     "image_url": "/uploads/infoImg/202609080203201042.webp",
     "area_points": [],
     "category_key": "6a9c984493d42eb784624201",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -117103,7 +117595,7 @@
     "image_url": "/uploads/infoImg/202609080203383338.webp",
     "area_points": [],
     "category_key": "6a9c984493d42eb784624201",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -117144,7 +117636,7 @@
     "image_url": "/uploads/infoImg/202609080205003600.webp",
     "area_points": [],
     "category_key": "6a9c984493d42eb784624201",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -117185,7 +117677,7 @@
     "image_url": "/uploads/infoImg/202609080206101818.webp",
     "area_points": [],
     "category_key": "6a9c984493d42eb784624201",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -117226,7 +117718,7 @@
     "image_url": "/uploads/infoImg/202609080206454648.webp",
     "area_points": [],
     "category_key": "6a9c984493d42eb784624201",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -117267,7 +117759,7 @@
     "image_url": "/uploads/infoImg/202609080207229811.webp",
     "area_points": [],
     "category_key": "6a9c984493d42eb784624201",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -117308,7 +117800,7 @@
     "image_url": "/uploads/infoImg/202609080208498488.webp",
     "area_points": [],
     "category_key": "6a9c984493d42eb784624201",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -117349,7 +117841,7 @@
     "image_url": "/uploads/infoImg/202609080209218131.webp",
     "area_points": [],
     "category_key": "6a9c984493d42eb784624201",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -117390,7 +117882,7 @@
     "image_url": "/uploads/infoImg/202609080210372652.webp",
     "area_points": [],
     "category_key": "6a9c984493d42eb784624201",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -117431,7 +117923,7 @@
     "image_url": "/uploads/infoImg/202609080211565908.webp",
     "area_points": [],
     "category_key": "6a9c984493d42eb784624201",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -117472,7 +117964,7 @@
     "image_url": "/uploads/infoImg/202609080212553912.webp",
     "area_points": [],
     "category_key": "6a9c984493d42eb784624201",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -117513,7 +118005,7 @@
     "image_url": "/uploads/infoImg/202609080213317217.webp",
     "area_points": [],
     "category_key": "6a9c984493d42eb784624201",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -117554,7 +118046,7 @@
     "image_url": "/uploads/infoImg/202609080214142682.webp",
     "area_points": [],
     "category_key": "6a9c984493d42eb784624201",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -117595,7 +118087,7 @@
     "image_url": "/uploads/infoImg/202609080214572896.webp",
     "area_points": [],
     "category_key": "6a9c984493d42eb784624201",
-    "category_path": "通行证文件 - 医疗文件",
+    "category_path": "第一赛季通行证文件 - 医疗文件",
     "attached_areas": [],
     "floor": "1"
    },
@@ -119146,7 +119638,7 @@
     "image_url": "/uploads/infoImg/202609080321061460.webp",
     "area_points": [],
     "category_key": "6a9c984b272b381b6cdd4801",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -119187,7 +119679,7 @@
     "image_url": "/uploads/infoImg/202609080321505103.webp",
     "area_points": [],
     "category_key": "6a9c984b272b381b6cdd4801",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -119228,7 +119720,7 @@
     "image_url": "/uploads/infoImg/202609080322226558.webp",
     "area_points": [],
     "category_key": "6a9c984b272b381b6cdd4801",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -119269,7 +119761,7 @@
     "image_url": "/uploads/infoImg/202609080323013402.webp",
     "area_points": [],
     "category_key": "6a9c984b272b381b6cdd4801",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -119310,7 +119802,7 @@
     "image_url": "/uploads/infoImg/202609080323469981.webp",
     "area_points": [],
     "category_key": "6a9c984b272b381b6cdd4801",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -119351,7 +119843,7 @@
     "image_url": "/uploads/infoImg/202609080324205657.webp",
     "area_points": [],
     "category_key": "6a9c984b272b381b6cdd4801",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -119392,7 +119884,7 @@
     "image_url": "/uploads/infoImg/202609080324543350.webp",
     "area_points": [],
     "category_key": "6a9c984b272b381b6cdd4801",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -119433,7 +119925,7 @@
     "image_url": "/uploads/infoImg/202609080325233059.webp",
     "area_points": [],
     "category_key": "6a9c984b272b381b6cdd4801",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -119474,7 +119966,7 @@
     "image_url": "/uploads/infoImg/202609080329268730.webp",
     "area_points": [],
     "category_key": "6a9c984b272b381b6cdd4801",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -119515,7 +120007,7 @@
     "image_url": "/uploads/infoImg/202609080330112055.webp",
     "area_points": [],
     "category_key": "6a9c984b272b381b6cdd4801",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -119556,7 +120048,7 @@
     "image_url": "/uploads/infoImg/202609080330289180.webp",
     "area_points": [],
     "category_key": "6a9c984b272b381b6cdd4801",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -119597,7 +120089,7 @@
     "image_url": "/uploads/infoImg/202609080331287677.webp",
     "area_points": [],
     "category_key": "6a9c984b272b381b6cdd4801",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -119638,7 +120130,7 @@
     "image_url": "/uploads/infoImg/202609080332091677.webp",
     "area_points": [],
     "category_key": "6a9c984b272b381b6cdd4801",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -119679,7 +120171,7 @@
     "image_url": "/uploads/infoImg/202609080332181345.webp",
     "area_points": [],
     "category_key": "6a9c984b272b381b6cdd4801",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -119720,7 +120212,7 @@
     "image_url": "/uploads/infoImg/202609241829158438.webp",
     "area_points": [],
     "category_key": "6a9c984b272b381b6cdd4801",
-    "category_path": "通行证文件 - 蓝图与技术文档",
+    "category_path": "第一赛季通行证文件 - 蓝图与技术文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -123863,12 +124355,12 @@
     "id": "6a9c97657cc46dcd9e4fb501",
     "map_id": "69af492a4819ea4ba10a69c5",
     "parent_id": null,
-    "name": "通行证文件",
+    "name": "第一赛季通行证文件",
     "icon": "",
     "sort_order": 8,
     "status": 1,
     "created_at": "2026-09-06 06:27:49",
-    "updated_at": "2026-12-01 18:34:29"
+    "updated_at": "2026-12-27 11:57:27"
    }
   ],
   "markers": [
@@ -126639,7 +127131,7 @@
     "image_url": "/uploads/infoImg/202609130442068561.webp",
     "area_points": [],
     "category_key": "6a9c978d1df8975ffc053601",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "-4"
    },
@@ -126680,7 +127172,7 @@
     "image_url": "/uploads/infoImg/202609130444118931.webp",
     "area_points": [],
     "category_key": "6a9c978d1df8975ffc053601",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "-3"
    },
@@ -126721,7 +127213,7 @@
     "image_url": "/uploads/infoImg/202609130446149622.webp",
     "area_points": [],
     "category_key": "6a9c978d1df8975ffc053601",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "1"
    },
@@ -126762,7 +127254,7 @@
     "image_url": "/uploads/infoImg/202609130449152328.webp",
     "area_points": [],
     "category_key": "6a9c978d1df8975ffc053601",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "1"
    },
@@ -126803,7 +127295,7 @@
     "image_url": "/uploads/infoImg/202609130452164704.webp",
     "area_points": [],
     "category_key": "6a9c978d1df8975ffc053601",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "1"
    },
@@ -126844,7 +127336,7 @@
     "image_url": "/uploads/infoImg/202609130453483799.webp",
     "area_points": [],
     "category_key": "6a9c978d1df8975ffc053601",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "1"
    },
@@ -126885,7 +127377,7 @@
     "image_url": "/uploads/infoImg/202609130455003189.webp",
     "area_points": [],
     "category_key": "6a9c978d1df8975ffc053601",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "1"
    },
@@ -126926,7 +127418,7 @@
     "image_url": "/uploads/infoImg/202609130457021130.webp",
     "area_points": [],
     "category_key": "6a9c978d1df8975ffc053601",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "2"
    },
@@ -126967,7 +127459,7 @@
     "image_url": "/uploads/infoImg/202609130458277048.webp",
     "area_points": [],
     "category_key": "6a9c978d1df8975ffc053601",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "2"
    },
@@ -127008,7 +127500,7 @@
     "image_url": "/uploads/infoImg/202609130500216730.webp",
     "area_points": [],
     "category_key": "6a9c978d1df8975ffc053601",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "3"
    },
@@ -127049,7 +127541,7 @@
     "image_url": "/uploads/infoImg/202609130502574740.webp",
     "area_points": [],
     "category_key": "6a9c978d1df8975ffc053601",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "3"
    },
@@ -127090,7 +127582,7 @@
     "image_url": "/uploads/infoImg/202609130505006763.webp",
     "area_points": [],
     "category_key": "6a9c978d1df8975ffc053601",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "4"
    },
@@ -127131,7 +127623,7 @@
     "image_url": "/uploads/infoImg/202609130505528344.webp",
     "area_points": [],
     "category_key": "6a9c978d1df8975ffc053601",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "4"
    },
@@ -127172,7 +127664,7 @@
     "image_url": "/uploads/infoImg/202609130506556563.webp",
     "area_points": [],
     "category_key": "6a9c978d1df8975ffc053601",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "4"
    },
@@ -127213,7 +127705,7 @@
     "image_url": "/uploads/infoImg/202609130508232627.webp",
     "area_points": [],
     "category_key": "6a9c978d1df8975ffc053601",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "5"
    },
@@ -127254,7 +127746,7 @@
     "image_url": "/uploads/infoImg/202609130509462304.webp",
     "area_points": [],
     "category_key": "6a9c978d1df8975ffc053601",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "7"
    },
@@ -127295,7 +127787,7 @@
     "image_url": "/uploads/infoImg/202609130511492160.webp",
     "area_points": [],
     "category_key": "6a9c978d1df8975ffc053601",
-    "category_path": "通行证文件 - PMC 个人档案",
+    "category_path": "第一赛季通行证文件 - PMC 个人档案",
     "attached_areas": [],
     "floor": "9"
    },
@@ -130269,7 +130761,7 @@
     "image_url": "/uploads/infoImg/202609130514369536.webp",
     "area_points": [],
     "category_key": "6a9c9786eb41383fe6836301",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "-1"
    },
@@ -130310,7 +130802,7 @@
     "image_url": "/uploads/infoImg/202609130517536299.webp",
     "area_points": [],
     "category_key": "6a9c9786eb41383fe6836301",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "-1"
    },
@@ -130351,7 +130843,7 @@
     "image_url": "/uploads/infoImg/202609130519271867.webp",
     "area_points": [],
     "category_key": "6a9c9786eb41383fe6836301",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -130392,7 +130884,7 @@
     "image_url": "/uploads/infoImg/202609130521404627.webp",
     "area_points": [],
     "category_key": "6a9c9786eb41383fe6836301",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -130433,7 +130925,7 @@
     "image_url": "/uploads/infoImg/202609130524254033.webp",
     "area_points": [],
     "category_key": "6a9c9786eb41383fe6836301",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "1"
    },
@@ -130474,7 +130966,7 @@
     "image_url": "/uploads/infoImg/202609130526323335.webp",
     "area_points": [],
     "category_key": "6a9c9786eb41383fe6836301",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -130515,7 +131007,7 @@
     "image_url": "/uploads/infoImg/202609130527196259.webp",
     "area_points": [],
     "category_key": "6a9c9786eb41383fe6836301",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -130556,7 +131048,7 @@
     "image_url": "/uploads/infoImg/202609130528414369.webp",
     "area_points": [],
     "category_key": "6a9c9786eb41383fe6836301",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "2"
    },
@@ -130597,7 +131089,7 @@
     "image_url": "/uploads/infoImg/202609130530201519.webp",
     "area_points": [],
     "category_key": "6a9c9786eb41383fe6836301",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "3"
    },
@@ -130638,7 +131130,7 @@
     "image_url": "/uploads/infoImg/202609130531435686.webp",
     "area_points": [],
     "category_key": "6a9c9786eb41383fe6836301",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "4"
    },
@@ -130679,7 +131171,7 @@
     "image_url": "/uploads/infoImg/202609130533165544.webp",
     "area_points": [],
     "category_key": "6a9c9786eb41383fe6836301",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "4"
    },
@@ -130720,7 +131212,7 @@
     "image_url": "/uploads/infoImg/202609130535046749.webp",
     "area_points": [],
     "category_key": "6a9c9786eb41383fe6836301",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "4"
    },
@@ -130761,7 +131253,7 @@
     "image_url": "/uploads/infoImg/202609130536052709.webp",
     "area_points": [],
     "category_key": "6a9c9786eb41383fe6836301",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "4"
    },
@@ -130802,7 +131294,7 @@
     "image_url": "/uploads/infoImg/202609130537226254.webp",
     "area_points": [],
     "category_key": "6a9c9786eb41383fe6836301",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "5"
    },
@@ -130843,7 +131335,7 @@
     "image_url": "/uploads/infoImg/202609130538364178.webp",
     "area_points": [],
     "category_key": "6a9c9786eb41383fe6836301",
-    "category_path": "通行证文件 - 测试文档",
+    "category_path": "第一赛季通行证文件 - 测试文档",
     "attached_areas": [],
     "floor": "9"
    },

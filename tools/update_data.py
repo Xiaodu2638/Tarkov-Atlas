@@ -85,13 +85,23 @@ def dump_json(path: Path, obj) -> None:
 
 
 def fetch_eftarkov(with_guides: bool) -> None:
+    # This entry point means "pull fresh upstream data". Without --refresh the
+    # fetcher happily reuses .tmp/eftarkov-cache/ indefinitely: list pages and
+    # task pages from weeks ago look like a successful refresh, and tasks added
+    # upstream after that cache was written never enter the roster.
     args = [sys.executable, str(TOOLS / "fetch_eftarkov.py"),
-            "--tasks", "--story", "--maps"]
-    if with_guides:
-        args.append("--guides")
+            "--tasks", "--story", "--maps", "--refresh"]
     log("$ " + " ".join(args))
     if subprocess.run(args, cwd=ROOT).returncode != 0:
         die("fetch_eftarkov.py 失败")
+    if with_guides:
+        # Guides are content-addressed and downloaded only when missing. Do NOT
+        # pass --refresh here: that would redownload all 1500+ images every run
+        # instead of incrementally fetching only the new tasks' pictures.
+        guide_args = [sys.executable, str(TOOLS / "fetch_eftarkov.py"), "--guides"]
+        log("$ " + " ".join(guide_args))
+        if subprocess.run(guide_args, cwd=ROOT).returncode != 0:
+            die("fetch_eftarkov.py --guides 失败")
 
 
 # ------------------------------------------------------------------- fetch
@@ -469,6 +479,15 @@ def main() -> int:
             if not args.no_fetch:
                 rollback()
             die("build_all.py 失败")
+
+    # New/updated site markers reference photos that live on eftarkov.com and
+    # are not part of the marker JSON. Download only the missing references
+    # (existing files are kept) before the gates check the photo set.
+    if not args.no_fetch and not args.skip_build:
+        if run([sys.executable, str(TOOLS / "fetch_site_photos.py")]) != 0:
+            if not args.no_fetch:
+                rollback()
+            die("fetch_site_photos.py 失败")
 
     if run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass",
             "-File", str(TOOLS / "check.ps1")]) != 0:

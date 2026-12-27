@@ -178,11 +178,12 @@ def main():
     print(f'task-owned markers {total_task_markers} (hidden until their task is checked)')
     print(f'task trader portraits {total_task_portraits} | boss portraits {total_boss_portraits} | extract/transit names {total_exit_names}')
     print(f'task name captions {total_task_names}')
-    check(total_task_portraits == total_task_markers == 699,
-          f'expected 699 task markers with trader portraits, got {total_task_portraits}/{total_task_markers}')
+    check(total_task_markers > 0 and total_task_portraits == total_task_markers,
+          f'expected every task marker to have a trader portrait, got {total_task_portraits}/{total_task_markers}')
     check(total_boss_portraits == 61, f'expected 61 boss portrait markers, got {total_boss_portraits}')
     check(total_exit_names == 185, f'expected 185 extract/transit names, got {total_exit_names}')
-    check(total_task_names == 699, f'expected 699 task name captions, got {total_task_names}')
+    check(total_task_markers > 0 and total_task_names == total_task_markers,
+          f'expected every task marker to have a task name caption, got {total_task_names}/{total_task_markers}')
     print(f'anchored map labels {total_labels}')
     check(total_labels == 336, f'expected 336 map labels, got {total_labels}')
     print(f'icons referenced=present: {len(packaged_icons)} | unique photo refs={len(photo_refs)} with refs={total_photos_refs} | photos present={len(packaged_photos)} | max {maxw}x{maxh} | {total_out/1048576:.1f} MB')
