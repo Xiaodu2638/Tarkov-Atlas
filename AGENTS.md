@@ -8,13 +8,18 @@ Tarkov Atlas —— 《逃离塔科夫》离线战术地图与任务助手。Win
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File ./build.ps1        # 发布到 dist/，AOT 优先、失败回退自包含
-powershell -NoProfile -ExecutionPolicy Bypass -File ./tools/check.ps1  # 三套自检，提交前必须全绿
+powershell -NoProfile -ExecutionPolicy Bypass -File ./tools/check.ps1  # 站点资源门禁 + 三套自检，提交前必须全绿
 python tools/build_all.py            # 离线全量重建（底图/楼层/数据/剧情），加 --check 连门禁一起跑
-python tools/update_data.py          # 唯一联网入口：抓 eftarkov.com -> build_all -> 门禁，失败回滚快照
+python tools/update_data.py --with-guides  # 唯一联网入口：强制重拉 eftarkov.com -> build_all -> 补齐站点照片 -> 门禁，失败回滚快照
 python tools/check_map_coverage.py   # 13 张底图覆盖率自检，必须退出码 0
 ```
 
-`tools/*.py` 会自己把 `tools/pyext`、`tools/pylibs` 插到 `sys.path` 前面，用仓库内的 Pillow/numpy，不要往全局 pip 装。
+`tools/*.py` 会自己把 `tools/pyext`、`tools/pylibs` 插到 `sys.path` 前面，用仓库内的依赖，不要往全局 pip 装。两者被 gitignore，首次或清理缓存后要补齐；`check_site_markers.py` 依赖 `tools/pyext` 里的 PIL：
+
+```powershell
+python -m pip install --target tools/pylibs requests numpy
+python -m pip install --target tools/pyext pillow
+```
 
 ## 硬性约束
 
@@ -28,6 +33,7 @@ python tools/check_map_coverage.py   # 13 张底图覆盖率自检，必须退�
 - **阵营（BEAR/USEC）是同一份数据的第二维过滤，且每个模式各有自己的角色**：任务带 `faction`（bear/usec/空=中立），`settings.json` 存 `questFaction: {mode -> bear|usec}`。`Apply()`/`BuildMarkers()`/`TotalCount`/`CompletedCount` 全部走 `QuestService.MatchesScope()`，漏一处就是「选了 BEAR 还看得见 USEC 的枪匠-M4A1」。`CurrentFaction == ""` 表示还没问过（旧数据/headless），此时**不过滤**，这是默认行为；`QuestFaction` 里缺失的模式键正是「首次启动要弹窗问」的判据，`Normalize()` 不许给缺失模式补默认值。
 - **个人状态绝不进仓库或发布包**：进度与 `settings.json` 写在 `%APPDATA%\TarkovAtlas\`；`build.ps1` 打包前会扫 `dist`，命中直接 throw。
 - 地图数据以 `TarkovAtlas/Assets/maps/mapdata.json` 为准；`maps.json` 里的 affine 未经人工校正，两者不一致先查原因、不要直接覆盖。
+- **不要绕过 `update_data.py` 直接跑 `fetch_eftarkov.py --tasks`**：后者无 `--refresh` 时会命中 `.tmp/eftarkov-cache/` 的旧列表页，漏掉上游新任务。`update_data.py` 已默认强制重抓；`--with-guides` 才会增量补新任务的攻略图，站点照片与图标由它自动同步。
 
 ## 验证 UI 时的坑
 
@@ -43,14 +49,15 @@ python tools/check_map_coverage.py   # 13 张底图覆盖率自检，必须退�
 
 ## 提交
 
-历史用中文 conventional commits（`fix(data): …`、`docs(agents): …`）。提交身份是本地 git config 的 `Xiaodu <89345327+Xiaodu2638@users.noreply.github.com>`，别改回 `atlas@local`（GitHub 按邮箱归属，那个地址只会渲染成灰头像）。仓库未配置 remote，推送走 `.tmp/` 里的一次性脚本。
+历史用中文 conventional commits（`fix(data): …`、`docs(agents): …`）。提交身份是本地 git config 的 `Xiaodu <89345327+Xiaodu2638@users.noreply.github.com>`，别改回 `atlas@local`（GitHub 按邮箱归属，那个地址只会渲染成灰头像）。本地分支叫 `master`，GitHub 默认分支是 `main`；推送用 `git push origin HEAD:main`。GitHub 直连不通时加 `-c http.proxy=http://127.0.0.1:10808`（本机代理端口）。
 
 ## 发布（`.github/workflows/monthly-data-refresh.yml`）
 
-两条链路，别混：
+三条入口，别混：
 
-1. **每月 15 日 09:00（Asia/Shanghai，cron `0 1 15 * *` UTC）刷新数据 → 开 PR**。CI 跑 `update_data.py --with-guides`（自带失败回滚 + 门禁），然后只把变更推到 `data/monthly-<yyyy-MM>` 分支并开 PR，**从不直接改 main**。数据 diff 由人审阅后合并。
-2. **数据 PR 合进 main 后自动构建并发布**：`build.ps1`（NativeAOT 优先、失败回退自包含）→ 取现有最大 `v*` tag 末位 +1（`v1.0.0` → `v1.0.1` → …）→ `gh release create` 挂 `dist/TarkovAtlas-win-x64.zip`。
+1. **每月 15 日 09:00（Asia/Shanghai，cron `0 1 15 * *` UTC）或手动 dispatch 刷新数据 → 开 PR**。CI 跑 `update_data.py --with-guides`（自带失败回滚 + 门禁），然后只把变更推到 `data/monthly-<yyyy-MM>` 分支并开 PR，**从不直接改 main**。数据 diff 由人审阅后合并。
+2. **数据 PR 合进 main 后自动构建并发布**：只有 push 的 head commit 消息含 `data: 每月数据刷新` 或 `data/monthly-` 时才触发 release job（其他 push 显示 skipped 是正常）；它重跑 `tools/check.ps1`、`build.ps1`，确认产物没有 `coreclr.dll`（**拒绝 `build.ps1` 静默回退的自包含包**），再把最大 `v*` tag 末位 +1（`v1.0.0` → `v1.0.1` → …）并 `gh release create` 挂 `dist/TarkovAtlas-win-x64.zip`。
+3. **`one-off-release.yml` 是手动补发**：先建好 release/tag，再 `gh workflow run one-off-release.yml -f tag=v1.10.0`；它跑同一套门禁与构建，把 zip 挂到既有 release。
 
 注意几点，改这个 workflow 时别踩：
 
