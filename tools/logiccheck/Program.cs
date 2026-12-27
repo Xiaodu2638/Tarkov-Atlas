@@ -577,6 +577,30 @@ internal static class LogicChecks
             && service.VisibleQuests.Count == pvpN,
             $"{service.TotalCount}/{pvpN} shown={service.VisibleQuests.Count}");
 
+        // The completed view is the player's progress log. A finished task on
+        // another map must remain findable even with "only current map" on.
+        var completedElsewhere = service.Quests.FirstOrDefault(q =>
+            q.Maps.Count > 0 && !q.AppliesTo("customs") && service.MatchesScope(q));
+        if (completedElsewhere is not null)
+        {
+            service.SetCompleted(completedElsewhere.Id, true);
+            service.SetQuery("");
+            service.SetMap("customs", true);
+            service.SetFilter(2);
+            service.Apply();
+            Check("completed view lists a finished task from another map",
+                service.VisibleQuests.Any(r => r.Id == completedElsewhere.Id)
+                && service.VisibleQuests.All(r => r.IsCompleted),
+                completedElsewhere.Name);
+            service.SetFilter(0);
+            service.Apply();
+            Check("all view still honours the current-map filter",
+                service.VisibleQuests.All(r => r.Id != completedElsewhere.Id),
+                "completed row leaked past map filter");
+            service.SetCompleted(completedElsewhere.Id, false);
+            service.SetMap(null, false);
+        }
+
 
         // Progress must be per mode: ticking a task in PVP must not appear in
         // PVE, and each mode writes its own file. Uses a throwaway data dir so

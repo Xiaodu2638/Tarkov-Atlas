@@ -106,7 +106,6 @@ public partial class MainWindow : Window
             try
             {
                 QuestFollowMapCheck.IsChecked = _settings.QuestFollowsMap;
-                QuestHideDoneCheck.IsChecked = _settings.QuestFilter == 1;
                 StoryHideDoneCheck.IsChecked = _settings.StoryHideDone;
             }
             finally
@@ -122,8 +121,9 @@ public partial class MainWindow : Window
             ApplyQuestTab();
             UpdateQuestModeButtons();
             UpdateQuestFactionButtons();
+            UpdateQuestFilterButtons();
             RefreshQuestCounts();
-            _quests.SetFilter(_settings.QuestFilter == 2 ? 2 : _settings.QuestFilter == 1 ? 1 : 0);
+            _quests.SetFilter(Math.Clamp(_settings.QuestFilter, 0, 2));
             _quests.SetQuery("");
             _quests.SetMap(_settings.SelectedMap, _settings.QuestFollowsMap);
 
@@ -1323,14 +1323,40 @@ public partial class MainWindow : Window
         SyncQuestMarkers();
     }
 
-    private void QuestHideDoneCheck_Click(object? sender, RoutedEventArgs e)
+    /// <summary>全部 / 未完成 / 已完成 — the completed view is the progress log.</summary>
+    private void QuestFilter_Click(object? sender, RoutedEventArgs e)
     {
-        if (!_initialized || _suppressQuestEvents) return;
-        var hide = QuestHideDoneCheck.IsChecked == true;
-        _settings.QuestFilter = hide ? 1 : 0;
+        if (sender is not Button { Tag: string tag } || !int.TryParse(tag, out var filter)) return;
+        filter = Math.Clamp(filter, 0, 2);
+        if (_settings.QuestFilter == filter) return;
+        _settings.QuestFilter = filter;
         Persist();
+        UpdateQuestFilterButtons();
         _deferQuestSort = false;
         RefreshQuestScope();
+    }
+
+    private void UpdateQuestFilterButtons()
+    {
+        var active = Math.Clamp(_settings.QuestFilter, 0, 2);
+        foreach (var (button, filter) in new[]
+                 {
+                     (QuestFilterAllButton, 0),
+                     (QuestFilterOpenButton, 1),
+                     (QuestFilterDoneButton, 2),
+                 })
+        {
+            if (button is null) continue;
+            var on = filter == active;
+            button.FontWeight = on ? FontWeight.SemiBold : FontWeight.Normal;
+            button.Opacity = 1.0;
+            button.Background = on
+                ? Palette.Brush(Palette.Accent)
+                : Avalonia.Media.Brushes.Transparent;
+            button.Foreground = on
+                ? Palette.Brush(Palette.TextOnAccent)
+                : Palette.Brush(Palette.TextSecondary);
+        }
     }
 
     private void QuestFollowMapCheck_Click(object? sender, RoutedEventArgs e)
@@ -1505,7 +1531,7 @@ public partial class MainWindow : Window
             _quests.SetStoryQuery("");
             _quests.SetQuery(query);
         }
-        _quests.SetFilter(_settings.QuestFilter == 2 ? 2 : _settings.QuestFilter);
+        _quests.SetFilter(Math.Clamp(_settings.QuestFilter, 0, 2));
         if (_deferQuestSort)
         {
             // Keep row order: just re-bind tracking/completion state.
@@ -1581,7 +1607,16 @@ public partial class MainWindow : Window
         var shown = _quests.VisibleQuests.Count;
         var storyShown = _quests.StoryView.Count;
         var storyTab = _questTab == "story";
-        if (QuestEmptyText is not null) QuestEmptyText.IsVisible = !storyTab && shown == 0;
+        if (QuestEmptyText is not null)
+        {
+            QuestEmptyText.IsVisible = !storyTab && shown == 0;
+            QuestEmptyText.Text = Math.Clamp(_settings.QuestFilter, 0, 2) switch
+            {
+                2 => "当前模式 / 阵营还没有标记为已完成的任务",
+                1 => "当前模式 / 阵营的任务都已完成",
+                _ => "没有匹配的支线任务",
+            };
+        }
         if (StoryEmptyText is not null) StoryEmptyText.IsVisible = storyTab && storyShown == 0;
         var scope = _quests.Searching || !_settings.QuestFollowsMap
             ? "全部地图"
@@ -1591,7 +1626,9 @@ public partial class MainWindow : Window
         StorySectionTitle.Text = $"剧情章节  {storyShown}";
         QuestCountText.Text = storyTab
             ? $"主线章节 · {_quests.StoryDoneCount}/{_quests.Chapters.Count} 章已完成 · 目标 {_quests.StoryObjectiveDoneCount} 个已完成"
-            : $"{scope} · 显示 {shown} · 已完成 {completed}/{total} · 按商人发布";
+            : (Math.Clamp(_settings.QuestFilter, 0, 2) == 2
+                ? $"全部地图 · 已标记完成 {shown} 条 · 当前范围 {completed}/{total} · 按商人发布"
+                : $"{scope} · 显示 {shown} · 已完成 {completed}/{total} · 按商人发布");
         StoryLocationHint.Text = StorySelectionHint();
     }
 

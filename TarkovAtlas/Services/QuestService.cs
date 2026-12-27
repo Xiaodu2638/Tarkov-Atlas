@@ -351,8 +351,10 @@ public sealed class QuestService
 
             // Search spans every task; the map constraint only applies when the
             // user is not actively searching (so global search still works).
+            // The explicit 「已完成」 view is a progress log and must not hide a
+            // finished task just because it lives on another map.
             var browsing = normalized.Length == 0;
-            if (browsing && _followMap && _mapKey is not null && !quest.AppliesTo(_mapKey))
+            if (_filter != 2 && browsing && _followMap && _mapKey is not null && !quest.AppliesTo(_mapKey))
             {
                 // Tasks without map coordinates ("anywhere" tasks) are still
                 // actionable on every map, so keep them - only pushed last so
