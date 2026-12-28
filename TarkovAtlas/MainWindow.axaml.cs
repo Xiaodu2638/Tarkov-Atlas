@@ -1972,8 +1972,12 @@ public partial class MainWindow : Window
         {
             _settings.ShowQuestPanel = true;
             ApplyPanelVisibility();
-            QuestSearchBox.Focus();
-            QuestSearchBox.SelectAll();
+            if (_questTab == "story")
+            {
+                QuestSearchBox.Focus();
+                QuestSearchBox.SelectAll();
+            }
+            else TrackerBoard.FocusSearch();
             e.Handled = true;
         }
         else if (e.Key == Key.Escape && _mapOnlyMode)

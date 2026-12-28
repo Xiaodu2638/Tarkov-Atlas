@@ -110,6 +110,14 @@ public partial class QuestBoardView : UserControl
     /// <summary>Release the HUD owned by this view (host window closing).</summary>
     public void Cleanup() => CleanupOnClose();
 
+    /// <summary>Focus and select the board's own search box (Ctrl+F in the host).</summary>
+    public void FocusSearch()
+    {
+        if (_closed || !_initialized) return;
+        SearchBox.Focus();
+        SearchBox.SelectAll();
+    }
+
     /// <summary>
     /// Temporarily stop this view from showing its HUD. When the board is
     /// detached into a second window both views share the same settings, so
