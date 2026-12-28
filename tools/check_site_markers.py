@@ -53,7 +53,7 @@ def main():
             check(cid and cid not in byid, f'{key}: bad/duplicate category id {cid!r}')
             byid[cid] = c
             check(c['name'].strip() != '', f'{key}/{cid}: empty name')
-            check('玩偶' not in c['name'] and c['name'] != '通行证文件', f'{key}/{cid}: opted-out category visible: {c["name"]}')
+            check('玩偶' not in c['name'] and '通行证文件' not in c['name'], f'{key}/{cid}: opted-out category visible: {c["name"]}')
             if c['parentId'] is not None:
                 check(c['parentId'] in byid and cats.index(byid[c['parentId']]) < i, f'{key}/{cid}: bad parent order')
                 check(c['depth'] == byid[c['parentId']]['depth'] + 1, f'{key}/{cid}: bad depth')

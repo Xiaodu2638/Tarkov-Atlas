@@ -31,7 +31,7 @@ MAPDATA = ASSETS / "maps" / "mapdata.json"
 
 # Categories the owner explicitly does not want implemented.
 HIDDEN_NAMES = {"通行证文件"}
-HIDDEN_CONTAINS = ("玩偶",)
+HIDDEN_CONTAINS = ("玩偶", "通行证文件")
 # Only these roots ship photos; every other root keeps its site icons.
 PHOTO_ROOTS = ("撤离点", "钥匙刷新点", "任务相关", "剧情相关")
 # A real eftarkov marker icon stands in for rows that have neither artwork of
