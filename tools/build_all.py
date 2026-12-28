@@ -81,6 +81,7 @@ def main() -> None:
         if (ROOT / "TarkovAtlas" / "Assets" / "guides").is_dir():
             run("dedupe_guides.py", [])
         run("build_data.py", [])
+        run("build_tracker.py", [])
         run("build_story.py", [])
 
     # 4. Site category tree / markers / icon sidecar (offline from the snapshot).

@@ -210,6 +210,53 @@ def parse_task(tid: str, html: str) -> dict:
             prereqs.append({"id": href, "name": t, "status": status})
     rec["prerequisites"] = prereqs
 
+    # Structured prerequisite groups (beyond the legacy flat prerequisite list).
+    # Each relation card is its own AND/OR group: "完成以下任意 K 个" means
+    # need=K, otherwise every link in the card is required. Accept-gated links
+    # unlock the task by being offered, complete-gated links by being finished;
+    # conflict links are not prerequisites and are dropped.
+    groups: list[dict] = []
+    card_at = 0
+    while True:
+        pos = html.find("task-relation-card", card_at)
+        if pos == -1:
+            break
+        start = html.rfind("<div", 0, pos)
+        card_html = block(html, start) if start != -1 else ""
+        card_at = pos + len("task-relation-card")
+        title_m = re.search(r"<div[^>]*>([\s\S]*?)</div>", card_html)
+        title = text_of(title_m.group(1)) if title_m else ""
+        if not title.startswith("前置任务"):
+            continue
+        km = re.search(r"完成以下任意\s*(\d+)\s*个", title)
+        by_kind: dict[str, list[str]] = {"complete": [], "accept": []}
+        links = 0
+        for href, body in re.findall(
+                r'<a href="/task/([0-9a-f]{24})"[^>]*>([\s\S]*?)</a>', card_html):
+            links += 1
+            t = text_of(body)
+            if t.startswith("(完成任务)") or t.startswith("(完成解锁)"):
+                kind = "complete"
+            elif t.startswith("(接受解锁)") or t.startswith("(接受任务)"):
+                kind = "accept"
+            else:
+                continue
+            if href not in by_kind[kind]:
+                by_kind[kind].append(href)
+        for kind in ("complete", "accept"):
+            if not by_kind[kind]:
+                continue
+            need = int(km.group(1)) if km else links
+            groups.append({"kind": kind, "need": need, "tasks": by_kind[kind]})
+    rec["prereqGroups"] = groups
+
+    # Task tier from the page header badge. The tree section is only a fallback
+    # downstream, so an absent/renamed badge must stay empty rather than guess.
+    h1 = html.find("<h1")
+    header = text_of(html[max(0, h1 - 6000):h1]) if h1 != -1 else ""
+    tm = re.search(r"好感\s*LL\s*(\d+)", header)
+    rec["tier"] = ("ll" + tm.group(1)) if tm else ("core" if "核心任务" in header else "")
+
     # Guide pictures live inside 任务攻略: /uploads/infoImg/*. The block also
     # embeds interactive mini-maps (/assets/maps/*.svg + quest_objective.png
     # marker icons) - those are page furniture, not guide images.
@@ -375,6 +422,79 @@ def fetch_tasks(refresh: bool, cache_only: bool) -> int:
         f"有配图 {sum(1 for r in recs if r['guideImages'])}")
     log("按模式: " + "  ".join(f"{m}={counts[m]}" for m in MODES))
     return len(recs)
+
+
+def fetch_tree(refresh: bool, cache_only: bool) -> int:
+    html = fetch(f"{BASE}/task-tree", cache_name="task-tree.html",
+                 refresh=refresh, cache_only=cache_only)
+    nodes = []
+    for m in re.finditer(r'<div class="task-tree-node ([^"]+)"([^>]*)>', html):
+        attrs = dict(re.findall(r'data-([a-z0-9-]+)="([^"]*)"', m.group(2)))
+        if "task-tree-node-section" in m.group(1):
+            kind = "section"
+        elif "task-tree-node-task" in m.group(1):
+            kind = "task"
+        elif "task-tree-node-trader" in m.group(1):
+            kind = "trader"
+        else:
+            continue
+        nodes.append((kind, attrs))
+
+    sections = []
+    tasks = []
+    current_section: str = ""
+    current_trader: str = ""
+    first_trader = next((a.get("node-key", "") for k, a in nodes if k == "trader"), "")
+    for kind, a in nodes:
+        if kind == "trader":
+            current_trader = a.get("node-key", "")
+        elif kind == "section":
+            key = a.get("node-key", "")
+            parts = key.split(":")
+            if len(parts) == 3 and parts[0] == "section":
+                current_section = parts[2]
+                current_trader = parts[1]
+                sections.append({"traderId": parts[1], "tier": parts[2]})
+        elif kind == "task":
+            faction = a.get("faction", "")
+            tasks.append({
+                "id": a.get("task-id", "") or a.get("node-key", ""),
+                "traderId": current_trader or first_trader,
+                "tier": current_section,
+                "modes": [x for x in a.get("modes", "").split(",") if x],
+                "faction": "" if faction == "all" else faction,
+                "title": a.get("title", ""),
+            })
+
+    em = re.search(r"window\.TASK_TREE_EDGES\s*=\s*(\[[\s\S]*?\])\s*;", html)
+    if not em:
+        die("任务树缺少 TASK_TREE_EDGES，站点结构可能变了")
+    edges = []
+    seen_edges = set()
+    for e in json.loads(em.group(1)):
+        a, b = e.get("from_task_id", ""), e.get("to_task_id", "")
+        # Traders and sections use their own synthetic ids; keep every task ->
+        # task edge, including endpoints the tree does not render yet. The
+        # tracker intersects these with the actual roster before drawing.
+        if not (re.fullmatch(r"[0-9a-f]{24}", a) and re.fullmatch(r"[0-9a-f]{24}", b)):
+            continue
+        if a != b and (a, b) not in seen_edges:
+            seen_edges.add((a, b))
+            edges.append({"from": a, "to": b})
+    if len(tasks) < 500 or len(sections) < 30:
+        die(f"任务树解析异常：任务 {len(tasks)}（需 >=500）、分区 {len(sections)}（需 >=30）")
+    EF.mkdir(parents=True, exist_ok=True)
+    db = {
+        "generatedAt": datetime.date.today().isoformat(),
+        "source": f"{BASE}/task-tree",
+        "sections": sections,
+        "tasks": tasks,
+        "edges": edges,
+    }
+    (EF / "task-tree.json").write_text(
+        json.dumps(db, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    log(f"task-tree.json: {len(tasks)} 个任务节点，{len(sections)} 个分区，{len(edges)} 条任务→任务连线")
+    return len(tasks)
 
 
 # ------------------------------------------------------------------ story
@@ -752,6 +872,7 @@ def fetch_guides(refresh: bool, prune: bool = False,
 def main() -> int:
     ap = argparse.ArgumentParser(description="pull tasks/story/guides from eftarkov.com")
     ap.add_argument("--tasks", action="store_true", help="只拉任务快照")
+    ap.add_argument("--tree", action="store_true", help="只拉任务树快照")
     ap.add_argument("--story", action="store_true", help="只拉剧情快照")
     ap.add_argument("--maps", action="store_true", help="只拉 13 张地图页的 marker 表")
     ap.add_argument("--guides", action="store_true", help="只下载攻略配图")
@@ -763,9 +884,11 @@ def main() -> int:
                     help="guides：只处理这些任务 id（逗号分隔），配合 --refresh 定向重抓")
     args = ap.parse_args()
 
-    all_steps = not (args.tasks or args.story or args.maps or args.guides)
+    all_steps = not (args.tasks or args.tree or args.story or args.maps or args.guides)
     if all_steps or args.tasks:
         fetch_tasks(args.refresh, args.cache_only)
+    if all_steps or args.tree:
+        fetch_tree(args.refresh, args.cache_only)
     if all_steps or args.story:
         fetch_story(args.refresh, args.cache_only)
     if all_steps or args.maps:

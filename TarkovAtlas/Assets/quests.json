@@ -238,7 +238,29 @@
    ],
    "faction": "",
    "prerequisites": [
-    "6afff81825e7cd0e1237ebbb"
+    "6afff81825e7cd0e1237ebbb",
+    "6afff81825e7cd0e1237ec0b"
+   ],
+   "objectives": []
+  },
+  {
+   "id": "6afff81825e7cd0e1237ec0b",
+   "name": "The Guiding Hand - Invitation",
+   "nameEn": "The Guiding Hand - Invitation",
+   "trader": "5c0647fdd443bc2504c2d371",
+   "level": 1,
+   "wiki": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ec0b",
+   "maps": [
+    "woods"
+   ],
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ],
+   "faction": "",
+   "prerequisites": [
+    "6b15df609298d1d930024d69"
    ],
    "objectives": []
   },
@@ -6256,6 +6278,41 @@
    ]
   },
   {
+   "id": "6b23950e626dbe7e720e00a7",
+   "name": "圣诞晚餐",
+   "nameEn": "Christmas Dinner",
+   "trader": "54cb50c76803fa8b248b4571",
+   "level": 1,
+   "wiki": "https://www.eftarkov.com/task/6b23950e626dbe7e720e00a7",
+   "maps": [],
+   "modes": [
+    "season"
+   ],
+   "faction": "",
+   "prerequisites": [
+    "6b23954a94fc85aa490af7d4"
+   ],
+   "objectives": []
+  },
+  {
+   "id": "6b25cc79c2a8fe1c4a0c3054",
+   "name": "圣诞晚餐",
+   "nameEn": "Christmas Dinner",
+   "trader": "54cb50c76803fa8b248b4571",
+   "level": 1,
+   "wiki": "https://www.eftarkov.com/task/6b25cc79c2a8fe1c4a0c3054",
+   "maps": [],
+   "modes": [
+    "pvp",
+    "pve"
+   ],
+   "faction": "",
+   "prerequisites": [
+    "6b23954a94fc85aa490af7d4"
+   ],
+   "objectives": []
+  },
+  {
    "id": "64e7b9bffd30422ed03dad38",
    "name": "地区巡逻",
    "nameEn": "District Patrol",
@@ -8043,6 +8100,26 @@
      ]
     }
    ]
+  },
+  {
+   "id": "6b2396a07833ef20140f9f64",
+   "name": "奢靡假期",
+   "nameEn": "Holiday Beyond the Means",
+   "trader": "58330581ace78e27b8b10cee",
+   "level": 1,
+   "wiki": "https://www.eftarkov.com/task/6b2396a07833ef20140f9f64",
+   "maps": [],
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ],
+   "faction": "",
+   "prerequisites": [
+    "6b23954a94fc85aa490af7d4",
+    "6b239795eceaeca68203fa4d"
+   ],
+   "objectives": []
   },
   {
    "id": "64f5e20652fc01298e2c61e3",
@@ -11750,6 +11827,26 @@
      ]
     }
    ]
+  },
+  {
+   "id": "6b23954a94fc85aa490af7d4",
+   "name": "振奋精神",
+   "nameEn": "Cheer up",
+   "trader": "54cb50c76803fa8b248b4571",
+   "level": 1,
+   "wiki": "https://www.eftarkov.com/task/6b23954a94fc85aa490af7d4",
+   "maps": [],
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ],
+   "faction": "",
+   "prerequisites": [
+    "6b25cc79c2a8fe1c4a0c3054",
+    "6b2396a07833ef20140f9f64"
+   ],
+   "objectives": []
   },
   {
    "id": "5ac346a886f7744e1b083d67",
@@ -23947,6 +24044,25 @@
      ]
     }
    ]
+  },
+  {
+   "id": "6b239795eceaeca68203fa4d",
+   "name": "非法伐木",
+   "nameEn": "Illegal Logging",
+   "trader": "5c0647fdd443bc2504c2d371",
+   "level": 1,
+   "wiki": "https://www.eftarkov.com/task/6b239795eceaeca68203fa4d",
+   "maps": [],
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ],
+   "faction": "",
+   "prerequisites": [
+    "6b2396a07833ef20140f9f64"
+   ],
+   "objectives": []
   },
   {
    "id": "6a764462e432ba0a190a7fe9",

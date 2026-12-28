@@ -90,7 +90,7 @@ def fetch_eftarkov(with_guides: bool) -> None:
     # task pages from weeks ago look like a successful refresh, and tasks added
     # upstream after that cache was written never enter the roster.
     args = [sys.executable, str(TOOLS / "fetch_eftarkov.py"),
-            "--tasks", "--story", "--maps", "--refresh"]
+            "--tasks", "--tree", "--story", "--maps", "--refresh"]
     log("$ " + " ".join(args))
     if subprocess.run(args, cwd=ROOT).returncode != 0:
         die("fetch_eftarkov.py 失败")
@@ -310,6 +310,14 @@ def snapshot_backup() -> None:
         dst = BACKUP / STORY.parent.relative_to(ROOT)
         dst.mkdir(parents=True, exist_ok=True)
         (dst / STORY.name).write_bytes(STORY.read_bytes())
+    # These derived files back the new task tracker. Snapshot them next to the
+    # research inputs so a failed rebuild restores the previous usable pair.
+    for rel in ("TarkovAtlas/Assets/quests.json", "TarkovAtlas/Assets/task-tracker.json"):
+        src = ROOT / rel
+        if src.is_file():
+            dst = BACKUP / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_bytes(src.read_bytes())
 
 
 def rollback() -> None:

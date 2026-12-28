@@ -1,0 +1,7100 @@
+{
+ "generatedAt": "2026-12-28",
+ "source": "eftarkov.com task pages + task-tree",
+ "tasks": {
+  "5936d90786f7742b1420ba5b": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5936da9e86f7742d65037edf": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5936d90786f7742b1420ba5b",
+      "5fd9fad9c1ce6b1a3b486d00",
+      "657315df034d76585f032e01",
+      "5967530a86f77462ba22226b",
+      "59674cd986f7744ab26e32f2"
+     ]
+    }
+   ]
+  },
+  "59674cd986f7744ab26e32f2": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5936d90786f7742b1420ba5b",
+      "5fd9fad9c1ce6b1a3b486d00",
+      "657315df034d76585f032e01"
+     ]
+    }
+   ]
+  },
+  "59674eb386f774539f14813a": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5967530a86f77462ba22226b": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5936d90786f7742b1420ba5b",
+      "5fd9fad9c1ce6b1a3b486d00",
+      "657315df034d76585f032e01"
+     ]
+    }
+   ]
+  },
+  "59675d6c86f7740a842fc482": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "59675ea386f77414b32bded2": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5c0d190cd09282029f5390d8",
+      "64f5aac4b63b74469b6c14c2",
+      "59675d6c86f7740a842fc482",
+      "60e71b9bbd90872cb85440f3",
+      "64e7b9bffd30422ed03dad38",
+      "639136d68ba6894d155e77cf",
+      "669fa399033a3ce9870338a8"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5c0d190cd09282029f5390d8",
+      "64f5aac4b63b74469b6c14c2",
+      "59675d6c86f7740a842fc482",
+      "60e71b9bbd90872cb85440f3",
+      "64e7b9bffd30422ed03dad38",
+      "6391359b9444fb141f4e6ee6",
+      "669fa399033a3ce9870338a8"
+     ]
+    }
+   ]
+  },
+  "596760e186f7741e11214d58": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5967725e86f774601a446662": {
+   "tier": "ll1",
+   "faction": "usec",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "5936d90786f7742b1420ba5b",
+      "5fd9fad9c1ce6b1a3b486d00",
+      "657315df034d76585f032e01",
+      "5967530a86f77462ba22226b",
+      "59674cd986f7744ab26e32f2",
+      "5936da9e86f7742d65037edf",
+      "657315e1dccd301f1301416a",
+      "675c3507a06634b5110e3c18"
+     ]
+    }
+   ]
+  },
+  "5967733e86f774602332fc84": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "657315ddab5a49b71f098853",
+      "596a0e1686f7741ddf17dbee",
+      "59689fbd86f7740d137ebfc4"
+     ]
+    }
+   ]
+  },
+  "59689ee586f7740d1570bbd5": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "669fa39ee749756c920d02c8",
+      "59c9392986f7742f6923add2",
+      "639135d89444fb141f4e6eea",
+      "596a1e6c86f7741ddc2d3206",
+      "639135e0fa894f0a866afde6"
+     ]
+    }
+   ]
+  },
+  "59689fbd86f7740d137ebfc4": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5968eb3186f7741dde183a4d": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "657315ddab5a49b71f098853",
+      "596a0e1686f7741ddf17dbee",
+      "59689fbd86f7740d137ebfc4"
+     ]
+    }
+   ]
+  },
+  "5969f90786f77420d2328015": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5969f9e986f7741dde183a50": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "657315ddab5a49b71f098853",
+      "596a0e1686f7741ddf17dbee",
+      "59689fbd86f7740d137ebfc4",
+      "5967733e86f774602332fc84",
+      "5968eb3186f7741dde183a4d"
+     ]
+    }
+   ]
+  },
+  "596a0e1686f7741ddf17dbee": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": []
+  },
+  "596a1e6c86f7741ddc2d3206": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "669fa39ee749756c920d02c8",
+      "59c9392986f7742f6923add2",
+      "639135d89444fb141f4e6eea"
+     ]
+    }
+   ]
+  },
+  "596a218586f77420d232807c": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5edab736cc183c769d778bc2",
+      "5969f90786f77420d2328015",
+      "6179afd0bca27a099552e040"
+     ]
+    }
+   ]
+  },
+  "596b36c586f77450d6045ad2": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": []
+  },
+  "596b43fb86f77457ca186186": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "657315e270bb0b8dba00cc48",
+      "596b36c586f77450d6045ad2",
+      "5b47926a86f7747ccc057c15",
+      "675c3582f6ddc329a90f9c6d"
+     ]
+    }
+   ]
+  },
+  "596b455186f77457cb50eccb": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "64f5e20652fc01298e2c61e3",
+      "5b4795fb86f7745876267770",
+      "669fa395c4c5c04798002497"
+     ]
+    }
+   ]
+  },
+  "5979ed3886f77431307dc512": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "657315e270bb0b8dba00cc48",
+      "596b36c586f77450d6045ad2",
+      "5b47926a86f7747ccc057c15",
+      "675c3582f6ddc329a90f9c6d",
+      "5979f8bb86f7743ec214c7a6",
+      "596b43fb86f77457ca186186"
+     ]
+    }
+   ]
+  },
+  "5979eee086f774311955e614": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "657315e270bb0b8dba00cc48",
+      "596b36c586f77450d6045ad2",
+      "5b47926a86f7747ccc057c15",
+      "675c3582f6ddc329a90f9c6d",
+      "5979f8bb86f7743ec214c7a6",
+      "596b43fb86f77457ca186186"
+     ]
+    }
+   ]
+  },
+  "5979f8bb86f7743ec214c7a6": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "657315e270bb0b8dba00cc48",
+      "596b36c586f77450d6045ad2",
+      "5b47926a86f7747ccc057c15",
+      "675c3582f6ddc329a90f9c6d"
+     ]
+    }
+   ]
+  },
+  "5979f9ba86f7740f6c3fe9f2": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "657315e270bb0b8dba00cc48",
+      "596b36c586f77450d6045ad2",
+      "5b47926a86f7747ccc057c15",
+      "675c3582f6ddc329a90f9c6d",
+      "5979f8bb86f7743ec214c7a6",
+      "596b43fb86f77457ca186186"
+     ]
+    }
+   ]
+  },
+  "597a0b2986f77426d66c0633": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5979f9ba86f7740f6c3fe9f2"
+     ]
+    }
+   ]
+  },
+  "597a0e5786f77426d66c0636": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "597a0b2986f77426d66c0633"
+     ]
+    }
+   ]
+  },
+  "597a0f5686f774273b74f676": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "597a0e5786f77426d66c0636"
+     ]
+    }
+   ]
+  },
+  "597a160786f77477531d39d2": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "597a171586f77405ba6887d3": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "59c124d686f774189b3c843f": {
+   "tier": "ll1",
+   "faction": "bear",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "5936d90786f7742b1420ba5b",
+      "5fd9fad9c1ce6b1a3b486d00",
+      "657315df034d76585f032e01",
+      "5967530a86f77462ba22226b",
+      "59674cd986f7744ab26e32f2",
+      "5936da9e86f7742d65037edf",
+      "657315e1dccd301f1301416a",
+      "675c3507a06634b5110e3c18"
+     ]
+    }
+   ]
+  },
+  "59c50a9e86f7745fef66f4ff": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "59c512ad86f7741f0d09de9b"
+     ]
+    }
+   ]
+  },
+  "59c50c8886f7745fed3193bf": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "59c50a9e86f7745fef66f4ff"
+     ]
+    }
+   ]
+  },
+  "59c512ad86f7741f0d09de9b": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5c0d190cd09282029f5390d8",
+      "64f5aac4b63b74469b6c14c2",
+      "59675d6c86f7740a842fc482"
+     ]
+    }
+   ]
+  },
+  "59c9392986f7742f6923add2": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "59ca1a6286f774509a270942": {
+   "tier": "ll3",
+   "faction": "usec",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5ede55112c95834b583f052a",
+      "60896bca6ee58f38c417d4f2",
+      "6179ac7511973d018217d0b9",
+      "60896b7bfa70fc097863b8f5",
+      "669fa3a40c828825de06d6a1",
+      "66ab970848ddbe9d4a0c49a8"
+     ]
+    }
+   ]
+  },
+  "59ca264786f77445a80ed044": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "59c50c8886f7745fed3193bf"
+     ]
+    }
+   ]
+  },
+  "59ca29fb86f77445ab465c87": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "59ca264786f77445a80ed044"
+     ]
+    }
+   ]
+  },
+  "59ca2eb686f77445a80ed049": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "59ca29fb86f77445ab465c87"
+     ]
+    }
+   ]
+  },
+  "5a03153686f77442d90e2171": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5a0327ba86f77456b9154236": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5a03296886f774569778596a": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "5a03153686f77442d90e2171",
+      "5a27b9de86f77464e5044585",
+      "5a27b75b86f7742e97191958",
+      "6a5ccda873f06065630d61b0",
+      "5a27b80086f774429a5d7e20",
+      "639135f286e646067c176a87",
+      "5a27b87686f77460de0252a8",
+      "5a27b7d686f77460d847e6a6"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "5a03153686f77442d90e2171",
+      "5a27b9de86f77464e5044585",
+      "5a27b75b86f7742e97191958",
+      "6a5ccda873f06065630d61b0",
+      "5a27b80086f774429a5d7e20",
+      "639282134ed9512be67647ed",
+      "639135f286e646067c176a87",
+      "5a27b87686f77460de0252a8"
+     ]
+    }
+   ]
+  },
+  "5a0449d586f77474e66227b7": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5a0327ba86f77456b9154236",
+      "675c1d6d59b0575973008fc7",
+      "5a27bafb86f7741c73584017",
+      "5b4794cb86f774598100d5d4",
+      "66aa58245ab22944110db6e9"
+     ]
+    }
+   ]
+  },
+  "5a27b75b86f7742e97191958": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5a27b7a786f774579c3eb376": {
+   "tier": "ll1",
+   "faction": "usec",
+   "prerequisites": []
+  },
+  "5a27b7d686f77460d847e6a6": {
+   "tier": "ll2",
+   "faction": "bear",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5a03153686f77442d90e2171",
+      "5a27b9de86f77464e5044585",
+      "5a27b75b86f7742e97191958",
+      "6a5ccda873f06065630d61b0",
+      "5a27b80086f774429a5d7e20"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5a03153686f77442d90e2171",
+      "5a27b9de86f77464e5044585",
+      "5a27b75b86f7742e97191958",
+      "6a5ccda873f06065630d61b0",
+      "5a27b80086f774429a5d7e20",
+      "639282134ed9512be67647ed"
+     ]
+    }
+   ]
+  },
+  "5a27b80086f774429a5d7e20": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5a03153686f77442d90e2171",
+      "5a27b9de86f77464e5044585",
+      "5a27b75b86f7742e97191958"
+     ]
+    }
+   ]
+  },
+  "5a27b87686f77460de0252a8": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5a03153686f77442d90e2171",
+      "5a27b9de86f77464e5044585",
+      "5a27b75b86f7742e97191958",
+      "6a5ccda873f06065630d61b0",
+      "5a27b80086f774429a5d7e20"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5a03153686f77442d90e2171",
+      "5a27b9de86f77464e5044585",
+      "5a27b75b86f7742e97191958",
+      "6a5ccda873f06065630d61b0",
+      "5a27b80086f774429a5d7e20",
+      "639282134ed9512be67647ed"
+     ]
+    }
+   ]
+  },
+  "5a27b9de86f77464e5044585": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5a27ba1c86f77461ea5a3c56": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "5a03153686f77442d90e2171",
+      "5a27b9de86f77464e5044585",
+      "5a27b75b86f7742e97191958",
+      "6a5ccda873f06065630d61b0",
+      "5a27b80086f774429a5d7e20",
+      "639135f286e646067c176a87",
+      "5a27b87686f77460de0252a8",
+      "5a27b7d686f77460d847e6a6"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "5a03153686f77442d90e2171",
+      "5a27b9de86f77464e5044585",
+      "5a27b75b86f7742e97191958",
+      "6a5ccda873f06065630d61b0",
+      "5a27b80086f774429a5d7e20",
+      "639282134ed9512be67647ed",
+      "639135f286e646067c176a87",
+      "5a27b87686f77460de0252a8"
+     ]
+    }
+   ]
+  },
+  "5a27bafb86f7741c73584017": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5a27bb1e86f7741f27621b7e": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "5a27bb3d86f77411ea361a21",
+      "6a5cd2178fd7c2b201032f3f",
+      "6086c852c945025d41566124",
+      "6179b4d1bca27a099552e04e"
+     ]
+    }
+   ]
+  },
+  "5a27bb3d86f77411ea361a21": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5a27bb8386f7741c770d2d0a": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5a27bbf886f774333a418eeb": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5a27bb8386f7741c770d2d0a"
+     ]
+    }
+   ]
+  },
+  "5a27bc1586f7741f6d40fa2f": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5a27bbf886f774333a418eeb"
+     ]
+    }
+   ]
+  },
+  "5a27bc3686f7741c73584026": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5a27bc1586f7741f6d40fa2f"
+     ]
+    }
+   ]
+  },
+  "5a27bc6986f7741c7358402b": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5a27bc3686f7741c73584026"
+     ]
+    }
+   ]
+  },
+  "5a27bc8586f7741b543d8ea4": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5a27bc6986f7741c7358402b"
+     ]
+    }
+   ]
+  },
+  "5a27c99a86f7747d2c6bdd8e": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "64f5e20652fc01298e2c61e3",
+      "5b4795fb86f7745876267770",
+      "669fa395c4c5c04798002497",
+      "64f6aafd67e11a7c6206e0d0",
+      "596b455186f77457cb50eccb",
+      "639dbaf17c898a131e1cffff"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "64f5e20652fc01298e2c61e3",
+      "5b4795fb86f7745876267770",
+      "669fa395c4c5c04798002497",
+      "64f6aafd67e11a7c6206e0d0",
+      "596b455186f77457cb50eccb",
+      "639135c3744e452011470807"
+     ]
+    }
+   ]
+  },
+  "5a68661a86f774500f48afb0": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "657315ddab5a49b71f098853",
+      "596a0e1686f7741ddf17dbee",
+      "59689fbd86f7740d137ebfc4",
+      "5967733e86f774602332fc84",
+      "5968eb3186f7741dde183a4d",
+      "5969f9e986f7741dde183a50",
+      "675c03d1f7da9792a405549a",
+      "6a5424ae135497b9df0c68be",
+      "675c047fa46173572a0bd878"
+     ]
+    }
+   ]
+  },
+  "5a68663e86f774501078f78a": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5a68661a86f774500f48afb0"
+     ]
+    }
+   ]
+  },
+  "5a68665c86f774255929b4c7": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5a68663e86f774501078f78a"
+     ]
+    }
+   ]
+  },
+  "5a68667486f7742607157d28": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5a68665c86f774255929b4c7"
+     ]
+    }
+   ]
+  },
+  "5a68669a86f774255929b4d4": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5a68667486f7742607157d28"
+     ]
+    }
+   ]
+  },
+  "5ac23c6186f7741247042bad": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5ac2426c86f774138762edfe": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "657315e4a6af4ab4b50f3459",
+      "675c1570526ff496850895d9",
+      "5ac23c6186f7741247042bad"
+     ]
+    }
+   ]
+  },
+  "5ac2428686f77412450b42bf": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "657315e4a6af4ab4b50f3459",
+      "675c1570526ff496850895d9",
+      "5ac23c6186f7741247042bad",
+      "5ac3475486f7741d6224abd3",
+      "6578ec473dbd035d04531a8d",
+      "5ac2426c86f774138762edfe"
+     ]
+    }
+   ]
+  },
+  "5ac242ab86f77412464f68b4": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5ac244c486f77413e12cf945"
+     ]
+    }
+   ]
+  },
+  "5ac244c486f77413e12cf945": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "639872fe8871e1272b10ccf6"
+     ]
+    }
+   ]
+  },
+  "5ac244eb86f7741356335af1": {
+   "tier": "ll3",
+   "faction": "usec",
+   "prerequisites": []
+  },
+  "5ac345dc86f774288030817f": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "639136fa9444fb141f4e6eee",
+      "669fa39b91b0a8c9680fc467",
+      "5ac346a886f7744e1b083d67",
+      "5f04886a3937dc337a6b8238",
+      "5ac3467986f7741d6224abc2",
+      "65733403eefc2c312a759ddb",
+      "639135e8c115f907b14700aa",
+      "5ac3477486f7741d651d6885",
+      "639872f9decada40426d3447"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "639136fa9444fb141f4e6eee",
+      "669fa39b91b0a8c9680fc467",
+      "5ac346a886f7744e1b083d67",
+      "5f04886a3937dc337a6b8238",
+      "5ac3467986f7741d6224abc2",
+      "6573382e557ff128bf3da536",
+      "639135e8c115f907b14700aa",
+      "5ac3477486f7741d651d6885",
+      "639872f9decada40426d3447"
+     ]
+    }
+   ]
+  },
+  "5ac3462b86f7741d6118b983": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "657315e4a6af4ab4b50f3459",
+      "675c1570526ff496850895d9",
+      "5ac23c6186f7741247042bad",
+      "5ac3475486f7741d6224abd3",
+      "6578ec473dbd035d04531a8d",
+      "5ac2426c86f774138762edfe"
+     ]
+    }
+   ]
+  },
+  "5ac3464c86f7741d651d6877": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "6089732b59b92115597ad789",
+      "6089736efa70fc097863b8f6",
+      "5ae3270f86f77445ba41d4dd",
+      "6179b3bdc7560e13d23eeb8d",
+      "64ee9df4496db64f9b7a4432",
+      "5c1128e386f7746565181106",
+      "6179b3a12153c15e937d52bc"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "6089732b59b92115597ad789",
+      "6089736efa70fc097863b8f6",
+      "5ac244eb86f7741356335af1",
+      "6179b3bdc7560e13d23eeb8d",
+      "64ee9df4496db64f9b7a4432",
+      "5c1128e386f7746565181106",
+      "6179b3a12153c15e937d52bc"
+     ]
+    }
+   ]
+  },
+  "5ac3467986f7741d6224abc2": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "639136fa9444fb141f4e6eee",
+      "669fa39b91b0a8c9680fc467",
+      "5ac346a886f7744e1b083d67"
+     ]
+    }
+   ]
+  },
+  "5ac346a886f7744e1b083d67": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5ac3475486f7741d6224abd3": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "657315e4a6af4ab4b50f3459",
+      "675c1570526ff496850895d9",
+      "5ac23c6186f7741247042bad"
+     ]
+    }
+   ]
+  },
+  "5ac3477486f7741d651d6885": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "639136fa9444fb141f4e6eee",
+      "669fa39b91b0a8c9680fc467",
+      "5ac346a886f7744e1b083d67",
+      "5f04886a3937dc337a6b8238",
+      "5ac3467986f7741d6224abc2",
+      "65733403eefc2c312a759ddb"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "639136fa9444fb141f4e6eee",
+      "669fa39b91b0a8c9680fc467",
+      "5ac346a886f7744e1b083d67",
+      "5f04886a3937dc337a6b8238",
+      "5ac3467986f7741d6224abc2",
+      "6573382e557ff128bf3da536"
+     ]
+    }
+   ]
+  },
+  "5ae3267986f7742a413592fe": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "639136fa9444fb141f4e6eee",
+      "669fa39b91b0a8c9680fc467",
+      "5ac346a886f7744e1b083d67",
+      "5f04886a3937dc337a6b8238",
+      "5ac3467986f7741d6224abc2",
+      "65733403eefc2c312a759ddb",
+      "639135e8c115f907b14700aa",
+      "5ac3477486f7741d651d6885",
+      "639872f9decada40426d3447"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "639136fa9444fb141f4e6eee",
+      "669fa39b91b0a8c9680fc467",
+      "5ac346a886f7744e1b083d67",
+      "5f04886a3937dc337a6b8238",
+      "5ac3467986f7741d6224abc2",
+      "6573382e557ff128bf3da536",
+      "639135e8c115f907b14700aa",
+      "5ac3477486f7741d651d6885",
+      "639872f9decada40426d3447"
+     ]
+    }
+   ]
+  },
+  "5ae3270f86f77445ba41d4dd": {
+   "tier": "ll3",
+   "faction": "bear",
+   "prerequisites": []
+  },
+  "5ae3277186f7745973054106": {
+   "tier": "ll3",
+   "faction": "bear",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6089732b59b92115597ad789",
+      "6089736efa70fc097863b8f6",
+      "5ae3270f86f77445ba41d4dd"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6089732b59b92115597ad789",
+      "6089736efa70fc097863b8f6",
+      "5ac244eb86f7741356335af1"
+     ]
+    }
+   ]
+  },
+  "5ae327c886f7745c7b3f2f3f": {
+   "tier": "ll3",
+   "faction": "bear",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "6089732b59b92115597ad789",
+      "6089736efa70fc097863b8f6",
+      "5ae3270f86f77445ba41d4dd",
+      "6179b3bdc7560e13d23eeb8d",
+      "64ee9df4496db64f9b7a4432"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "6089732b59b92115597ad789",
+      "6089736efa70fc097863b8f6",
+      "5ac244eb86f7741356335af1",
+      "6179b3bdc7560e13d23eeb8d",
+      "64ee9df4496db64f9b7a4432"
+     ]
+    }
+   ]
+  },
+  "5ae3280386f7742a41359364": {
+   "tier": "ll3",
+   "faction": "bear",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "6089732b59b92115597ad789",
+      "6089736efa70fc097863b8f6",
+      "5ae3270f86f77445ba41d4dd",
+      "6179b3bdc7560e13d23eeb8d",
+      "64ee9df4496db64f9b7a4432",
+      "5c1128e386f7746565181106",
+      "6179b3a12153c15e937d52bc"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "6089732b59b92115597ad789",
+      "6089736efa70fc097863b8f6",
+      "5ac244eb86f7741356335af1",
+      "6179b3bdc7560e13d23eeb8d",
+      "64ee9df4496db64f9b7a4432",
+      "5c1128e386f7746565181106",
+      "6179b3a12153c15e937d52bc"
+     ]
+    }
+   ]
+  },
+  "5ae448bf86f7744d733e55ee": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5ae448e586f7744dcf0c2a67": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "675c085d59b0575973005f52",
+      "65802b627b44fa5e14638899",
+      "65734c186dc1e402c80dc19e",
+      "638fcd23dc65553116701d33"
+     ]
+    }
+   ]
+  },
+  "5ae448f286f77448d73c0131": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5ae4490786f7744ca822adcc": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5ae448bf86f7744d733e55ee",
+      "5ae449c386f7744bde357697",
+      "5ae448f286f77448d73c0131"
+     ]
+    }
+   ]
+  },
+  "5ae4493486f7744efa289417": {
+   "tier": "ll1",
+   "faction": "bear",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5ae448bf86f7744d733e55ee",
+      "5ae449c386f7744bde357697",
+      "5ae448f286f77448d73c0131"
+     ]
+    }
+   ]
+  },
+  "5ae4493d86f7744b8e15aa8f": {
+   "tier": "ll1",
+   "faction": "usec",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5ae448bf86f7744d733e55ee",
+      "5ae449c386f7744bde357697",
+      "5ae448f286f77448d73c0131"
+     ]
+    }
+   ]
+  },
+  "5ae4495086f77443c122bc40": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "675c085d59b0575973005f52",
+      "65802b627b44fa5e14638899",
+      "65734c186dc1e402c80dc19e",
+      "638fcd23dc65553116701d33"
+     ]
+    }
+   ]
+  },
+  "5ae4495c86f7744e87761355": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5ae4497b86f7744cf402ed00"
+     ]
+    }
+   ]
+  },
+  "5ae4496986f774459e77beb6": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5ae4495c86f7744e87761355"
+     ]
+    }
+   ]
+  },
+  "5ae4497b86f7744cf402ed00": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5ae4495086f77443c122bc40"
+     ]
+    }
+   ]
+  },
+  "5ae4498786f7744bde357695": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 4,
+     "tasks": [
+      "675c085d59b0575973005f52",
+      "65802b627b44fa5e14638899",
+      "65734c186dc1e402c80dc19e",
+      "638fcd23dc65553116701d33",
+      "5ae448e586f7744dcf0c2a67",
+      "639135a7e705511c8a4a1b78",
+      "5b478b1886f7744d1b23c57d"
+     ]
+    }
+   ]
+  },
+  "5ae449b386f77446d8741719": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "5ae448bf86f7744d733e55ee",
+      "5ae449c386f7744bde357697",
+      "5ae448f286f77448d73c0131",
+      "5ae4490786f7744ca822adcc",
+      "5ae4493486f7744efa289417"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "5ae448bf86f7744d733e55ee",
+      "5ae449c386f7744bde357697",
+      "5ae448f286f77448d73c0131",
+      "5ae4490786f7744ca822adcc",
+      "5ae4493d86f7744b8e15aa8f"
+     ]
+    }
+   ]
+  },
+  "5ae449c386f7744bde357697": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5ae449d986f774453a54a7e1": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 4,
+     "tasks": [
+      "675c085d59b0575973005f52",
+      "65802b627b44fa5e14638899",
+      "65734c186dc1e402c80dc19e",
+      "638fcd23dc65553116701d33",
+      "5ae448e586f7744dcf0c2a67",
+      "639135a7e705511c8a4a1b78",
+      "5b478b1886f7744d1b23c57d"
+     ]
+    }
+   ]
+  },
+  "5b47749f86f7746c5d6a5fd4": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5ac242ab86f77412464f68b4"
+     ]
+    }
+   ]
+  },
+  "5b47799d86f7746c5d6a5fd8": {
+   "tier": "ll3",
+   "faction": "usec",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "6089732b59b92115597ad789",
+      "6089736efa70fc097863b8f6",
+      "5ae3270f86f77445ba41d4dd",
+      "6179b3bdc7560e13d23eeb8d",
+      "64ee9df4496db64f9b7a4432",
+      "5c1128e386f7746565181106",
+      "6179b3a12153c15e937d52bc"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "6089732b59b92115597ad789",
+      "6089736efa70fc097863b8f6",
+      "5ac244eb86f7741356335af1",
+      "6179b3bdc7560e13d23eeb8d",
+      "64ee9df4496db64f9b7a4432",
+      "5c1128e386f7746565181106",
+      "6179b3a12153c15e937d52bc"
+     ]
+    }
+   ]
+  },
+  "5b477b6f86f7747290681823": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5b47749f86f7746c5d6a5fd4"
+     ]
+    }
+   ]
+  },
+  "5b477f7686f7744d1b23c4d2": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "639873003693c63d86328f25"
+     ]
+    }
+   ]
+  },
+  "5b47825886f77468074618d3": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "63987301e11ec11ff5504036"
+     ]
+    }
+   ]
+  },
+  "5b47891f86f7744d1b23c571": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "60e71dc67fcf9c556f325056",
+      "639135bbc115f907b14700a6",
+      "608974d01a66564e74191fc0",
+      "66aa61663aa37705c5024277"
+     ]
+    }
+   ]
+  },
+  "5b478b1886f7744d1b23c57d": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "675c085d59b0575973005f52",
+      "65802b627b44fa5e14638899",
+      "65734c186dc1e402c80dc19e",
+      "638fcd23dc65553116701d33"
+     ]
+    }
+   ]
+  },
+  "5b478d0f86f7744d190d91b5": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 4,
+     "tasks": [
+      "675c085d59b0575973005f52",
+      "65802b627b44fa5e14638899",
+      "65734c186dc1e402c80dc19e",
+      "638fcd23dc65553116701d33",
+      "5ae448e586f7744dcf0c2a67",
+      "639135a7e705511c8a4a1b78",
+      "5b478b1886f7744d1b23c57d"
+     ]
+    }
+   ]
+  },
+  "5b478eca86f7744642012254": {
+   "tier": "ll2",
+   "faction": "bear",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "64f5e20652fc01298e2c61e3",
+      "5b4795fb86f7745876267770",
+      "669fa395c4c5c04798002497",
+      "64f6aafd67e11a7c6206e0d0",
+      "596b455186f77457cb50eccb",
+      "639dbaf17c898a131e1cffff"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "64f5e20652fc01298e2c61e3",
+      "5b4795fb86f7745876267770",
+      "669fa395c4c5c04798002497",
+      "64f6aafd67e11a7c6206e0d0",
+      "596b455186f77457cb50eccb",
+      "639135c3744e452011470807"
+     ]
+    }
+   ]
+  },
+  "5b478ff486f7744d184ecbbf": {
+   "tier": "ll2",
+   "faction": "usec",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "64f5e20652fc01298e2c61e3",
+      "5b4795fb86f7745876267770",
+      "669fa395c4c5c04798002497",
+      "64f6aafd67e11a7c6206e0d0",
+      "596b455186f77457cb50eccb",
+      "639dbaf17c898a131e1cffff"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "64f5e20652fc01298e2c61e3",
+      "5b4795fb86f7745876267770",
+      "669fa395c4c5c04798002497",
+      "64f6aafd67e11a7c6206e0d0",
+      "596b455186f77457cb50eccb",
+      "639135c3744e452011470807"
+     ]
+    }
+   ]
+  },
+  "5b47926a86f7747ccc057c15": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "657315e270bb0b8dba00cc48",
+      "596b36c586f77450d6045ad2"
+     ]
+    }
+   ]
+  },
+  "5b4794cb86f774598100d5d4": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5a0327ba86f77456b9154236",
+      "675c1d6d59b0575973008fc7",
+      "5a27bafb86f7741c73584017"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5a0327ba86f77456b9154236",
+      "675c1d6d59b0575973008fc7",
+      "5a27bafb86f7741c73584017",
+      "5a27b7a786f774579c3eb376"
+     ]
+    }
+   ]
+  },
+  "5b4795fb86f7745876267770": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5bc4776586f774512d07cf05": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5d24b81486f77439c92d6ba8",
+      "600302d73b897b11364cd161",
+      "66b38c7bf85b8bf7250f9cb6",
+      "60e729cf5698ee7b05057439",
+      "5d25e46e86f77409453bce7c",
+      "5d25e2ee86f77443e35162ea"
+     ]
+    }
+   ]
+  },
+  "5bc479e586f7747f376c7da3": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5bc4776586f774512d07cf05"
+     ]
+    }
+   ]
+  },
+  "5bc47dbf86f7741ee74e93b9": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5bc479e586f7747f376c7da3"
+     ]
+    }
+   ]
+  },
+  "5bc480a686f7741af0342e29": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5bc47dbf86f7741ee74e93b9"
+     ]
+    }
+   ]
+  },
+  "5bc4836986f7740c0152911c": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5bc480a686f7741af0342e29"
+     ]
+    }
+   ]
+  },
+  "5bc4856986f77454c317bea7": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5bc4836986f7740c0152911c"
+     ]
+    }
+   ]
+  },
+  "5bc4893c86f774626f5ebf3e": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5bc4856986f77454c317bea7"
+     ]
+    }
+   ]
+  },
+  "5c0bbaa886f7746941031d82": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5c0bc91486f7746ab41857a2": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5c0bd01e86f7747cdd799e56": {
+   "tier": "ll4",
+   "faction": "bear",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "5edac020218d181e29451446",
+      "63a9b229813bba58a50c9ee5",
+      "5c0d4c12d09282029f539173",
+      "60e71ccb5688f6424c7bfec4",
+      "5edac63b930f5454f51e128b"
+     ]
+    }
+   ]
+  },
+  "5c0bd94186f7747a727f09b2": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5ede55112c95834b583f052a",
+      "60896bca6ee58f38c417d4f2",
+      "6179ac7511973d018217d0b9",
+      "60896b7bfa70fc097863b8f5",
+      "669fa3a40c828825de06d6a1",
+      "66ab970848ddbe9d4a0c49a8"
+     ]
+    }
+   ]
+  },
+  "5c0bde0986f77479cf22c2f8": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6942b44f891369fc790e385a",
+      "60e71d23c1bfa3050473b8e6",
+      "5c0be13186f7746f016734aa"
+     ]
+    }
+   ]
+  },
+  "5c0be13186f7746f016734aa": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5c0d0f1886f77457b8210226": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "6179b4f16e9dd54ac275e407",
+      "60896888e4a85c72ef3fa300",
+      "6193850f60b34236ee0483de",
+      "5edabd13218d181e29451442",
+      "6089743983426423753cd58a"
+     ]
+    }
+   ]
+  },
+  "5c0d190cd09282029f5390d8": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5c0d1c4cd0928202a02a6f5c": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5c0d4c12d09282029f539173": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5edac020218d181e29451446",
+      "63a9b229813bba58a50c9ee5"
+     ]
+    }
+   ]
+  },
+  "5c0d4e61d09282029f53920e": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "5edac020218d181e29451446",
+      "63a9b229813bba58a50c9ee5",
+      "5c0d4c12d09282029f539173",
+      "60e71ccb5688f6424c7bfec4",
+      "5edac63b930f5454f51e128b"
+     ]
+    }
+   ]
+  },
+  "5c10f94386f774227172c572": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "5ae448bf86f7744d733e55ee",
+      "5ae449c386f7744bde357697",
+      "5ae448f286f77448d73c0131",
+      "5ae4490786f7744ca822adcc",
+      "5ae4493486f7744efa289417"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "5ae448bf86f7744d733e55ee",
+      "5ae449c386f7744bde357697",
+      "5ae448f286f77448d73c0131",
+      "5ae4490786f7744ca822adcc",
+      "5ae4493d86f7744b8e15aa8f"
+     ]
+    }
+   ]
+  },
+  "5c1128e386f7746565181106": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "6089732b59b92115597ad789",
+      "6089736efa70fc097863b8f6",
+      "5ae3270f86f77445ba41d4dd",
+      "6179b3bdc7560e13d23eeb8d",
+      "64ee9df4496db64f9b7a4432"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "6089732b59b92115597ad789",
+      "6089736efa70fc097863b8f6",
+      "5ac244eb86f7741356335af1",
+      "6179b3bdc7560e13d23eeb8d",
+      "64ee9df4496db64f9b7a4432"
+     ]
+    }
+   ]
+  },
+  "5c112d7e86f7740d6f647486": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "60e71dc67fcf9c556f325056",
+      "639135bbc115f907b14700a6",
+      "608974d01a66564e74191fc0",
+      "66aa61663aa37705c5024277",
+      "5b47891f86f7744d1b23c571"
+     ]
+    }
+   ]
+  },
+  "5c1141f386f77430ff393792": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5c1234c286f77406fa13baeb": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "64f5e20652fc01298e2c61e3",
+      "5b4795fb86f7745876267770",
+      "669fa395c4c5c04798002497",
+      "64f6aafd67e11a7c6206e0d0",
+      "596b455186f77457cb50eccb",
+      "639dbaf17c898a131e1cffff",
+      "5b478eca86f7744642012254",
+      "5a27c99a86f7747d2c6bdd8e"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "64f5e20652fc01298e2c61e3",
+      "5b4795fb86f7745876267770",
+      "669fa395c4c5c04798002497",
+      "64f6aafd67e11a7c6206e0d0",
+      "596b455186f77457cb50eccb",
+      "639135c3744e452011470807",
+      "5b478ff486f7744d184ecbbf",
+      "5a27c99a86f7747d2c6bdd8e"
+     ]
+    }
+   ]
+  },
+  "5c139eb686f7747878361a6f": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "6089732b59b92115597ad789",
+      "6089736efa70fc097863b8f6",
+      "5ae3270f86f77445ba41d4dd",
+      "6179b3bdc7560e13d23eeb8d",
+      "64ee9df4496db64f9b7a4432",
+      "5c1128e386f7746565181106",
+      "6179b3a12153c15e937d52bc"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "6089732b59b92115597ad789",
+      "6089736efa70fc097863b8f6",
+      "5ac244eb86f7741356335af1",
+      "6179b3bdc7560e13d23eeb8d",
+      "64ee9df4496db64f9b7a4432",
+      "5c1128e386f7746565181106",
+      "6179b3a12153c15e937d52bc"
+     ]
+    }
+   ]
+  },
+  "5c51aac186f77432ea65c552": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 4,
+     "tasks": [
+      "5ae4497b86f7744cf402ed00",
+      "597a0e5786f77426d66c0636",
+      "5c0bde0986f77479cf22c2f8",
+      "5bc480a686f7741af0342e29"
+     ]
+    }
+   ]
+  },
+  "5d2495a886f77425cd51e403": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5d24b81486f77439c92d6ba8": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5d25aed386f77442734d25d2": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5d25bfd086f77442734d3007"
+     ]
+    }
+   ]
+  },
+  "5d25b6be86f77444001e1b89": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5d25bfd086f77442734d3007": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5d25b6be86f77444001e1b89"
+     ]
+    }
+   ]
+  },
+  "5d25c81b86f77443e625dd71": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5d25aed386f77442734d25d2"
+     ]
+    }
+   ]
+  },
+  "5d25cf2686f77443e75488d4": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5d25c81b86f77443e625dd71"
+     ]
+    }
+   ]
+  },
+  "5d25d2c186f77443e35162e5": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5d25e2d886f77442734d335e"
+     ]
+    }
+   ]
+  },
+  "5d25e29d86f7740a22516326": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5d25d2c186f77443e35162e5"
+     ]
+    }
+   ]
+  },
+  "5d25e2b486f77409de05bba0": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "5d25e4d586f77443e625e388",
+      "5d25e4b786f77408251c4bfc",
+      "61904daa7d0d857927447b9c",
+      "639136df4b15ca31f76bc31f"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "5d25e4d586f77443e625e388",
+      "5d25e4b786f77408251c4bfc",
+      "61904daa7d0d857927447b9c",
+      "6a45208043b8d7604d00b8d5"
+     ]
+    }
+   ]
+  },
+  "5d25e2c386f77443e7549029": {
+   "tier": "ll1",
+   "faction": "usec",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5d24b81486f77439c92d6ba8",
+      "600302d73b897b11364cd161",
+      "66b38c7bf85b8bf7250f9cb6",
+      "60e729cf5698ee7b05057439",
+      "5d25e46e86f77409453bce7c",
+      "5d25e2ee86f77443e35162ea"
+     ]
+    }
+   ]
+  },
+  "5d25e2cc86f77443e47ae019": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 4,
+     "tasks": [
+      "5d25e4d586f77443e625e388",
+      "5d25e4b786f77408251c4bfc",
+      "61904daa7d0d857927447b9c",
+      "639136df4b15ca31f76bc31f",
+      "608a768d82e40b3c727fd17d",
+      "5d25e2b486f77409de05bba0",
+      "5d25e44f86f77443e625e385"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 4,
+     "tasks": [
+      "5d25e4d586f77443e625e388",
+      "5d25e4b786f77408251c4bfc",
+      "61904daa7d0d857927447b9c",
+      "6a45208043b8d7604d00b8d5",
+      "608a768d82e40b3c727fd17d",
+      "5d25e2b486f77409de05bba0",
+      "5d25e44f86f77443e625e385"
+     ]
+    }
+   ]
+  },
+  "5d25e2d886f77442734d335e": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5d25cf2686f77443e75488d4"
+     ]
+    }
+   ]
+  },
+  "5d25e2e286f77444001e2e48": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 4,
+     "tasks": [
+      "639136e84ed9512be67647db",
+      "669fa3a08b4a64b332041ff7",
+      "66b38e144f2ab7cc530c3fe7",
+      "60c0c018f7afb4354815096a",
+      "63a88045abf76d719f42d715",
+      "5d25e48186f77443e625e386",
+      "64e7b971f9d6fa49d6769b44"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "639136e84ed9512be67647db",
+      "669fa3a08b4a64b332041ff7",
+      "66b38e144f2ab7cc530c3fe7",
+      "64e7b971f9d6fa49d6769b44",
+      "63a88045abf76d719f42d715",
+      "5d25e48186f77443e625e386",
+      "6578eb36e5020875d64645cd",
+      "60c0c018f7afb4354815096a"
+     ]
+    }
+   ]
+  },
+  "5d25e2ee86f77443e35162ea": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5d24b81486f77439c92d6ba8",
+      "600302d73b897b11364cd161",
+      "66b38c7bf85b8bf7250f9cb6"
+     ]
+    }
+   ]
+  },
+  "5d25e43786f7740a212217fa": {
+   "tier": "ll1",
+   "faction": "bear",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5d24b81486f77439c92d6ba8",
+      "600302d73b897b11364cd161",
+      "66b38c7bf85b8bf7250f9cb6",
+      "60e729cf5698ee7b05057439",
+      "5d25e46e86f77409453bce7c",
+      "5d25e2ee86f77443e35162ea"
+     ]
+    }
+   ]
+  },
+  "5d25e44386f77409453bce7b": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5d24b81486f77439c92d6ba8",
+      "600302d73b897b11364cd161",
+      "66b38c7bf85b8bf7250f9cb6",
+      "60e729cf5698ee7b05057439",
+      "5d25e46e86f77409453bce7c",
+      "5d25e2ee86f77443e35162ea"
+     ]
+    }
+   ]
+  },
+  "5d25e44f86f77443e625e385": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "5d25e4d586f77443e625e388",
+      "5d25e4b786f77408251c4bfc",
+      "61904daa7d0d857927447b9c",
+      "639136df4b15ca31f76bc31f"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "5d25e4d586f77443e625e388",
+      "5d25e4b786f77408251c4bfc",
+      "61904daa7d0d857927447b9c",
+      "6a45208043b8d7604d00b8d5"
+     ]
+    }
+   ]
+  },
+  "5d25e45e86f77408251c4bfa": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 4,
+     "tasks": [
+      "5d25e4d586f77443e625e388",
+      "5d25e4b786f77408251c4bfc",
+      "61904daa7d0d857927447b9c",
+      "639136df4b15ca31f76bc31f",
+      "608a768d82e40b3c727fd17d",
+      "5d25e2b486f77409de05bba0",
+      "5d25e44f86f77443e625e385"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 4,
+     "tasks": [
+      "5d25e4d586f77443e625e388",
+      "5d25e4b786f77408251c4bfc",
+      "61904daa7d0d857927447b9c",
+      "6a45208043b8d7604d00b8d5",
+      "608a768d82e40b3c727fd17d",
+      "5d25e2b486f77409de05bba0",
+      "5d25e44f86f77443e625e385"
+     ]
+    }
+   ]
+  },
+  "5d25e46e86f77409453bce7c": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5d24b81486f77439c92d6ba8",
+      "600302d73b897b11364cd161",
+      "66b38c7bf85b8bf7250f9cb6"
+     ]
+    }
+   ]
+  },
+  "5d25e48186f77443e625e386": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "639136e84ed9512be67647db",
+      "669fa3a08b4a64b332041ff7",
+      "66b38e144f2ab7cc530c3fe7",
+      "60c0c018f7afb4354815096a"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "639136e84ed9512be67647db",
+      "669fa3a08b4a64b332041ff7",
+      "66b38e144f2ab7cc530c3fe7",
+      "64e7b971f9d6fa49d6769b44"
+     ]
+    }
+   ]
+  },
+  "5d25e4ad86f77443e625e387": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "639136e84ed9512be67647db",
+      "669fa3a08b4a64b332041ff7",
+      "66b38e144f2ab7cc530c3fe7",
+      "60c0c018f7afb4354815096a",
+      "63a88045abf76d719f42d715",
+      "5d25e48186f77443e625e386",
+      "64e7b971f9d6fa49d6769b44",
+      "5d25e2e286f77444001e2e48"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "639136e84ed9512be67647db",
+      "669fa3a08b4a64b332041ff7",
+      "66b38e144f2ab7cc530c3fe7",
+      "64e7b971f9d6fa49d6769b44",
+      "63a88045abf76d719f42d715",
+      "5d25e48186f77443e625e386",
+      "6578eb36e5020875d64645cd",
+      "60c0c018f7afb4354815096a"
+     ]
+    }
+   ]
+  },
+  "5d25e4b786f77408251c4bfc": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5d25e4ca86f77409dd5cdf2c": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "626bdcc3a371ee3a7a3514c5",
+      "63a9b36cc31b00242d28a99f",
+      "6a4532e48e82d8ffea0c3eae"
+     ]
+    }
+   ]
+  },
+  "5d25e4d586f77443e625e388": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5d4bec3486f7743cac246665": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5e381b0286f77420e3417a74": {
+   "tier": "ll4",
+   "faction": "bear",
+   "prerequisites": []
+  },
+  "5e383a6386f77465910ce1f3": {
+   "tier": "ll4",
+   "faction": "usec",
+   "prerequisites": []
+  },
+  "5e4d4ac186f774264f758336": {
+   "tier": "ll4",
+   "faction": "bear",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5e381b0286f77420e3417a74"
+     ]
+    }
+   ]
+  },
+  "5e4d515e86f77438b2195244": {
+   "tier": "ll4",
+   "faction": "usec",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5e383a6386f77465910ce1f3"
+     ]
+    }
+   ]
+  },
+  "5eaaaa7c93afa0558f3b5a1c": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5d25e29d86f7740a22516326"
+     ]
+    }
+   ]
+  },
+  "5eda19f0edce541157209cee": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5c0d190cd09282029f5390d8",
+      "64f5aac4b63b74469b6c14c2",
+      "59675d6c86f7740a842fc482",
+      "60e71b9bbd90872cb85440f3",
+      "64e7b9bffd30422ed03dad38",
+      "639136d68ba6894d155e77cf",
+      "669fa399033a3ce9870338a8"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5c0d190cd09282029f5390d8",
+      "64f5aac4b63b74469b6c14c2",
+      "59675d6c86f7740a842fc482",
+      "60e71b9bbd90872cb85440f3",
+      "64e7b9bffd30422ed03dad38",
+      "6391359b9444fb141f4e6ee6",
+      "669fa399033a3ce9870338a8"
+     ]
+    }
+   ]
+  },
+  "5edab4b1218d181e29451435": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "626bdcc3a371ee3a7a3514c5",
+      "63a9b36cc31b00242d28a99f",
+      "6a4532e48e82d8ffea0c3eae"
+     ]
+    }
+   ]
+  },
+  "5edab736cc183c769d778bc2": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5edaba7c0c502106f869bc02": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5edab736cc183c769d778bc2",
+      "5969f90786f77420d2328015",
+      "6179afd0bca27a099552e040"
+     ]
+    }
+   ]
+  },
+  "5edabd13218d181e29451442": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6179b4f16e9dd54ac275e407",
+      "60896888e4a85c72ef3fa300"
+     ]
+    }
+   ]
+  },
+  "5edac020218d181e29451446": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5edac34d0bb72a50635c2bfa": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "accept",
+     "need": 1,
+     "tasks": [
+      "5edab4b1218d181e29451435"
+     ]
+    }
+   ]
+  },
+  "5edac63b930f5454f51e128b": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5edac020218d181e29451446",
+      "63a9b229813bba58a50c9ee5"
+     ]
+    }
+   ]
+  },
+  "5ede55112c95834b583f052a": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": []
+  },
+  "5f04886a3937dc337a6b8238": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "639136fa9444fb141f4e6eee",
+      "669fa39b91b0a8c9680fc467",
+      "5ac346a886f7744e1b083d67"
+     ]
+    }
+   ]
+  },
+  "5fd9fad9c1ce6b1a3b486d00": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": []
+  },
+  "600302d73b897b11364cd161": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6086c852c945025d41566124": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": []
+  },
+  "60896888e4a85c72ef3fa300": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": []
+  },
+  "60896b7bfa70fc097863b8f5": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5ede55112c95834b583f052a",
+      "60896bca6ee58f38c417d4f2",
+      "6179ac7511973d018217d0b9"
+     ]
+    }
+   ]
+  },
+  "60896bca6ee58f38c417d4f2": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": []
+  },
+  "60896e28e4a85c72ef3fa301": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5edab736cc183c769d778bc2",
+      "5969f90786f77420d2328015",
+      "6179afd0bca27a099552e040",
+      "596a218586f77420d232807c",
+      "5edaba7c0c502106f869bc02",
+      "6179ad56c760af5ad2053587"
+     ]
+    }
+   ]
+  },
+  "6089732b59b92115597ad789": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6089736efa70fc097863b8f6": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6089743983426423753cd58a": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6179b4f16e9dd54ac275e407",
+      "60896888e4a85c72ef3fa300"
+     ]
+    }
+   ]
+  },
+  "608974af4b05530f55550c21": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "60e71dc67fcf9c556f325056",
+      "639135bbc115f907b14700a6",
+      "608974d01a66564e74191fc0",
+      "66aa61663aa37705c5024277",
+      "5b47891f86f7744d1b23c571"
+     ]
+    }
+   ]
+  },
+  "608974d01a66564e74191fc0": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": []
+  },
+  "608a768d82e40b3c727fd17d": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "5d25e4d586f77443e625e388",
+      "5d25e4b786f77408251c4bfc",
+      "61904daa7d0d857927447b9c",
+      "639136df4b15ca31f76bc31f"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "5d25e4d586f77443e625e388",
+      "5d25e4b786f77408251c4bfc",
+      "61904daa7d0d857927447b9c",
+      "6a45208043b8d7604d00b8d5"
+     ]
+    }
+   ]
+  },
+  "60c0c018f7afb4354815096a": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 4,
+     "tasks": [
+      "639136e84ed9512be67647db",
+      "669fa3a08b4a64b332041ff7",
+      "66b38e144f2ab7cc530c3fe7",
+      "64e7b971f9d6fa49d6769b44",
+      "63a88045abf76d719f42d715",
+      "5d25e48186f77443e625e386",
+      "6578eb36e5020875d64645cd"
+     ]
+    }
+   ]
+  },
+  "60e71b62a0beca400d69efc4": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "6574e0dedc0d635f633a5805",
+      "5d4bec3486f7743cac246665",
+      "67b45467814ab0ffa000c7e7",
+      "675c1ff1a757ddd00404f0aa",
+      "63a9ae24009ffc6a551631a5",
+      "60e71bb4e456d449cd47ca75"
+     ]
+    }
+   ]
+  },
+  "60e71b9bbd90872cb85440f3": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5c0d190cd09282029f5390d8",
+      "64f5aac4b63b74469b6c14c2",
+      "59675d6c86f7740a842fc482"
+     ]
+    }
+   ]
+  },
+  "60e71bb4e456d449cd47ca75": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6574e0dedc0d635f633a5805",
+      "5d4bec3486f7743cac246665",
+      "67b45467814ab0ffa000c7e7"
+     ]
+    }
+   ]
+  },
+  "60e71c11d54b755a3b53eb65": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5c0bc91486f7746ab41857a2",
+      "5c0bbaa886f7746941031d82"
+     ]
+    }
+   ]
+  },
+  "60e71c48c1bfa3050473b8e5": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5c0d1c4cd0928202a02a6f5c",
+      "66aba85403e0ee3101042877"
+     ]
+    }
+   ]
+  },
+  "60e71c9ad54b755a3b53eb66": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 4,
+     "tasks": [
+      "5a27bb3d86f77411ea361a21",
+      "6a5cd2178fd7c2b201032f3f",
+      "6086c852c945025d41566124",
+      "6179b4d1bca27a099552e04e",
+      "5a27bb1e86f7741f27621b7e",
+      "6179aff8f57fb279792c60a1"
+     ]
+    }
+   ]
+  },
+  "60e71ccb5688f6424c7bfec4": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5edac020218d181e29451446",
+      "63a9b229813bba58a50c9ee5"
+     ]
+    }
+   ]
+  },
+  "60e71ce009d7c801eb0c0ec6": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "5edac020218d181e29451446",
+      "63a9b229813bba58a50c9ee5",
+      "5c0d4c12d09282029f539173",
+      "60e71ccb5688f6424c7bfec4",
+      "5edac63b930f5454f51e128b"
+     ]
+    }
+   ]
+  },
+  "60e71d23c1bfa3050473b8e6": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": []
+  },
+  "60e71d6d7fcf9c556f325055": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "657315e4a6af4ab4b50f3459",
+      "675c1570526ff496850895d9",
+      "5ac23c6186f7741247042bad",
+      "5ac3475486f7741d6224abd3",
+      "6578ec473dbd035d04531a8d",
+      "5ac2426c86f774138762edfe"
+     ]
+    }
+   ]
+  },
+  "60e71dc0a94be721b065bbfc": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "5ae448bf86f7744d733e55ee",
+      "5ae449c386f7744bde357697",
+      "5ae448f286f77448d73c0131",
+      "5ae4490786f7744ca822adcc",
+      "5ae4493486f7744efa289417"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "5ae448bf86f7744d733e55ee",
+      "5ae449c386f7744bde357697",
+      "5ae448f286f77448d73c0131",
+      "5ae4490786f7744ca822adcc",
+      "5ae4493d86f7744b8e15aa8f"
+     ]
+    }
+   ]
+  },
+  "60e71dc67fcf9c556f325056": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": []
+  },
+  "60e71e8ed54b755a3b53eb67": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "626bdcc3a371ee3a7a3514c5",
+      "63a9b36cc31b00242d28a99f",
+      "6a4532e48e82d8ffea0c3eae"
+     ]
+    }
+   ]
+  },
+  "60e729cf5698ee7b05057439": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5d24b81486f77439c92d6ba8",
+      "600302d73b897b11364cd161",
+      "66b38c7bf85b8bf7250f9cb6"
+     ]
+    }
+   ]
+  },
+  "60effd818b669d08a35bfad5": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "59ca2eb686f77445a80ed049"
+     ]
+    }
+   ]
+  },
+  "6179ac7511973d018217d0b9": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6179ad0a6e9dd54ac275e3f2": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 4,
+     "tasks": [
+      "5d25e4d586f77443e625e388",
+      "5d25e4b786f77408251c4bfc",
+      "61904daa7d0d857927447b9c",
+      "639136df4b15ca31f76bc31f",
+      "608a768d82e40b3c727fd17d",
+      "5d25e2b486f77409de05bba0",
+      "5d25e44f86f77443e625e385"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 4,
+     "tasks": [
+      "5d25e4d586f77443e625e388",
+      "5d25e4b786f77408251c4bfc",
+      "61904daa7d0d857927447b9c",
+      "6a45208043b8d7604d00b8d5",
+      "608a768d82e40b3c727fd17d",
+      "5d25e2b486f77409de05bba0",
+      "5d25e44f86f77443e625e385"
+     ]
+    }
+   ]
+  },
+  "6179ad56c760af5ad2053587": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5edab736cc183c769d778bc2",
+      "5969f90786f77420d2328015",
+      "6179afd0bca27a099552e040"
+     ]
+    }
+   ]
+  },
+  "6179afd0bca27a099552e040": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6179aff8f57fb279792c60a1": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "5a27bb3d86f77411ea361a21",
+      "6a5cd2178fd7c2b201032f3f",
+      "6086c852c945025d41566124",
+      "6179b4d1bca27a099552e04e"
+     ]
+    }
+   ]
+  },
+  "6179b3a12153c15e937d52bc": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "6089732b59b92115597ad789",
+      "6089736efa70fc097863b8f6",
+      "5ae3270f86f77445ba41d4dd",
+      "6179b3bdc7560e13d23eeb8d",
+      "64ee9df4496db64f9b7a4432"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "6089732b59b92115597ad789",
+      "6089736efa70fc097863b8f6",
+      "5ac244eb86f7741356335af1",
+      "6179b3bdc7560e13d23eeb8d",
+      "64ee9df4496db64f9b7a4432"
+     ]
+    }
+   ]
+  },
+  "6179b3bdc7560e13d23eeb8d": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6089732b59b92115597ad789",
+      "6089736efa70fc097863b8f6",
+      "5ae3270f86f77445ba41d4dd"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6089732b59b92115597ad789",
+      "6089736efa70fc097863b8f6",
+      "5ac244eb86f7741356335af1"
+     ]
+    }
+   ]
+  },
+  "6179b4d1bca27a099552e04e": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6179b4f16e9dd54ac275e407": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6179b5b06e9dd54ac275e409": {
+   "tier": "ll3",
+   "faction": "bear",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5ede55112c95834b583f052a",
+      "60896bca6ee58f38c417d4f2",
+      "6179ac7511973d018217d0b9",
+      "60896b7bfa70fc097863b8f5",
+      "669fa3a40c828825de06d6a1",
+      "66ab970848ddbe9d4a0c49a8"
+     ]
+    }
+   ]
+  },
+  "6179b5eabca27a099552e052": {
+   "tier": "ll4",
+   "faction": "usec",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "5edac020218d181e29451446",
+      "63a9b229813bba58a50c9ee5",
+      "5c0d4c12d09282029f539173",
+      "60e71ccb5688f6424c7bfec4",
+      "5edac63b930f5454f51e128b"
+     ]
+    }
+   ]
+  },
+  "61904daa7d0d857927447b9c": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6193850f60b34236ee0483de": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6179b4f16e9dd54ac275e407",
+      "60896888e4a85c72ef3fa300"
+     ]
+    }
+   ]
+  },
+  "61958c366726521dd96828ec": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 4,
+     "tasks": [
+      "5a27bb3d86f77411ea361a21",
+      "6a5cd2178fd7c2b201032f3f",
+      "6086c852c945025d41566124",
+      "6179b4d1bca27a099552e04e",
+      "5a27bb1e86f7741f27621b7e",
+      "6179aff8f57fb279792c60a1"
+     ]
+    }
+   ]
+  },
+  "61e6e5e0f5b9633f6719ed95": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "61e6e60223374d168a4576a6": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "61e6e60c5ca3b3783662be27": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "61e6e615eea2935bc018a2c5": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "61e6e621bfeab00251576265": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "625d700cc48e6c62a440fab5": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6a88255e8636c03a2d09ba37"
+     ]
+    }
+   ]
+  },
+  "626148251ed3bb5bcc5bd9ed": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6261482fa4eb80027c4f2e11": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "626148251ed3bb5bcc5bd9ed"
+     ]
+    }
+   ]
+  },
+  "626148334149f1149b5b12ca": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "62614836f7308432be1d44cc": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "626148334149f1149b5b12ca"
+     ]
+    }
+   ]
+  },
+  "6261483ac48e6c62a440fab7": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6261483dc4874104f230c0cd"
+     ]
+    }
+   ]
+  },
+  "6261483dc4874104f230c0cd": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "626bd75b05f287031503c7f6": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5edab736cc183c769d778bc2",
+      "5969f90786f77420d2328015",
+      "6179afd0bca27a099552e040",
+      "596a218586f77420d232807c",
+      "5edaba7c0c502106f869bc02",
+      "6179ad56c760af5ad2053587"
+     ]
+    }
+   ]
+  },
+  "626bd75c71bd851e971b82a5": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5ede55112c95834b583f052a",
+      "60896bca6ee58f38c417d4f2",
+      "6179ac7511973d018217d0b9",
+      "60896b7bfa70fc097863b8f5",
+      "669fa3a40c828825de06d6a1",
+      "66ab970848ddbe9d4a0c49a8"
+     ]
+    }
+   ]
+  },
+  "626bd75d5bef5d7d590bd415": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "6179b4f16e9dd54ac275e407",
+      "60896888e4a85c72ef3fa300",
+      "6193850f60b34236ee0483de",
+      "5edabd13218d181e29451442",
+      "6089743983426423753cd58a"
+     ]
+    }
+   ]
+  },
+  "626bd75e47ea7f506e5493c5": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "626bdcc3a371ee3a7a3514c5": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": []
+  },
+  "638fcd23dc65553116701d33": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "639135534b15ca31f76bc317": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "5a03153686f77442d90e2171",
+      "5a27b9de86f77464e5044585",
+      "5a27b75b86f7742e97191958",
+      "6a5ccda873f06065630d61b0",
+      "5a27b80086f774429a5d7e20",
+      "639135f286e646067c176a87",
+      "5a27b87686f77460de0252a8",
+      "5a27b7d686f77460d847e6a6"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "5a03153686f77442d90e2171",
+      "5a27b9de86f77464e5044585",
+      "5a27b75b86f7742e97191958",
+      "6a5ccda873f06065630d61b0",
+      "5a27b80086f774429a5d7e20",
+      "639282134ed9512be67647ed",
+      "639135f286e646067c176a87",
+      "5a27b87686f77460de0252a8"
+     ]
+    }
+   ]
+  },
+  "6391359b9444fb141f4e6ee6": {
+   "tier": "ll2",
+   "faction": "usec",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5c0d190cd09282029f5390d8",
+      "64f5aac4b63b74469b6c14c2",
+      "59675d6c86f7740a842fc482"
+     ]
+    }
+   ]
+  },
+  "639135a7e705511c8a4a1b78": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "675c085d59b0575973005f52",
+      "65802b627b44fa5e14638899",
+      "65734c186dc1e402c80dc19e",
+      "638fcd23dc65553116701d33"
+     ]
+    }
+   ]
+  },
+  "639135bbc115f907b14700a6": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": []
+  },
+  "639135c3744e452011470807": {
+   "tier": "ll2",
+   "faction": "usec",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "64f5e20652fc01298e2c61e3",
+      "5b4795fb86f7745876267770",
+      "669fa395c4c5c04798002497"
+     ]
+    }
+   ]
+  },
+  "639135d89444fb141f4e6eea": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "639135e0fa894f0a866afde6": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "669fa39ee749756c920d02c8",
+      "59c9392986f7742f6923add2",
+      "639135d89444fb141f4e6eea"
+     ]
+    }
+   ]
+  },
+  "639135e8c115f907b14700aa": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "639136fa9444fb141f4e6eee",
+      "669fa39b91b0a8c9680fc467",
+      "5ac346a886f7744e1b083d67",
+      "5f04886a3937dc337a6b8238",
+      "5ac3467986f7741d6224abc2",
+      "65733403eefc2c312a759ddb"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "639136fa9444fb141f4e6eee",
+      "669fa39b91b0a8c9680fc467",
+      "5ac346a886f7744e1b083d67",
+      "5f04886a3937dc337a6b8238",
+      "5ac3467986f7741d6224abc2",
+      "6573382e557ff128bf3da536"
+     ]
+    }
+   ]
+  },
+  "639135f286e646067c176a87": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5a03153686f77442d90e2171",
+      "5a27b9de86f77464e5044585",
+      "5a27b75b86f7742e97191958",
+      "6a5ccda873f06065630d61b0",
+      "5a27b80086f774429a5d7e20"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5a03153686f77442d90e2171",
+      "5a27b9de86f77464e5044585",
+      "5a27b75b86f7742e97191958",
+      "6a5ccda873f06065630d61b0",
+      "5a27b80086f774429a5d7e20",
+      "639282134ed9512be67647ed"
+     ]
+    }
+   ]
+  },
+  "639136d68ba6894d155e77cf": {
+   "tier": "ll2",
+   "faction": "bear",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5c0d190cd09282029f5390d8",
+      "64f5aac4b63b74469b6c14c2",
+      "59675d6c86f7740a842fc482"
+     ]
+    }
+   ]
+  },
+  "639136df4b15ca31f76bc31f": {
+   "tier": "ll3",
+   "faction": "bear",
+   "prerequisites": []
+  },
+  "639136e84ed9512be67647db": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "639136f086e646067c176a8b": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "5c0d190cd09282029f5390d8",
+      "64f5aac4b63b74469b6c14c2",
+      "59675d6c86f7740a842fc482",
+      "60e71b9bbd90872cb85440f3",
+      "64e7b9bffd30422ed03dad38",
+      "639136d68ba6894d155e77cf",
+      "669fa399033a3ce9870338a8",
+      "6573397ef3f8344c4575cd87",
+      "5eda19f0edce541157209cee"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "5c0d190cd09282029f5390d8",
+      "64f5aac4b63b74469b6c14c2",
+      "59675d6c86f7740a842fc482",
+      "60e71b9bbd90872cb85440f3",
+      "64e7b9bffd30422ed03dad38",
+      "6391359b9444fb141f4e6ee6",
+      "669fa399033a3ce9870338a8",
+      "6573397ef3f8344c4575cd87",
+      "5eda19f0edce541157209cee"
+     ]
+    }
+   ]
+  },
+  "639136fa9444fb141f4e6eee": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "63913715f8e5dd32bf4e3aaa": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "626bd75e47ea7f506e5493c5"
+     ]
+    }
+   ]
+  },
+  "6391372c8ba6894d155e77d7": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "63a511ea30d85e10e375b045"
+     ]
+    }
+   ]
+  },
+  "6391d90f4ed9512be67647df": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6261482fa4eb80027c4f2e11"
+     ]
+    }
+   ]
+  },
+  "6391d912f8e5dd32bf4e3ab2": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "62614836f7308432be1d44cc"
+     ]
+    }
+   ]
+  },
+  "6391d9144b15ca31f76bc323": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6261483ac48e6c62a440fab7"
+     ]
+    }
+   ]
+  },
+  "639282134ed9512be67647ed": {
+   "tier": "ll2",
+   "faction": "usec",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5a03153686f77442d90e2171",
+      "5a27b9de86f77464e5044585",
+      "5a27b75b86f7742e97191958"
+     ]
+    }
+   ]
+  },
+  "63966faeea19ac7ed845db2c": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "625d700cc48e6c62a440fab5"
+     ]
+    }
+   ]
+  },
+  "63966fbeea19ac7ed845db2e": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "63966faeea19ac7ed845db2c"
+     ]
+    }
+   ]
+  },
+  "63966fccac6f8f3c677b9d89": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "63966fbeea19ac7ed845db2e"
+     ]
+    }
+   ]
+  },
+  "63966fd9ea19ac7ed845db30": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "63966fe7ea74a47c2d3fc0e6"
+     ]
+    }
+   ]
+  },
+  "63966fe7ea74a47c2d3fc0e6": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "63966fccac6f8f3c677b9d89"
+     ]
+    }
+   ]
+  },
+  "63966ff54c3ef01b6f3ffad8": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "63966fd9ea19ac7ed845db30"
+     ]
+    }
+   ]
+  },
+  "639670029113f06a7c3b2377": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "63966ff54c3ef01b6f3ffad8"
+     ]
+    }
+   ]
+  },
+  "6396700fea19ac7ed845db32": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "639670029113f06a7c3b2377"
+     ]
+    }
+   ]
+  },
+  "6396701b9113f06a7c3b2379": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6396700fea19ac7ed845db32"
+     ]
+    }
+   ]
+  },
+  "63967028c4a91c5cb76abd81": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6396701b9113f06a7c3b2379"
+     ]
+    }
+   ]
+  },
+  "639872f9decada40426d3447": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "639136fa9444fb141f4e6eee",
+      "669fa39b91b0a8c9680fc467",
+      "5ac346a886f7744e1b083d67",
+      "5f04886a3937dc337a6b8238",
+      "5ac3467986f7741d6224abc2",
+      "65733403eefc2c312a759ddb"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "639136fa9444fb141f4e6eee",
+      "669fa39b91b0a8c9680fc467",
+      "5ac346a886f7744e1b083d67",
+      "5f04886a3937dc337a6b8238",
+      "5ac3467986f7741d6224abc2",
+      "6573382e557ff128bf3da536"
+     ]
+    }
+   ]
+  },
+  "639872fa9b4fb827b200d8e5": {
+   "tier": "ll3",
+   "faction": "usec",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6089732b59b92115597ad789",
+      "6089736efa70fc097863b8f6",
+      "5ae3270f86f77445ba41d4dd"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6089732b59b92115597ad789",
+      "6089736efa70fc097863b8f6",
+      "5ac244eb86f7741356335af1"
+     ]
+    }
+   ]
+  },
+  "639872fc93ae507d5858c3a6": {
+   "tier": "ll3",
+   "faction": "usec",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "6089732b59b92115597ad789",
+      "6089736efa70fc097863b8f6",
+      "5ae3270f86f77445ba41d4dd",
+      "6179b3bdc7560e13d23eeb8d",
+      "64ee9df4496db64f9b7a4432"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "6089732b59b92115597ad789",
+      "6089736efa70fc097863b8f6",
+      "5ac244eb86f7741356335af1",
+      "6179b3bdc7560e13d23eeb8d",
+      "64ee9df4496db64f9b7a4432"
+     ]
+    }
+   ]
+  },
+  "639872fe8871e1272b10ccf6": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": []
+  },
+  "639873003693c63d86328f25": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5b477b6f86f7747290681823"
+     ]
+    }
+   ]
+  },
+  "63987301e11ec11ff5504036": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5b477f7686f7744d1b23c4d2"
+     ]
+    }
+   ]
+  },
+  "639dbaf17c898a131e1cffff": {
+   "tier": "ll2",
+   "faction": "bear",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "64f5e20652fc01298e2c61e3",
+      "5b4795fb86f7745876267770",
+      "669fa395c4c5c04798002497"
+     ]
+    }
+   ]
+  },
+  "63a511ea30d85e10e375b045": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "63913715f8e5dd32bf4e3aaa"
+     ]
+    }
+   ]
+  },
+  "63a5cf262964a7488f5243ce": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "5936d90786f7742b1420ba5b",
+      "5fd9fad9c1ce6b1a3b486d00",
+      "657315df034d76585f032e01",
+      "5967530a86f77462ba22226b",
+      "59674cd986f7744ab26e32f2",
+      "5936da9e86f7742d65037edf",
+      "657315e1dccd301f1301416a",
+      "675c3507a06634b5110e3c18"
+     ]
+    }
+   ]
+  },
+  "63a88045abf76d719f42d715": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "639136e84ed9512be67647db",
+      "669fa3a08b4a64b332041ff7",
+      "66b38e144f2ab7cc530c3fe7",
+      "60c0c018f7afb4354815096a"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "639136e84ed9512be67647db",
+      "669fa3a08b4a64b332041ff7",
+      "66b38e144f2ab7cc530c3fe7",
+      "64e7b971f9d6fa49d6769b44"
+     ]
+    }
+   ]
+  },
+  "63a9ae24009ffc6a551631a5": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6574e0dedc0d635f633a5805",
+      "5d4bec3486f7743cac246665",
+      "67b45467814ab0ffa000c7e7"
+     ]
+    }
+   ]
+  },
+  "63a9b229813bba58a50c9ee5": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": []
+  },
+  "63a9b36cc31b00242d28a99f": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": []
+  },
+  "64e7b971f9d6fa49d6769b44": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "639136e84ed9512be67647db",
+      "669fa3a08b4a64b332041ff7",
+      "66b38e144f2ab7cc530c3fe7",
+      "60c0c018f7afb4354815096a"
+     ]
+    }
+   ]
+  },
+  "64e7b9bffd30422ed03dad38": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5c0d190cd09282029f5390d8",
+      "64f5aac4b63b74469b6c14c2",
+      "59675d6c86f7740a842fc482"
+     ]
+    }
+   ]
+  },
+  "64ee99639878a0569d6ec8c9": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6391372c8ba6894d155e77d7"
+     ]
+    }
+   ]
+  },
+  "64ee9df4496db64f9b7a4432": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6089732b59b92115597ad789",
+      "6089736efa70fc097863b8f6",
+      "5ae3270f86f77445ba41d4dd"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6089732b59b92115597ad789",
+      "6089736efa70fc097863b8f6",
+      "5ac244eb86f7741356335af1"
+     ]
+    }
+   ]
+  },
+  "64f3176921045e77405d63b5": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "669fa39ee749756c920d02c8",
+      "59c9392986f7742f6923add2",
+      "639135d89444fb141f4e6eea",
+      "596a1e6c86f7741ddc2d3206",
+      "639135e0fa894f0a866afde6"
+     ]
+    }
+   ]
+  },
+  "64f5aac4b63b74469b6c14c2": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "64f5deac39e45b527a7c4232": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "5c0d190cd09282029f5390d8",
+      "64f5aac4b63b74469b6c14c2",
+      "59675d6c86f7740a842fc482",
+      "60e71b9bbd90872cb85440f3",
+      "64e7b9bffd30422ed03dad38",
+      "639136d68ba6894d155e77cf",
+      "669fa399033a3ce9870338a8",
+      "6573397ef3f8344c4575cd87",
+      "5eda19f0edce541157209cee"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "5c0d190cd09282029f5390d8",
+      "64f5aac4b63b74469b6c14c2",
+      "59675d6c86f7740a842fc482",
+      "60e71b9bbd90872cb85440f3",
+      "64e7b9bffd30422ed03dad38",
+      "6391359b9444fb141f4e6ee6",
+      "669fa399033a3ce9870338a8",
+      "6573397ef3f8344c4575cd87",
+      "5eda19f0edce541157209cee"
+     ]
+    }
+   ]
+  },
+  "64f5e20652fc01298e2c61e3": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "64f6aafd67e11a7c6206e0d0": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "64f5e20652fc01298e2c61e3",
+      "5b4795fb86f7745876267770",
+      "669fa395c4c5c04798002497"
+     ]
+    }
+   ]
+  },
+  "64f731ab83cfca080a361e42": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 4,
+     "tasks": [
+      "669fa39ee749756c920d02c8",
+      "59c9392986f7742f6923add2",
+      "639135d89444fb141f4e6eea",
+      "596a1e6c86f7741ddc2d3206",
+      "639135e0fa894f0a866afde6",
+      "59689ee586f7740d1570bbd5",
+      "64f3176921045e77405d63b5"
+     ]
+    }
+   ]
+  },
+  "64f83bb69878a0569d6ecfbe": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5b47825886f77468074618d3"
+     ]
+    }
+   ]
+  },
+  "64f83bcdde58fc437700d8fa": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "64f83bb69878a0569d6ecfbe"
+     ]
+    }
+   ]
+  },
+  "64f83bd983cfca080a362c82": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "676529af9c90953d090882e7"
+     ]
+    }
+   ]
+  },
+  "6572e876dc0d635f633a5714": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "6179b4f16e9dd54ac275e407",
+      "60896888e4a85c72ef3fa300",
+      "6193850f60b34236ee0483de",
+      "5edabd13218d181e29451442",
+      "6089743983426423753cd58a"
+     ]
+    }
+   ]
+  },
+  "657315ddab5a49b71f098853": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": []
+  },
+  "657315df034d76585f032e01": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": []
+  },
+  "657315e1dccd301f1301416a": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5936d90786f7742b1420ba5b",
+      "5fd9fad9c1ce6b1a3b486d00",
+      "657315df034d76585f032e01",
+      "5967530a86f77462ba22226b",
+      "59674cd986f7744ab26e32f2"
+     ]
+    }
+   ]
+  },
+  "657315e270bb0b8dba00cc48": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": []
+  },
+  "657315e4a6af4ab4b50f3459": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": []
+  },
+  "65733403eefc2c312a759ddb": {
+   "tier": "ll2",
+   "faction": "bear",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "639136fa9444fb141f4e6eee",
+      "669fa39b91b0a8c9680fc467",
+      "5ac346a886f7744e1b083d67"
+     ]
+    }
+   ]
+  },
+  "6573382e557ff128bf3da536": {
+   "tier": "ll2",
+   "faction": "usec",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "639136fa9444fb141f4e6eee",
+      "669fa39b91b0a8c9680fc467",
+      "5ac346a886f7744e1b083d67"
+     ]
+    }
+   ]
+  },
+  "6573397ef3f8344c4575cd87": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5c0d190cd09282029f5390d8",
+      "64f5aac4b63b74469b6c14c2",
+      "59675d6c86f7740a842fc482",
+      "60e71b9bbd90872cb85440f3",
+      "64e7b9bffd30422ed03dad38",
+      "639136d68ba6894d155e77cf",
+      "669fa399033a3ce9870338a8"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5c0d190cd09282029f5390d8",
+      "64f5aac4b63b74469b6c14c2",
+      "59675d6c86f7740a842fc482",
+      "60e71b9bbd90872cb85440f3",
+      "64e7b9bffd30422ed03dad38",
+      "6391359b9444fb141f4e6ee6",
+      "669fa399033a3ce9870338a8"
+     ]
+    }
+   ]
+  },
+  "65734c186dc1e402c80dc19e": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6574e0dedc0d635f633a5805": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6578eb36e5020875d64645cd": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "639136e84ed9512be67647db",
+      "669fa3a08b4a64b332041ff7",
+      "66b38e144f2ab7cc530c3fe7",
+      "60c0c018f7afb4354815096a",
+      "63a88045abf76d719f42d715",
+      "5d25e48186f77443e625e386",
+      "64e7b971f9d6fa49d6769b44",
+      "5d25e2e286f77444001e2e48"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "639136e84ed9512be67647db",
+      "669fa3a08b4a64b332041ff7",
+      "66b38e144f2ab7cc530c3fe7",
+      "64e7b971f9d6fa49d6769b44"
+     ]
+    }
+   ]
+  },
+  "6578ec473dbd035d04531a8d": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "657315e4a6af4ab4b50f3459",
+      "675c1570526ff496850895d9",
+      "5ac23c6186f7741247042bad"
+     ]
+    }
+   ]
+  },
+  "658027799634223183395339": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "657315e270bb0b8dba00cc48",
+      "596b36c586f77450d6045ad2",
+      "5b47926a86f7747ccc057c15",
+      "675c3582f6ddc329a90f9c6d",
+      "5979f8bb86f7743ec214c7a6",
+      "596b43fb86f77457ca186186"
+     ]
+    }
+   ]
+  },
+  "65802b627b44fa5e14638899": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "66058cb22cee99303f1ba067": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "66058cb5ae4719735349b9e8": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "66058cb22cee99303f1ba067"
+     ]
+    }
+   ]
+  },
+  "66058cb7c7f3584787181476": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "66058cb5ae4719735349b9e8"
+     ]
+    }
+   ]
+  },
+  "66058cb9e8e4f17985230805": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "66058cb7c7f3584787181476"
+     ]
+    }
+   ]
+  },
+  "66058cbb06ef1d50a60c1f46": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "66058cb9e8e4f17985230805"
+     ]
+    }
+   ]
+  },
+  "66058cbd9f59e625462acc8e": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "66058cbb06ef1d50a60c1f46"
+     ]
+    }
+   ]
+  },
+  "66058cbf2f19c31a5a1337ec": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "66058cbd9f59e625462acc8e"
+     ]
+    }
+   ]
+  },
+  "66058cc1da30b620a34e6e86": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "69788db3878a4385d10c0718"
+     ]
+    }
+   ]
+  },
+  "66058cc208308761cf390993": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "66058cc1da30b620a34e6e86"
+     ]
+    }
+   ]
+  },
+  "66058cc5bb83da7ba474aba9": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "66058cc208308761cf390993"
+     ]
+    }
+   ]
+  },
+  "66058cc72cee99303f1ba069": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "66058cc5bb83da7ba474aba9"
+     ]
+    }
+   ]
+  },
+  "66058cc9ae4719735349b9ea": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "66058cc72cee99303f1ba069"
+     ]
+    }
+   ]
+  },
+  "66058ccbc7f3584787181478": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "66058cbd9f59e625462acc8e",
+      "697895b6c639962b2e0cf268"
+     ]
+    }
+   ]
+  },
+  "66058ccde8e4f17985230807": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "66058ccbc7f3584787181478"
+     ]
+    }
+   ]
+  },
+  "66058ccf06ef1d50a60c1f48": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "66058ccde8e4f17985230807"
+     ]
+    }
+   ]
+  },
+  "66058cd19f59e625462acc90": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "66058ccde8e4f17985230807"
+     ]
+    }
+   ]
+  },
+  "6613f3007f6666d56807c929": {
+   "tier": "ll3",
+   "faction": "bear",
+   "prerequisites": []
+  },
+  "6613f307fca4f2f386029409": {
+   "tier": "ll4",
+   "faction": "bear",
+   "prerequisites": []
+  },
+  "66151401efb0539ae10875ae": {
+   "tier": "ll3",
+   "faction": "usec",
+   "prerequisites": []
+  },
+  "6615141bfda04449120269a7": {
+   "tier": "ll4",
+   "faction": "usec",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "66151401efb0539ae10875ae"
+     ]
+    }
+   ]
+  },
+  "665eeacf5d86b6c8aa03c79b": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "665eec1f5e47a79f8605565a": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "665eeacf5d86b6c8aa03c79b"
+     ]
+    }
+   ]
+  },
+  "665eec4a4dfc83b0ed0a9dca": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "665eec1f5e47a79f8605565a"
+     ]
+    }
+   ]
+  },
+  "665eeca45d86b6c8aa03c79d": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "665eec4a4dfc83b0ed0a9dca"
+     ]
+    }
+   ]
+  },
+  "665eeca92f7aedcc900b0437": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "665eeca45d86b6c8aa03c79d"
+     ]
+    }
+   ]
+  },
+  "66631489acf8442f8b05319f": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6672d9def1c88688a707d042"
+     ]
+    }
+   ]
+  },
+  "6663148ca9290f9e0806cca1": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "66631489acf8442f8b05319f"
+     ]
+    }
+   ]
+  },
+  "6663148ed7f171c4c20226c1": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6663148ca9290f9e0806cca1"
+     ]
+    }
+   ]
+  },
+  "6663149196a9349baa021baa": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6663148ed7f171c4c20226c1"
+     ]
+    }
+   ]
+  },
+  "66631493312343839d032d22": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6663149196a9349baa021baa"
+     ]
+    }
+   ]
+  },
+  "6663149cfd5ca9577902e037": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6663149f1d3ec95634095e75": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6663149cfd5ca9577902e037"
+     ]
+    }
+   ]
+  },
+  "666314a1920800278d0f6746": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6663149f1d3ec95634095e75"
+     ]
+    }
+   ]
+  },
+  "666314a31cd52e3d040a2e76": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "666314a1920800278d0f6746"
+     ]
+    }
+   ]
+  },
+  "666314a50aa5c7436c00908a": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "666314a31cd52e3d040a2e76"
+     ]
+    }
+   ]
+  },
+  "666314b0acf8442f8b0531a1": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "accept",
+     "need": 1,
+     "tasks": [
+      "666314b4d7f171c4c20226c3"
+     ]
+    }
+   ]
+  },
+  "666314b2a9290f9e0806cca3": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "666314b0acf8442f8b0531a1"
+     ]
+    }
+   ]
+  },
+  "666314b4d7f171c4c20226c3": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "666314b696a9349baa021bac": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "666314b4d7f171c4c20226c3"
+     ]
+    }
+   ]
+  },
+  "666314b8312343839d032d24": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "666314b696a9349baa021bac"
+     ]
+    }
+   ]
+  },
+  "666314bafd5ca9577902e03a": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "666314b8312343839d032d24"
+     ]
+    }
+   ]
+  },
+  "666314bc1d3ec95634095e77": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "666314bafd5ca9577902e03a"
+     ]
+    }
+   ]
+  },
+  "666314bd920800278d0f6748": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "666314bc1d3ec95634095e77"
+     ]
+    }
+   ]
+  },
+  "666314bf1cd52e3d040a2e78": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "666314bd920800278d0f6748"
+     ]
+    }
+   ]
+  },
+  "666314c10aa5c7436c00908c": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "666314bf1cd52e3d040a2e78"
+     ]
+    }
+   ]
+  },
+  "666314c3acf8442f8b0531a3": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "666314c10aa5c7436c00908c"
+     ]
+    }
+   ]
+  },
+  "666314c5a9290f9e0806cca5": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "666314c3acf8442f8b0531a3"
+     ]
+    }
+   ]
+  },
+  "6672d9def1c88688a707d042": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "669fa38fad7f1eac2607ed46": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5a0327ba86f77456b9154236",
+      "675c1d6d59b0575973008fc7",
+      "5a27bafb86f7741c73584017",
+      "5b4794cb86f774598100d5d4",
+      "66aa58245ab22944110db6e9"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5a0327ba86f77456b9154236",
+      "675c1d6d59b0575973008fc7",
+      "5a27bafb86f7741c73584017",
+      "5a27b7a786f774579c3eb376",
+      "5b4794cb86f774598100d5d4",
+      "66aa58245ab22944110db6e9"
+     ]
+    }
+   ]
+  },
+  "669fa3910c828825de06d69f": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "669fa395c4c5c04798002497": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "669fa3979b0ce3feae01a130": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "639136e84ed9512be67647db",
+      "669fa3a08b4a64b332041ff7",
+      "66b38e144f2ab7cc530c3fe7",
+      "60c0c018f7afb4354815096a",
+      "63a88045abf76d719f42d715",
+      "5d25e48186f77443e625e386",
+      "64e7b971f9d6fa49d6769b44",
+      "5d25e2e286f77444001e2e48"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "639136e84ed9512be67647db",
+      "669fa3a08b4a64b332041ff7",
+      "66b38e144f2ab7cc530c3fe7",
+      "64e7b971f9d6fa49d6769b44",
+      "63a88045abf76d719f42d715",
+      "5d25e48186f77443e625e386",
+      "6578eb36e5020875d64645cd",
+      "60c0c018f7afb4354815096a"
+     ]
+    }
+   ]
+  },
+  "669fa399033a3ce9870338a8": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5c0d190cd09282029f5390d8",
+      "64f5aac4b63b74469b6c14c2",
+      "59675d6c86f7740a842fc482"
+     ]
+    }
+   ]
+  },
+  "669fa39b91b0a8c9680fc467": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "669fa39c64ea11e84c0642a6": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "64f5e20652fc01298e2c61e3",
+      "5b4795fb86f7745876267770",
+      "669fa395c4c5c04798002497",
+      "64f6aafd67e11a7c6206e0d0",
+      "596b455186f77457cb50eccb",
+      "639dbaf17c898a131e1cffff",
+      "5b478eca86f7744642012254",
+      "5a27c99a86f7747d2c6bdd8e"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "64f5e20652fc01298e2c61e3",
+      "5b4795fb86f7745876267770",
+      "669fa395c4c5c04798002497",
+      "64f6aafd67e11a7c6206e0d0",
+      "596b455186f77457cb50eccb",
+      "639135c3744e452011470807",
+      "5b478ff486f7744d184ecbbf",
+      "5a27c99a86f7747d2c6bdd8e"
+     ]
+    }
+   ]
+  },
+  "669fa39ee749756c920d02c8": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "669fa3a08b4a64b332041ff7": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "669fa3a3ad7f1eac2607ed48": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5a68669a86f774255929b4d4"
+     ]
+    }
+   ]
+  },
+  "669fa3a40c828825de06d6a1": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5ede55112c95834b583f052a",
+      "60896bca6ee58f38c417d4f2",
+      "6179ac7511973d018217d0b9"
+     ]
+    }
+   ]
+  },
+  "66aa58245ab22944110db6e9": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5a0327ba86f77456b9154236",
+      "675c1d6d59b0575973008fc7",
+      "5a27bafb86f7741c73584017"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5a0327ba86f77456b9154236",
+      "675c1d6d59b0575973008fc7",
+      "5a27bafb86f7741c73584017",
+      "5a27b7a786f774579c3eb376"
+     ]
+    }
+   ]
+  },
+  "66aa61663aa37705c5024277": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": []
+  },
+  "66aa74571e5e199ecd094f18": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "639136fa9444fb141f4e6eee",
+      "669fa39b91b0a8c9680fc467",
+      "5ac346a886f7744e1b083d67",
+      "5f04886a3937dc337a6b8238",
+      "5ac3467986f7741d6224abc2",
+      "65733403eefc2c312a759ddb",
+      "639135e8c115f907b14700aa",
+      "5ac3477486f7741d651d6885",
+      "639872f9decada40426d3447"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 5,
+     "tasks": [
+      "639136fa9444fb141f4e6eee",
+      "669fa39b91b0a8c9680fc467",
+      "5ac346a886f7744e1b083d67",
+      "5f04886a3937dc337a6b8238",
+      "5ac3467986f7741d6224abc2",
+      "6573382e557ff128bf3da536",
+      "639135e8c115f907b14700aa",
+      "5ac3477486f7741d651d6885",
+      "639872f9decada40426d3447"
+     ]
+    }
+   ]
+  },
+  "66ab970848ddbe9d4a0c49a8": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": []
+  },
+  "66ab9da7eb102b9bcd08591c": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 4,
+     "tasks": [
+      "5d25e4d586f77443e625e388",
+      "5d25e4b786f77408251c4bfc",
+      "61904daa7d0d857927447b9c",
+      "639136df4b15ca31f76bc31f",
+      "608a768d82e40b3c727fd17d",
+      "5d25e2b486f77409de05bba0",
+      "5d25e44f86f77443e625e385"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 4,
+     "tasks": [
+      "5d25e4d586f77443e625e388",
+      "5d25e4b786f77408251c4bfc",
+      "61904daa7d0d857927447b9c",
+      "6a45208043b8d7604d00b8d5",
+      "608a768d82e40b3c727fd17d",
+      "5d25e2b486f77409de05bba0",
+      "5d25e44f86f77443e625e385"
+     ]
+    }
+   ]
+  },
+  "66aba85403e0ee3101042877": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": []
+  },
+  "66b38c7bf85b8bf7250f9cb6": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": []
+  },
+  "66b38e144f2ab7cc530c3fe7": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "66d9cbb67b491f9d5304f6e6": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "671a49f77d49aea42c029b5f": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": []
+  },
+  "671a59e43d73dac1360765cc": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "671a49f77d49aea42c029b5f"
+     ]
+    }
+   ]
+  },
+  "673f2cd5d3346c2167020484": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "accept",
+     "need": 1,
+     "tasks": [
+      "6752f6d83038f7df520c83e8"
+     ]
+    }
+   ]
+  },
+  "673f348dd3346c21670217e7": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "accept",
+     "need": 1,
+     "tasks": [
+      "6752f6d83038f7df520c83e8"
+     ]
+    }
+   ]
+  },
+  "673f4e956f1b89c7bc0f56ef": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "673f348dd3346c21670217e7"
+     ]
+    }
+   ]
+  },
+  "673f5a4976553f78350bdac1": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "673f6027352b4da8e00322d2": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "673f5a4976553f78350bdac1"
+     ]
+    }
+   ]
+  },
+  "673f61a066e6a521aa04b62b": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "accept",
+     "need": 1,
+     "tasks": [
+      "673f6027352b4da8e00322d2"
+     ]
+    }
+   ]
+  },
+  "673f629c5b555b53460cf827": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "6745fcded0fbbc74ca0f721d",
+      "673f6027352b4da8e00322d2"
+     ]
+    }
+   ]
+  },
+  "6740a02a69a58fceba0ff399": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "673f629c5b555b53460cf827"
+     ]
+    }
+   ]
+  },
+  "6740a15566e6a521aa051b15": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "6740a02a69a58fceba0ff399",
+      "6745fcded0fbbc74ca0f721d"
+     ]
+    }
+   ]
+  },
+  "6740a2c17e3818d5bb0648b6": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6740a15566e6a521aa051b15"
+     ]
+    }
+   ]
+  },
+  "6740a3f4eca8acb2d2055159": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6740a2c17e3818d5bb0648b6"
+     ]
+    }
+   ]
+  },
+  "6740b60c60a98cad1b0e0aa0": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "673f6027352b4da8e00322d2",
+      "6740a02a69a58fceba0ff399"
+     ]
+    }
+   ]
+  },
+  "674492b6909d2013670a347a": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6740b60c60a98cad1b0e0aa0"
+     ]
+    }
+   ]
+  },
+  "6744a4717e3818d5bb0680bb": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "674492b6909d2013670a347a"
+     ]
+    }
+   ]
+  },
+  "6744a728352b4da8e003eda9": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6740a3f4eca8acb2d2055159"
+     ]
+    }
+   ]
+  },
+  "6744a9dfef61d56e020b5c4a": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6744a4717e3818d5bb0680bb"
+     ]
+    }
+   ]
+  },
+  "6744ab1def61d56e020b5c56": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "6744a728352b4da8e003eda9",
+      "6744a9dfef61d56e020b5c4a"
+     ]
+    }
+   ]
+  },
+  "6744aca8d3346c216702c583": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6744ab1def61d56e020b5c56"
+     ]
+    }
+   ]
+  },
+  "6744af0969a58fceba101fed": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6744aca8d3346c216702c583"
+     ]
+    }
+   ]
+  },
+  "6745fae369a58fceba10343d": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "6745fcded0fbbc74ca0f721d",
+      "673f6027352b4da8e00322d2"
+     ]
+    }
+   ]
+  },
+  "6745fcded0fbbc74ca0f721d": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "673f4e956f1b89c7bc0f56ef"
+     ]
+    }
+   ]
+  },
+  "6745fdddd3346c216702e0bf": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "accept",
+     "need": 1,
+     "tasks": [
+      "6745fcded0fbbc74ca0f721d"
+     ]
+    }
+   ]
+  },
+  "674600a366e6a521aa05eb66": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6745fae369a58fceba10343d"
+     ]
+    }
+   ]
+  },
+  "674602307e3818d5bb069489": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "674600a366e6a521aa05eb66"
+     ]
+    }
+   ]
+  },
+  "6746053b5b555b53460d9896": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "674602307e3818d5bb069489"
+     ]
+    }
+   ]
+  },
+  "674605df60a98cad1b0ec799": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6746053b5b555b53460d9896"
+     ]
+    }
+   ]
+  },
+  "67460662d0fbbc74ca0f7229": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "6744aca8d3346c216702c583",
+      "674605df60a98cad1b0ec799"
+     ]
+    }
+   ]
+  },
+  "6752f6d83038f7df520c83e8": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "675c03d1f7da9792a405549a": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "657315ddab5a49b71f098853",
+      "596a0e1686f7741ddf17dbee",
+      "59689fbd86f7740d137ebfc4",
+      "5967733e86f774602332fc84",
+      "5968eb3186f7741dde183a4d"
+     ]
+    }
+   ]
+  },
+  "675c047fa46173572a0bd878": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 4,
+     "tasks": [
+      "657315ddab5a49b71f098853",
+      "596a0e1686f7741ddf17dbee",
+      "59689fbd86f7740d137ebfc4",
+      "5967733e86f774602332fc84",
+      "5968eb3186f7741dde183a4d",
+      "5969f9e986f7741dde183a50",
+      "675c03d1f7da9792a405549a"
+     ]
+    }
+   ]
+  },
+  "675c085d59b0575973005f52": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "675c1570526ff496850895d9": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": []
+  },
+  "675c15fbf7da9792a4059871": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "accept",
+     "need": 1,
+     "tasks": [
+      "66058cb5ae4719735349b9e8"
+     ]
+    }
+   ]
+  },
+  "675c1cf4a757ddd00404f0a3": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5d24b81486f77439c92d6ba8",
+      "600302d73b897b11364cd161",
+      "66b38c7bf85b8bf7250f9cb6",
+      "60e729cf5698ee7b05057439",
+      "5d25e46e86f77409453bce7c",
+      "5d25e2ee86f77443e35162ea"
+     ]
+    }
+   ]
+  },
+  "675c1d6d59b0575973008fc7": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": []
+  },
+  "675c1ff1a757ddd00404f0aa": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6574e0dedc0d635f633a5805",
+      "5d4bec3486f7743cac246665",
+      "67b45467814ab0ffa000c7e7"
+     ]
+    }
+   ]
+  },
+  "675c3507a06634b5110e3c18": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5936d90786f7742b1420ba5b",
+      "5fd9fad9c1ce6b1a3b486d00",
+      "657315df034d76585f032e01",
+      "5967530a86f77462ba22226b",
+      "59674cd986f7744ab26e32f2"
+     ]
+    }
+   ]
+  },
+  "675c3582f6ddc329a90f9c6d": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "657315e270bb0b8dba00cc48",
+      "596b36c586f77450d6045ad2"
+     ]
+    }
+   ]
+  },
+  "6761f28a022f60bb320f3e95": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6761ff17cdc36bd66102e9d0": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6764174c86addd02bc033d68": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5c0bc91486f7746ab41857a2",
+      "5c0bbaa886f7746941031d82"
+     ]
+    }
+   ]
+  },
+  "676529af9c90953d090882e7": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "64f83bcdde58fc437700d8fa"
+     ]
+    }
+   ]
+  },
+  "67a09636b8725511260bc421": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "657315e4a6af4ab4b50f3459",
+      "675c1570526ff496850895d9",
+      "5ac23c6186f7741247042bad"
+     ]
+    }
+   ]
+  },
+  "67a0964e972c11a3f507731b": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "67a09636b8725511260bc421"
+     ]
+    }
+   ]
+  },
+  "67a096577e86e067eb045733": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "67a0964e972c11a3f507731b"
+     ]
+    }
+   ]
+  },
+  "67a09673972c11a3f507731d": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 4,
+     "tasks": [
+      "669fa39ee749756c920d02c8",
+      "59c9392986f7742f6923add2",
+      "639135d89444fb141f4e6eea",
+      "596a1e6c86f7741ddc2d3206",
+      "639135e0fa894f0a866afde6",
+      "59689ee586f7740d1570bbd5",
+      "64f3176921045e77405d63b5"
+     ]
+    }
+   ]
+  },
+  "67a0967c003a9986cb0f5ac1": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "67a096577e86e067eb045733"
+     ]
+    }
+   ]
+  },
+  "67a096ed77dd677f600804ba": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "accept",
+     "need": 1,
+     "tasks": [
+      "67a0967c003a9986cb0f5ac1"
+     ]
+    }
+   ]
+  },
+  "67a0970744893b9f3f0d9b68": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "67a096577e86e067eb045733"
+     ]
+    }
+   ]
+  },
+  "67a0970f05d1611ed90be75d": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "67a0970744893b9f3f0d9b68"
+     ]
+    }
+   ]
+  },
+  "67a09724972c11a3f5077324": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "67a0970744893b9f3f0d9b68"
+     ]
+    }
+   ]
+  },
+  "67a0972e77dd677f600804bd": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "67a0970744893b9f3f0d9b68"
+     ]
+    }
+   ]
+  },
+  "67a097379f2068e74603c6ac": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "67a0970744893b9f3f0d9b68"
+     ]
+    }
+   ]
+  },
+  "67a0975992ad467b1906d468": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "67a0970744893b9f3f0d9b68"
+     ]
+    }
+   ]
+  },
+  "67a09761e720611a6a01f288": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 6,
+     "tasks": [
+      "67a096ed77dd677f600804ba",
+      "67a0970f05d1611ed90be75d",
+      "67a0975992ad467b1906d468",
+      "67a09724972c11a3f5077324",
+      "67a097379f2068e74603c6ac",
+      "67a0972e77dd677f600804bd"
+     ]
+    }
+   ]
+  },
+  "67af4c1405c58dc6f7056667": {
+   "tier": "core",
+   "faction": "usec",
+   "prerequisites": []
+  },
+  "67af4c169d95ad16e004fd86": {
+   "tier": "core",
+   "faction": "bear",
+   "prerequisites": []
+  },
+  "67af4c17f4f1fb58a907f8f6": {
+   "tier": "core",
+   "faction": "usec",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "67af4c1405c58dc6f7056667"
+     ]
+    }
+   ]
+  },
+  "67af4c1991ee75c6d7060a16": {
+   "tier": "core",
+   "faction": "usec",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "67af4c17f4f1fb58a907f8f6"
+     ]
+    }
+   ]
+  },
+  "67af4c1a6c3ebfd8e6034916": {
+   "tier": "core",
+   "faction": "bear",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "67af4c1cc0e59d55e2010b97"
+     ]
+    }
+   ]
+  },
+  "67af4c1cc0e59d55e2010b97": {
+   "tier": "core",
+   "faction": "bear",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "67af4c169d95ad16e004fd86"
+     ]
+    }
+   ]
+  },
+  "67af4c1d8c9482eca103e477": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "67af4c1991ee75c6d7060a16",
+      "67af4c1a6c3ebfd8e6034916"
+     ]
+    }
+   ]
+  },
+  "67b45467814ab0ffa000c7e7": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": []
+  },
+  "67d03be712fb5f8fd2096332": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "67a0970744893b9f3f0d9b68"
+     ]
+    }
+   ]
+  },
+  "67e993b1ac26bf29380a320b": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "67e993f5ed537409f009da75": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "67e993b1ac26bf29380a320b"
+     ]
+    }
+   ]
+  },
+  "6834145ebc1f443d7603c8a7": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6834158f2f0e2a7eb90b62c8": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "68341846186efa3c5b07f989": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "68341a0b2f0e2a7eb90b62d4": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "68341b407559f4e6d50bc0ce": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "68341c4babec72d95d0c1260": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "68341d7d7559f4e6d50bc0db": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "68341eb25619c8e2a9031501": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "68341f6fe2e7ef70a3060a0a": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6834202a186efa3c5b07f9a2": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "683421515619c8e2a9031511": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "68342265a8d674b5740b31f0": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6834233fecd5cf3a440d855b": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "68342446a8d674b5740b31fc": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6834254f2f0e2a7eb90b62ef": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "683425dd8f5b18d29a05d9d1": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "683427418f5b18d29a05d9e3": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6834287b7559f4e6d50bc0fa": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "684009026ceedc792c09b2a7": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": []
+  },
+  "68400926706e0a55e90b0007": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "accept",
+     "need": 1,
+     "tasks": [
+      "684009026ceedc792c09b2a7"
+     ]
+    }
+   ]
+  },
+  "68400953506db3b4db0700e7": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "68400926706e0a55e90b0007"
+     ]
+    }
+   ]
+  },
+  "6848100b00afffa81f09e365": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "68481881f43abfdda2058369": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "68d3eabc22a258476b064851": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "68d3eb2b2712147eab000f21": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "68db9c7557bc51a8c804c14b": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6942b44f891369fc790e385a",
+      "60e71d23c1bfa3050473b8e6",
+      "5c0be13186f7746f016734aa"
+     ]
+    }
+   ]
+  },
+  "68ee1c18b4e5bc9a68018cd7": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 2,
+     "tasks": [
+      "6574e0dedc0d635f633a5805",
+      "5d4bec3486f7743cac246665",
+      "67b45467814ab0ffa000c7e7",
+      "675c1ff1a757ddd00404f0aa",
+      "63a9ae24009ffc6a551631a5",
+      "60e71bb4e456d449cd47ca75"
+     ]
+    }
+   ]
+  },
+  "6942b44f891369fc790e385a": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": []
+  },
+  "697877e0c639962b2e0cf24f": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "66058cb7c7f3584787181476"
+     ]
+    }
+   ]
+  },
+  "697878057aa1273126030fb0": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "69788c2bac719606e40b4e77": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "66058cb7c7f3584787181476"
+     ]
+    }
+   ]
+  },
+  "69788d4e963f08d9140bce19": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "69788db3878a4385d10c0718": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "69788c2bac719606e40b4e77"
+     ]
+    }
+   ]
+  },
+  "6978907718bd6d7cbd0e8b8e": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "69789418b2187365e70bb947": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "66058cc9ae4719735349b9ea"
+     ]
+    }
+   ]
+  },
+  "697895277d31587eab080266": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "697895b6c639962b2e0cf268": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "69789418b2187365e70bb947"
+     ]
+    }
+   ]
+  },
+  "69789660b2187365e70bb94a": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "69c26c07683c9831020018c7": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "69c27158e350f01390049e77": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "69c26c07683c9831020018c7"
+     ]
+    }
+   ]
+  },
+  "69c277f3ea6da9c23e07f8d2": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "69c27158e350f01390049e77"
+     ]
+    }
+   ]
+  },
+  "69c2a2d004de49c8f0055a3d": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "69c277f3ea6da9c23e07f8d2"
+     ]
+    }
+   ]
+  },
+  "69ce1cfb298a6529b30d712b": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "69ce1de03e15cd80bd06f6c9": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "69ce1f84ebbdbf36a200627c": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "69ce1de03e15cd80bd06f6c9"
+     ]
+    }
+   ]
+  },
+  "69ce204c8702b378f9091e4b": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "69ce213a298a6529b30d7134": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "69ce204c8702b378f9091e4b"
+     ]
+    }
+   ]
+  },
+  "69ce21e990144e437802b1e0": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "69e5583240c3e6c8ba0edbd5": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "69ce1f84ebbdbf36a200627c"
+     ]
+    }
+   ]
+  },
+  "6a45208043b8d7604d00b8d5": {
+   "tier": "ll3",
+   "faction": "usec",
+   "prerequisites": []
+  },
+  "6a4532e48e82d8ffea0c3eae": {
+   "tier": "ll4",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6a5424ae135497b9df0c68be": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 4,
+     "tasks": [
+      "657315ddab5a49b71f098853",
+      "596a0e1686f7741ddf17dbee",
+      "59689fbd86f7740d137ebfc4",
+      "5967733e86f774602332fc84",
+      "5968eb3186f7741dde183a4d",
+      "5969f9e986f7741dde183a50",
+      "675c03d1f7da9792a405549a"
+     ]
+    }
+   ]
+  },
+  "6a5c1578f2689567c30eb0f3": {
+   "tier": "ll1",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5a0327ba86f77456b9154236",
+      "675c1d6d59b0575973008fc7",
+      "5a27bafb86f7741c73584017",
+      "5b4794cb86f774598100d5d4",
+      "66aa58245ab22944110db6e9"
+     ]
+    },
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5a0327ba86f77456b9154236",
+      "675c1d6d59b0575973008fc7",
+      "5a27bafb86f7741c73584017",
+      "5a27b7a786f774579c3eb376",
+      "5b4794cb86f774598100d5d4",
+      "66aa58245ab22944110db6e9"
+     ]
+    }
+   ]
+  },
+  "6a5ccda873f06065630d61b0": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "5a03153686f77442d90e2171",
+      "5a27b9de86f77464e5044585",
+      "5a27b75b86f7742e97191958"
+     ]
+    }
+   ]
+  },
+  "6a5cd2178fd7c2b201032f3f": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6a5e9a5e11ef8ccb6404a18b": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6a5e9c2d9dd9659e63089e7d": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6a5e9d8b9dd9659e63089e88": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6a5e9e7cb544112ece0e7c74": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6a5e9f85afa16442590ef9c6": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6a5ea048d1e364bcf9052508": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6a5ea1022adb59a1d9068db4": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6a5ea488b544112ece0e7c82": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6a5ea590b544112ece0e7c98": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6a5ea98f7e1e8250e20dc5bc": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6a5eaa4c9dd9659e63089ead": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6a5eab1d11ef8ccb6404a1af": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6a5ead1011ef8ccb6404a1c3": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6a763df2161e4b45b1015663": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6a763f35ce9a947b4d0918b6": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6a763df2161e4b45b1015663"
+     ]
+    }
+   ]
+  },
+  "6a764077161e4b45b101566e": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6a764462e432ba0a190a7fe9": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6a763f35ce9a947b4d0918b6"
+     ]
+    }
+   ]
+  },
+  "6a76457a80a94c0cbf0b07ae": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6a764077161e4b45b101566e"
+     ]
+    }
+   ]
+  },
+  "6a76466e752258ce02073d07": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6a763f35ce9a947b4d0918b6"
+     ]
+    }
+   ]
+  },
+  "6a7ae35b2dbf91eb050af95a": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "5edab736cc183c769d778bc2",
+      "5969f90786f77420d2328015",
+      "6179afd0bca27a099552e040",
+      "596a218586f77420d232807c",
+      "5edaba7c0c502106f869bc02",
+      "6179ad56c760af5ad2053587"
+     ]
+    }
+   ]
+  },
+  "6a7aef2360157cb5e3029a5f": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 3,
+     "tasks": [
+      "6179b4f16e9dd54ac275e407",
+      "60896888e4a85c72ef3fa300",
+      "6193850f60b34236ee0483de",
+      "5edabd13218d181e29451442",
+      "6089743983426423753cd58a"
+     ]
+    }
+   ]
+  },
+  "6a7af2e48fddc3979d0510b8": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 4,
+     "tasks": [
+      "60e71dc67fcf9c556f325056",
+      "639135bbc115f907b14700a6",
+      "608974d01a66564e74191fc0",
+      "66aa61663aa37705c5024277",
+      "5b47891f86f7744d1b23c571",
+      "608974af4b05530f55550c21",
+      "5c112d7e86f7740d6f647486"
+     ]
+    }
+   ]
+  },
+  "6a7b0df31ea00c9a980e2742": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 4,
+     "tasks": [
+      "60e71dc67fcf9c556f325056",
+      "639135bbc115f907b14700a6",
+      "608974d01a66564e74191fc0",
+      "66aa61663aa37705c5024277",
+      "5b47891f86f7744d1b23c571",
+      "608974af4b05530f55550c21",
+      "5c112d7e86f7740d6f647486"
+     ]
+    }
+   ]
+  },
+  "6a880acc9216d0f5aa078305": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6a880f5d9438980c42076efe": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6a880acc9216d0f5aa078305"
+     ]
+    }
+   ]
+  },
+  "6a8814d20d25ca7b2908e13e": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6a880f5d9438980c42076efe"
+     ]
+    }
+   ]
+  },
+  "6a8819620d25ca7b2908e14d": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6a884d69d35a46046d0e808a"
+     ]
+    }
+   ]
+  },
+  "6a881bcf20dba6e9d70597a3": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6a884d69d35a46046d0e808a"
+     ]
+    }
+   ]
+  },
+  "6a8820cb1f2b560baf0408a1": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6a881bcf20dba6e9d70597a3"
+     ]
+    }
+   ]
+  },
+  "6a88255e8636c03a2d09ba37": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6a8852bc184783d23e047902"
+     ]
+    }
+   ]
+  },
+  "6a88270efbd24b6243010e6d": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6a880f5d9438980c42076efe"
+     ]
+    }
+   ]
+  },
+  "6a884d69d35a46046d0e808a": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6a8814d20d25ca7b2908e13e"
+     ]
+    }
+   ]
+  },
+  "6a8852bc184783d23e047902": {
+   "tier": "ll3",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6a8820cb1f2b560baf0408a1"
+     ]
+    }
+   ]
+  },
+  "6a885ad91006f9d30a0ed61b": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "accept",
+     "need": 1,
+     "tasks": [
+      "6a76466e752258ce02073d07"
+     ]
+    }
+   ]
+  },
+  "6a8b8266f47489e5720a63b7": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6a959d33b9b22567ed0d0a4e": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "66d9cbb67b491f9d5304f6e6"
+     ]
+    }
+   ]
+  },
+  "6aad73ddedf6e9696e0f60d4": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6aad73e67a336545ed0657f3": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6aad74057a336545ed065807": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6aad740f5e7f204c2d088f42": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6aad741ff8ee02b31009ca11": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6afff81825e7cd0e1237ebb5": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6afff81825e7cd0e1237ebbb": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6afff81825e7cd0e1237ebb5"
+     ]
+    }
+   ]
+  },
+  "6afff81825e7cd0e1237ebd3": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6afff81825e7cd0e1237ebbb"
+     ]
+    }
+   ]
+  },
+  "6afff81825e7cd0e1237ebe3": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6afff81825e7cd0e1237ebbb"
+     ]
+    }
+   ]
+  },
+  "6afff81825e7cd0e1237ebe4": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6afff81825e7cd0e1237ebbb"
+     ]
+    }
+   ]
+  },
+  "6afff81825e7cd0e1237ec0b": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6b15df609298d1d930024d69"
+     ]
+    }
+   ]
+  },
+  "6afff81825e7cd0e1237ed7f": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6b15df609298d1d930024d69": {
+   "tier": "ll2",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6afff81825e7cd0e1237ebbb"
+     ]
+    }
+   ]
+  },
+  "6b23950e626dbe7e720e00a7": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  },
+  "6b23954a94fc85aa490af7d4": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6b25cc79c2a8fe1c4a0c3054"
+     ]
+    }
+   ]
+  },
+  "6b2396a07833ef20140f9f64": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6b23954a94fc85aa490af7d4"
+     ]
+    }
+   ]
+  },
+  "6b239795eceaeca68203fa4d": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6b2396a07833ef20140f9f64"
+     ]
+    }
+   ]
+  },
+  "6b25cc79c2a8fe1c4a0c3054": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": []
+  }
+ }
+}
