@@ -59,6 +59,7 @@ public partial class MainWindow : Window
     private DispatcherTimer? _persistTimer;
     private DispatcherTimer? _toastTimer;
     private bool _questDrawerOpen;
+    private QuestTrackerWindow? _trackerWindow;
     /// <summary>Which list the task drawer shows: "side" or "story".</summary>
     private string _questTab = "side";
 
@@ -80,7 +81,11 @@ public partial class MainWindow : Window
         MapView.MarkerClicked += OnMarkerClicked;
         MapView.SiteMarkerActivated += OnSiteMarkerActivated;
         MapView.ViewChanged += (_, _) => UpdateZoomText();
-        _quests.ProgressChanged += (_, _) => Dispatcher.UIThread.Post(RefreshQuestRowStates);
+        _quests.ProgressChanged += (_, _) => Dispatcher.UIThread.Post(() =>
+        {
+            RefreshQuestRowStates();
+            _trackerWindow?.RefreshFromHost();
+        });
     }
 
     private async void OnOpened(object? sender, EventArgs e)
@@ -1244,6 +1249,28 @@ public partial class MainWindow : Window
         Persist();
     }
 
+    private void OpenTaskTracker_Click(object? sender, RoutedEventArgs e)
+    {
+        if (_trackerWindow is not null)
+        {
+            _trackerWindow.Activate();
+            return;
+        }
+        try
+        {
+            var window = new QuestTrackerWindow(_quests, () => _settings, PersistNow,
+                SwitchQuestMode, SwitchQuestFaction, () => _trackerWindow = null);
+            _trackerWindow = window;
+            window.Show(this);
+        }
+        catch (Exception ex)
+        {
+            _trackerWindow = null;
+            AppPaths.LogCrash(ex);
+            ShowToast("任务追踪看板打开失败，详情已写入崩溃日志");
+        }
+    }
+
     private void ToggleQuestDrawer_Click(object? sender, RoutedEventArgs e)
     {
         _settings.ShowQuestPanel = !_settings.ShowQuestPanel;
@@ -1376,7 +1403,13 @@ public partial class MainWindow : Window
     private void QuestMode_Click(object? sender, RoutedEventArgs e)
     {
         if (sender is not Button { Tag: string mode }) return;
+        SwitchQuestMode(mode);
+    }
+
+    private void SwitchQuestMode(string mode)
+    {
         var normalized = QuestModes.Normalize(mode);
+        if (!QuestModes.All.Contains(normalized)) return;
         if (normalized == _settings.QuestMode) return;
 
         _settings.QuestMode = normalized;
@@ -1389,9 +1422,25 @@ public partial class MainWindow : Window
         UpdateQuestModeButtons();
         RefreshQuestScope();
         RefreshQuestCounts();
+        _trackerWindow?.RefreshFromHost();
         if (_quests.LoadWarning is not null) ShowToast(_quests.LoadWarning);
         // A mode that has never been asked about still needs its character.
         _ = EnsureFactionChosenAsync();
+    }
+
+    private void SwitchQuestFaction(string faction)
+    {
+        var value = QuestFactions.Normalize(faction);
+        if (value.Length == 0) return;
+        _settings.SetFactionFor(_settings.QuestMode, value);
+        _quests.SetFactions(_settings.QuestFaction);
+        _deferQuestSort = false;
+        UpdateQuestFactionButtons();
+        UpdateQuestModeButtons();
+        RefreshQuestScope();
+        RefreshQuestCounts();
+        PersistNow();
+        _trackerWindow?.RefreshFromHost();
     }
 
     /// <summary>Reflect the active raid mode on the panel's three-way switch.</summary>
@@ -1508,6 +1557,7 @@ public partial class MainWindow : Window
 
         if (fallback)
             ShowToast($"已先按 BEAR 处理；任务抽屉里可以改成 USEC（{QuestModes.Label(_settings.QuestMode)} 单独记）");
+        _trackerWindow?.RefreshFromHost();
     }
 
     /// <summary>Recompute the quest list for the current map + search + filter.
@@ -2054,7 +2104,20 @@ public partial class MainWindow : Window
 
     private async void SettingsButton_Click(object? sender, RoutedEventArgs e)
     {
-        var window = new SettingsWindow(_settings.Clone(), _hotkeys.LastError);
+        _quests.FlushProgress();
+        var window = new SettingsWindow(_settings.Clone(), _hotkeys.LastError, backup =>
+        {
+            // The reset already happened on disk. Reload the live service at
+            // once so cancelling the rest of the settings dialogue cannot roll
+            // the reset back, in memory or in the board/HUD.
+            _quests.Load();
+            RefreshQuestScope();
+            RefreshQuestCounts();
+            _trackerWindow?.RefreshFromHost();
+            ShowToast(string.IsNullOrEmpty(backup)
+                ? "所选模式进度已重置（此前没有旧进度文件）。"
+                : "所选模式进度已重置，旧进度备份在 " + backup);
+        });
         WindowChrome.Attach(window);
         var saved = await window.ShowDialog<bool>(this);
         if (!saved) return;
@@ -2062,6 +2125,9 @@ public partial class MainWindow : Window
         _settings.Normalize();
         Persist();
         ApplySettings();
+        RefreshQuestScope();
+        RefreshQuestCounts();
+        _trackerWindow?.RefreshFromHost();
 
         // An import rewrote the progress files on disk; reload them so the
         // checklist, the counts and the map markers all agree with the file.
@@ -2199,6 +2265,11 @@ public partial class MainWindow : Window
         }
 
         _settings.SelectedMap = _currentMap?.Key ?? _settings.SelectedMap;
+        if (_trackerWindow is not null)
+        {
+            _trackerWindow.Close();
+            _trackerWindow = null;
+        }
         if (_overlay is not null)
         {
             _settings.OverlayWidthFrom(_overlay);

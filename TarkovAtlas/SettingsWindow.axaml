@@ -165,11 +165,19 @@
                 BorderThickness="1" CornerRadius="6" Padding="20,18">
           <StackPanel Spacing="11">
             <TextBlock Text="任务进度" FontSize="14.5" FontWeight="SemiBold" />
-            <TextBlock Text="三种模式的进度分别存在 %APPDATA%\TarkovAtlas\。导出为一个文件便于换机或备份，导入后会立即覆盖当前三种模式的进度。"
+            <TextBlock Text="三种模式的进度分别存在 %APPDATA%\TarkovAtlas\。导出为一个文件便于换机或备份；导入或重置会先备份，导入会覆盖三种模式，重置只影响所选模式。"
                        FontSize="11.5" Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" LineHeight="18" />
             <StackPanel Orientation="Horizontal" Spacing="10">
               <Button Content="导出进度…" Click="ExportProgress_Click" />
               <Button Content="导入进度…" Click="ImportProgress_Click" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Button x:Name="ResetPvpButton" Tag="pvp" Content="重置 PVP" Click="ResetProgress_Click"
+                      AutomationProperties.AutomationId="ResetPvpButton" />
+              <Button x:Name="ResetPvpsButton" Tag="pvps" Content="重置 PVP S" Click="ResetProgress_Click"
+                      AutomationProperties.AutomationId="ResetPvpsButton" />
+              <Button x:Name="ResetPveButton" Tag="pve" Content="重置 PVE" Click="ResetProgress_Click"
+                      AutomationProperties.AutomationId="ResetPveButton" />
             </StackPanel>
             <TextBlock x:Name="ProgressStatusText" Text="" FontSize="11.5"
                        Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" />

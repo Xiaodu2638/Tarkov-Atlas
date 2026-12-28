@@ -242,12 +242,18 @@
                 <TextBlock x:Name="QuestCountText" Text="" FontSize="11.5" TextWrapping="Wrap"
                            Foreground="{StaticResource TextMuted}" />
               </StackPanel>
-              <Button Grid.Column="1" x:Name="CloseQuestDrawerButton"
-                      AutomationProperties.AutomationId="CloseQuestDrawerButton"
-                      Classes="accent" Content="收起面板" FontSize="12" FontWeight="SemiBold"
-                      Padding="12,7" CornerRadius="4" Margin="12,0,0,0"
-                      VerticalAlignment="Top" Click="CloseQuestDrawer_Click"
-                      ToolTip.Tip="收起任务面板" />
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" Margin="10,0,0,0" VerticalAlignment="Top">
+                <Button x:Name="OpenTaskTrackerButton" Content="任务追踪"
+                        AutomationProperties.AutomationId="OpenTaskTrackerButton"
+                        FontSize="12" FontWeight="SemiBold" Padding="10,7" CornerRadius="4"
+                        Click="OpenTaskTracker_Click" ToolTip.Tip="打开三态任务看板与前置关系图" />
+                <Button x:Name="CloseQuestDrawerButton"
+                        AutomationProperties.AutomationId="CloseQuestDrawerButton"
+                        Classes="accent" Content="收起面板" FontSize="12" FontWeight="SemiBold"
+                        Padding="10,7" CornerRadius="4"
+                        VerticalAlignment="Top" Click="CloseQuestDrawer_Click"
+                        ToolTip.Tip="收起任务面板" />
+              </StackPanel>
             </Grid>
           </Border>
 

@@ -1,0 +1,33 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="TarkovAtlas.TaskHudWindow"
+        Title="任务悬浮窗" Width="320" Height="220" MinWidth="240" MinHeight="140"
+        SystemDecorations="None" CanResize="False" ShowInTaskbar="False" Topmost="True"
+        Background="Transparent" TransparencyLevelHint="Transparent" WindowStartupLocation="Manual">
+  <Border x:Name="RootBorder" CornerRadius="10" Background="#F216181A" BorderBrush="#D6A84B" BorderThickness="1"
+          ClipToBounds="True" PointerPressed="Root_PointerPressed">
+    <Grid RowDefinitions="Auto,*,Auto">
+      <Border Grid.Row="0" Background="#F2101213" BorderBrush="#33383C" BorderThickness="0,0,0,1" Padding="12,8,5,8">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+          <StackPanel Spacing="2" VerticalAlignment="Center">
+            <TextBlock x:Name="HudTitleText" Text="任务追踪" FontSize="14" FontWeight="SemiBold" Foreground="#ECEAE4" TextTrimming="CharacterEllipsis" AutomationProperties.AutomationId="HudTitleText" />
+            <TextBlock x:Name="HudSubtitleText" Text="" FontSize="10.5" Foreground="#B4B1A9" TextTrimming="CharacterEllipsis" />
+          </StackPanel>
+          <Button x:Name="HudCloseButton" Grid.Column="1" Content="✕" Click="Close_Click" Width="26" Height="26" Padding="0" FontSize="11" Background="Transparent" BorderThickness="0" Foreground="#B4B1A9" VerticalAlignment="Top" AutomationProperties.AutomationId="HudCloseButton" ToolTip.Tip="关闭任务悬浮窗" />
+        </Grid>
+      </Border>
+      <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="12,8">
+        <StackPanel x:Name="ObjectivesHost" Spacing="5" />
+      </ScrollViewer>
+      <Border Grid.Row="2" Background="#B80C0E10" BorderBrush="#33383C" BorderThickness="0,1,0,0" Padding="12,6">
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock x:Name="HudHintText" Text="任务目标仅为文字提示，不记录进度" FontSize="10" Foreground="#86847C" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+          <Border x:Name="ResizeGrip" Grid.Column="1" Width="22" Height="20" Background="#222629" CornerRadius="4" Cursor="BottomRightCorner" IsVisible="False"
+                  PointerPressed="Grip_PointerPressed" PointerMoved="Grip_PointerMoved" PointerReleased="Grip_PointerReleased" AutomationProperties.AutomationId="HudResizeGrip" ToolTip.Tip="拖动调整悬浮窗大小">
+            <TextBlock Text="◢" FontSize="11" Foreground="#D6A84B" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+        </Grid>
+      </Border>
+    </Grid>
+  </Border>
+</Window>

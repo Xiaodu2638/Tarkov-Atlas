@@ -104,10 +104,12 @@ public static class ProgressBundleService
             if (!bundle.Modes.TryGetValue(mode, out var file)) continue;
             var data = new QuestProgressFile
             {
-                Completed = new Dictionary<string, bool>(file.Completed),
-                Tracked = file.Tracked.ToList(),
-                StoryDone = file.StoryDone.ToList(),
-                StoryObjectiveDone = file.StoryObjectiveDone.ToList(),
+                Completed = new Dictionary<string, bool>(file.Completed ?? new()),
+                Tracked = (file.Tracked ?? new()).ToList(),
+                InProgress = (file.InProgress ?? new()).ToList(),
+                StoryDone = (file.StoryDone ?? new()).ToList(),
+                StoryObjectiveDone = (file.StoryObjectiveDone ?? new()).ToList(),
+                StoryChoices = new Dictionary<string, string>(file.StoryChoices ?? new()),
             };
             AppPaths.WriteAllTextAtomic(AppPaths.QuestProgressFile(mode),
                 JsonSerializer.Serialize(data, AppJsonContext.Default.QuestProgressFile));
@@ -126,5 +128,61 @@ public static class ProgressBundleService
             if (File.Exists(path)) File.Copy(path, Path.Combine(dir, Path.GetFileName(path)), true);
         }
         return dir;
+    }
+
+    public static QuestProgressFile EmptyProgress() => new();
+
+    private static QuestProgressFile? ReadMode(string mode)
+    {
+        try
+        {
+            var path = AppPaths.QuestProgressFile(mode);
+            return File.Exists(path)
+                ? JsonSerializer.Deserialize(File.ReadAllText(path), AppJsonContext.Default.QuestProgressFile)
+                : new QuestProgressFile();
+        }
+        catch (Exception ex)
+        {
+            AppPaths.LogCrash(ex);
+            return null;
+        }
+    }
+
+    private static string Summarize(string mode, QuestProgressFile file) =>
+        $"{QuestModes.Label(mode)}：已完成 {file.Completed?.Count(kv => kv.Value) ?? 0} · 进行中 {file.InProgress?.Count ?? 0} · 追踪 {file.Tracked?.Count ?? 0} · 剧情 {file.StoryDone?.Count ?? 0} 章";
+
+    /// <summary>Human-readable counts currently stored for one mode (for confirmation prompts).</summary>
+    public static string DescribeMode(string mode)
+    {
+        if (!QuestModes.All.Contains(mode, StringComparer.Ordinal))
+            throw new ArgumentException("未知模式：" + mode, nameof(mode));
+        var file = ReadMode(mode);
+        return file is null ? QuestModes.Label(mode) + "：进度文件无法读取，仍可备份后重置" : Summarize(mode, file);
+    }
+
+    /// <summary>
+    /// Reset one mode only. The old file is copied aside first; the target is
+    /// overwritten with an empty progress document (never deleted) so a missing
+    /// PVP file cannot reseed itself from the legacy pre-mode checklist. Other
+    /// modes, settings and the legacy file are left untouched.
+    /// </summary>
+    public static (string BackupDir, string Summary) ResetMode(string mode)
+    {
+        if (!QuestModes.All.Contains(mode, StringComparer.Ordinal))
+            throw new ArgumentException("未知模式：" + mode, nameof(mode));
+        var path = AppPaths.QuestProgressFile(mode);
+        var summary = QuestModes.Label(mode) + "：已完成 0 · 进行中 0 · 追踪 0 · 剧情 0 章";
+        var backupDir = "";
+        if (File.Exists(path))
+        {
+            var old = ReadMode(mode);
+            if (old is not null) summary = Summarize(mode, old);
+            backupDir = Path.Combine(AppPaths.DataDir, "progress-backup-" + DateTime.Now.ToString("yyyyMMdd-HHmmss"));
+            Directory.CreateDirectory(backupDir);
+            File.Copy(path, Path.Combine(backupDir, Path.GetFileName(path)), overwrite: true);
+        }
+        AppPaths.WriteAllTextAtomic(path,
+            JsonSerializer.Serialize(new QuestProgressFile(), AppJsonContext.Default.QuestProgressFile));
+        return (backupDir, summary);
     }
 }

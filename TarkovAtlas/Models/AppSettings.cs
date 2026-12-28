@@ -94,6 +94,16 @@ public sealed class AppSettings
     /// stored per mode; every other setting stays global.
     /// </summary>
     public string QuestMode { get; set; } = QuestModes.Pvp;
+    /// <summary>Board option: when a task is marked complete, fill complete-gated prerequisites.</summary>
+    public bool AutoCompletePrerequisites { get; set; } = true;
+    /// <summary>Board option: state buttons mirror in-progress/completed tasks into map markers.</summary>
+    public bool TrackerSyncMap { get; set; } = true;
+    public bool ShowTaskHud { get; set; }
+    /// <summary>Last floating task-HUD geometry; null lets the HUD choose its default place.</summary>
+    public double? TaskHudX { get; set; }
+    public double? TaskHudY { get; set; }
+    public double? TaskHudWidth { get; set; }
+    public double? TaskHudHeight { get; set; }
     /// <summary>
     /// Player faction per raid mode: mode key -> "bear" / "usec". Each mode is a
     /// different character, so the same player is routinely BEAR in PVP and USEC
@@ -215,6 +225,10 @@ public sealed class AppSettings
         if (OverlayAnchor is not ("top" or "middle" or "bottom")) OverlayAnchor = "middle";
         if (OverlayShape is not (OverlayShapes.Square or OverlayShapes.Circle)) OverlayShape = OverlayShapes.Square;
         QuestMode = QuestModes.Normalize(QuestMode);
+        TaskHudWidth = Math.Clamp(TaskHudWidth ?? 320, 240, 900);
+        TaskHudHeight = Math.Clamp(TaskHudHeight ?? 220, 140, 800);
+        if (TaskHudX is double hx) TaskHudX = Math.Clamp(hx, -20000, 20000);
+        if (TaskHudY is double hy) TaskHudY = Math.Clamp(hy, -20000, 20000);
         StorySelectedChapter = (StorySelectedChapter ?? "").Trim();
         StorySelectedObjective = (StorySelectedObjective ?? "").Trim();
         if (StorySelectedChapter.Length == 0) StorySelectedObjective = "";
@@ -283,4 +297,6 @@ public sealed class QuestProgressFile
     /// persisted with the rest of the story progress.
     /// </summary>
     public Dictionary<string, string> StoryChoices { get; set; } = new();
+    /// <summary>Task ids currently being worked on (blue), independent of map tracking.</summary>
+    public List<string> InProgress { get; set; } = new();
 }

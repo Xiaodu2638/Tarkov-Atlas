@@ -1,0 +1,152 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:TarkovAtlas.Controls"
+        xmlns:local="clr-namespace:TarkovAtlas"
+        x:Class="TarkovAtlas.QuestTrackerWindow"
+        Title="任务追踪 · Tarkov Atlas" Width="1380" Height="860" MinWidth="1040" MinHeight="680"
+        WindowStartupLocation="CenterOwner" Background="{StaticResource AppBg}"
+        Foreground="{StaticResource TextPrimary}" SystemDecorations="BorderOnly" CanResize="True">
+  <Grid RowDefinitions="Auto,Auto,*,Auto">
+    <!-- draggable caption -->
+    <Border Grid.Row="0" Background="{StaticResource HeaderBg}" BorderBrush="{StaticResource DividerBg}" BorderThickness="0,0,0,1" PointerPressed="Header_PointerPressed">
+      <Grid ColumnDefinitions="*,Auto" Margin="20,12,12,12">
+        <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+          <Border Width="36" Height="36" CornerRadius="8" Background="{StaticResource AccentSoft}" BorderBrush="{StaticResource Accent}" BorderThickness="1">
+            <TextBlock Text="TA" FontSize="13" FontWeight="Bold" Foreground="{StaticResource Accent}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <StackPanel Spacing="1" VerticalAlignment="Center">
+            <TextBlock Text="任务追踪看板" FontSize="19" FontWeight="SemiBold" LetterSpacing="0.4" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock x:Name="ModeBadge" Text="PVP" FontSize="11" Foreground="{StaticResource Accent}" />
+              <TextBlock Text="·" FontSize="11" Foreground="{StaticResource TextMuted}" />
+              <TextBlock x:Name="FactionBadge" Text="BEAR" FontSize="11" Foreground="{StaticResource TextSecondary}" />
+              <TextBlock Text="· 离线依赖看板" FontSize="11" Foreground="{StaticResource TextMuted}" />
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+          <TextBlock Text="模式" FontSize="11" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" Margin="0,0,2,0" />
+          <Button x:Name="ModePvpButton" Tag="pvp" Content="PVP" Click="Mode_Click" AutomationProperties.AutomationId="TrackerModePvp" Padding="11,6" FontSize="12" />
+          <Button x:Name="ModePvpsButton" Tag="pvps" Content="PVP S" Click="Mode_Click" AutomationProperties.AutomationId="TrackerModePvps" Padding="11,6" FontSize="12" />
+          <Button x:Name="ModePveButton" Tag="pve" Content="PVE" Click="Mode_Click" AutomationProperties.AutomationId="TrackerModePve" Padding="11,6" FontSize="12" />
+          <Border Width="1" Height="20" Background="{StaticResource DividerBg}" Margin="8,0" />
+          <Button x:Name="FactionBearButton" Tag="bear" Content="BEAR" Click="Faction_Click" AutomationProperties.AutomationId="TrackerFactionBear" Padding="11,6" FontSize="12" />
+          <Button x:Name="FactionUsecButton" Tag="usec" Content="USEC" Click="Faction_Click" AutomationProperties.AutomationId="TrackerFactionUsec" Padding="11,6" FontSize="12" />
+          <Border Width="1" Height="20" Background="{StaticResource DividerBg}" Margin="8,0" />
+          <Button x:Name="CloseTrackerButton" Content="关闭" Click="Close_Click" AutomationProperties.AutomationId="CloseTrackerButton" Padding="12,6" FontSize="12" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- global options -->
+    <Border Grid.Row="1" Background="{StaticResource PanelBg}" BorderBrush="{StaticResource DividerBg}" BorderThickness="0,0,0,1" Padding="20,9">
+      <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+        <CheckBox x:Name="AutoCompleteCheck" Content="自动补全前置任务" IsChecked="True" Click="AutoComplete_Click" VerticalAlignment="Center" FontSize="12" ToolTip.Tip="手动标记完成后，自动补全当前模式下可确定的前置任务" AutomationProperties.AutomationId="AutoCompleteCheck" />
+        <Border Grid.Column="1" Width="1" Height="18" Background="{StaticResource DividerBg}" Margin="14,0" />
+        <TextBlock x:Name="ScopeCountText" Grid.Column="2" Text="进行中 0 · 已完成 0 / 0" VerticalAlignment="Center" FontSize="12.5" Foreground="{StaticResource TextSecondary}" />
+        <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+          <TextBox x:Name="SearchBox" Width="220" Watermark="搜索任务或商人…" TextChanged="SearchBox_TextChanged" FontSize="12" Padding="9,6" AutomationProperties.AutomationId="TrackerSearchBox" />
+          <CheckBox x:Name="SyncMapCheck" Content="同步地图标记" IsChecked="True" Click="SyncMap_Click" VerticalAlignment="Center" FontSize="12" AutomationProperties.AutomationId="TrackerSyncMapCheck" />
+          <CheckBox x:Name="HudCheck" Content="任务悬浮窗" Click="HudCheck_Click" VerticalAlignment="Center" FontSize="12" AutomationProperties.AutomationId="HudCheck" />
+          <Button x:Name="HudAdjustButton" Content="调整框体" Click="HudAdjust_Click" IsEnabled="False" Padding="10,6" FontSize="12" AutomationProperties.AutomationId="HudAdjustButton" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="2" ColumnDefinitions="308,*">
+      <!-- selected task detail -->
+      <Border Grid.Column="0" Background="{StaticResource PanelBg}" BorderBrush="{StaticResource DividerBg}" BorderThickness="0,0,1,0">
+        <Grid RowDefinitions="Auto,*" Margin="16,14,16,12">
+          <StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,12">
+            <TextBlock Text="追踪范围" FontSize="10.5" Foreground="{StaticResource TextMuted}" LetterSpacing="0.8" />
+            <ComboBox x:Name="TraderCombo" HorizontalAlignment="Stretch" SelectionChanged="TraderCombo_SelectionChanged" AutomationProperties.AutomationId="TraderCombo" FontSize="12.5">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="local:TraderFilterOption">
+                  <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <Border Width="26" Height="26" CornerRadius="13" Background="{StaticResource SurfaceRaisedBg}" ClipToBounds="True">
+                      <Image Source="{Binding Avatar}" Width="26" Height="26" Stretch="UniformToFill" />
+                    </Border>
+                    <TextBlock Text="{Binding DisplayName}" VerticalAlignment="Center" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding CountText}" VerticalAlignment="Center" FontSize="11" Foreground="{StaticResource TextMuted}" />
+                  </StackPanel>
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+          </StackPanel>
+          <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid>
+              <StackPanel x:Name="SelectionEmptyPanel" Spacing="10" Margin="2,24,2,0">
+                <Border Width="42" Height="42" CornerRadius="10" HorizontalAlignment="Left" Background="{StaticResource SurfaceRaisedBg}" BorderBrush="{StaticResource BorderSoft}" BorderThickness="1">
+                  <TextBlock Text="→" FontSize="20" Foreground="{StaticResource Accent}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <TextBlock Text="选择一张任务卡片" FontSize="16" FontWeight="SemiBold" />
+                <TextBlock Text="在这里查看任务目标、前置条件和本地攻略图，并设置未接取、进行中或已完成。" FontSize="12" Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" LineHeight="19" />
+                <Border Height="1" Background="{StaticResource DividerBg}" Margin="0,10" />
+                <StackPanel Spacing="7">
+                  <TextBlock Text="读图提示" FontSize="11" Foreground="{StaticResource Accent}" FontWeight="SemiBold" />
+                  <TextBlock Text="• 灰色 未接取　蓝色 进行中　绿色 已完成" FontSize="11.5" Foreground="{StaticResource TextSecondary}" />
+                  <TextBlock Text="• 选中任务后，与其直接相连的前置线和后续线会高亮。" FontSize="11.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+                  <TextBlock Text="• 空白处拖动平移；Ctrl + 滚轮缩放；右上角可复位视图。" FontSize="11.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+                  <TextBlock Text="• 自动补全只会完成当前模式、当前阵营中可确定的前置任务；任意 K 个条件不足时会提示。" FontSize="11.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+                </StackPanel>
+              </StackPanel>
+              <StackPanel x:Name="SelectionPanel" IsVisible="False" Spacing="10" Margin="0,0,4,0">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                  <TextBlock x:Name="TitleText" Grid.Column="0" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" LineHeight="27" VerticalAlignment="Center" />
+                  <Border Grid.Column="1" x:Name="StatePill" CornerRadius="10" Padding="8,4" VerticalAlignment="Top" Margin="0,4,0,0" Background="{StaticResource SurfaceRaisedBg}">
+                    <TextBlock x:Name="StatePillText" Text="未接取" FontSize="10.5" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" />
+                  </Border>
+                </Grid>
+                <TextBlock x:Name="MetaText" FontSize="12" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" LineHeight="19" />
+                <TextBlock x:Name="FactionText" FontSize="11" Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" />
+                <Border Background="{StaticResource SurfaceBg}" BorderBrush="{StaticResource BorderSoft}" BorderThickness="1" CornerRadius="6" Padding="11,9">
+                  <StackPanel Spacing="5">
+                    <TextBlock Text="前置条件" FontSize="10.5" Foreground="{StaticResource Accent}" FontWeight="SemiBold" LetterSpacing="0.5" />
+                    <TextBlock x:Name="PrereqText" FontSize="11.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" LineHeight="18" />
+                  </StackPanel>
+                </Border>
+                <TextBlock Text="任务目标" FontSize="11" Foreground="{StaticResource TextMuted}" FontWeight="SemiBold" LetterSpacing="0.5" Margin="0,4,0,0" />
+                <StackPanel x:Name="ObjectivesHost" Spacing="6" />
+                <Border Background="{StaticResource CardBg}" BorderBrush="{StaticResource BorderSoft}" BorderThickness="1" CornerRadius="6" Padding="11,10" Margin="0,4,0,0">
+                  <StackPanel Spacing="8">
+                    <TextBlock Text="我的进度" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" />
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="5">
+                      <Button x:Name="StateNotStartedButton" Grid.Column="0" Content="未接取" Tag="notstarted" Click="State_Click" ClickMode="Press" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="4,7" FontSize="11.5" AutomationProperties.AutomationId="TrackerStateNotStarted" />
+                      <Button x:Name="StateInProgressButton" Grid.Column="1" Content="进行中" Tag="inprogress" Click="State_Click" ClickMode="Press" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="4,7" FontSize="11.5" AutomationProperties.AutomationId="TrackerStateInProgress" />
+                      <Button x:Name="StateCompletedButton" Grid.Column="2" Content="已完成" Tag="completed" Click="State_Click" ClickMode="Press" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="4,7" FontSize="11.5" AutomationProperties.AutomationId="TrackerStateCompleted" />
+                    </Grid>
+                    <CheckBox x:Name="TrackButton" Content="在地图上标记追踪" Click="Track_Click" FontSize="12" AutomationProperties.AutomationId="TrackerTrackCheck" />
+                    <TextBlock x:Name="SyncHintText" FontSize="10.5" Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" />
+                  </StackPanel>
+                </Border>
+                <Button x:Name="GuideButton" Content="查看本地攻略图" Click="Guide_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="10,8" FontSize="12" AutomationProperties.AutomationId="TrackerGuideButton" />
+              </StackPanel>
+            </Grid>
+          </ScrollViewer>
+        </Grid>
+      </Border>
+
+      <!-- dependency graph -->
+      <Grid Grid.Column="1" Background="#0C0E10">
+        <controls:QuestBoardCanvas x:Name="BoardCanvas" />
+        <Border HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,16,0" Background="#E61B1D1F" BorderBrush="{StaticResource BorderStrong}" BorderThickness="1" CornerRadius="6" Padding="4">
+          <StackPanel Orientation="Horizontal" Spacing="2">
+            <Button Content="−" Click="ZoomOut_Click" ToolTip.Tip="缩小（Ctrl + 滚轮）" Padding="9,4" FontSize="15" Background="Transparent" BorderThickness="0" AutomationProperties.AutomationId="TrackerZoomOut" />
+            <TextBlock x:Name="ZoomText" Text="100%" Width="44" TextAlignment="Center" VerticalAlignment="Center" FontSize="11.5" Foreground="{StaticResource TextSecondary}" AutomationProperties.AutomationId="TrackerZoomText" />
+            <Button Content="+" Click="ZoomIn_Click" ToolTip.Tip="放大（Ctrl + 滚轮）" Padding="9,4" FontSize="15" Background="Transparent" BorderThickness="0" AutomationProperties.AutomationId="TrackerZoomIn" />
+            <Border Width="1" Height="16" Background="{StaticResource BorderSoft}" Margin="3,0" />
+            <Button Content="复位" Click="ZoomReset_Click" ToolTip.Tip="适配窗口" Padding="9,4" FontSize="11.5" Background="Transparent" BorderThickness="0" AutomationProperties.AutomationId="TrackerZoomReset" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Grid>
+
+    <!-- status strip -->
+    <Border Grid.Row="3" Background="{StaticResource HeaderBg}" BorderBrush="{StaticResource DividerBg}" BorderThickness="0,1,0,0" Padding="20,8">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock x:Name="StatusText" Text="选择任务开始追踪" FontSize="11.5" Foreground="{StaticResource TextSecondary}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+        <TextBlock x:Name="DataDateText" Grid.Column="1" Text="" FontSize="10.5" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" Margin="16,0,0,0" />
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

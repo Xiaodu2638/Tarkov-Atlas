@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -15,12 +16,14 @@ public partial class SettingsWindow : Window
 {
     private bool _suppress;
     private readonly string _hotkeyError;
+    private readonly Action<string>? _onModeReset;
 
-    public SettingsWindow(AppSettings settings, string hotkeyError = "")
+    public SettingsWindow(AppSettings settings, string hotkeyError = "", Action<string>? onModeReset = null)
     {
         InitializeComponent();
         Settings = settings;
         _hotkeyError = hotkeyError;
+        _onModeReset = onModeReset;
         LoadValues();
     }
 
@@ -350,6 +353,79 @@ public partial class SettingsWindow : Window
 
     /// <summary>True when the main window must reload the checklists after closing.</summary>
     public bool ProgressImported => _progressImported;
+
+    private async void ResetProgress_Click(object? sender, RoutedEventArgs e)
+    {
+        var mode = (sender as Button)?.Tag as string ?? "";
+        if (!QuestModes.All.Contains(mode)) return;
+        try
+        {
+            var label = QuestModes.Label(mode);
+            var confirm = new Window
+            {
+                Title = $"重置 {label} 进度",
+                Width = 460,
+                SizeToContent = SizeToContent.Height,
+                CanResize = false,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                Background = Palette.Brush(Palette.AppBg),
+                SystemDecorations = SystemDecorations.BorderOnly,
+            };
+            var answer = false;
+            var yes = new Button { Content = "确认重置", Classes = { "accent" }, Padding = new Thickness(16, 7) };
+            yes.SetValue(AutomationProperties.AutomationIdProperty, "ConfirmResetButton");
+            var no = new Button { Content = "取消", Padding = new Thickness(16, 7) };
+            no.SetValue(AutomationProperties.AutomationIdProperty, "CancelResetButton");
+            yes.Click += (_, _) => { answer = true; confirm.Close(); };
+            no.Click += (_, _) => confirm.Close();
+            confirm.Content = new StackPanel
+            {
+                Margin = new Thickness(24, 20),
+                Spacing = 12,
+                Children =
+                {
+                    new TextBlock
+                    {
+                        Text = $"重置 {label} 的任务进度",
+                        FontSize = 16.5, FontWeight = FontWeight.SemiBold,
+                        Foreground = Palette.Brush(Palette.TextPrimary),
+                    },
+                    new TextBlock
+                    {
+                        Text = ProgressBundleService.DescribeMode(mode),
+                        FontSize = 12.5, LineHeight = 19, TextWrapping = TextWrapping.Wrap,
+                        Foreground = Palette.Brush(Palette.TextSecondary),
+                    },
+                    new TextBlock
+                    {
+                        Text = $"只影响 {label}，其它模式不动。原数据会先备份到 progress-backup-*；重置后此模式变为未接取 0，立即生效且不能从设置窗口撤销。",
+                        FontSize = 11.5, LineHeight = 17, TextWrapping = TextWrapping.Wrap,
+                        Foreground = Palette.Brush(Palette.TextMuted),
+                    },
+                    new StackPanel
+                    {
+                        Orientation = Orientation.Horizontal,
+                        HorizontalAlignment = HorizontalAlignment.Right,
+                        Spacing = 10,
+                        Margin = new Thickness(0, 4, 0, 0),
+                        Children = { no, yes },
+                    },
+                },
+            };
+            await confirm.ShowDialog(this);
+            if (!answer) return;
+            var (backupDir, summary) = ProgressBundleService.ResetMode(mode);
+            // The host callback shows where the old progress was saved.
+            _onModeReset?.Invoke(backupDir);
+            var backupName = string.IsNullOrEmpty(backupDir) ? "无旧进度文件" : Path.GetFileName(backupDir);
+            SetProgressStatus($"已重置 {label} 进度（{summary}）；原数据备份在 {backupName}。");
+        }
+        catch (Exception ex)
+        {
+            AppPaths.LogCrash(ex);
+            SetProgressStatus("重置失败：" + ex.Message, error: true);
+        }
+    }
 
     private bool _progressImported;
 

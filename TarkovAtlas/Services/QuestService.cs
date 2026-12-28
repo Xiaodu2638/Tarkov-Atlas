@@ -5,6 +5,8 @@ using TarkovAtlas.Models;
 
 namespace TarkovAtlas.Services;
 
+public enum QuestState { NotStarted, InProgress, Completed }
+
 public sealed class QuestService
 {
     // Keep CJK: most titles are Chinese ("枪弹专家 - 2"), and stripping every
@@ -19,6 +21,7 @@ public sealed class QuestService
     private readonly HashSet<string> _storyObjectiveDone = new(StringComparer.Ordinal);
     private readonly Dictionary<string, bool> _completed = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> _tracked = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<string> _inProgress = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, TraderInfo> _traders = new(StringComparer.OrdinalIgnoreCase);
 
     private string _search = "";
@@ -74,7 +77,14 @@ public sealed class QuestService
 
     public void SetMode(string mode)
     {
-        CurrentMode = QuestModes.Normalize(mode);
+        var normalized = QuestModes.Normalize(mode);
+        // A pending debounce belongs to the mode being left. Flush it before
+        // changing the mode so its timer cannot write the new mode's roster.
+        // Only a real pending edit is flushed: SetMode is also called at startup
+        // before the first Load, when the in-memory sets are still empty. An
+        // unconditional flush there wrote an empty PVP file over saved progress.
+        if (!string.Equals(CurrentMode, normalized, StringComparison.Ordinal)) FlushPendingProgress();
+        CurrentMode = normalized;
         CurrentFaction = _factions.TryGetValue(CurrentMode, out var faction) ? faction : "";
         LoadProgress();
         BuildStoryRows();
@@ -100,6 +110,7 @@ public sealed class QuestService
     /// denominators once a faction hides the other side's chains.
     /// </summary>
     public int CompletedCount => _quests.Count(q => MatchesScope(q) && IsCompleted(q.Id));
+    public int InProgressCount => _quests.Count(q => MatchesScope(q) && IsInProgress(q.Id));
     public int TrackedCount => _tracked.Count;
     public string DatabaseDate { get; private set; } = "";
     public bool Searching => _search.Trim().Length > 0;
@@ -108,9 +119,19 @@ public sealed class QuestService
 
     public void Load()
     {
+        // A queued debounce must not fire between clearing these collections
+        // and reloading from disk, or it would overwrite the saved progress
+        // with a half-populated snapshot.
+        lock (_saveGate)
+        {
+            _savePending = false;
+            _saveVersion++;
+        }
         _quests.Clear();
         _completed.Clear();
         _tracked.Clear();
+        _inProgress.Clear();
+        _storyChoices.Clear();
         _storyDone.Clear();
         _storyObjectiveDone.Clear();
         _traders.Clear();
@@ -184,8 +205,16 @@ public sealed class QuestService
 
     private void LoadProgress()
     {
+        // Reloading from disk (reset/import) supersedes any queued snapshot.
+        lock (_saveGate)
+        {
+            _savePending = false;
+            _saveVersion++;
+        }
         _completed.Clear();
         _tracked.Clear();
+        _inProgress.Clear();
+        _storyChoices.Clear();
         _storyDone.Clear();
         _storyObjectiveDone.Clear();
         LoadWarning = null;
@@ -215,6 +244,7 @@ public sealed class QuestService
             if (file is null) return;
             foreach (var (id, done) in file.Completed) _completed[id] = done;
             foreach (var id in file.Tracked) _tracked.Add(id);
+            foreach (var id in file.InProgress ?? new List<string>()) _inProgress.Add(id);
             foreach (var id in file.StoryDone) _storyDone.Add(id);
             foreach (var id in file.StoryObjectiveDone) _storyObjectiveDone.Add(id);
             foreach (var (key, value) in file.StoryChoices)
@@ -245,6 +275,7 @@ public sealed class QuestService
 
     private readonly object _saveGate = new();
     private bool _savePending;
+    private long _saveVersion;
 
     /// <summary>
     /// Schedule a debounced write. Toggling a checkbox used to serialise the
@@ -253,24 +284,54 @@ public sealed class QuestService
     /// </summary>
     public void SaveProgress()
     {
+        long version;
         lock (_saveGate)
         {
             if (_savePending) return;
             _savePending = true;
+            version = ++_saveVersion;
         }
 
         _ = Task.Run(async () =>
         {
             await Task.Delay(600).ConfigureAwait(false);
-            lock (_saveGate) _savePending = false;
-            WriteProgressNow();
+            lock (_saveGate)
+            {
+                _savePending = false;
+                // A flush, reset reload or newer save superseded this timer.
+                // Never let a delayed snapshot resurrect progress after a reset.
+                if (version != _saveVersion) return;
+                WriteProgressNowCore();
+            }
         });
     }
 
-    /// <summary>Flush pending progress to disk (called on shutdown).</summary>
-    public void FlushProgress() => WriteProgressNow();
+    /// <summary>
+    /// Flush pending progress to disk now and retire the debounced writer.
+    /// Called before dialogs that may reset or import progress, and on shutdown.
+    /// </summary>
+    public void FlushProgress()
+    {
+        lock (_saveGate)
+        {
+            _savePending = false;
+            _saveVersion++;
+            WriteProgressNowCore();
+        }
+    }
 
-    private void WriteProgressNow()
+    private void FlushPendingProgress()
+    {
+        lock (_saveGate)
+        {
+            if (!_savePending) return;
+            _savePending = false;
+            _saveVersion++;
+            WriteProgressNowCore();
+        }
+    }
+
+    private void WriteProgressNowCore()
     {
         try
         {
@@ -278,6 +339,7 @@ public sealed class QuestService
             {
                 Completed = new Dictionary<string, bool>(_completed),
                 Tracked = _tracked.ToList(),
+                InProgress = _inProgress.ToList(),
                 StoryDone = _storyDone.ToList(),
                 StoryObjectiveDone = _storyObjectiveDone.ToList(),
                 StoryChoices = new Dictionary<string, string>(_storyChoices),
@@ -293,6 +355,7 @@ public sealed class QuestService
 
     public bool IsCompleted(string id) => _completed.TryGetValue(id, out var done) && done;
     public bool IsTracked(string id) => _tracked.Contains(id);
+    public bool IsInProgress(string id) => _inProgress.Contains(id);
 
     /// <summary>
     /// Tick boxes that may contribute map pins in the active raid-mode and
@@ -305,10 +368,116 @@ public sealed class QuestService
 
     public void SetCompleted(string id, bool done)
     {
-        _completed[id] = done;
-        if (done) _tracked.Remove(id);
+        if (done)
+        {
+            _completed[id] = true;
+            _tracked.Remove(id);
+            _inProgress.Remove(id);
+        }
+        else
+        {
+            // Un-ticking a completed task means "not started", never a
+            // half-state left over from an older file containing both marks.
+            _completed.Remove(id);
+            _inProgress.Remove(id);
+        }
         SaveProgress();
         ProgressChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>Mark a task as being worked on. Completed and in-progress are exclusive.</summary>
+    public void SetInProgress(string id, bool active)
+    {
+        if (active)
+        {
+            _completed.Remove(id);
+            _inProgress.Add(id);
+        }
+        else _inProgress.Remove(id);
+        SaveProgress();
+        ProgressChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>
+    /// Pure three-state transition for the tracker board. Unlike the legacy
+    /// SetCompleted path this does not change map tracking, so the board can
+    /// honour "sync map markers" off (including automatic prerequisite fills).
+    /// </summary>
+    public void SetState(string id, QuestState state)
+    {
+        switch (state)
+        {
+            case QuestState.Completed:
+                _completed[id] = true;
+                _inProgress.Remove(id);
+                break;
+            case QuestState.InProgress:
+                _completed.Remove(id);
+                _inProgress.Add(id);
+                break;
+            default:
+                _completed.Remove(id);
+                _inProgress.Remove(id);
+                break;
+        }
+        SaveProgress();
+        ProgressChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>
+    /// Tracker board transition: set the three-state value and, when map
+    /// synchronisation is on, make map tracking follow "in progress" in the
+    /// same save/event. With it off the existing tracked mark is untouched.
+    /// </summary>
+    public void SetTrackerState(string id, QuestState state, bool syncTracking)
+    {
+        SetStateCore(id, state);
+        if (syncTracking)
+        {
+            if (state == QuestState.InProgress) _tracked.Add(id);
+            else _tracked.Remove(id);
+        }
+        SaveProgress();
+        ProgressChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>
+    /// Apply all prerequisite tasks chosen by one auto-completion in a single
+    /// persistence event. They are completed, never in progress; tracked marks
+    /// are cleared only when map synchronisation is enabled.
+    /// </summary>
+    public void ApplyTrackerCompleted(IEnumerable<string> ids, bool syncTracking)
+    {
+        var changed = false;
+        foreach (var id in ids.Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            _completed[id] = true;
+            _inProgress.Remove(id);
+            if (syncTracking) _tracked.Remove(id);
+            changed = true;
+        }
+        if (!changed) return;
+        SaveProgress();
+        ProgressChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void SetStateCore(string id, QuestState state)
+    {
+        switch (state)
+        {
+            case QuestState.Completed:
+                _completed[id] = true;
+                _inProgress.Remove(id);
+                break;
+            case QuestState.InProgress:
+                _completed.Remove(id);
+                _inProgress.Add(id);
+                break;
+            default:
+                _completed.Remove(id);
+                _inProgress.Remove(id);
+                break;
+        }
     }
 
     public void SetTracked(string id, bool tracked)
