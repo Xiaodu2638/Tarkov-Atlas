@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -57,7 +57,7 @@ public partial class QuestBoardView : UserControl
     private bool _closed;
     private bool _embedded;
     private bool _initialized;
-    private string _defaultStatus = "按商人查看任务链；点击卡片查看目标、追踪并设置三态。";
+    private string _defaultStatus = "按商人查看任务链；点击卡片查看目标并设置三态，进行中的任务会显示在地图上。";
     private List<TraderFilterOption> _options = new();
     private TaskHudWindow? _hud;
     private bool _hudAdjust;
@@ -182,7 +182,6 @@ public partial class QuestBoardView : UserControl
             TintOption(ModePveButton, mode == QuestModes.Pve);
             TintOption(FactionBearButton, faction == QuestFactions.Bear);
             TintOption(FactionUsecButton, faction == QuestFactions.Usec);
-            SyncMapCheck.IsChecked = s.TrackerSyncMap;
             AutoCompleteCheck.IsChecked = s.AutoCompletePrerequisites;
             if (!s.ShowTaskHud && _hud is not null)
                 HideHudKeepPreference();
@@ -413,7 +412,6 @@ public partial class QuestBoardView : UserControl
         DetailHost.IsVisible = true;
         var entry = EntryFor(q.Id);
         var state = CurrentState(q.Id);
-        var sync = _getSettings().TrackerSyncMap;
         TitleText.Text = q.Title;
         StatePillText.Text = StateLabel(state);
         var pillColor = state == QuestState.Completed ? "#173020" : state == QuestState.InProgress ? "#152B3E" : "#202326";
@@ -439,12 +437,13 @@ public partial class QuestBoardView : UserControl
         StyleStateButton(StateNotStartedButton, state == QuestState.NotStarted);
         StyleStateButton(StateInProgressButton, state == QuestState.InProgress);
         StyleStateButton(StateCompletedButton, state == QuestState.Completed);
-        var trackEnabled = !(state == QuestState.Completed && sync);
-        TrackButton.IsEnabled = trackEnabled;
-        TrackButton.IsChecked = trackEnabled && _quests.IsTracked(q.Id);
-        SyncHintText.Text = sync
-            ? (state == QuestState.Completed ? "同步已开启：已完成任务自动从地图追踪中移除。" : "同步已开启：进行中会加入地图追踪，未接取或已完成会取消追踪。")
-            : "同步已关闭：三态只改变进度，不改动地图追踪标记。";
+        // "在地图上显示" is not a separate choice: in-progress is the only
+        // map-visible state, so the hint reflects the current state directly.
+        SyncHintText.Text = state == QuestState.InProgress
+            ? "进行中：已显示在地图上。改回未接取或标记完成后会从地图移除。"
+            : state == QuestState.Completed
+                ? "已完成：不会显示在地图上。"
+                : "未接取：未显示在地图上。设为进行中后会显示。";
         GuideButton.IsEnabled = true;
     }
 
@@ -538,15 +537,6 @@ public partial class QuestBoardView : UserControl
         ShowToast(wanted ? "自动补全已开启：手动标记完成后补全可确定的前置任务。" : "自动补全已关闭：切换三态不会改动其它任务。");
     }
 
-    private void SyncMap_Click(object? sender, RoutedEventArgs e)
-    {
-        var s = _getSettings();
-        s.TrackerSyncMap = SyncMapCheck.IsChecked == true;
-        _persist();
-        UpdateDetail();
-        ShowToast(s.TrackerSyncMap ? "已开启地图标记同步；现有标记保持不变，之后的看板进度将同步。" : "已关闭地图标记同步；三态改动不再影响地图追踪。");
-    }
-
     private void State_Click(object? sender, RoutedEventArgs e)
     {
         if (sender is not Button { Tag: string tag }) return;
@@ -555,10 +545,8 @@ public partial class QuestBoardView : UserControl
         var next = tag switch { "completed" => QuestState.Completed, "inprogress" => QuestState.InProgress, _ => QuestState.NotStarted };
         var before = CurrentState(q.Id);
         if (before == next) return;
-        var s = _getSettings();
-        var sync = s.TrackerSyncMap;
-        _quests.SetTrackerState(q.Id, next, sync);
-        if (next == QuestState.Completed && AutoCompleteCheck.IsChecked == true) AutoFill(q.Id, sync);
+        _quests.SetTrackerState(q.Id, next);
+        if (next == QuestState.Completed && AutoCompleteCheck.IsChecked == true) AutoFill(q.Id);
         UpdateDetail();
         SyncHudContent();
         BoardCanvas.SetSelection(_selectedId);
@@ -585,10 +573,8 @@ public partial class QuestBoardView : UserControl
             ShowToast($"「{q.Title}」已经是已完成；在详情里可改回进行中或未接取。");
             return;
         }
-        var s = _getSettings();
-        var sync = s.TrackerSyncMap;
-        _quests.SetTrackerState(id, QuestState.Completed, sync);
-        if (AutoCompleteCheck.IsChecked == true) AutoFill(id, sync);
+        _quests.SetTrackerState(id, QuestState.Completed);
+        if (AutoCompleteCheck.IsChecked == true) AutoFill(id);
         UpdateDetail();
         SyncHudContent();
         BoardCanvas.SetSelection(_selectedId);
@@ -597,27 +583,17 @@ public partial class QuestBoardView : UserControl
             ShowToast($"「{q.Title}」已设为已完成。");
     }
 
-    private void AutoFill(string targetId, bool sync)
+    private void AutoFill(string targetId)
     {
         if (_tracker?.Tasks is null) return;
         var scopeIds = _quests.Quests.Where(_quests.MatchesScope).Select(q => q.Id).ToList();
         var completed = _quests.Quests.Where(q => _quests.IsCompleted(q.Id)).Select(q => q.Id).ToList();
         var inProgress = _quests.Quests.Where(q => _quests.IsInProgress(q.Id)).Select(q => q.Id).ToList();
         var result = QuestTrackerService.AutoComplete(targetId, scopeIds, completed, inProgress, _entries);
-        if (result.Fill.Count > 0) _quests.ApplyTrackerCompleted(result.Fill, sync);
+        if (result.Fill.Count > 0) _quests.ApplyTrackerCompleted(result.Fill);
         var text = result.Fill.Count > 0 ? $"已自动补全 {result.Fill.Count} 条前置任务" : "没有可自动补全的前置任务";
         if (result.Unmet > 0) text += $"；另有 {result.Unmet} 个前置条件无法自动补全，可手动调整。";
         ShowToast(text);
-    }
-
-    private void Track_Click(object? sender, RoutedEventArgs e)
-    {
-        var q = SelectedQuest;
-        if (q is null) return;
-        var wanted = TrackButton.IsChecked == true;
-        _quests.SetTracked(q.Id, wanted);
-        UpdateDetail();
-        ShowToast(wanted ? "已加入地图追踪；仅当前模式与阵营的任务会出现在地图上。" : "已取消地图追踪。");
     }
 
     private void Guide_Click(object? sender, RoutedEventArgs e)
@@ -669,7 +645,7 @@ public partial class QuestBoardView : UserControl
         BoardCanvas.SetSelection(id);
         UpdateDetail();
         SyncHudWithSelection();
-        _defaultStatus = "按商人查看任务链；点击卡片查看目标、追踪并设置三态。";
+        _defaultStatus = "按商人查看任务链；点击卡片查看目标并设置三态，进行中的任务会显示在地图上。";
         if (_toastTimer.IsEnabled) { _toastTimer.Stop(); StatusText.Text = _defaultStatus; }
     }
 

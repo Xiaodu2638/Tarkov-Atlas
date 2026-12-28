@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using TarkovAtlas.Models;
@@ -20,7 +20,6 @@ public sealed class QuestService
     private readonly HashSet<string> _storyDone = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> _storyObjectiveDone = new(StringComparer.Ordinal);
     private readonly Dictionary<string, bool> _completed = new(StringComparer.OrdinalIgnoreCase);
-    private readonly HashSet<string> _tracked = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> _inProgress = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, TraderInfo> _traders = new(StringComparer.OrdinalIgnoreCase);
 
@@ -111,7 +110,7 @@ public sealed class QuestService
     /// </summary>
     public int CompletedCount => _quests.Count(q => MatchesScope(q) && IsCompleted(q.Id));
     public int InProgressCount => _quests.Count(q => MatchesScope(q) && IsInProgress(q.Id));
-    public int TrackedCount => _tracked.Count;
+    public int TrackedCount => _inProgress.Count(id => !IsCompleted(id));
     public string DatabaseDate { get; private set; } = "";
     public bool Searching => _search.Trim().Length > 0;
 
@@ -129,7 +128,6 @@ public sealed class QuestService
         }
         _quests.Clear();
         _completed.Clear();
-        _tracked.Clear();
         _inProgress.Clear();
         _storyChoices.Clear();
         _storyDone.Clear();
@@ -212,7 +210,6 @@ public sealed class QuestService
             _saveVersion++;
         }
         _completed.Clear();
-        _tracked.Clear();
         _inProgress.Clear();
         _storyChoices.Clear();
         _storyDone.Clear();
@@ -243,8 +240,15 @@ public sealed class QuestService
                 AppJsonContext.Default.QuestProgressFile);
             if (file is null) return;
             foreach (var (id, done) in file.Completed) _completed[id] = done;
-            foreach (var id in file.Tracked) _tracked.Add(id);
             foreach (var id in file.InProgress ?? new List<string>()) _inProgress.Add(id);
+            // Legacy files stored "shown on the map" separately from progress.
+            // That concept is now the in-progress state: a task that was
+            // tracked-but-not-completed becomes in-progress, completed ones
+            // stay completed (and therefore stay off the map).
+            foreach (var id in file.Tracked ?? new List<string>())
+            {
+                if (!IsCompleted(id)) _inProgress.Add(id);
+            }
             foreach (var id in file.StoryDone) _storyDone.Add(id);
             foreach (var id in file.StoryObjectiveDone) _storyObjectiveDone.Add(id);
             foreach (var (key, value) in file.StoryChoices)
@@ -338,7 +342,6 @@ public sealed class QuestService
             var data = new QuestProgressFile
             {
                 Completed = new Dictionary<string, bool>(_completed),
-                Tracked = _tracked.ToList(),
                 InProgress = _inProgress.ToList(),
                 StoryDone = _storyDone.ToList(),
                 StoryObjectiveDone = _storyObjectiveDone.ToList(),
@@ -354,16 +357,21 @@ public sealed class QuestService
     }
 
     public bool IsCompleted(string id) => _completed.TryGetValue(id, out var done) && done;
-    public bool IsTracked(string id) => _tracked.Contains(id);
+    /// <summary>
+    /// Whether the task is shown on the map. "在地图上显示" is defined as being
+    /// in progress: there is no separate tracking flag any more, so the three
+    /// states fully describe what the map draws.
+    /// </summary>
+    public bool IsTracked(string id) => !IsCompleted(id) && _inProgress.Contains(id);
     public bool IsInProgress(string id) => _inProgress.Contains(id);
 
     /// <summary>
-    /// Tick boxes that may contribute map pins in the active raid-mode and
-    /// faction scope. Saving a tracker tick in another mode must not leak its
-    /// task points onto the current map.
+    /// In-progress tasks that may contribute map pins in the active raid-mode
+    /// and faction scope. An in-progress task saved in another mode must not
+    /// leak its task points onto the current map.
     /// </summary>
     public HashSet<string> TrackedIdsInScope() =>
-        new(_quests.Where(q => IsTracked(q.Id) && MatchesScope(q)).Select(q => q.Id),
+        new(_quests.Where(q => IsInProgress(q.Id) && MatchesScope(q) && !IsCompleted(q.Id)).Select(q => q.Id),
             StringComparer.OrdinalIgnoreCase);
 
     public void SetCompleted(string id, bool done)
@@ -371,7 +379,6 @@ public sealed class QuestService
         if (done)
         {
             _completed[id] = true;
-            _tracked.Remove(id);
             _inProgress.Remove(id);
         }
         else
@@ -398,11 +405,7 @@ public sealed class QuestService
         ProgressChanged?.Invoke(this, EventArgs.Empty);
     }
 
-    /// <summary>
-    /// Pure three-state transition for the tracker board. Unlike the legacy
-    /// SetCompleted path this does not change map tracking, so the board can
-    /// honour "sync map markers" off (including automatic prerequisite fills).
-    /// </summary>
+    /// <summary>Three-state transition for the tracker board.</summary>
     public void SetState(string id, QuestState state)
     {
         switch (state)
@@ -425,65 +428,27 @@ public sealed class QuestService
     }
 
     /// <summary>
-    /// Tracker board transition: set the three-state value and, when map
-    /// synchronisation is on, make map tracking follow "in progress" in the
-    /// same save/event. With it off the existing tracked mark is untouched.
+    /// Tracker board transition. Same as <see cref="SetState"/>: the map
+    /// follows the three-state value with no separate tracking switch. Kept
+    /// under this name for callers that work on the task board.
     /// </summary>
-    public void SetTrackerState(string id, QuestState state, bool syncTracking)
-    {
-        SetStateCore(id, state);
-        if (syncTracking)
-        {
-            if (state == QuestState.InProgress) _tracked.Add(id);
-            else _tracked.Remove(id);
-        }
-        SaveProgress();
-        ProgressChanged?.Invoke(this, EventArgs.Empty);
-    }
+    public void SetTrackerState(string id, QuestState state) => SetState(id, state);
 
     /// <summary>
     /// Apply all prerequisite tasks chosen by one auto-completion in a single
-    /// persistence event. They are completed, never in progress; tracked marks
-    /// are cleared only when map synchronisation is enabled.
+    /// persistence event. They are completed, never in progress - so they do
+    /// not appear on the map.
     /// </summary>
-    public void ApplyTrackerCompleted(IEnumerable<string> ids, bool syncTracking)
+    public void ApplyTrackerCompleted(IEnumerable<string> ids)
     {
         var changed = false;
         foreach (var id in ids.Distinct(StringComparer.OrdinalIgnoreCase))
         {
             _completed[id] = true;
             _inProgress.Remove(id);
-            if (syncTracking) _tracked.Remove(id);
             changed = true;
         }
         if (!changed) return;
-        SaveProgress();
-        ProgressChanged?.Invoke(this, EventArgs.Empty);
-    }
-
-    private void SetStateCore(string id, QuestState state)
-    {
-        switch (state)
-        {
-            case QuestState.Completed:
-                _completed[id] = true;
-                _inProgress.Remove(id);
-                break;
-            case QuestState.InProgress:
-                _completed.Remove(id);
-                _inProgress.Add(id);
-                break;
-            default:
-                _completed.Remove(id);
-                _inProgress.Remove(id);
-                break;
-        }
-    }
-
-    public void SetTracked(string id, bool tracked)
-    {
-        if (tracked) _tracked.Add(id);
-        else _tracked.Remove(id);
         SaveProgress();
         ProgressChanged?.Invoke(this, EventArgs.Empty);
     }
@@ -534,7 +499,7 @@ public sealed class QuestService
             if (!browsing && !Matches(quest, query, normalized))
                 continue;
 
-            rows.Add(new QuestRow(quest, done, IsTracked(quest.Id), OnCompletedChanged, OnTrackedChanged));
+            rows.Add(new QuestRow(quest, done, IsTracked(quest.Id), OnCompletedChanged));
         }
 
         rows.Sort((a, b) =>
@@ -544,7 +509,8 @@ public sealed class QuestService
             // "Anywhere" tasks sort after the tasks tied to the current map.
             c = a.Quest.IsAnyLocation.CompareTo(b.Quest.IsAnyLocation);
             if (c != 0) return c;
-            c = b.IsTracked.CompareTo(a.IsTracked);
+            // IsTracked on a row now mirrors in-progress; keep those first, then by level.
+        c = b.IsTracked.CompareTo(a.IsTracked);
             if (c != 0) return c;
             c = a.Quest.Level.CompareTo(b.Quest.Level);
             if (c != 0) return c;
@@ -569,15 +535,7 @@ public sealed class QuestService
     private void OnCompletedChanged(QuestRow row, bool done)
     {
         _completed[row.Id] = done;
-        if (done) _tracked.Remove(row.Id);
-        SaveProgress();
-        ProgressChanged?.Invoke(this, EventArgs.Empty);
-    }
-
-    private void OnTrackedChanged(QuestRow row, bool tracked)
-    {
-        if (tracked) _tracked.Add(row.Id);
-        else _tracked.Remove(row.Id);
+        if (done) _inProgress.Remove(row.Id);
         SaveProgress();
         ProgressChanged?.Invoke(this, EventArgs.Empty);
     }

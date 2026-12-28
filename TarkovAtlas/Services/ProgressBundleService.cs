@@ -1,4 +1,4 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using TarkovAtlas.Models;
 
 namespace TarkovAtlas.Services;
@@ -87,7 +87,7 @@ public static class ProgressBundleService
         foreach (var mode in QuestModes.All)
         {
             if (!bundle.Modes.TryGetValue(mode, out var file)) continue;
-            parts.Add($"{QuestModes.Label(mode)} {file.Completed.Count(kv => kv.Value)} 已完成 / {file.Tracked.Count} 追踪");
+            parts.Add($"{QuestModes.Label(mode)} {file.Completed.Count(kv => kv.Value)} 已完成 / {file.InProgress?.Count ?? 0} 进行中");
         }
         return string.Join("，", parts);
     }
@@ -105,12 +105,20 @@ public static class ProgressBundleService
             var data = new QuestProgressFile
             {
                 Completed = new Dictionary<string, bool>(file.Completed ?? new()),
-                Tracked = (file.Tracked ?? new()).ToList(),
                 InProgress = (file.InProgress ?? new()).ToList(),
                 StoryDone = (file.StoryDone ?? new()).ToList(),
                 StoryObjectiveDone = (file.StoryObjectiveDone ?? new()).ToList(),
                 StoryChoices = new Dictionary<string, string>(file.StoryChoices ?? new()),
             };
+            // Older bundles carried a separate "tracked on map" list. Importing
+            // keeps old map pins working by treating tracked, unfinished tasks
+            // as in-progress - the state that now owns the map markers.
+            foreach (var id in file.Tracked ?? new())
+            {
+                var done = data.Completed.TryGetValue(id, out var flag) && flag;
+                if (!done && !data.InProgress.Contains(id, StringComparer.OrdinalIgnoreCase))
+                    data.InProgress.Add(id);
+            }
             AppPaths.WriteAllTextAtomic(AppPaths.QuestProgressFile(mode),
                 JsonSerializer.Serialize(data, AppJsonContext.Default.QuestProgressFile));
         }
@@ -149,7 +157,7 @@ public static class ProgressBundleService
     }
 
     private static string Summarize(string mode, QuestProgressFile file) =>
-        $"{QuestModes.Label(mode)}：已完成 {file.Completed?.Count(kv => kv.Value) ?? 0} · 进行中 {file.InProgress?.Count ?? 0} · 追踪 {file.Tracked?.Count ?? 0} · 剧情 {file.StoryDone?.Count ?? 0} 章";
+        $"{QuestModes.Label(mode)}：已完成 {file.Completed?.Count(kv => kv.Value) ?? 0} · 进行中 {file.InProgress?.Count ?? 0} · 剧情 {file.StoryDone?.Count ?? 0} 章";
 
     /// <summary>Human-readable counts currently stored for one mode (for confirmation prompts).</summary>
     public static string DescribeMode(string mode)
@@ -171,7 +179,7 @@ public static class ProgressBundleService
         if (!QuestModes.All.Contains(mode, StringComparer.Ordinal))
             throw new ArgumentException("未知模式：" + mode, nameof(mode));
         var path = AppPaths.QuestProgressFile(mode);
-        var summary = QuestModes.Label(mode) + "：已完成 0 · 进行中 0 · 追踪 0 · 剧情 0 章";
+        var summary = QuestModes.Label(mode) + "：已完成 0 · 进行中 0 · 剧情 0 章";
         var backupDir = "";
         if (File.Exists(path))
         {

@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
 
@@ -609,17 +609,14 @@ public sealed class QuestRow : INotifyPropertyChanged
     private bool _isCompleted;
     private bool _isTracked;
     private readonly Action<QuestRow, bool>? _onCompletedChanged;
-    private readonly Action<QuestRow, bool>? _onTrackedChanged;
 
     public QuestRow(Quest quest, bool isCompleted, bool isTracked,
-        Action<QuestRow, bool>? onCompletedChanged = null,
-        Action<QuestRow, bool>? onTrackedChanged = null)
+        Action<QuestRow, bool>? onCompletedChanged = null)
     {
         Quest = quest;
         _isCompleted = isCompleted;
         _isTracked = isTracked;
         _onCompletedChanged = onCompletedChanged;
-        _onTrackedChanged = onTrackedChanged;
     }
 
     /// <summary>
@@ -671,18 +668,12 @@ public sealed class QuestRow : INotifyPropertyChanged
         }
     }
 
-    /// <summary>Tracked tasks draw their objective markers on the map.</summary>
-    public bool IsTracked
-    {
-        get => _isTracked;
-        set
-        {
-            if (_isTracked == value) return;
-            _isTracked = value;
-            OnPropertyChanged();
-            _onTrackedChanged?.Invoke(this, value);
-        }
-    }
+    /// <summary>
+    /// Shown on the map: derived from in-progress (completed and not-started
+    /// tasks are never drawn). The property is get-only so no caller can put
+    /// the map and the three-state progress back into disagreement.
+    /// </summary>
+    public bool IsTracked => _isTracked;
 
     public string StatusText => _isCompleted ? "已完成" : "未完成";
 

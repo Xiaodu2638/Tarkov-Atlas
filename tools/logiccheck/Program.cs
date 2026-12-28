@@ -1,4 +1,4 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using TarkovAtlas;
 using TarkovAtlas.Models;
 using TarkovAtlas.Services;
@@ -139,7 +139,7 @@ internal static class LogicChecks
             // click handler reads QuestMarker.GuidePages.
             var markerService = new QuestService();
             markerService.Load();
-            markerService.SetTracked(scopedQuest.Id, true);
+            markerService.SetTrackerState(scopedQuest.Id, QuestState.InProgress);
             try
             {
                 var markers = markerService.BuildMarkers(zone.Map)
@@ -156,7 +156,7 @@ internal static class LogicChecks
             }
             finally
             {
-                markerService.SetTracked(scopedQuest.Id, false);
+                markerService.SetTrackerState(scopedQuest.Id, QuestState.NotStarted);
             }
         }
 
@@ -181,7 +181,7 @@ internal static class LogicChecks
                 areaQuest.Maps.Count > 0 && areaQuest.ZoneMaps.Any());
             var markerService = new QuestService();
             markerService.Load();
-            markerService.SetTracked(areaQuest.Id, true);
+            markerService.SetTrackerState(areaQuest.Id, QuestState.InProgress);
             try
             {
                 foreach (var mapKey in areaQuest.ZoneMaps)
@@ -193,7 +193,7 @@ internal static class LogicChecks
             }
             finally
             {
-                markerService.SetTracked(areaQuest.Id, false);
+                markerService.SetTrackerState(areaQuest.Id, QuestState.NotStarted);
             }
         }
 
@@ -334,14 +334,15 @@ internal static class LogicChecks
         var roundtrip = new QuestProgressFile
         {
             Completed = new Dictionary<string, bool> { ["q1"] = true, ["q2"] = false },
-            Tracked = new List<string> { "q2" },
+            InProgress = new List<string> { "q2" },
             StoryDone = new List<string> { "story-accidental-witness", "story-batya" },
             StoryObjectiveDone = new List<string> { "6ab719d971b30671e7b58701", "6ab719d9870f6e5e987e3804" },
         };
         var json = JsonSerializer.Serialize(roundtrip, AppJsonContext.Default.QuestProgressFile);
         Check("progress json carries storyDone", json.Contains("\"storyDone\"", StringComparison.Ordinal));
+        Check("saved progress has no separate tracked list", !json.Contains("\"tracked\"", StringComparison.Ordinal));
         var back = JsonSerializer.Deserialize(json, AppJsonContext.Default.QuestProgressFile)!;
-        Check("progress roundtrip tasks", back.Completed.Count == 2 && back.Tracked.SequenceEqual(roundtrip.Tracked));
+        Check("progress roundtrip tasks", back.Completed.Count == 2 && back.InProgress.SequenceEqual(roundtrip.InProgress));
         Check("progress roundtrip story", back.StoryDone.OrderBy(x => x).SequenceEqual(roundtrip.StoryDone.OrderBy(x => x)));
         Check("progress roundtrip story objectives",
             back.StoryObjectiveDone.OrderBy(x => x).SequenceEqual(roundtrip.StoryObjectiveDone.OrderBy(x => x)));
@@ -539,18 +540,18 @@ internal static class LogicChecks
             .FirstOrDefault(q => q.Maps.Count > 0 && QuestModes.Matches(q, QuestModes.Pvp));
         if (usecWithMap is not null)
         {
-            service.SetTracked(usecWithMap.Id, true);
-            Check("markers hide the other faction's tracked task",
+            service.SetTrackerState(usecWithMap.Id, QuestState.InProgress);
+            Check("markers hide the other faction's in-progress task",
                 service.BuildMarkers(usecWithMap.Maps[0]).Count == 0, usecWithMap.Maps[0]);
-            service.SetTracked(usecWithMap.Id, false);
+            service.SetTrackerState(usecWithMap.Id, QuestState.NotStarted);
         }
         var bearWithZones = bearTasks.FirstOrDefault(q => q.HasAnyZones && QuestModes.Matches(q, QuestModes.Pvp));
         if (bearWithZones is not null)
         {
-            service.SetTracked(bearWithZones.Id, true);
-            Check("markers keep this faction's tracked task",
+            service.SetTrackerState(bearWithZones.Id, QuestState.InProgress);
+            Check("markers keep this faction's in-progress task",
                 service.BuildMarkers(bearWithZones.ZoneMaps.First()).Count > 0, bearWithZones.Name);
-            service.SetTracked(bearWithZones.Id, false);
+            service.SetTrackerState(bearWithZones.Id, QuestState.NotStarted);
         }
 
         // The faction belongs to the MODE: each mode is a different character,
@@ -1193,8 +1194,9 @@ internal static class LogicChecks
             && all.Any(m => string.IsNullOrWhiteSpace(m.TaskId)
                             && SiteMarkerRules.IsVisible(m, null, new HashSet<string>(), false)));
 
-        // The active-scope side of the same contract: tick in one mode is read
-        // back for the current mode/faction; untick removes it immediately.
+        // The active-scope side of the same contract: in-progress in the
+        // current mode/faction exposes site points, leaving in-progress removes
+        // them immediately. Completed tasks never expose points.
         var service = new QuestService();
         service.Load();
         service.SetFactions(new Dictionary<string, string> { [QuestModes.Pvp] = QuestFactions.Usec });
@@ -1204,24 +1206,16 @@ internal static class LogicChecks
         Check("an in-scope task has site points", task is not null);
         if (task is not null)
         {
-            var was = service.IsTracked(task.Id);
-            try
-            {
-                service.SetTracked(task.Id, true);
-                Check("tracked in-scope task exposes its site points",
-                    service.TrackedIdsInScope().Contains(task.Id)
-                    && owned.Any(m => m.TaskId == task.Id
-                        && SiteMarkerRules.IsVisible(m, null, service.TrackedIdsInScope(), true)));
-                service.SetTracked(task.Id, false);
-                Check("untick removes the task's site points immediately",
-                    !service.TrackedIdsInScope().Contains(task.Id)
-                    && owned.Where(m => m.TaskId == task.Id)
-                        .All(m => !SiteMarkerRules.IsVisible(m, null, service.TrackedIdsInScope(), true)));
-            }
-            finally
-            {
-                if (was != service.IsTracked(task.Id)) service.SetTracked(task.Id, was);
-            }
+            service.SetTrackerState(task.Id, QuestState.InProgress);
+            Check("in-progress in-scope task exposes its site points",
+                service.IsTracked(task.Id) && service.TrackedIdsInScope().Contains(task.Id)
+                && owned.Any(m => m.TaskId == task.Id
+                    && SiteMarkerRules.IsVisible(m, null, service.TrackedIdsInScope(), true)));
+            service.SetTrackerState(task.Id, QuestState.Completed);
+            Check("completing removes the task's site points immediately",
+                !service.IsTracked(task.Id) && !service.TrackedIdsInScope().Contains(task.Id)
+                && owned.Where(m => m.TaskId == task.Id)
+                    .All(m => !SiteMarkerRules.IsVisible(m, null, service.TrackedIdsInScope(), true)));
         }
     }
 
@@ -1488,7 +1482,6 @@ internal static class LogicChecks
                     [QuestModes.Pvp] = new QuestProgressFile
                     {
                         Completed = new Dictionary<string, bool> { ["a"] = true, ["b"] = false },
-                        Tracked = new List<string> { "a" },
                         InProgress = new List<string> { "a" },
                         StoryDone = new List<string> { "ch1" },
                         StoryObjectiveDone = new List<string> { "o1", "o2" },
@@ -1496,7 +1489,6 @@ internal static class LogicChecks
                     [QuestModes.Pve] = new QuestProgressFile
                     {
                         Completed = new Dictionary<string, bool> { ["c"] = true },
-                        Tracked = new List<string>(),
                     },
                 },
             };
@@ -1506,12 +1498,19 @@ internal static class LogicChecks
                                                 && json.Contains("tarkov-atlas-progress/1", StringComparison.Ordinal));
 
             var parsed = ProgressBundleService.Parse(json);
-            Check("progress bundle round-trips tracked tasks",
-                parsed.Modes[QuestModes.Pvp].Tracked.SequenceEqual(new[] { "a" }));
+            Check("exported bundle has no separate tracked list", parsed.Modes[QuestModes.Pvp].Tracked is null);
             Check("progress bundle round-trips in-progress tasks",
                 parsed.Modes[QuestModes.Pvp].InProgress.SequenceEqual(new[] { "a" }));
             var legacyProgress = JsonSerializer.Deserialize("{}", AppJsonContext.Default.QuestProgressFile)!;
             Check("legacy progress without inProgress still reads", legacyProgress.InProgress.Count == 0);
+            // Old progress files have a tracked list and no inProgress: loading
+            // one turns the tracked-but-unfinished task into in-progress, the
+            // state that now owns the map markers.
+            var legacyWithTracked = JsonSerializer.Deserialize(
+                "{\"completed\":{\"done\":true},\"tracked\":[\"doing\",\"done\"]}",
+                AppJsonContext.Default.QuestProgressFile)!;
+            Check("legacy tracked list still parses", legacyWithTracked.Tracked is not null
+                && legacyWithTracked.Tracked.Count == 2);
             Check("progress bundle round-trips story ticks",
                 parsed.Modes[QuestModes.Pvp].StoryObjectiveDone.Count == 2);
             Check("progress bundle keeps completed flags",
@@ -1531,6 +1530,24 @@ internal static class LogicChecks
             // Import writes every mode's file; a missing mode must not wipe one.
             ProgressBundleService.Import(parsed);
             var reExported = ProgressBundleService.Export();
+            var legacyBundle = new ProgressBundle
+            {
+                Format = ProgressBundleFormat.Current,
+                Modes =
+                {
+                    [QuestModes.Pvp] = new QuestProgressFile
+                    {
+                        Completed = new Dictionary<string, bool> { ["done"] = true },
+                        Tracked = new List<string> { "doing", "done" },
+                    },
+                },
+            };
+            ProgressBundleService.Import(legacyBundle);
+            var migrated = ProgressBundleService.Export().Modes[QuestModes.Pvp];
+            Check("importing an old bundle turns unfinished tracked tasks into in-progress",
+                migrated.InProgress.SequenceEqual(new[] { "doing" }) && !migrated.InProgress.Contains("done")
+                && migrated.Tracked is null, string.Join(",", migrated.InProgress));
+            ProgressBundleService.Import(parsed);
             Check("import then export keeps pvp progress",
                 reExported.Modes[QuestModes.Pvp].Completed.TryGetValue("a", out var a) && a);
             Check("import leaves untouched modes empty rather than deleted",
@@ -1562,6 +1579,13 @@ internal static class LogicChecks
         var second = svc.Quests[1].Id;
         var changed = 0;
         svc.ProgressChanged += (_, _) => changed++;
+        // IsTracked is a pure derivation of the three-state progress, and a row
+        // whose IsTracked changes is never independent from IsInProgress.
+        var row = new QuestRow(svc.Quests[0], false, true);
+        row.RefreshState(false, false);
+        Check("row map visibility follows the requested state", !row.IsTracked);
+        row.RefreshState(false, true);
+        Check("row map visibility can be refreshed without a callback", row.IsTracked);
 
         svc.SetCompleted(id, true);
         Check("completed task is not in progress", svc.IsCompleted(id) && !svc.IsInProgress(id));
@@ -1572,40 +1596,60 @@ internal static class LogicChecks
         svc.SetInProgress(id, false);
         Check("clearing in-progress does not resurrect completed", svc.IsCompleted(id) && !svc.IsInProgress(id));
 
-        svc.SetTrackerState(id, QuestState.NotStarted, true);
+        svc.SetTrackerState(id, QuestState.NotStarted);
         Check("not started clears all state", !svc.IsCompleted(id) && !svc.IsInProgress(id) && !svc.IsTracked(id));
-        svc.SetTrackerState(id, QuestState.InProgress, true);
-        Check("sync maps in-progress to tracked", svc.IsInProgress(id) && !svc.IsCompleted(id) && svc.IsTracked(id));
-        svc.SetTrackerState(id, QuestState.Completed, true);
-        Check("sync completes and untracks", svc.IsCompleted(id) && !svc.IsInProgress(id) && !svc.IsTracked(id));
+        svc.SetTrackerState(id, QuestState.InProgress);
+        Check("in-progress is on the map", svc.IsInProgress(id) && !svc.IsCompleted(id) && svc.IsTracked(id));
+        Check("in-progress exposes map markers through the single source of truth",
+            svc.TrackedIdsInScope().Contains(id) || !svc.MatchesScope(svc.Quests.First(q => q.Id == id)));
+        svc.SetTrackerState(id, QuestState.Completed);
+        Check("completing removes it from the map", svc.IsCompleted(id) && !svc.IsInProgress(id) && !svc.IsTracked(id));
 
-        svc.SetTrackerState(id, QuestState.NotStarted, false);
-        svc.SetTracked(id, true);
+        // There is no "sync off" any more: the map always mirrors in-progress.
         changed = 0;
-        svc.SetTrackerState(id, QuestState.Completed, false);
-        Check("sync off leaves existing tracked mark", svc.IsCompleted(id) && svc.IsTracked(id));
-        Check("single tracker transition emits one event", changed == 1, changed.ToString());
-        svc.SetTrackerState(id, QuestState.NotStarted, false);
-        Check("sync off can clear state without losing map mark", !svc.IsCompleted(id) && !svc.IsInProgress(id) && svc.IsTracked(id));
-        svc.SetTracked(id, false);
-
-        changed = 0;
-        svc.SetTrackerState(id, QuestState.InProgress, false);
-        Check("sync off does not create tracked mark", svc.IsInProgress(id) && !svc.IsTracked(id));
+        svc.SetTrackerState(id, QuestState.InProgress);
+        Check("in-progress shows on the map", svc.IsInProgress(id) && svc.IsTracked(id));
         Check("tracker in-progress emits one event", changed == 1, changed.ToString());
+        changed = 0;
+        svc.SetTrackerState(id, QuestState.Completed);
+        Check("completing hides from the map", svc.IsCompleted(id) && !svc.IsTracked(id));
+        Check("single tracker transition emits one event", changed == 1, changed.ToString());
+        svc.SetTrackerState(id, QuestState.NotStarted);
+        Check("not started hides from the map", !svc.IsCompleted(id) && !svc.IsInProgress(id) && !svc.IsTracked(id));
 
         changed = 0;
-        svc.ApplyTrackerCompleted(new[] { id, id, second }, false);
-        Check("batch completion clears in-progress", svc.IsCompleted(id) && svc.IsCompleted(second)
+        svc.SetTrackerState(id, QuestState.InProgress);
+        changed = 0;
+        svc.ApplyTrackerCompleted(new[] { id, id, second });
+        Check("batch completion clears in-progress and map visibility", svc.IsCompleted(id) && svc.IsCompleted(second)
             && !svc.IsInProgress(id) && !svc.IsTracked(id));
         Check("batch completion emits one event even with duplicate ids", changed == 1, changed.ToString());
         changed = 0;
-        svc.ApplyTrackerCompleted(Array.Empty<string>(), false);
+        svc.ApplyTrackerCompleted(Array.Empty<string>());
         Check("empty batch emits no event", changed == 0, changed.ToString());
 
+        // Map visibility is the in-progress state: every map filter that uses it
+        // must agree, and no separate "tracked" flag survives a save.
         svc.FlushProgress();
-        // Let the debounced writer drain before ResetMode below inspects the file.
-        Thread.Sleep(700);
+        var savedFile = File.ReadAllText(AppPaths.QuestProgressFile(QuestModes.Pvp));
+        Check("saved progress no longer writes a tracked list",
+            !savedFile.Contains("\"tracked\"", StringComparison.Ordinal) && savedFile.Contains("\"inProgress\"", StringComparison.Ordinal));
+
+        // Legacy progress file: a tracked-but-unfinished task loads as
+        // in-progress (so its map pins appear), while a completed tracked task
+        // stays completed and never comes back to the map.
+        File.WriteAllText(AppPaths.QuestProgressFile(QuestModes.Pvp),
+            "{\"completed\":{\"" + second + "\":true},\"tracked\":[\"" + id + "\",\"" + second + "\"]}");
+        svc.Load();
+        Check("legacy tracked unfinished task loads as in-progress and visible on map",
+            svc.IsInProgress(id) && svc.IsTracked(id) && !svc.IsCompleted(id));
+        Check("legacy tracked completed task stays completed and off the map",
+            svc.IsCompleted(second) && !svc.IsInProgress(second) && !svc.IsTracked(second));
+
+        // Restore the progress saved a moment ago so the reload assertion below
+        // keeps testing the real three states rather than this legacy fixture.
+        File.WriteAllText(AppPaths.QuestProgressFile(QuestModes.Pvp), savedFile);
+        svc.Load();
         svc.SetMode(QuestModes.Pve);
         Check("other mode does not see PVP completion", !svc.IsCompleted(id));
         svc.SetMode(QuestModes.Pvp);
@@ -1625,7 +1669,6 @@ internal static class LogicChecks
         {
             Completed = new Dictionary<string, bool> { ["pvp-done"] = true },
             InProgress = new List<string> { "pvp-doing" },
-            Tracked = new List<string> { "pvp-doing" },
             StoryDone = new List<string> { "ch" },
         };
         bundle.Modes[QuestModes.Pvps] = new QuestProgressFile
@@ -1655,7 +1698,7 @@ internal static class LogicChecks
         var after = ProgressBundleService.Export();
         Check("reset empties all PVP counters", after.Modes[QuestModes.Pvp].Completed.Count == 0
             && after.Modes[QuestModes.Pvp].InProgress.Count == 0
-            && after.Modes[QuestModes.Pvp].Tracked.Count == 0
+            && after.Modes[QuestModes.Pvp].Tracked is null
             && after.Modes[QuestModes.Pvp].StoryDone.Count == 0);
         Check("reset leaves PVPS progress intact",
             after.Modes[QuestModes.Pvps].Completed.TryGetValue("pvps-done", out var keepPvps) && keepPvps);
@@ -1706,7 +1749,7 @@ internal static class LogicChecks
         if (svc.Quests.Count < 2) return;
         var a = svc.Quests[0].Id;
         var b = svc.Quests[1].Id;
-        svc.SetTrackerState(a, QuestState.Completed, true);
+        svc.SetTrackerState(a, QuestState.Completed);
         ProgressBundleService.ResetMode(QuestModes.Pvp);
         svc.Load();
         Check("live service clears state immediately after reset", !svc.IsCompleted(a) && svc.CompletedCount == 0);
@@ -1714,14 +1757,14 @@ internal static class LogicChecks
         var afterReset = ProgressBundleService.Export();
         Check("stale debounce cannot write old progress after reset reload",
             afterReset.Modes[QuestModes.Pvp].Completed.Count == 0
-            && afterReset.Modes[QuestModes.Pvp].Tracked.Count == 0);
+            && afterReset.Modes[QuestModes.Pvp].InProgress.Count == 0);
 
         // Pending edits belong to the mode that was left. Switching must flush
         // them to PVP before PVE is loaded; otherwise the old timer may write
         // the new mode's dictionary into PVP's file.
-        svc.SetTrackerState(a, QuestState.Completed, true);
+        svc.SetTrackerState(a, QuestState.Completed);
         svc.SetMode(QuestModes.Pve);
-        svc.SetTrackerState(b, QuestState.InProgress, true);
+        svc.SetTrackerState(b, QuestState.InProgress);
         svc.SetMode(QuestModes.Pvp);
         Thread.Sleep(850);
         var modes = ProgressBundleService.Export();
@@ -1827,7 +1870,7 @@ internal static class LogicChecks
 
         var settings = new AppSettings();
         Check("tracker settings default to safe useful values",
-            settings.AutoCompletePrerequisites && settings.TrackerSyncMap && !settings.ShowTaskHud
+            settings.AutoCompletePrerequisites && !settings.ShowTaskHud
             && settings.TaskHudX is null && settings.TaskHudY is null && settings.TaskHudWidth is null && settings.TaskHudHeight is null);
         settings.TaskHudWidth = 20;
         settings.TaskHudHeight = 5000;

@@ -1,4 +1,4 @@
-namespace TarkovAtlas.Models;
+﻿namespace TarkovAtlas.Models;
 
 /// <summary>
 /// Read-only overlay state that settings may persist. Kept as an interface so
@@ -54,8 +54,8 @@ public sealed class AppSettings
     public bool ShowQuestPanel { get; set; }
     public bool ShowBosses { get; set; } = true;
     public bool ShowSpawns { get; set; }
-    /// <summary>Master switch for tracked-task markers (trader avatars). The
-    /// user's saved file can still override this to false.</summary>
+    /// <summary>Master switch for in-progress task markers (trader avatars).
+    /// The user's saved file can still override this to false.</summary>
     public bool ShowQuestMarkers { get; set; } = true;
     public bool ShowTransits { get; set; }
     /// <summary>Draw buried stash / cache spots (物资埋藏点).</summary>
@@ -96,8 +96,6 @@ public sealed class AppSettings
     public string QuestMode { get; set; } = QuestModes.Pvp;
     /// <summary>Board option: when a task is marked complete, fill complete-gated prerequisites.</summary>
     public bool AutoCompletePrerequisites { get; set; } = true;
-    /// <summary>Board option: state buttons mirror in-progress/completed tasks into map markers.</summary>
-    public bool TrackerSyncMap { get; set; } = true;
     public bool ShowTaskHud { get; set; }
     /// <summary>Last floating task-HUD geometry; null lets the HUD choose its default place.</summary>
     public double? TaskHudX { get; set; }
@@ -285,8 +283,15 @@ public sealed class QuestProgressFile
 {
     /// <summary>Task id -> completed.</summary>
     public Dictionary<string, bool> Completed { get; set; } = new();
-    /// <summary>Task ids currently tracked (markers drawn on the map).</summary>
-    public List<string> Tracked { get; set; } = new();
+    /// <summary>
+    /// Legacy "在地图上标记追踪" list from older versions. It is only read to
+    /// migrate old progress (a tracked, not-completed task becomes in-progress,
+    /// since showing a task on the map is now the same thing as working on it)
+    /// and is never written again.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("tracked")]
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public List<string>? Tracked { get; set; }
     /// <summary>Story chapter ids that were ticked off in the main-story tab.</summary>
     public List<string> StoryDone { get; set; } = new();
     /// <summary>Story objective ids ticked off inside those chapters.</summary>
@@ -297,6 +302,6 @@ public sealed class QuestProgressFile
     /// persisted with the rest of the story progress.
     /// </summary>
     public Dictionary<string, string> StoryChoices { get; set; } = new();
-    /// <summary>Task ids currently being worked on (blue), independent of map tracking.</summary>
+    /// <summary>Task ids currently being worked on (blue). In-progress is the single source of truth for map markers.</summary>
     public List<string> InProgress { get; set; } = new();
 }

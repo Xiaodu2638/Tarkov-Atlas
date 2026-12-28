@@ -31,7 +31,6 @@
           <CheckBox x:Name="AutoCompleteCheck" Content="自动补全前置任务" IsChecked="True" Click="AutoComplete_Click" VerticalAlignment="Center" FontSize="12" ToolTip.Tip="手动标记完成后，自动补全当前模式下可确定的前置任务" AutomationProperties.AutomationId="AutoCompleteCheck" />
           <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
             <TextBox x:Name="SearchBox" Width="210" Watermark="搜索当前商人 / 任务名…" TextChanged="SearchBox_TextChanged" FontSize="12" Padding="8,5" AutomationProperties.AutomationId="TrackerSearchBox" />
-            <CheckBox x:Name="SyncMapCheck" Content="同步地图标记" IsChecked="True" Click="SyncMap_Click" VerticalAlignment="Center" FontSize="12" AutomationProperties.AutomationId="TrackerSyncMapCheck" />
             <CheckBox x:Name="HudCheck" Content="任务悬浮窗" Click="HudCheck_Click" VerticalAlignment="Center" FontSize="12" AutomationProperties.AutomationId="HudCheck" />
             <Button x:Name="HudAdjustButton" Content="调整框体" Click="HudAdjust_Click" IsEnabled="False" Padding="8,5" FontSize="12" AutomationProperties.AutomationId="HudAdjustButton" />
           </StackPanel>
@@ -80,8 +79,7 @@
                     <Button x:Name="StateInProgressButton" Grid.Column="1" Content="进行中" Tag="inprogress" Click="State_Click" ClickMode="Press" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="4,7" FontSize="11.5" AutomationProperties.AutomationId="TrackerStateInProgress" />
                     <Button x:Name="StateCompletedButton" Grid.Column="2" Content="已完成" Tag="completed" Click="State_Click" ClickMode="Press" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="4,7" FontSize="11.5" AutomationProperties.AutomationId="TrackerStateCompleted" />
                   </Grid>
-                  <CheckBox x:Name="TrackButton" Content="在地图上标记追踪" Click="Track_Click" FontSize="12" AutomationProperties.AutomationId="TrackerTrackCheck" />
-                  <TextBlock x:Name="SyncHintText" FontSize="10.5" Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" />
+                  <TextBlock x:Name="SyncHintText" Text="「进行中」的任务会直接显示在地图上；未接取或已完成的任务不会显示。" FontSize="10.5" Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" />
                 </StackPanel>
               </Border>
               <Button x:Name="GuideButton" Content="查看本地攻略图" Click="Guide_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="10,8" FontSize="12" AutomationProperties.AutomationId="TrackerGuideButton" />
@@ -113,7 +111,7 @@
     <!-- status strip -->
     <Border Grid.Row="2" Background="{StaticResource HeaderBg}" BorderBrush="{StaticResource DividerBg}" BorderThickness="0,1,0,0" Padding="20,8">
       <Grid ColumnDefinitions="*,Auto">
-        <TextBlock x:Name="StatusText" Text="按商人查看任务链；点击卡片查看目标、追踪并设置三态。" FontSize="11.5" Foreground="{StaticResource TextSecondary}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+        <TextBlock x:Name="StatusText" Text="按商人查看任务链；点击卡片查看目标并设置三态，进行中的任务会显示在地图上。" FontSize="11.5" Foreground="{StaticResource TextSecondary}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
         <TextBlock x:Name="DataDateText" Grid.Column="1" Text="" FontSize="10.5" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" Margin="16,0,0,0" />
       </Grid>
     </Border>

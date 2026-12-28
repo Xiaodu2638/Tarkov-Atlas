@@ -1314,8 +1314,12 @@ public partial class MainWindow : Window
         }
         _selectedQuest = quest;
         ShowMapForTaskBoard();
+        // Showing a task's points on the map is the same thing as working on it:
+        // when the map is opened for a task it is moved to in-progress (unless it
+        // is already completed), so the map has a single source of truth.
+        if (!_quests.IsCompleted(quest.Id) && !_quests.IsInProgress(quest.Id))
+            _quests.SetTrackerState(quest.Id, QuestState.InProgress);
         await NavigateToAsync(target, remember: true);
-        if (!_quests.IsTracked(quest.Id)) _quests.SetTracked(quest.Id, true);
 
         var zones = quest.PointZonesFor(target.Key).ToList();
         if (zones.Count > 0)
