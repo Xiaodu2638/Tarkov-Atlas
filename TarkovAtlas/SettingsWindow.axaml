@@ -1,4 +1,4 @@
-<Window xmlns="https://github.com/avaloniaui"
+﻿<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="TarkovAtlas.SettingsWindow"
         Title="Tarkov Atlas 设置"
@@ -142,7 +142,6 @@
                        FontSize="11.5" Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" LineHeight="18" />
             <StackPanel Spacing="4">
               <CheckBox x:Name="AutoLayerCheck" Content="按玩家位置自动切换楼层" />
-              <CheckBox x:Name="QuestFollowMapCheck" Content="任务列表只显示当前地图可做的任务" />
             </StackPanel>
           </StackPanel>
         </Border>

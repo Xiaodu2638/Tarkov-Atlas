@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -54,7 +54,6 @@ public partial class SettingsWindow : Window
             LockedCheck.IsChecked = Settings.OverlayLocked;
             OverlayVisibleCheck.IsChecked = Settings.OverlayVisibleOnStartup;
             AutoLayerCheck.IsChecked = Settings.AutoLayer;
-            QuestFollowMapCheck.IsChecked = Settings.QuestFollowsMap;
             AutoDetectCheck.IsChecked = Settings.AutoDetect;
             AutoSwitchCheck.IsChecked = Settings.AutoSwitchMap;
             ScanScreenshotsCheck.IsChecked = Settings.ScanScreenshots;
@@ -215,7 +214,6 @@ public partial class SettingsWindow : Window
         Settings.OverlayLocked = LockedCheck.IsChecked == true;
         Settings.OverlayVisibleOnStartup = OverlayVisibleCheck.IsChecked == true;
         Settings.AutoLayer = AutoLayerCheck.IsChecked == true;
-        Settings.QuestFollowsMap = QuestFollowMapCheck.IsChecked == true;
         Settings.AutoDetect = AutoDetectCheck.IsChecked == true;
         Settings.AutoSwitchMap = AutoSwitchCheck.IsChecked == true;
         Settings.ScanScreenshots = ScanScreenshotsCheck.IsChecked == true;

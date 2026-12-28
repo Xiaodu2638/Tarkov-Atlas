@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 r"""生成 docs/ 界面截图（main / quests / settings / overlay）。
 
 用法:
@@ -443,8 +443,7 @@ def main() -> None:
         grab(h, DOCS / "main.png")
 
     if "quests" in steps:
-        # 任务列表按当前地图过滤，固定成和 main.png 同一张图，截图之间才自洽；
-        # 日志识别可能在启动时把地图自动切走，所以这里显式选。
+        # 任务看板按商人展示，不跟随当前地图；保持和 main.png 同一张图即可。
         select_map("海关")
         time.sleep(1.5)
         invoke("TitleQuestsButton")

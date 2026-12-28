@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.Diagnostics;
 using Avalonia;
 using Avalonia.Controls;
@@ -60,7 +60,7 @@ public partial class MainWindow : Window
     private DispatcherTimer? _toastTimer;
     private bool _questDrawerOpen;
     private QuestTrackerWindow? _trackerWindow;
-    /// <summary>Which list the task drawer shows: "side" or "story".</summary>
+    /// <summary>Which tab the task drawer shows: "side" (task board) or "story".</summary>
     private string _questTab = "side";
 
     public MainWindow()
@@ -83,8 +83,12 @@ public partial class MainWindow : Window
         MapView.ViewChanged += (_, _) => UpdateZoomText();
         _quests.ProgressChanged += (_, _) => Dispatcher.UIThread.Post(() =>
         {
-            RefreshQuestRowStates();
+            // The embedded board and a detached window are both live views of the
+            // same QuestService; each keeps its own trader selection and search.
+            TrackerBoard?.RefreshFromHost();
             _trackerWindow?.RefreshFromHost();
+            RefreshStoryChrome();
+            SyncQuestMarkers();
         });
     }
 
@@ -110,7 +114,6 @@ public partial class MainWindow : Window
             _suppressQuestEvents = true;
             try
             {
-                QuestFollowMapCheck.IsChecked = _settings.QuestFollowsMap;
                 StoryHideDoneCheck.IsChecked = _settings.StoryHideDone;
             }
             finally
@@ -118,18 +121,17 @@ public partial class MainWindow : Window
                 _suppressQuestEvents = false;
             }
 
-            QuestList.ItemsSource = _quests.VisibleQuests;
+            // The embedded task board replaces the old flat side-task list; the
+            // story chapter list stays and keeps its own selection state.
             _quests.HideDoneStories = _settings.StoryHideDone;
             _quests.RefreshStoryView();
             StoryList.ItemsSource = _quests.StoryView;
             _quests.SetStorySelection(_settings.StorySelectedChapter, _settings.StorySelectedObjective);
+            TrackerBoard.Initialize(_quests, () => _settings, PersistNow,
+                SwitchQuestMode, SwitchQuestFaction, embedded: true,
+                JumpToQuestMap, OpenQuestWiki);
             ApplyQuestTab();
-            UpdateQuestModeButtons();
-            UpdateQuestFactionButtons();
-            UpdateQuestFilterButtons();
-            RefreshQuestCounts();
-            _quests.SetFilter(Math.Clamp(_settings.QuestFilter, 0, 2));
-            _quests.SetQuery("");
+            RefreshStoryChrome();
             _quests.SetMap(_settings.SelectedMap, _settings.QuestFollowsMap);
 
             // Restore the two collapsible panels before the map is chosen so
@@ -838,32 +840,27 @@ public partial class MainWindow : Window
         MarkerPanel.IsVisible = showMarkers;
         MarkerPanelRail.IsVisible = !_mapOnlyMode && !_settings.ShowMarkerPanel;
         SyncQuestDrawer(showTasks);
-        // The drawer floats over the map now. Move the map's own top-right and
-        // bottom-right chrome clear of it. Their Margin transitions follow the
-        // drawer in (and back out) instead of jumping.
-        // 12px edge gap + 400px drawer + 8px gap between map chrome and drawer.
-        MapTopTools.Margin = showTasks ? new Thickness(0, 12, 420, 0) : new Thickness(0, 12, 12, 0);
-        MapZoomBar.Margin = showTasks ? new Thickness(0, 0, 420, 12) : new Thickness(0, 0, 12, 12);
+        // When the task board / story drawer is open it occupies the map area
+        // next to the marker panel, so the map itself is hidden (keeps hotkeys
+        // and pointer hits on the map from firing behind a full-size board).
+        // F11 map-only mode still hides the board.
+        MapView.IsVisible = !showTasks;
         HeaderBar.IsVisible = !_mapOnlyMode;
+        if (showTasks) TrackerBoard.RefreshFromHost();
     }
 
     /// <summary>
-    /// The quest drawer is laid out inside the 400px column at the map's right
-    /// edge but is drawn over the map. It stays in the layout tree even when
-    /// closed (transparent, parked past the right edge, hit-test disabled), so
-    /// all its rows are realised at startup. Opening is then only a 240ms
-    /// slide/fade transition — no list construction on the click path.
+    /// The task board / story drawer occupies the map column while open and is
+    /// transparent + click-through while closed. It stays in the layout tree so
+    /// switching tabs or re-opening never rebuilds the board from scratch.
     /// </summary>
     private void SyncQuestDrawer(bool show)
     {
         if (show == _questDrawerOpen) return;
         _questDrawerOpen = show;
-        // Always visible in the layout tree so the list stays pre-warmed;
-        // the closed state is fully transparent, off-edge and click-through.
         QuestDrawer.IsVisible = true;
         QuestDrawer.IsHitTestVisible = show;
         QuestDrawer.Opacity = show ? 1 : 0;
-        QuestDrawer.Margin = show ? new Thickness(0, 12, 12, 12) : new Thickness(0, 12, -400, 12);
     }
 
     private void ToggleMarkerPanel_Click(object? sender, RoutedEventArgs e)
@@ -1258,17 +1255,104 @@ public partial class MainWindow : Window
         }
         try
         {
+            // Only one board owns the HUD at a time: detaching suspends the
+            // embedded view's HUD (preference is kept) and its close re-enables it.
             var window = new QuestTrackerWindow(_quests, () => _settings, PersistNow,
-                SwitchQuestMode, SwitchQuestFaction, () => _trackerWindow = null);
+                SwitchQuestMode, SwitchQuestFaction, () =>
+                {
+                    _trackerWindow = null;
+                    TrackerBoard.SuspendHud(false);
+                }, JumpToQuestMap, OpenQuestWiki);
             _trackerWindow = window;
+            TrackerBoard.SuspendHud(true);
             window.Show(this);
         }
         catch (Exception ex)
         {
             _trackerWindow = null;
+            TrackerBoard.SuspendHud(false);
             AppPaths.LogCrash(ex);
             ShowToast("任务追踪看板打开失败，详情已写入崩溃日志");
         }
+    }
+
+    /// <summary>
+    /// Task board "locate on map": close the task drawer (so the map is visible
+    /// again), jump to the task's map and mark its points. Keeps the behaviour
+    /// the old flat list's "跳转到地图" provided.
+    /// </summary>
+    private async void JumpToQuestMap(string questId)
+    {
+        var quest = _quests.FindById(questId);
+        if (quest is null) return;
+        var maps = quest.ZoneMaps
+            .Select(_repo.FindByKey)
+            .Where(m => m is not null)
+            .Select(m => m!)
+            .ToList();
+        // Objectives without coordinates still name the raid(s) they happen on;
+        // fall back to that list so hand-in/visit tasks keep a jump target.
+        if (maps.Count == 0)
+        {
+            maps = quest.Maps
+                .Select(_repo.FindByKey)
+                .Where(m => m is not null)
+                .Select(m => m!)
+                .DistinctBy(m => m.Key)
+                .ToList();
+        }
+        if (maps.Count == 0)
+        {
+            ShowToast("该任务没有关联地图（击杀/交付类任务）");
+            return;
+        }
+        MapDefinition? target = maps[0];
+        if (maps.Count > 1)
+        {
+            target = await PickMapAsync(quest, maps);
+            if (target is null) return;
+        }
+        _selectedQuest = quest;
+        ShowMapForTaskBoard();
+        await NavigateToAsync(target, remember: true);
+        if (!_quests.IsTracked(quest.Id)) _quests.SetTracked(quest.Id, true);
+
+        var zones = quest.PointZonesFor(target.Key).ToList();
+        if (zones.Count > 0)
+        {
+            var seen = new HashSet<(int, int)>();
+            var pins = zones
+                .Where(z => seen.Add(((int)Math.Round(z.X), (int)Math.Round(z.Z))))
+                .Select((z, i) => (z.X, z.Z, i == 0 ? quest.Title : ""))
+                .ToList();
+            MapView.SetFocusPins(pins);
+            ShowToast($"已跳转到 {target.DisplayName}" + (pins.Count > 1 ? $"（{pins.Count} 个任务点）" : ""));
+        }
+        else
+        {
+            MapView.ClearFocusPin();
+            var hasKillArea = quest.ObjectivesFor(target.Key).Any(o => o.IsKillArea && o.Zones.Count > 0);
+            ShowToast(hasKillArea
+                ? $"已跳转到 {target.DisplayName}（该任务是击杀区域，不显示单点标点）"
+                : $"已跳转到 {target.DisplayName}（该任务没有具体地点坐标）");
+        }
+    }
+
+    /// <summary>Task board "Wiki": the offline-friendly task page on eftarkov.com.</summary>
+    private void OpenQuestWiki(string questId)
+    {
+        if (string.IsNullOrWhiteSpace(questId)) return;
+        _selectedQuest = _quests.FindById(questId);
+        OpenExternalUrl(WikiPageBase + questId);
+    }
+
+    /// <summary>Hide the task drawer so the map (and its focused pins) is visible.</summary>
+    private void ShowMapForTaskBoard()
+    {
+        if (!_settings.ShowQuestPanel) return;
+        _settings.ShowQuestPanel = false;
+        ApplyPanelVisibility();
+        Persist();
     }
 
     private void ToggleQuestDrawer_Click(object? sender, RoutedEventArgs e)
@@ -1277,13 +1361,16 @@ public partial class MainWindow : Window
         ApplyPanelVisibility();
         if (_settings.ShowQuestPanel)
         {
-            _deferQuestSort = false;
-            // Focus after the first slide frame has had a chance to paint; it
-            // is not on the critical path for starting the transition.
-            Dispatcher.UIThread.Post(() =>
+            // The task tab is the primary view; story search only gets focus
+            // when that is the tab the user is coming back to.
+            if (_questTab == "story")
             {
-                if (_settings.ShowQuestPanel && !_mapOnlyMode) QuestSearchBox.Focus();
-            }, DispatcherPriority.Background);
+                Dispatcher.UIThread.Post(() =>
+                {
+                    if (_settings.ShowQuestPanel && !_mapOnlyMode) QuestSearchBox.Focus();
+                }, DispatcherPriority.Background);
+            }
+            RefreshStoryChrome();
         }
         Persist();
     }
@@ -1291,11 +1378,10 @@ public partial class MainWindow : Window
     private void QuestSearchBox_TextChanged(object? sender, TextChangedEventArgs e)
     {
         if (!_initialized || _suppressQuestEvents) return;
-        _deferQuestSort = false;
         RefreshQuestScope();
     }
 
-    /// <summary>Two independent lists in the drawer: side tasks and main-story chapters.</summary>
+    /// <summary>Two independent tabs in the drawer: the trader task board and main-story chapters.</summary>
     private void QuestTab_Click(object? sender, RoutedEventArgs e)
     {
         if (sender is not Button { Tag: string tab }) return;
@@ -1306,26 +1392,20 @@ public partial class MainWindow : Window
         try { QuestSearchBox.Text = ""; }
         finally { _suppressQuestEvents = false; }
         ApplyQuestTab();
-        if (_initialized)
-        {
-            _deferQuestSort = false;
-            RefreshQuestScope();
-        }
+        RefreshQuestScope();
     }
 
     private void ApplyQuestTab()
     {
         var side = _questTab != "story";
-        QuestListHost.IsVisible = side;
-        StoryListHost.IsVisible = !side;
-        QuestSideFilters.IsVisible = side;
+        TrackerBoard.IsVisible = side;
+        StoryPane.IsVisible = !side;
         StoryHideDoneCheck.IsVisible = !side;
-        QuestSearchBox.Watermark = side
-            ? "搜索支线任务（名称 / 商人）"
-            : "搜索剧情章节 / 目标";
+        QuestPanelTitle.Text = side ? "任务看板" : "剧情任务";
+        QuestSearchBox.Watermark = side ? "搜索剧情章节 / 目标" : "搜索剧情章节 / 目标";
         StyleTab(QuestSideTabButton, side);
         StyleTab(QuestStoryTabButton, !side);
-        RefreshQuestCounts();
+        if (!side) RefreshStoryChrome();
     }
 
     private static void StyleTab(Button button, bool active)
@@ -1346,64 +1426,8 @@ public partial class MainWindow : Window
         _quests.HideDoneStories = _settings.StoryHideDone;
         _quests.RefreshStoryView();
         Persist();
-        RefreshQuestCounts();
+        RefreshStoryChrome();
         SyncQuestMarkers();
-    }
-
-    /// <summary>全部 / 未完成 / 已完成 — the completed view is the progress log.</summary>
-    private void QuestFilter_Click(object? sender, RoutedEventArgs e)
-    {
-        if (sender is not Button { Tag: string tag } || !int.TryParse(tag, out var filter)) return;
-        filter = Math.Clamp(filter, 0, 2);
-        if (_settings.QuestFilter == filter) return;
-        _settings.QuestFilter = filter;
-        Persist();
-        UpdateQuestFilterButtons();
-        _deferQuestSort = false;
-        RefreshQuestScope();
-    }
-
-    private void UpdateQuestFilterButtons()
-    {
-        var active = Math.Clamp(_settings.QuestFilter, 0, 2);
-        foreach (var (button, filter) in new[]
-                 {
-                     (QuestFilterAllButton, 0),
-                     (QuestFilterOpenButton, 1),
-                     (QuestFilterDoneButton, 2),
-                 })
-        {
-            if (button is null) continue;
-            var on = filter == active;
-            button.FontWeight = on ? FontWeight.SemiBold : FontWeight.Normal;
-            button.Opacity = 1.0;
-            button.Background = on
-                ? Palette.Brush(Palette.Accent)
-                : Avalonia.Media.Brushes.Transparent;
-            button.Foreground = on
-                ? Palette.Brush(Palette.TextOnAccent)
-                : Palette.Brush(Palette.TextSecondary);
-        }
-    }
-
-    private void QuestFollowMapCheck_Click(object? sender, RoutedEventArgs e)
-    {
-        if (!_initialized || _suppressQuestEvents) return;
-        _settings.QuestFollowsMap = QuestFollowMapCheck.IsChecked == true;
-        Persist();
-        _deferQuestSort = false;
-        RefreshQuestScope();
-    }
-
-    /// <summary>
-    /// Switch the task system's raid mode (PVP / PVP S / PVE). Each mode has its
-    /// own checklist file, so this reloads progress, re-filters the roster and
-    /// re-pushes tracked markers. Map and display settings are unaffected.
-    /// </summary>
-    private void QuestMode_Click(object? sender, RoutedEventArgs e)
-    {
-        if (sender is not Button { Tag: string mode }) return;
-        SwitchQuestMode(mode);
     }
 
     private void SwitchQuestMode(string mode)
@@ -1418,10 +1442,8 @@ public partial class MainWindow : Window
         // mode switch silently swaps BEAR for USEC when that is what the other
         // mode is set to.
         _quests.SetMode(normalized);
-        _deferQuestSort = false;
-        UpdateQuestModeButtons();
         RefreshQuestScope();
-        RefreshQuestCounts();
+        TrackerBoard.RefreshFromHost();
         _trackerWindow?.RefreshFromHost();
         if (_quests.LoadWarning is not null) ShowToast(_quests.LoadWarning);
         // A mode that has never been asked about still needs its character.
@@ -1434,100 +1456,17 @@ public partial class MainWindow : Window
         if (value.Length == 0) return;
         _settings.SetFactionFor(_settings.QuestMode, value);
         _quests.SetFactions(_settings.QuestFaction);
-        _deferQuestSort = false;
-        UpdateQuestFactionButtons();
-        UpdateQuestModeButtons();
         RefreshQuestScope();
-        RefreshQuestCounts();
         PersistNow();
+        TrackerBoard.RefreshFromHost();
         _trackerWindow?.RefreshFromHost();
     }
 
-    /// <summary>Reflect the active raid mode on the panel's three-way switch.</summary>
-    private void UpdateQuestModeButtons()
-    {
-        var active = QuestModes.Normalize(_settings.QuestMode);
-        foreach (var (button, mode) in new[]
-                 {
-                     (QuestModePvpButton, QuestModes.Pvp),
-                     (QuestModePvpsButton, QuestModes.Pvps),
-                     (QuestModePveButton, QuestModes.Pve),
-                 })
-        {
-            if (button is null) continue;
-            var on = mode == active;
-            button.FontWeight = on ? FontWeight.SemiBold : FontWeight.Normal;
-            button.Opacity = 1.0;
-            button.Background = on
-                ? Palette.Brush(Palette.Accent)
-                : Avalonia.Media.Brushes.Transparent;
-            button.Foreground = on
-                ? Palette.Brush(Palette.TextOnAccent)
-                : Palette.Brush(Palette.TextSecondary);
-            ToolTip.SetTip(button, $"切换任务模式（{QuestModes.Label(mode)}）");
-        }
-        UpdateQuestFactionButtons();
-    }
-
-    /// <summary>
-    /// Reflect the active mode's faction on the drawer's two-way switch. The
-    /// faction belongs to the MODE, so this is re-run after a mode switch too.
-    /// </summary>
-    private void UpdateQuestFactionButtons()
-    {
-        var active = QuestFactions.Normalize(_settings.FactionFor(_settings.QuestMode));
-        foreach (var (button, faction) in new[]
-                 {
-                     (QuestFactionBearButton, QuestFactions.Bear),
-                     (QuestFactionUsecButton, QuestFactions.Usec),
-                 })
-        {
-            if (button is null) continue;
-            var on = faction == active;
-            button.FontWeight = on ? FontWeight.SemiBold : FontWeight.Normal;
-            button.Opacity = 1.0;
-            button.Background = on
-                ? Palette.Brush(Palette.Accent)
-                : Avalonia.Media.Brushes.Transparent;
-            button.Foreground = on
-                ? Palette.Brush(Palette.TextOnAccent)
-                : Palette.Brush(Palette.TextSecondary);
-        }
-    }
-
-    /// <summary>
-    /// Switch the current mode's player faction. Progress is NOT touched: the
-    /// checklist file belongs to the mode, and both variants of a chain are
-    /// still tickable - only what the list shows changes.
-    /// </summary>
-    private void QuestFaction_Click(object? sender, RoutedEventArgs e)
-    {
-        if (sender is not Button button || button.Tag is not string faction) return;
-
-        var value = QuestFactions.Normalize(faction);
-        if (value.Length == 0) return;
-        if (value == _settings.FactionFor(_settings.QuestMode)) return;
-
-        _settings.SetFactionFor(_settings.QuestMode, value);
-        _quests.SetFactions(_settings.QuestFaction);
-        _deferQuestSort = false;
-        UpdateQuestFactionButtons();
-        UpdateQuestModeButtons();
-        RefreshQuestScope();
-        RefreshQuestCounts();
-        Persist();
-    }
-
-    /// <summary>
-    /// Ask for the faction once per raid mode and persist the answer. Closing
-    /// the dialog without picking keeps BEAR (the default) so the list is never
-    /// left unfiltered forever; the toast says where to change it.
-    /// </summary>
     private async Task EnsureFactionChosenAsync()
     {
         if (_settings.FactionFor(_settings.QuestMode).Length > 0)
         {
-            UpdateQuestFactionButtons();
+            TrackerBoard.RefreshFromHost();
             return;
         }
 
@@ -1548,51 +1487,28 @@ public partial class MainWindow : Window
         var fallback = value.Length == 0;
         _settings.SetFactionFor(_settings.QuestMode, fallback ? QuestFactions.Bear : value);
         _quests.SetFactions(_settings.QuestFaction);
-        UpdateQuestFactionButtons();
-        UpdateQuestModeButtons();
-        _deferQuestSort = false;
         RefreshQuestScope();
-        RefreshQuestCounts();
         PersistNow();
+        TrackerBoard.RefreshFromHost();
 
         if (fallback)
-            ShowToast($"已先按 BEAR 处理；任务抽屉里可以改成 USEC（{QuestModes.Label(_settings.QuestMode)} 单独记）");
+            ShowToast($"已先按 BEAR 处理；任务看板里可以改成 USEC（{QuestModes.Label(_settings.QuestMode)} 单独记）");
         _trackerWindow?.RefreshFromHost();
     }
 
-    /// <summary>Recompute the quest list for the current map + search + filter.
-    /// A jump sets <see cref="_deferQuestSort"/> so every refresh caused by the
-    /// map switch keeps the current row order; the next user-driven refresh
-    /// (filter, search, drawer open) resets it and re-sorts normally.</summary>
-    private bool _deferQuestSort;
-
+    /// <summary>
+    /// Recompute the story tab and map markers after a mode, faction, map,
+    /// search or settings change. Side tasks are rendered by the embedded
+    /// trader board (which refreshes through RefreshFromHost), so the old
+    /// flat list's map/filter query is no longer involved.
+    /// </summary>
     private void RefreshQuestScope()
     {
-        if (_currentMap is null) return;
-        var query = QuestSearchBox.Text ?? "";
-        _quests.SetMap(_currentMap.Key, _settings.QuestFollowsMap);
-        if (_questTab == "story")
-        {
-            _quests.SetStoryQuery(query);
-            _quests.RefreshStoryView();
-        }
-        else
-        {
-            _quests.SetStoryQuery("");
-            _quests.SetQuery(query);
-        }
-        _quests.SetFilter(Math.Clamp(_settings.QuestFilter, 0, 2));
-        if (_deferQuestSort)
-        {
-            // Keep row order: just re-bind tracking/completion state.
-            foreach (var row in _quests.VisibleQuests)
-                row.RefreshState(_quests.IsCompleted(row.Id), _quests.IsTracked(row.Id));
-            RefreshQuestCounts();
-            SyncQuestMarkers();
-            return;
-        }
-        _quests.Apply();
-        RefreshQuestCounts();
+        _quests.SetMap(_currentMap?.Key, _settings.QuestFollowsMap);
+        _quests.SetStoryQuery(_questTab == "story" ? QuestSearchBox.Text ?? "" : "");
+        _quests.HideDoneStories = _settings.StoryHideDone;
+        _quests.RefreshStoryView();
+        RefreshStoryChrome();
         SyncQuestMarkers();
     }
 
@@ -1601,7 +1517,7 @@ public partial class MainWindow : Window
     {
         if (sender is not CheckBox { DataContext: StoryRow row } box) return;
         _quests.SetStoryDone(row.Id, box.IsChecked == true);
-        RefreshQuestCounts();
+        RefreshStoryChrome();
 
         // With 「隐藏已完成」 on, the row has to leave the list. Post it so the
         // click finishes on a live container instead of being torn down inside
@@ -1635,7 +1551,7 @@ public partial class MainWindow : Window
         _settings.StorySelectedObjective = _quests.SelectedStoryObjective;
         Persist();
         SyncQuestMarkers();
-        RefreshQuestCounts();
+        RefreshStoryChrome();
     }
 
     /// <summary>剧情子目标勾选：写回进度，章节状态由 service 反推。</summary>
@@ -1643,42 +1559,23 @@ public partial class MainWindow : Window
     {
         if (sender is not CheckBox { Tag: StoryObjective objective } box) return;
         _quests.SetStoryObjectiveDone(objective.Id, box.IsChecked == true);
-        RefreshQuestCounts();
+        RefreshStoryChrome();
 
         // Hide-done folds the ticked objective away; post so the click finishes
         // on a live container.
         if (_quests.HideDoneStories) Dispatcher.UIThread.Post(_quests.RefreshStoryView);
     }
 
-    private void RefreshQuestCounts()
+    /// <summary>Drawer-header text for the story tab, plus its empty-state hint.</summary>
+    private void RefreshStoryChrome()
     {
-        var total = _quests.TotalCount;
-        var completed = _quests.CompletedCount;
-        var shown = _quests.VisibleQuests.Count;
+        if (QuestCountText is null) return;
         var storyShown = _quests.StoryView.Count;
         var storyTab = _questTab == "story";
-        if (QuestEmptyText is not null)
-        {
-            QuestEmptyText.IsVisible = !storyTab && shown == 0;
-            QuestEmptyText.Text = Math.Clamp(_settings.QuestFilter, 0, 2) switch
-            {
-                2 => "当前模式 / 阵营还没有标记为已完成的任务",
-                1 => "当前模式 / 阵营的任务都已完成",
-                _ => "没有匹配的支线任务",
-            };
-        }
-        if (StoryEmptyText is not null) StoryEmptyText.IsVisible = storyTab && storyShown == 0;
-        var scope = _quests.Searching || !_settings.QuestFollowsMap
-            ? "全部地图"
-            : _currentMap?.DisplayName ?? "全部地图";
-        QuestPanelTitle.Text = storyTab ? "剧情任务" : "支线任务";
-        QuestSectionTitle.Text = $"支线任务  {shown}";
+        StoryEmptyText.IsVisible = storyTab && storyShown == 0;
         StorySectionTitle.Text = $"剧情章节  {storyShown}";
-        QuestCountText.Text = storyTab
-            ? $"主线章节 · {_quests.StoryDoneCount}/{_quests.Chapters.Count} 章已完成 · 目标 {_quests.StoryObjectiveDoneCount} 个已完成"
-            : (Math.Clamp(_settings.QuestFilter, 0, 2) == 2
-                ? $"全部地图 · 已标记完成 {shown} 条 · 当前范围 {completed}/{total} · 按商人发布"
-                : $"{scope} · 显示 {shown} · 已完成 {completed}/{total} · 按商人发布");
+        QuestCountText.Text =
+            $"主线章节 · {_quests.StoryDoneCount}/{_quests.Chapters.Count} 章已完成 · 目标 {_quests.StoryObjectiveDoneCount} 个已完成";
         StoryLocationHint.Text = StorySelectionHint();
     }
 
@@ -1703,7 +1600,7 @@ public partial class MainWindow : Window
         _settings.StorySelectedChapter = _quests.SelectedStoryChapter;
         _settings.StorySelectedObjective = "";
         Persist();
-        RefreshQuestCounts();
+        RefreshStoryChrome();
         SyncQuestMarkers();
     }
 
@@ -1720,7 +1617,7 @@ public partial class MainWindow : Window
         _settings.StorySelectedChapter = chapter;
         _settings.StorySelectedObjective = _quests.SelectedStoryObjective;
         Persist();
-        RefreshQuestCounts();
+        RefreshStoryChrome();
         SyncQuestMarkers();
         if (next.Length > 0 && !StorySelectionHasMarker())
             ShowToast("该目标没有可显示的地图地点标记；已选中的地点可能属于其他章节步骤");
@@ -1774,137 +1671,7 @@ public partial class MainWindow : Window
         MapView.InvalidateVisual();
     }
 
-    /// <summary>Row-level refresh after a progress change so the checkbox
-    /// states stay truthful without re-sorting the list out from under the
-    /// user's cursor. The full sort re-runs on the next map/filter/search
-    /// change (see <see cref="RefreshQuestScope"/>).</summary>
-    private void RefreshQuestRowStates()
-    {
-        foreach (var row in _quests.VisibleQuests)
-            row.RefreshState(_quests.IsCompleted(row.Id), _quests.IsTracked(row.Id));
-        RefreshQuestCounts();
-        SyncQuestMarkers();
-    }
-
-    /// <summary>Per-row "标记完成 / 取消": reads the quest id from the button
-    /// tag and flips completion through the same path the old fixed detail
-    /// panel used.</summary>
-    private void ToggleQuestRowButton_Click(object? sender, RoutedEventArgs e)
-    {
-        if (sender is not Control { Tag: string questId }) return;
-        var quest = _quests.FindById(questId);
-        if (quest is null) return;
-        _selectedQuest = quest;
-        var row = _quests.VisibleQuests.FirstOrDefault(r => r.Id == questId);
-        if (row is not null)
-            row.IsCompleted = !row.IsCompleted;
-        else
-            _quests.SetCompleted(questId, !_quests.IsCompleted(questId));
-
-        // Re-run the active filter/sort: otherwise a task completed while the
-        // hide-done filter is on stays in the list and the click looks ignored.
-        _deferQuestSort = false;
-        RefreshQuestScope();
-    }
-
-    private void QuestMapImageButton_Click(object? sender, RoutedEventArgs e)
-    {
-        if (sender is not Control { Tag: string questId }) return;
-        var quest = _quests.FindById(questId);
-        if (quest is null) return;
-        _selectedQuest = quest;
-        OpenQuestMapImage();
-    }
-
-    private void QuestWikiButton_Click(object? sender, RoutedEventArgs e)
-    {
-        if (sender is not Control { Tag: string questId }) return;
-        _selectedQuest = _quests.FindById(questId);
-        OpenQuestPage();
-    }
-
     private string MapName(string key) => _repo.FindByKey(key)?.DisplayName ?? key;
-
-    /// <summary>Jump to the task's map (prompt when it spans several maps).</summary>
-    private async void QuestJumpButton_Click(object? sender, RoutedEventArgs e)
-    {
-        if (sender is not Control { Tag: string questId }) return;
-        var quest = _quests.FindById(questId);
-        if (quest is null) return;
-        var maps = quest.ZoneMaps
-            .Select(_repo.FindByKey)
-            .Where(m => m is not null)
-            .Select(m => m!)
-            .ToList();
-
-        // Objectives without coordinates still name the raid(s) they happen on;
-        // fall back to that list so hand-in/visit tasks keep a jump button.
-        if (maps.Count == 0)
-        {
-            maps = quest.Maps
-                .Select(_repo.FindByKey)
-                .Where(m => m is not null)
-                .Select(m => m!)
-                .DistinctBy(m => m.Key)
-                .ToList();
-        }
-
-        if (maps.Count == 0)
-        {
-            ShowToast("该任务没有关联地图（击杀/交付类任务）");
-            return;
-        }
-
-        MapDefinition? target;
-        if (maps.Count == 1)
-        {
-            target = maps[0];
-        }
-        else
-        {
-            target = await PickMapAsync(quest, maps);
-            if (target is null) return;
-        }
-
-        // The map switch inside NavigateToAsync refreshes the quest list; keep
-        // the current sort until the next user-driven refresh, otherwise the
-        // promoted tracked task scrolls the list and the next jump click
-        // lands on the wrong row.
-        _deferQuestSort = true;
-        await NavigateToAsync(target, remember: true);
-        if (!_quests.IsTracked(quest.Id)) _quests.SetTracked(quest.Id, true);
-
-        // ProgressChanged already re-synced the row states without re-sorting
-        // (see RefreshQuestRowStates), so the list keeps its scroll position.
-
-        // A task often scatters several zones across one map; mark every one of
-        // them and centre on the group so nothing needs a second search.
-        // Kill-area objectives only carry a polygon anchor, not a real place:
-        // jumping there would drop a confident-looking pin in the middle of a
-        // 1 km kill zone. The map still opens; it just gets no point pins.
-        var zones = quest.PointZonesFor(target.Key).ToList();
-        if (zones.Count > 0)
-        {
-            var seen = new HashSet<(int, int)>();
-            var pins = zones
-                .Where(z => seen.Add(((int)Math.Round(z.X), (int)Math.Round(z.Z))))
-                .Select((z, i) => (z.X, z.Z, i == 0 ? quest.Title : ""))
-                .ToList();
-            MapView.SetFocusPins(pins);
-            ShowToast($"已跳转到 {target.DisplayName}" + (pins.Count > 1 ? $"（{pins.Count} 个任务点）" : ""));
-        }
-        else
-        {
-            // Either no coordinates at all (hand-in tasks) or only a kill
-            // area polygon (which is not a point): say which, instead of
-            // silently drawing nothing.
-            MapView.ClearFocusPin();
-            var hasKillArea = quest.ObjectivesFor(target.Key).Any(o => o.IsKillArea && o.Zones.Count > 0);
-            ShowToast(hasKillArea
-                ? $"已跳转到 {target.DisplayName}（该任务是击杀区域，不显示单点标点）"
-                : $"已跳转到 {target.DisplayName}（该任务没有具体地点坐标）");
-        }
-    }
 
     /// <summary>Jump to the map (and calibrated marker) of one story objective.</summary>
     private async void StoryJumpButton_Click(object? sender, RoutedEventArgs e)
@@ -1926,7 +1693,7 @@ public partial class MainWindow : Window
             _settings.StorySelectedChapter = _quests.SelectedStoryChapter;
             _settings.StorySelectedObjective = _quests.SelectedStoryObjective;
             Persist();
-            RefreshQuestCounts();
+            RefreshStoryChrome();
             SyncQuestMarkers();
         }
 
@@ -2112,7 +1879,7 @@ public partial class MainWindow : Window
             // the reset back, in memory or in the board/HUD.
             _quests.Load();
             RefreshQuestScope();
-            RefreshQuestCounts();
+            TrackerBoard.RefreshFromHost();
             _trackerWindow?.RefreshFromHost();
             ShowToast(string.IsNullOrEmpty(backup)
                 ? "所选模式进度已重置（此前没有旧进度文件）。"
@@ -2126,7 +1893,7 @@ public partial class MainWindow : Window
         Persist();
         ApplySettings();
         RefreshQuestScope();
-        RefreshQuestCounts();
+        TrackerBoard.RefreshFromHost();
         _trackerWindow?.RefreshFromHost();
 
         // An import rewrote the progress files on disk; reload them so the
@@ -2136,7 +1903,8 @@ public partial class MainWindow : Window
             _quests.SetMode(_settings.QuestMode);
             _quests.Load();
             RefreshQuestScope();
-            RefreshQuestCounts();
+            TrackerBoard.RefreshFromHost();
+            _trackerWindow?.RefreshFromHost();
             if (_quests.LoadWarning is not null) ShowToast(_quests.LoadWarning);
         }
     }
@@ -2160,15 +1928,10 @@ public partial class MainWindow : Window
             _settings.ScreenshotsPath = shotDir;
         }
 
-        _suppressQuestEvents = true;
-        try
-        {
-            QuestFollowMapCheck.IsChecked = _settings.QuestFollowsMap;
-        }
-        finally
-        {
-            _suppressQuestEvents = false;
-        }
+        // Story tab settings are live-bound; the task board reads sync/auto
+        // options from the same settings object via RefreshFromHost.
+        TrackerBoard.RefreshFromHost();
+        _trackerWindow?.RefreshFromHost();
 
         _overlay?.ApplySettings(_settings);
         SyncOverlayPlayer();
@@ -2265,6 +2028,9 @@ public partial class MainWindow : Window
         }
 
         _settings.SelectedMap = _currentMap?.Key ?? _settings.SelectedMap;
+        // Embedded board owns a HUD window (its geometry must be written back)
+        // and a detached board owns its own. Close both before persisting.
+        TrackerBoard?.Cleanup();
         if (_trackerWindow is not null)
         {
             _trackerWindow.Close();
