@@ -967,6 +967,61 @@ internal static class DataChecks
             Check("xaml resource keys resolve", missing.Count == 0, string.Join("; ", missing));
         }
 
+        // ---- offline task tracker snapshot ---------------------------------
+        var trackerPath = Path.Combine(assets, "task-tracker.json");
+        Check("task-tracker.json exists", File.Exists(trackerPath));
+        QuestTrackerDatabase? tracker = null;
+        if (File.Exists(trackerPath))
+        {
+            try
+            {
+                tracker = JsonSerializer.Deserialize(File.ReadAllText(trackerPath), AppJsonContext.Default.QuestTrackerDatabase);
+            }
+            catch (Exception ex) { Check("task-tracker parses", false, ex.Message); }
+        }
+        Check("task-tracker parsed", tracker is not null);
+        if (tracker is not null)
+        {
+            var roster = quests.Quests.Select(q => q.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var missing = roster.Where(id => !tracker.Tasks.ContainsKey(id)).ToList();
+            var extra = tracker.Tasks.Keys.Where(id => !roster.Contains(id)).ToList();
+            Check("task-tracker metadata present", tracker.GeneratedAt.Length > 0 && tracker.Source.Length > 0);
+            Check("task-tracker covers current quest roster", missing.Count == 0 && extra.Count == 0,
+                $"missing={missing.Count} extra={extra.Count}");
+            var tiers = tracker.Tasks.Values.GroupBy(t => t.Tier).ToDictionary(g => g.Key, g => g.Count());
+            int Tier(string key) => tiers.TryGetValue(key, out var n) ? n : 0;
+            var validTiers = new HashSet<string> { "ll1", "ll2", "ll3", "ll4", "core", "unknown" };
+            Check("task-tracker tiers valid", tracker.Tasks.Values.All(t => validTiers.Contains(t.Tier)));
+            Check("task-tracker factions valid", tracker.Tasks.Values.All(t => t.Faction is "" or "bear" or "usec"));
+            Check("task-tracker tiers populated",
+                Tier("core") > 30 && Tier("ll1") > 10 && Tier("ll2") > 10 && Tier("ll3") > 10 && Tier("ll4") > 10,
+                $"ll1={Tier("ll1")} ll2={Tier("ll2")} ll3={Tier("ll3")} ll4={Tier("ll4")} core={Tier("core")} unknown={Tier("unknown")}");
+            Check("task-tracker unknown tier below 20%", tracker.Tasks.Count > 0 && Tier("unknown") * 5 < tracker.Tasks.Count,
+                $"unknown={Tier("unknown")}/{tracker.Tasks.Count}");
+            var invalidPrereq = new List<string>();
+            var badNeed = new List<string>();
+            var selfRef = new List<string>();
+            foreach (var (id, entry) in tracker.Tasks)
+            {
+                foreach (var g in entry.Prerequisites ?? new())
+                {
+                    if (g.Kind is not ("complete" or "accept")) invalidPrereq.Add(id + ":kind=" + g.Kind);
+                    foreach (var dep in g.Tasks ?? new())
+                    {
+                        if (!roster.Contains(dep) || !tracker.Tasks.ContainsKey(dep)) invalidPrereq.Add(id + "->" + dep);
+                        if (dep.Equals(id, StringComparison.OrdinalIgnoreCase)) selfRef.Add(id);
+                    }
+                    var count = g.Tasks?.Count ?? 0;
+                    if (count == 0 || g.Need < 1 || g.Need > count) badNeed.Add($"{id}:{g.Need}/{count}");
+                }
+            }
+            Check("task-tracker prerequisite ids resolve", invalidPrereq.Count == 0, string.Join(",", invalidPrereq.Take(4)));
+            Check("task-tracker prerequisite needs valid", badNeed.Count == 0, string.Join(",", badNeed.Take(4)));
+            Check("task-tracker has no self prerequisite", selfRef.Count == 0, string.Join(",", selfRef.Take(4)));
+            Check("task-tracker follows quest mode tagging",
+                quests.Quests.All(q => q.Modes.Count > 0) && tracker.Tasks.Count == quests.Quests.Count);
+        }
+
         if (_known > 0)
             Console.WriteLine($"\n{_known} known defect(s) reported above - see AGENTS.md section 7");
         Console.WriteLine(_failures == 0 ? "\nALL CHECKS PASSED" : $"\n{_failures} CHECK(S) FAILED");

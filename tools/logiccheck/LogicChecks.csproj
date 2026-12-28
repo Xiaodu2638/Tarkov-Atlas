@@ -17,6 +17,7 @@
     <Compile Include="..\..\TarkovAtlas\Models\SiteMarkerModels.cs" Link="Models\SiteMarkerModels.cs" />
     <Compile Include="..\..\TarkovAtlas\Models\QuestModels.cs" Link="Models\QuestModels.cs" />
     <Compile Include="..\..\TarkovAtlas\Models\AppSettings.cs" Link="Models\AppSettings.cs" />
+    <Compile Include="..\..\TarkovAtlas\Models\QuestTrackerModels.cs" Link="Models\QuestTrackerModels.cs" />
     <Compile Include="..\..\TarkovAtlas\Models\MapNames.cs" Link="Models\MapNames.cs" />
     <Compile Include="..\..\TarkovAtlas\AppJsonContext.cs" Link="AppJsonContext.cs" />
     <Compile Include="..\..\TarkovAtlas\Services\SettingsService.cs" Link="Services\SettingsService.cs" />
@@ -26,6 +27,7 @@
     <Compile Include="..\..\TarkovAtlas\Services\MapRepository.cs" Link="Services\MapRepository.cs" />
     <Compile Include="..\..\TarkovAtlas\Services\LocalGuideService.cs" Link="Services\LocalGuideService.cs" />
     <Compile Include="..\..\TarkovAtlas\Services\ProgressBundleService.cs" Link="Services\ProgressBundleService.cs" />
+    <Compile Include="..\..\TarkovAtlas\Services\QuestTrackerService.cs" Link="Services\QuestTrackerService.cs" />
   </ItemGroup>
 
   <ItemGroup>

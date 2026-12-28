@@ -1003,6 +1003,7 @@ internal static class LogicChecks
         //     move a player's three checklists between machines; getting the
         //     round-trip or the format guard wrong loses months of progress.
         CheckProgressBundle();
+        CheckAutoComplete();
 
         Console.WriteLine(_failures == 0 ? "\nALL LOGIC CHECKS PASSED" : $"\n{_failures} LOGIC CHECK(S) FAILED");
         return _failures == 0 ? 0 : 1;
@@ -1488,6 +1489,7 @@ internal static class LogicChecks
                     {
                         Completed = new Dictionary<string, bool> { ["a"] = true, ["b"] = false },
                         Tracked = new List<string> { "a" },
+                        InProgress = new List<string> { "a" },
                         StoryDone = new List<string> { "ch1" },
                         StoryObjectiveDone = new List<string> { "o1", "o2" },
                     },
@@ -1506,6 +1508,10 @@ internal static class LogicChecks
             var parsed = ProgressBundleService.Parse(json);
             Check("progress bundle round-trips tracked tasks",
                 parsed.Modes[QuestModes.Pvp].Tracked.SequenceEqual(new[] { "a" }));
+            Check("progress bundle round-trips in-progress tasks",
+                parsed.Modes[QuestModes.Pvp].InProgress.SequenceEqual(new[] { "a" }));
+            var legacyProgress = JsonSerializer.Deserialize("{}", AppJsonContext.Default.QuestProgressFile)!;
+            Check("legacy progress without inProgress still reads", legacyProgress.InProgress.Count == 0);
             Check("progress bundle round-trips story ticks",
                 parsed.Modes[QuestModes.Pvp].StoryObjectiveDone.Count == 2);
             Check("progress bundle keeps completed flags",
@@ -1530,12 +1536,320 @@ internal static class LogicChecks
             Check("import leaves untouched modes empty rather than deleted",
                 reExported.Modes.ContainsKey(QuestModes.Pvps)
                 && reExported.Modes[QuestModes.Pvps].Completed.Count == 0);
+
+            CheckTrackerStates();
+            CheckResetIsolation(probe);
         }
         finally
         {
             Environment.SetEnvironmentVariable("TARKOVATLAS_DATA_DIR", previous);
             try { Directory.Delete(probe, true); } catch { }
         }
+    }
+
+    private static void CheckTrackerStates()
+    {
+        // Earlier checks use other QuestService instances and leave the debounced
+        // writer (600 ms) armed. Let those timers drain before this block asserts
+        // on files, or another service's legitimate save lands mid-test.
+        Thread.Sleep(800);
+        var svc = new QuestService();
+        svc.Load();
+        Check("tracker check database loaded", svc.Quests.Count > 10 && svc.LoadWarning is null,
+            svc.LoadWarning ?? svc.Quests.Count.ToString());
+        if (svc.Quests.Count < 2) return;
+        var id = svc.Quests[0].Id;
+        var second = svc.Quests[1].Id;
+        var changed = 0;
+        svc.ProgressChanged += (_, _) => changed++;
+
+        svc.SetCompleted(id, true);
+        Check("completed task is not in progress", svc.IsCompleted(id) && !svc.IsInProgress(id));
+        svc.SetInProgress(id, true);
+        Check("in-progress replaces completed", !svc.IsCompleted(id) && svc.IsInProgress(id));
+        svc.SetCompleted(id, true);
+        Check("completing clears in-progress", svc.IsCompleted(id) && !svc.IsInProgress(id));
+        svc.SetInProgress(id, false);
+        Check("clearing in-progress does not resurrect completed", svc.IsCompleted(id) && !svc.IsInProgress(id));
+
+        svc.SetTrackerState(id, QuestState.NotStarted, true);
+        Check("not started clears all state", !svc.IsCompleted(id) && !svc.IsInProgress(id) && !svc.IsTracked(id));
+        svc.SetTrackerState(id, QuestState.InProgress, true);
+        Check("sync maps in-progress to tracked", svc.IsInProgress(id) && !svc.IsCompleted(id) && svc.IsTracked(id));
+        svc.SetTrackerState(id, QuestState.Completed, true);
+        Check("sync completes and untracks", svc.IsCompleted(id) && !svc.IsInProgress(id) && !svc.IsTracked(id));
+
+        svc.SetTrackerState(id, QuestState.NotStarted, false);
+        svc.SetTracked(id, true);
+        changed = 0;
+        svc.SetTrackerState(id, QuestState.Completed, false);
+        Check("sync off leaves existing tracked mark", svc.IsCompleted(id) && svc.IsTracked(id));
+        Check("single tracker transition emits one event", changed == 1, changed.ToString());
+        svc.SetTrackerState(id, QuestState.NotStarted, false);
+        Check("sync off can clear state without losing map mark", !svc.IsCompleted(id) && !svc.IsInProgress(id) && svc.IsTracked(id));
+        svc.SetTracked(id, false);
+
+        changed = 0;
+        svc.SetTrackerState(id, QuestState.InProgress, false);
+        Check("sync off does not create tracked mark", svc.IsInProgress(id) && !svc.IsTracked(id));
+        Check("tracker in-progress emits one event", changed == 1, changed.ToString());
+
+        changed = 0;
+        svc.ApplyTrackerCompleted(new[] { id, id, second }, false);
+        Check("batch completion clears in-progress", svc.IsCompleted(id) && svc.IsCompleted(second)
+            && !svc.IsInProgress(id) && !svc.IsTracked(id));
+        Check("batch completion emits one event even with duplicate ids", changed == 1, changed.ToString());
+        changed = 0;
+        svc.ApplyTrackerCompleted(Array.Empty<string>(), false);
+        Check("empty batch emits no event", changed == 0, changed.ToString());
+
+        svc.FlushProgress();
+        // Let the debounced writer drain before ResetMode below inspects the file.
+        Thread.Sleep(700);
+        svc.SetMode(QuestModes.Pve);
+        Check("other mode does not see PVP completion", !svc.IsCompleted(id));
+        svc.SetMode(QuestModes.Pvp);
+        Check("three states survive reload from PVP file", svc.IsCompleted(id) && svc.IsCompleted(second)
+            && !svc.IsInProgress(id) && !svc.IsTracked(id),
+            $"first={svc.IsCompleted(id)} second={svc.IsCompleted(second)} inProgress={svc.IsInProgress(id)} tracked={svc.IsTracked(id)} file={File.ReadAllText(AppPaths.QuestProgressFile(QuestModes.Pvp))}");
+    }
+
+    private static void CheckResetIsolation(string probe)
+    {
+        var bundle = new ProgressBundle
+        {
+            Format = ProgressBundleFormat.Current,
+            ExportedAt = new DateTime(2026, 12, 2, 8, 30, 0),
+        };
+        bundle.Modes[QuestModes.Pvp] = new QuestProgressFile
+        {
+            Completed = new Dictionary<string, bool> { ["pvp-done"] = true },
+            InProgress = new List<string> { "pvp-doing" },
+            Tracked = new List<string> { "pvp-doing" },
+            StoryDone = new List<string> { "ch" },
+        };
+        bundle.Modes[QuestModes.Pvps] = new QuestProgressFile
+        {
+            Completed = new Dictionary<string, bool> { ["pvps-done"] = true },
+        };
+        bundle.Modes[QuestModes.Pve] = new QuestProgressFile
+        {
+            Completed = new Dictionary<string, bool> { ["pve-done"] = true },
+            InProgress = new List<string> { "pve-doing" },
+        };
+        ProgressBundleService.Import(bundle);
+        var settingsPath = AppPaths.SettingsFile;
+        var legacyPath = AppPaths.QuestProgressFile();
+        File.WriteAllText(settingsPath, "settings-sentinel");
+        File.WriteAllText(legacyPath, "legacy-sentinel");
+        var pvpPath = AppPaths.QuestProgressFile(QuestModes.Pvp);
+        var before = File.ReadAllText(pvpPath);
+
+        var (backup, summary) = ProgressBundleService.ResetMode(QuestModes.Pvp);
+        Check("reset backs up the selected PVP file", backup.Length > 0 && Directory.Exists(backup)
+            && File.Exists(Path.Combine(backup, Path.GetFileName(pvpPath))), backup);
+        Check("reset backup is byte-for-byte old progress",
+            backup.Length > 0 && File.Exists(Path.Combine(backup, Path.GetFileName(pvpPath)))
+                && File.ReadAllText(Path.Combine(backup, Path.GetFileName(pvpPath))) == before);
+        Check("reset summary describes old progress", summary.Contains("已完成 1") && summary.Contains("进行中 1"), summary);
+        var after = ProgressBundleService.Export();
+        Check("reset empties all PVP counters", after.Modes[QuestModes.Pvp].Completed.Count == 0
+            && after.Modes[QuestModes.Pvp].InProgress.Count == 0
+            && after.Modes[QuestModes.Pvp].Tracked.Count == 0
+            && after.Modes[QuestModes.Pvp].StoryDone.Count == 0);
+        Check("reset leaves PVPS progress intact",
+            after.Modes[QuestModes.Pvps].Completed.TryGetValue("pvps-done", out var keepPvps) && keepPvps);
+        Check("reset leaves PVE progress intact",
+            after.Modes[QuestModes.Pve].Completed.TryGetValue("pve-done", out var keepPve) && keepPve
+            && after.Modes[QuestModes.Pve].InProgress.SequenceEqual(new[] { "pve-doing" }));
+        Check("reset leaves settings and legacy progress untouched",
+            File.ReadAllText(settingsPath) == "settings-sentinel" && File.ReadAllText(legacyPath) == "legacy-sentinel");
+        // Missing PVP file must stay missing-to-service instead of reseeding from legacy.
+        var svc = new QuestService();
+        svc.Load();
+        svc.SetFactions(new Dictionary<string, string> { [QuestModes.Pvp] = "bear" });
+        svc.SetMode(QuestModes.Pvp);
+        Check("reset PVP does not reseed from legacy checklist", !svc.IsCompleted("pvp-done") && svc.TotalCount > 0);
+
+        var pvpsPath = AppPaths.QuestProgressFile(QuestModes.Pvps);
+        File.Delete(pvpsPath);
+        var (missingBackup, _) = ProgressBundleService.ResetMode(QuestModes.Pvps);
+        Check("reset without an old file writes a fresh empty file",
+            missingBackup.Length == 0 && File.Exists(pvpsPath)
+            && ProgressBundleService.Export().Modes[QuestModes.Pvps].Completed.Count == 0);
+
+        var invalidMode = false;
+        try { ProgressBundleService.ResetMode("nightmare"); }
+        catch (ArgumentException) { invalidMode = true; }
+        Check("reset rejects an unknown mode", invalidMode);
+
+        var pvePath = AppPaths.QuestProgressFile(QuestModes.Pve);
+        File.WriteAllText(pvePath, "{broken-progress");
+        Check("damaged progress summary warns before reset", ProgressBundleService.DescribeMode(QuestModes.Pve).Contains("无法读取"));
+        var (badBackup, _) = ProgressBundleService.ResetMode(QuestModes.Pve);
+        Check("damaged file is backed up before reset",
+            badBackup.Length > 0
+            && File.ReadAllText(Path.Combine(badBackup, Path.GetFileName(pvePath))) == "{broken-progress");
+        Check("reset after damage leaves valid empty progress", ProgressBundleService.Export().Modes[QuestModes.Pve].Completed.Count == 0);
+        CheckPendingWriteSafety();
+    }
+
+    private static void CheckPendingWriteSafety()
+    {
+        // Reproduce the reset race without sleeping before the reset: a task is
+        // ticked (scheduling the 600 ms debounce), then the selected mode is
+        // reset and the live service reloads. The stale timer must not resurrect
+        // the progress that reset just backed up and deleted.
+        var svc = new QuestService();
+        svc.Load();
+        svc.SetMode(QuestModes.Pvp);
+        if (svc.Quests.Count < 2) return;
+        var a = svc.Quests[0].Id;
+        var b = svc.Quests[1].Id;
+        svc.SetTrackerState(a, QuestState.Completed, true);
+        ProgressBundleService.ResetMode(QuestModes.Pvp);
+        svc.Load();
+        Check("live service clears state immediately after reset", !svc.IsCompleted(a) && svc.CompletedCount == 0);
+        Thread.Sleep(850);
+        var afterReset = ProgressBundleService.Export();
+        Check("stale debounce cannot write old progress after reset reload",
+            afterReset.Modes[QuestModes.Pvp].Completed.Count == 0
+            && afterReset.Modes[QuestModes.Pvp].Tracked.Count == 0);
+
+        // Pending edits belong to the mode that was left. Switching must flush
+        // them to PVP before PVE is loaded; otherwise the old timer may write
+        // the new mode's dictionary into PVP's file.
+        svc.SetTrackerState(a, QuestState.Completed, true);
+        svc.SetMode(QuestModes.Pve);
+        svc.SetTrackerState(b, QuestState.InProgress, true);
+        svc.SetMode(QuestModes.Pvp);
+        Thread.Sleep(850);
+        var modes = ProgressBundleService.Export();
+        Check("mode switch flushes pending edits to the mode being left",
+            modes.Modes[QuestModes.Pvp].Completed.ContainsKey(a)
+            && !modes.Modes[QuestModes.Pvp].Completed.ContainsKey(b)
+            && !modes.Modes[QuestModes.Pvp].InProgress.Contains(b));
+        Check("mode switch flushes pending edits to the new mode separately",
+            modes.Modes[QuestModes.Pve].InProgress.Contains(b)
+            && !modes.Modes[QuestModes.Pve].Completed.ContainsKey(a)
+            && !modes.Modes[QuestModes.Pve].Completed.ContainsKey(b));
+
+        // Startup sets the saved mode BEFORE the first Load. CurrentMode still
+        // defaults to PVP then, so flushing eagerly there would replace the
+        // player's real PVP file with the empty, not-yet-loaded in-memory sets.
+        var beforeStartup = File.ReadAllText(AppPaths.QuestProgressFile(QuestModes.Pvp));
+        var startup = new QuestService();
+        startup.SetMode(QuestModes.Pve);
+        startup.Load();
+        Check("startup into another mode keeps saved PVP progress", File.ReadAllText(AppPaths.QuestProgressFile(QuestModes.Pvp)) == beforeStartup
+            && ProgressBundleService.Export().Modes[QuestModes.Pvp].Completed.ContainsKey(a)
+            && startup.CurrentMode == QuestModes.Pve && !startup.IsCompleted(a));
+    }
+
+    private static QuestTrackerEntry E(string tier, string faction, params (string Kind, int Need, string[] Tasks)[] groups) => new()
+    {
+        Tier = tier,
+        Faction = faction,
+        Prerequisites = groups.Select(g => new TrackerPrereqGroup
+        {
+            Kind = g.Kind, Need = g.Need, Tasks = g.Tasks.ToList(),
+        }).ToList(),
+    };
+
+    private static void CheckAutoComplete()
+    {
+        var entries = new Dictionary<string, QuestTrackerEntry>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["T"] = E("core", "bear", ("complete", 1, new[] { "A" })),
+            ["A"] = E("ll1", "bear", ("complete", 1, new[] { "B" }), ("accept", 1, new[] { "OnlyAccept" })),
+            ["B"] = E("ll1", "", ("complete", 1, new[] { "C" })),
+            ["C"] = E("core", "usec"),
+            ["OnlyAccept"] = E("ll2", "bear"),
+        };
+        var all = entries.Keys.Concat(new[] { "Out" }).ToArray();
+        var chain = QuestTrackerService.AutoComplete("T", all, new[] { "T" }, Array.Empty<string>(), entries);
+        Check("chain fills transitive complete prerequisites", chain.Fill.SequenceEqual(new[] { "A", "B", "C" }), string.Join(",", chain.Fill));
+        Check("chain leaves accept-only prerequisites alone", !chain.Fill.Contains("OnlyAccept"));
+        Check("successful chain reports no unmet slots", chain.Unmet == 0, chain.Unmet.ToString());
+        var filled = new HashSet<string>(chain.Fill) { "T" };
+        Check("completed or target tasks are never suggested", !chain.Fill.Contains("T") && !chain.Fill.Contains("OnlyAccept"));
+
+        var diamond = new Dictionary<string, QuestTrackerEntry>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["D"] = E("ll1", "", ("complete", 2, new[] { "L", "R" })),
+            ["L"] = E("ll1", "", ("complete", 1, new[] { "Shared" })),
+            ["R"] = E("ll1", "", ("complete", 1, new[] { "Shared" })),
+            ["Shared"] = E("core", "", ("complete", 1, new[] { "D" })),
+        };
+        var graph = QuestTrackerService.AutoComplete("D", diamond.Keys, new[] { "D" }, Array.Empty<string>(), diamond);
+        Check("diamond and cycle fill once each", graph.Fill.Count == 3 && graph.Fill.Distinct().Count() == 3
+            && graph.Fill.SequenceEqual(new[] { "L", "Shared", "R" }), string.Join(",", graph.Fill));
+
+        var multi = new Dictionary<string, QuestTrackerEntry>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["M"] = E("ll2", "", ("complete", 2, new[] { "A", "B", "C" }), ("complete", 1, new[] { "D" })),
+            ["A"] = E("ll1", ""), ["B"] = E("ll1", ""), ["C"] = E("ll1", ""), ["D"] = E("ll1", ""),
+        };
+        var m = QuestTrackerService.AutoComplete("M", multi.Keys, new[] { "M" }, Array.Empty<string>(), multi);
+        Check("need-two fills only missing slots then next group", m.Fill.SequenceEqual(new[] { "A", "B", "D" }) && m.Unmet == 0,
+            string.Join(",", m.Fill));
+        var mScope = QuestTrackerService.AutoComplete("M", new[] { "M", "A", "B", "C" }, new[] { "M" }, Array.Empty<string>(), multi);
+        Check("out-of-scope prerequisites remain unmet", mScope.Fill.SequenceEqual(new[] { "A", "B" }) && mScope.Unmet == 1,
+            $"{string.Join(",", mScope.Fill)} unmet={mScope.Unmet}");
+        var mPartial = QuestTrackerService.AutoComplete("M", multi.Keys, new[] { "M", "A" }, Array.Empty<string>(), multi);
+        Check("partially met group reports only remaining unmet slots", mPartial.Fill.SequenceEqual(new[] { "B", "D" }) && mPartial.Unmet == 0,
+            $"{string.Join(",", mPartial.Fill)} unmet={mPartial.Unmet}");
+
+        var f = new Dictionary<string, QuestTrackerEntry>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["F"] = E("ll2", "bear", ("complete", 1, new[] { "Usec", "Neutral", "Unknown", "Doing" })),
+            ["Usec"] = E("ll1", "usec"), ["Neutral"] = E("ll1", ""), ["Unknown"] = E("ll1", ""),
+            ["Doing"] = E("ll1", ""),
+        };
+        var choice = QuestTrackerService.AutoComplete("F", f.Keys, new[] { "F" }, new[] { "Doing" }, f);
+        Check("in-progress candidate chosen first", choice.Fill.SequenceEqual(new[] { "Doing" }), string.Join(",", choice.Fill));
+        var faction = QuestTrackerService.AutoComplete("F", f.Keys, new[] { "F" }, Array.Empty<string>(), f);
+        Check("known neutral beats unknown; opposite faction excluded", faction.Fill.SequenceEqual(new[] { "Neutral" }),
+            string.Join(",", faction.Fill));
+
+        var missing = new Dictionary<string, QuestTrackerEntry>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["N"] = E("ll2", "", ("complete", 2, new[] { "Known", "Absent" })),
+            ["Known"] = E("ll1", ""),
+        };
+        var unmet = QuestTrackerService.AutoComplete("N", missing.Keys, new[] { "N" }, Array.Empty<string>(), missing);
+        Check("missing prerequisite definition still fills what is known and counts unmet",
+            unmet.Fill.SequenceEqual(new[] { "Known" }) && unmet.Unmet == 1, $"{string.Join(",", unmet.Fill)} unmet={unmet.Unmet}");
+        var targetMissing = QuestTrackerService.AutoComplete("None", all, Array.Empty<string>(), Array.Empty<string>(), entries);
+        Check("unknown target is a safe no-op", targetMissing.Fill.Count == 0 && targetMissing.Unmet == 0);
+        var nullEntries = QuestTrackerService.AutoComplete("T", all, new[] { "T" }, Array.Empty<string>(), null);
+        Check("missing definition map is a safe no-op", nullEntries.Fill.Count == 0 && nullEntries.Unmet == 0);
+
+        var settings = new AppSettings();
+        Check("tracker settings default to safe useful values",
+            settings.AutoCompletePrerequisites && settings.TrackerSyncMap && !settings.ShowTaskHud
+            && settings.TaskHudX is null && settings.TaskHudY is null && settings.TaskHudWidth is null && settings.TaskHudHeight is null);
+        settings.TaskHudWidth = 20;
+        settings.TaskHudHeight = 5000;
+        settings.TaskHudX = 30000;
+        settings.TaskHudY = -30000;
+        settings.Normalize();
+        Check("HUD size and coordinates are clamped when normalized",
+            settings.TaskHudWidth == 240 && settings.TaskHudHeight == 800
+            && settings.TaskHudX == 20000 && settings.TaskHudY == -20000);
+        settings.QuestMode = "pve";
+        settings.QuestFaction["pvp"] = "bear";
+        settings.Normalize();
+        Check("mode normalizes and missing faction picks stay absent",
+            settings.QuestMode == QuestModes.Pve && !settings.QuestFaction.ContainsKey(QuestModes.Pvps));
+        settings.QuestMode = QuestModes.Pvp;
+        var clone = settings.Clone();
+        clone.TaskHudX = 1;
+        Check("settings clone owns its HUD and mode fields", settings.TaskHudX == 20000 && clone.TaskHudX == 1);
+        var defaults = new AppSettings { TaskHudWidth = 10, TaskHudHeight = 2 };
+        defaults.Normalize();
+        Check("absent HUD dimensions receive default clamped size", defaults.TaskHudWidth == 240 && defaults.TaskHudHeight == 140,
+            $"{defaults.TaskHudWidth}x{defaults.TaskHudHeight}");
     }
 
     private static bool ParseThrows(string json)

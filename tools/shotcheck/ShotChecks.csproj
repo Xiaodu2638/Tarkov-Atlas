@@ -20,6 +20,7 @@
     <Compile Include="..\..\TarkovAtlas\Models\SiteMarkerModels.cs" Link="SiteMarkerModels.cs" />
     <Compile Include="..\..\TarkovAtlas\Models\MapNames.cs" Link="MapModels\MapNames.cs" />
     <Compile Include="..\..\TarkovAtlas\Models\QuestModels.cs" Link="QuestModels.cs" />
+    <Compile Include="..\..\TarkovAtlas\Models\QuestTrackerModels.cs" Link="QuestTrackerModels.cs" />
     <Compile Include="..\..\TarkovAtlas\Services\SettingsService.cs" Link="SettingsService.cs" />
     <Compile Include="..\..\TarkovAtlas\AppJsonContext.cs" Link="AppJsonContext.cs" />
   </ItemGroup>
