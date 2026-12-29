@@ -32,6 +32,10 @@ namespace TarkovAtlas.Controls;
     public bool ShowBtrs { get; set; } = true;
     /// <summary>Master switch for puzzle-item markers (解谜道具).</summary>
     public bool ShowPois { get; set; } = true;
+    /// <summary>Active task mode (pvp / pvps / pve). Site markers are drawn only
+    /// when their own mode list contains the corresponding site mode
+    /// (pvps maps to the site's "season" set). Empty keeps all pins.</summary>
+    public string QuestMode { get; set; } = "";
     /// <summary>Leaf site categories switched off for the current map (empty = all on).</summary>
     public HashSet<string> HiddenCategoryIds { get; set; } = new(StringComparer.Ordinal);
 
@@ -1542,7 +1546,7 @@ public sealed class MapCanvas : Control
 
     private bool SiteVisible(SiteMarker m) => SiteMarkerRules.IsVisible(
         m, Options.HiddenCategoryIds, TrackedTaskIds, Options.ShowQuestMarkers,
-        SelectedStoryChapter, SelectedStoryObjective);
+        SelectedStoryChapter, SelectedStoryObjective, Options.QuestMode);
 
     /// <summary>Deck key of the baked layer actually on screen, or null for a whole-map view.</summary>
     private string? ActiveSiteFloorKey()

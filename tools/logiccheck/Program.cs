@@ -494,9 +494,12 @@ internal static class LogicChecks
         }
 
         // Raid-mode task isolation. The roster is one tagged database:
-        //   pvp  = tasks tagged pvp (519)
-        //   pvps = pvp ∪ season (553) - season servers add a batch on top of PVP
-        //   pve  = tasks tagged pve (518, ~30 exclusive)
+        //   pvp  = tasks tagged pvp (515)
+        //   pvps = tasks tagged season (500) - the site's season roster; it is
+        //          NOT pvp ∪ season, because several variants only exist on
+        //          one side (Christmas Dinner has a PVP/PVE copy and a season
+        //          copy) and ~30 PVP-zone tasks are missing from the season list
+        //   pve  = tasks tagged pve (515, ~30 exclusive)
         // The counts only have to be sane (the site decides them), but the
         // relationships must hold, and switching modes must change the roster.
         var allQuests = service.Quests.ToList();
@@ -505,8 +508,13 @@ internal static class LogicChecks
         var pveN = allQuests.Count(q => QuestModes.Matches(q, QuestModes.Pve));
         Check("pvp roster is large", pvpN > 400, pvpN.ToString());
         Check("pve roster is large", pveN > 400, pveN.ToString());
-        Check("pvps includes all pvp tasks", pvpsN >= pvpN, $"{pvpsN}/{pvpN}");
-        Check("pvps is pvp plus season-only tasks", pvpsN > pvpN, $"{pvpsN}/{pvpN}");
+        Check("pvps is the season roster", pvpsN == allQuests.Count(q => q.Modes.Contains("season")),
+            $"{pvpsN}/{allQuests.Count(q => q.Modes.Contains("season"))}");
+        Check("pvps does not inherit pvp-only tasks",
+            allQuests.Any(q => q.Modes.Contains("pvp") && !q.Modes.Contains("season")) &&
+            allQuests.Where(q => q.Modes.Contains("pvp") && !q.Modes.Contains("season"))
+                .All(q => !QuestModes.Matches(q, QuestModes.Pvps)),
+            $"{allQuests.Count(q => q.Modes.Contains("pvp") && !q.Modes.Contains("season"))} pvp-only");
         Check("pvp and pve have exclusive tasks",
             allQuests.Any(q => QuestModes.Matches(q, QuestModes.Pvp) && !QuestModes.Matches(q, QuestModes.Pve)) &&
             allQuests.Any(q => QuestModes.Matches(q, QuestModes.Pve) && !QuestModes.Matches(q, QuestModes.Pvp)),
@@ -517,6 +525,33 @@ internal static class LogicChecks
             seasonOnly.All(q => !QuestModes.Matches(q, QuestModes.Pvp)) &&
             seasonOnly.All(q => QuestModes.Matches(q, QuestModes.Pvps)),
             $"{seasonOnly.Count} season-only");
+        // A variant pair (same title, disjoint mode tags) must never share a
+        // roster. This is the 圣诞晚餐 bug: PVP S was pvp ∪ season, so the PVP
+        // copy and the season copy appeared together in the season roster.
+        var leakedVariants = new List<string>();
+        var byTitle = allQuests.GroupBy(q => q.NameEn).Where(g => g.Count() > 1);
+        foreach (var g in byTitle)
+        {
+            var list = g.ToList();
+            for (var i = 0; i < list.Count; i++)
+                for (var j = i + 1; j < list.Count; j++)
+                {
+                    if (list[i].Modes.SequenceEqual(list[j].Modes)) continue;
+                    foreach (var m in QuestModes.All)
+                        if (QuestModes.Matches(list[i], m) && QuestModes.Matches(list[j], m))
+                            leakedVariants.Add($"{g.Key}@{m}");
+                }
+        }
+        Check("same-title mode variants never share a roster", leakedVariants.Count == 0,
+            string.Join(",", leakedVariants.Take(5)));
+        var dinnerSeason = allQuests.FirstOrDefault(q =>
+            q.NameEn == "Christmas Dinner" && q.Modes.Contains("season"));
+        Check("season copy of Christmas Dinner is the only one in pvps",
+            dinnerSeason is not null &&
+            allQuests.Where(q => q.NameEn == "Christmas Dinner")
+                .Count(q => QuestModes.Matches(q, QuestModes.Pvps)) == 1 &&
+            allQuests.Where(q => q.NameEn == "Christmas Dinner")
+                .Count(q => QuestModes.Matches(q, QuestModes.Pvp)) == 1);
         Check("every task carries mode tags", allQuests.All(q => q.Modes.Count > 0),
             allQuests.Count(q => q.Modes.Count == 0).ToString());
 
@@ -524,7 +559,7 @@ internal static class LogicChecks
         Check("switching to pve narrows the roster", service.TotalCount == pveN,
             $"{service.TotalCount}/{pveN}");
         service.SetMode(QuestModes.Pvps);
-        Check("switching to pvps widens the roster", service.TotalCount == pvpsN,
+        Check("switching to pvps shows the season roster", service.TotalCount == pvpsN,
             $"{service.TotalCount}/{pvpsN}");
         service.SetMode(QuestModes.Pvp);
         Check("switching back to pvp restores the roster", service.TotalCount == pvpN,
@@ -558,6 +593,23 @@ internal static class LogicChecks
         Check("bear roster drops usec-exclusive tasks",
             usecTasks.All(q => !bearIds.Contains(q.Id)),
             usecTasks.Count(q => bearIds.Contains(q.Id)).ToString());
+        // Regression: 猎虎行动 (Tigr Safari) is a Peacekeeper USEC-exclusive
+        // task, but its faction was read from the stale tarkov.dev snapshot
+        // (empty there) and it leaked into the BEAR roster.
+        var tigr = allQuests.FirstOrDefault(q => q.NameEn == "Tigr Safari");
+        Check("Tigr Safari is in the roster, tagged USEC-only",
+            tigr is not null && tigr.Faction == QuestFactions.Usec,
+            tigr?.Faction ?? "missing");
+        Check("bear roster hides Tigr Safari",
+            tigr is not null && !bearIds.Contains(tigr.Id));
+        service.SetFactions(new Dictionary<string, string> { [QuestModes.Pvp] = QuestFactions.Usec });
+        service.Apply();
+        var usecIds = service.VisibleQuests.Select(r => r.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        Check("usec roster shows Tigr Safari",
+            tigr is not null && usecIds.Contains(tigr.Id));
+        service.SetFactions(new Dictionary<string, string> { [QuestModes.Pvp] = QuestFactions.Bear });
+        service.Apply();
+        bearIds = service.VisibleQuests.Select(r => r.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var neutralVisible = allQuests
             .Where(q => q.Faction.Length == 0 && QuestModes.Matches(q, QuestModes.Pvp))
             .Count(q => bearIds.Contains(q.Id));
@@ -1051,8 +1103,80 @@ internal static class LogicChecks
             AppJsonContext.Default.SiteMarkersManifest);
         Check("site marker manifest loads for task visibility", manifest is not null);
         if (manifest is null) return;
+        Check("site marker manifest is the mode-aware bundle", manifest.Version == 3);
 
         var all = manifest.Maps.Values.SelectMany(m => m.Markers).ToList();
+        // Task/extract pins differ per game mode (PVP S is the site's "season"
+        // set). Every pin must carry its mode list and the merged bundle must
+        // hold all three sets, otherwise PVP S silently shows the PVP exits.
+        var modeKeys = new HashSet<string>(StringComparer.Ordinal) { "pvp", "pve", "season" };
+        Check("every site marker is tagged with its game modes",
+            all.All(m => m.Modes is { Count: > 0 } && m.Modes.All(modeKeys.Contains)));
+        Check("site bundle carries mode-specific pins",
+            all.Any(m => m.Modes.SequenceEqual(new[] { "season" }))
+            && all.Any(m => m.Modes.SequenceEqual(new[] { "pvp", "pve", "season" })));
+        var sampleCustoms = manifest.Maps["customs"];
+        bool ShowsPmcExit(string title, string mode) => sampleCustoms.Markers.Any(m =>
+            m.CategoryPath == "撤离点 - PMC" && m.Title == title
+            && SiteMarkerRules.IsVisible(m, null, null, false, null, null, mode));
+        Check("PVP S shows the season customs extracts",
+            ShowsPmcExit("UN 宿舍载具撤离点（150欧元）", QuestModes.Pvps)
+            && ShowsPmcExit("ZB-1011（开局15分钟后）", QuestModes.Pvps)
+            && ShowsPmcExit("拖车停车场（携带GPS导航）", QuestModes.Pvps)
+            && ShowsPmcExit("通往储备站的铁路（单人开局10分钟后）", QuestModes.Pvps));
+        Check("PVP S hides the legacy PVP/PVE customs extracts",
+            !ShowsPmcExit("老加油站", QuestModes.Pvps)
+            && !ShowsPmcExit("走私者的船", QuestModes.Pvps)
+            && !ShowsPmcExit("走私者的地堡 (ZB-1012)", QuestModes.Pvps)
+            && !ShowsPmcExit("宿舍载具撤离点", QuestModes.Pvps)
+            && !ShowsPmcExit("ZB-1011", QuestModes.Pvps)
+            && !ShowsPmcExit("拖车停车场", QuestModes.Pvps)
+            && !ShowsPmcExit("通往储备站的铁路", QuestModes.Pvps)
+            && !ShowsPmcExit("地下室锅炉房（合作撤离）", QuestModes.Pvps));
+        Check("PVP and PVE keep the legacy customs extracts",
+            ShowsPmcExit("老加油站", QuestModes.Pvp) && ShowsPmcExit("走私者的船", QuestModes.Pvp)
+            && ShowsPmcExit("老加油站", QuestModes.Pve) && ShowsPmcExit("走私者的船", QuestModes.Pve)
+            && !ShowsPmcExit("UN 宿舍载具撤离点（150欧元）", QuestModes.Pvp)
+            && !ShowsPmcExit("UN 宿舍载具撤离点（150欧元）", QuestModes.Pve)
+            && !ShowsPmcExit("拖车停车场（携带GPS导航）", QuestModes.Pvp)
+            && !ShowsPmcExit("拖车停车场（携带GPS导航）", QuestModes.Pve));
+        Check("mode-independent customs extracts stay visible in every mode",
+            ShowsPmcExit("UN 检查站", QuestModes.Pvp) && ShowsPmcExit("UN 检查站", QuestModes.Pve)
+            && ShowsPmcExit("UN 检查站", QuestModes.Pvps));
+        Check("omitting the mode keeps every pin (older callers unchanged)",
+            ShowsPmcExit("老加油站", "") && ShowsPmcExit("UN 宿舍载具撤离点（150欧元）", ""));
+        // Per-map invariants anchored to the bundle itself: PVE shares PVP's
+        // extracts, while the season set differs exactly on the six maps that
+        // got a new season exit layout.
+        var pvpPveSame = true;
+        var differingMaps = new List<string>();
+        foreach (var (key, map) in manifest.Maps)
+        {
+            var exits = map.Markers.Where(m => m.IsExtractOrTransit).ToList();
+            var byMode = (string mode) => exits.Where(m => SiteMarkerRules.IsVisible(m, null, null, false, null, null, mode))
+                                               .Select(m => m.Title).OrderBy(t => t, StringComparer.Ordinal).ToList();
+            if (!byMode(QuestModes.Pvp).SequenceEqual(byMode(QuestModes.Pve))) pvpPveSame = false;
+            if (!byMode(QuestModes.Pvp).SequenceEqual(byMode(QuestModes.Pvps))) differingMaps.Add(key);
+        }
+        var expectedDiffering = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "ground-zero", "customs", "woods", "interchange", "shoreline", "streets-of-tarkov",
+        };
+        Check("PVE extracts equal PVP extracts on every map", pvpPveSame);
+        Check("PVP S extract layout differs only on the six season maps",
+            expectedDiffering.SetEquals(differingMaps), string.Join(", ", differingMaps));
+        var seasonOnlyTaskPin = all.FirstOrDefault(m =>
+            m.CategoryPath.StartsWith("任务相关", StringComparison.Ordinal)
+            && !string.IsNullOrWhiteSpace(m.TaskId)
+            && m.Modes.SequenceEqual(new[] { "season" }));
+        Check("a season-only task pin is mode-gated even when tracked",
+            seasonOnlyTaskPin is not null
+            && SiteMarkerRules.IsVisible(seasonOnlyTaskPin, null,
+                new HashSet<string> { seasonOnlyTaskPin.TaskId }, true, null, null, QuestModes.Pvps)
+            && !SiteMarkerRules.IsVisible(seasonOnlyTaskPin, null,
+                new HashSet<string> { seasonOnlyTaskPin.TaskId }, true, null, null, QuestModes.Pvp)
+            && !SiteMarkerRules.IsVisible(seasonOnlyTaskPin, null,
+                new HashSet<string> { seasonOnlyTaskPin.TaskId }, true, null, null, QuestModes.Pve));
         var owned = all.Where(m => !string.IsNullOrWhiteSpace(m.TaskId)).ToList();
         var taskIds = db.Quests.Select(q => q.Id).ToHashSet(StringComparer.Ordinal);
         Check("site task markers carry real task ids", owned.Count > 0 && owned.Select(m => m.TaskId).Distinct().Count() > 200,

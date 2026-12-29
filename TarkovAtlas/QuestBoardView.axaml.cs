@@ -13,6 +13,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using TarkovAtlas.Controls;
 using TarkovAtlas.Models;
 using TarkovAtlas.Services;
@@ -63,6 +64,8 @@ public partial class QuestBoardView : UserControl
     private bool _hudAdjust;
     private int _refreshDepth;
     private bool _hudSuspended;
+    /// <summary>Top-level window whose pointer presses dismiss the detail panel.</summary>
+    private TopLevel? _pointerHost;
 
     private sealed record OptionSnapshot(string Key, List<TraderFilterOption> Items, List<Quest> Scope);
 
@@ -109,6 +112,55 @@ public partial class QuestBoardView : UserControl
 
     /// <summary>Release the HUD owned by this view (host window closing).</summary>
     public void Cleanup() => CleanupOnClose();
+
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        if (_pointerHost == TopLevel.GetTopLevel(this)) return;
+        DetachPointerHost();
+        _pointerHost = TopLevel.GetTopLevel(this);
+        _pointerHost?.AddHandler(PointerPressedEvent, OnHostPointerPressed,
+            RoutingStrategies.Tunnel, handledEventsToo: true);
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        DetachPointerHost();
+        base.OnDetachedFromVisualTree(e);
+    }
+
+    private void DetachPointerHost()
+    {
+        _pointerHost?.RemoveHandler(PointerPressedEvent, OnHostPointerPressed);
+        _pointerHost = null;
+    }
+
+    /// <summary>
+    /// Clicking anywhere outside the open detail panel dismisses it. The
+    /// handler sits on the top-level window in the tunnel phase, so it also
+    /// catches clicks on the board, the trader strip, the toolbar and (in the
+    /// main window) the map around the drawer. Presses inside the panel —
+    /// its buttons, links, scrollbar — are left alone. A click on another
+    /// task card still selects that card: this runs first, then the board's
+    /// own release handler raises TaskSelected and the detail opens again for
+    /// the card that was clicked.
+    /// </summary>
+    private void OnHostPointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (_closed || !DetailHost.IsVisible || _selectedId is null) return;
+        if (e.Source is Visual source
+            && (ReferenceEquals(source, DetailHost) || DetailHost.IsVisualAncestorOf(source)))
+            return;
+        // The HUD controls in the toolbar act on the selected task and were
+        // the only way to turn the task HUD on while reading its detail
+        // panel. Dismissing the panel on press would clear the selection
+        // before their Click handler ran, leaving the checkbox inert.
+        if (e.Source is Visual hudSource
+            && (ReferenceEquals(hudSource, HudCheck) || HudCheck.IsVisualAncestorOf(hudSource)
+                || ReferenceEquals(hudSource, HudAdjustButton) || HudAdjustButton.IsVisualAncestorOf(hudSource)))
+            return;
+        CloseDetail();
+    }
 
     /// <summary>Focus and select the board's own search box (Ctrl+F in the host).</summary>
     public void FocusSearch()
@@ -491,7 +543,11 @@ public partial class QuestBoardView : UserControl
     private Window? OwnerWindow => TopLevel.GetTopLevel(this) as Window;
 
     private void CloseDetail_Click(object? sender, RoutedEventArgs e)
+        => CloseDetail();
+
+    private void CloseDetail()
     {
+        if (_selectedId is null && !DetailHost.IsVisible) return;
         _selectedId = null;
         BoardCanvas.SetSelection(null);
         HideHudKeepPreference();

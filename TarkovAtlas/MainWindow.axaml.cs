@@ -649,6 +649,7 @@ public partial class MainWindow : Window
             ShowBtrs = _settings.ShowBtrs,
             ShowLoot = _settings.ShowLoot,
             ShowPois = _settings.ShowPois,
+            QuestMode = _settings.QuestMode,
             HiddenCategoryIds = HiddenLeafIds(),
         };
         MapView.Hazards = _currentMap?.Hazards ?? new List<HazardZone>();
@@ -687,6 +688,18 @@ public partial class MainWindow : Window
         return result;
     }
 
+    /// <summary>Whole-map count of one category for the active game mode.
+    /// Extracts and task pins differ per mode (PVP S reads the site's season
+    /// set), so the sidebar badge must not keep showing the merged total
+    /// while the canvas draws only this mode's pins.</summary>
+    private int CountForMode(SiteMapData site, SiteCategory node, string mode)
+    {
+        var children = site.Categories.Where(c => c.ParentId == node.Id).ToList();
+        if (children.Count == 0)
+            return site.Markers.Count(m => m.CategoryId == node.Id && SiteMarkerRules.MatchesMode(m, mode));
+        return children.Sum(c => CountForMode(site, c, mode));
+    }
+
     /// <summary>The left map panel is the real eftarkov category tree: original names,
     /// order, icons and whole-map static totals. Parents are tri-state switches.</summary>
     private void RebuildMarkerPanel()
@@ -699,6 +712,7 @@ public partial class MainWindow : Window
         var site = _currentMap.Site;
         if (site is null) return;
         var hidden = HiddenLeafIds();
+        var mode = _settings.QuestMode;
         foreach (var row in site.Categories)
         {
             var leaves = DescendantLeaves(site, row);
@@ -734,7 +748,7 @@ public partial class MainWindow : Window
             Grid.SetColumn(label, 1); grid.Children.Add(label);
             var badge = new TextBlock
             {
-                Text = row.Count.ToString(),
+                Text = CountForMode(site, row, mode).ToString(),
                 FontSize = 11.5,
                 VerticalAlignment = VerticalAlignment.Center,
                 Margin = new Thickness(4, 0, 6, 0),
@@ -1446,6 +1460,10 @@ public partial class MainWindow : Window
         // mode switch silently swaps BEAR for USEC when that is what the other
         // mode is set to.
         _quests.SetMode(normalized);
+        // Site extract / task pins are mode-specific (PVP S -> the season
+        // server set), so the map, the marker sidebar and the overlay must
+        // re-filter at once instead of waiting for another settings change.
+        ApplyDisplayOptions();
         RefreshQuestScope();
         TrackerBoard.RefreshFromHost();
         _trackerWindow?.RefreshFromHost();
@@ -1635,7 +1653,7 @@ public partial class MainWindow : Window
         var hidden = HiddenLeafIds();
         return site.Markers.Any(m => m.IsStoryLocation && SiteMarkerRules.IsVisible(
             m, hidden, null, _settings.ShowQuestMarkers,
-            _quests.SelectedStoryChapter, _quests.SelectedStoryObjective));
+            _quests.SelectedStoryChapter, _quests.SelectedStoryObjective, _settings.QuestMode));
     }
 
     private void SyncQuestMarkers()
@@ -1662,7 +1680,8 @@ public partial class MainWindow : Window
         if (_currentMap?.Site is { } site)
         {
             var coveredBySite = site.Markers
-                .Where(m => !string.IsNullOrWhiteSpace(m.TaskId))
+                .Where(m => !string.IsNullOrWhiteSpace(m.TaskId)
+                            && SiteMarkerRules.MatchesMode(m, _settings.QuestMode))
                 .Select(m => m.TaskId)
                 .ToHashSet(StringComparer.OrdinalIgnoreCase);
             if (coveredBySite.Count > 0)

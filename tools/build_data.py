@@ -897,6 +897,23 @@ def main() -> None:
     if not ef_path.is_file():
         raise SystemExit("missing research/eftarkov/tasks.json - run: python tools/fetch_eftarkov.py --tasks")
     ef_tasks = json.loads(ef_path.read_text(encoding="utf-8"))["tasks"]
+    # Faction (BEAR/USEC exclusivity) is NOT on the task pages: only the site's
+    # task tree carries it (data-faction + "USEC 专属任务"). The frozen tarkov.dev
+    # snapshot used to be the only source, but it predates ~10 exclusives
+    # (猎虎行动 Tigr Safari among them) and marks the other faction 17/17 from
+    # an older game version. Read the tree first, fall back to tarkov.dev for
+    # tasks the tree does not list.
+    ef_tree_path = RES / "eftarkov" / "task-tree.json"
+    ef_faction: dict[str, str] = {}
+    if ef_tree_path.is_file():
+        ef_tree = json.loads(ef_tree_path.read_text(encoding="utf-8"))
+        for t in ef_tree.get("tasks") or []:
+            side = {"BEAR": "bear", "USEC": "usec"}.get((t.get("faction") or "").strip().upper(), "")
+            if side and t.get("id"):
+                ef_faction[t["id"]] = side
+    if not any(v == "bear" for v in ef_faction.values()):
+        print("warning: task-tree.json has no BEAR-tagged tasks; "
+              "faction falls back to the tarkov.dev snapshot")
     zh_map_to_key = {zh_name: key for key, (zh_name, *_rest) in META.items()}
 
     # Site pixel -> game overlay (tools/site_calibrate.py): provides objective
@@ -1149,11 +1166,12 @@ def main() -> None:
             "maps": map_keys,
             "modes": eq.get("modes") or ["pvp"],
             # PMC 阵营：BEAR / USEC 各有一批专属任务（枪匠-AKM vs 枪匠-M4A1、
-            # 纺织业、人靠衣装、猎人之路-管理者 ...），同一件事两边给不同的链。
-            # eftarkov 快照里没有这个字段，tarkov.dev 的 factionName 才有，所以
-            # 只能从坐标叠加那份快照里取。缺记录的任务（季节/PVE 独占的 94 条）
-            # 留空 = 中立，两边都可见：宁可不滤，也不能让一条任务凭空从名单里消失。
-            "faction": {"BEAR": "bear", "USEC": "usec"}.get(
+            # 纺织业、人靠衣装、猎人之路-管理者、猎虎行动 ...）。以站点任务树为
+            # 准（data-faction）；tarkov.dev 旧快照缺了约 10 条后来追加的专属
+            # 任务，又对少数任务给了过期阵营，只在树里没有该 id 时兜底。
+            # 两边都没有 = 中立，两侧都可见。
+            "faction": ef_faction.get(eq["id"]) or {
+                "BEAR": "bear", "USEC": "usec"}.get(
                 (tdq.get("factionName") or "").strip().upper(), ""),
             "prerequisites": prerequisites_of(eq),
             "objectives": objectives,
@@ -1183,15 +1201,22 @@ def main() -> None:
     out_tasks.sort(key=lambda t: (t["name"], t.get("id", "")))
 
     # Raid-mode roster sanity: PVE and PVP each own ~30 tasks the other lacks,
-    # and the season list is PVP plus its season-only batch. A snapshot that
-    # lost the tags would silently show every task in every mode.
+    # and the season list overlaps both without being a superset (it has its
+    # own ~15 variants and lacks ~30 PVP-zone ones). A snapshot that lost the
+    # tags would silently show every task in every mode.
     mode_counts = {m: sum(1 for t in out_tasks if m in t["modes"])
                    for m in ("pvp", "pve", "season")}
     print("modes: " + "  ".join(f"{m}={n}" for m, n in mode_counts.items()))
-    if mode_counts["season"] and mode_counts["pvp"] and mode_counts["season"] < mode_counts["pvp"]:
-        print("warning: 赛季列表应包含全部 PVP 任务（站点赛季=PvP+赛季专属）")
+    if not (mode_counts["pvp"] and mode_counts["pve"] and mode_counts["season"]):
+        raise SystemExit("one of the pvp/pve/season mode lists is empty")
+    season_ids = {t["id"] for t in out_tasks if "season" in t["modes"]}
+    pvp_ids = {t["id"] for t in out_tasks if "pvp" in t["modes"]}
+    print(f"season vs pvp: shared={len(season_ids & pvp_ids)} "
+          f"pvp-only={len(pvp_ids - season_ids)} season-only={len(season_ids - pvp_ids)}")
+    if not (pvp_ids - season_ids) and not (season_ids - pvp_ids):
+        print("warning: 赛季与 PVP 名单完全相同，可能上游把模式丢了")
 
-    # Faction sanity: BEAR and USEC each own a small exclusive batch (~17 each)
+    # Faction sanity: BEAR and USEC each own a small exclusive batch (~22/23)
     # and everything else is neutral. A snapshot that lost factionName would
     # silently make the whole roster look neutral, i.e. the app's faction filter
     # would do nothing at all - the same failure mode the mode tags above guard.

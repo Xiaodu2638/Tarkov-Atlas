@@ -33,7 +33,8 @@ internal static class DataChecks
 
         // Raid-mode tagging: without it every mode shows the same mixed list.
         // PVE has ~30 exclusive tasks, PVP has ~30 the other way, and the season
-        // batch rides on top of PVP (~34 more).
+        // list overlaps both without being a superset (own variants, and ~30
+        // PVP-zone tasks missing).
         var modeCounts = new[] { QuestModes.Pvp, QuestModes.Pvps, QuestModes.Pve }
             .Select(m => quests.Quests.Count(q => QuestModes.Matches(q, m)))
             .ToArray();
@@ -43,9 +44,18 @@ internal static class DataChecks
         Check("pvp/pve rosters are both substantial",
             modeCounts[0] > 400 && modeCounts[2] > 400,
             $"pvp={modeCounts[0]} pve={modeCounts[2]}");
-        Check("pvps is a superset of pvp",
-            modeCounts[1] > modeCounts[0],
-            $"pvps={modeCounts[1]} pvp={modeCounts[0]}");
+        // PVP S is the season list, not PVP ∪ season. A superset would pass
+        // every task-tag check while still showing both copies of a same-title
+        // task that only exists once per list (圣诞晚餐 PVP + 赛季).
+        Check("pvps is the season-tagged roster",
+            quests.Quests.Count(q => QuestModes.Matches(q, QuestModes.Pvps)) ==
+            quests.Quests.Count(q => q.Modes.Contains("season")),
+            $"pvps={modeCounts[1]} season={quests.Quests.Count(q => q.Modes.Contains("season"))}");
+        Check("pvps leaves out pvp-only tasks",
+            quests.Quests.Any(q => q.Modes.Contains("pvp") && !q.Modes.Contains("season")) &&
+            quests.Quests.Where(q => q.Modes.Contains("pvp") && !q.Modes.Contains("season"))
+                .All(q => !QuestModes.Matches(q, QuestModes.Pvps)),
+            $"pvp-only={quests.Quests.Count(q => q.Modes.Contains("pvp") && !q.Modes.Contains("season"))}");
         Check("pvp and pve are not the same roster",
             quests.Quests.Any(q => QuestModes.Matches(q, QuestModes.Pvp) && !QuestModes.Matches(q, QuestModes.Pve)) &&
             quests.Quests.Any(q => QuestModes.Matches(q, QuestModes.Pve) && !QuestModes.Matches(q, QuestModes.Pvp)),
@@ -273,6 +283,13 @@ internal static class DataChecks
             $"bear={bearOnly} usec={usecOnly}");
         Check("most tasks are neutral", neutral > quests.Quests.Count / 2,
             $"neutral={neutral}/{quests.Quests.Count}");
+        // Faction comes from the site's task tree (data-faction). The frozen
+        // tarkov.dev snapshot missed ~10 exclusives - 猎虎行动 (Tigr Safari,
+        // Peacekeeper, USEC) showed up for BEAR because its tag was empty.
+        var tigr = quests.Quests.FirstOrDefault(q => q.NameEn == "Tigr Safari");
+        Check("Tigr Safari is tagged USEC-only",
+            tigr is not null && tigr.Faction == QuestFactions.Usec,
+            tigr?.Faction ?? "missing");
 
         // The paired chains are the reason the tag exists: a same-title BEAR and
         // USEC row must both be present (and be the opposite side).

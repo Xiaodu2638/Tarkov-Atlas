@@ -55,6 +55,10 @@ public sealed class SiteMarker
     /// unlock / overview points). Selecting one objective narrows the map to
     /// markers that list that objective.</summary>
     public List<string> StoryObjectiveIds { get; set; } = new();
+    /// <summary>Game modes this pin exists in: pvp / pve / season. A pin is
+    /// only drawn while the selected mode is listed. Empty means "any mode"
+    /// (older bundles), so a missing field never hides the whole map.</summary>
+    public List<string> Modes { get; set; } = new();
     /// <summary>Portrait stem under Assets/bosses (BOSS/loot-role site pins only).</summary>
     public string Boss { get; set; } = "";
     /// <summary>Portrait stem under Assets/traders (task-owned site pins only).</summary>
@@ -94,9 +98,11 @@ public static class SiteMarkerRules
 
     public static bool IsVisible(SiteMarker marker, IReadOnlySet<string>? hiddenCategories,
         IReadOnlySet<string>? trackedTasks, bool showTaskMarkers,
-        string? selectedStoryChapter = null, string? selectedStoryObjective = null)
+        string? selectedStoryChapter = null, string? selectedStoryObjective = null,
+        string mode = "")
     {
         if (hiddenCategories is not null && hiddenCategories.Contains(marker.CategoryId)) return false;
+        if (!MatchesMode(marker, mode)) return false;
         if (!string.IsNullOrWhiteSpace(marker.TaskId))
         {
             // Real site task points follow the task tracker, not an always-on switch.
@@ -113,6 +119,16 @@ public static class SiteMarkerRules
             && !marker.StoryObjectiveIds.Contains(selectedStoryObjective, StringComparer.Ordinal))
             return false;
         return true;
+    }
+
+    /// <summary>Site marker visibility for the app's task mode (pvp / pvps / pve).
+    /// The site's own key for the season servers is "season"; empty mode keeps
+    /// every pin so older callers keep working.</summary>
+    public static bool MatchesMode(SiteMarker marker, string? mode)
+    {
+        if (string.IsNullOrWhiteSpace(mode) || marker.Modes is not { Count: > 0 }) return true;
+        var wanted = QuestModes.Normalize(mode) == QuestModes.Pvps ? "season" : QuestModes.Normalize(mode);
+        return marker.Modes.Contains(wanted, StringComparer.OrdinalIgnoreCase);
     }
 }
 

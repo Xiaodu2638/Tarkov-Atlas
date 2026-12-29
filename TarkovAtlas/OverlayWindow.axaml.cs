@@ -148,6 +148,7 @@ public partial class OverlayWindow : Window, IOverlayState
         ShowBtrs = settings.ShowBtrs,
         ShowLoot = settings.ShowLoot,
         ShowPois = settings.ShowPois,
+        QuestMode = settings.QuestMode,
     };
 
     private void PlaceWindow(AppSettings settings)

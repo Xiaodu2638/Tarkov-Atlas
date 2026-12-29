@@ -139,7 +139,7 @@
     "pve",
     "season"
    ],
-   "faction": "",
+   "faction": "usec",
    "prerequisites": [
     "5c0d190cd09282029f5390d8",
     "64f5aac4b63b74469b6c14c2",
@@ -1272,7 +1272,7 @@
     "pve",
     "season"
    ],
-   "faction": "",
+   "faction": "bear",
    "prerequisites": [
     "67af4c169d95ad16e004fd86",
     "67af4c1a6c3ebfd8e6034916"
@@ -3151,7 +3151,7 @@
     "pve",
     "season"
    ],
-   "faction": "",
+   "faction": "bear",
    "prerequisites": [
     "67af4c1cc0e59d55e2010b97",
     "67af4c1d8c9482eca103e477"
@@ -7990,7 +7990,7 @@
     "pve",
     "season"
    ],
-   "faction": "",
+   "faction": "usec",
    "prerequisites": [
     "67af4c1405c58dc6f7056667",
     "67af4c1991ee75c6d7060a16"
@@ -8080,7 +8080,7 @@
     "pve",
     "season"
    ],
-   "faction": "",
+   "faction": "bear",
    "prerequisites": [
     "67af4c1cc0e59d55e2010b97"
    ],
@@ -9672,7 +9672,7 @@
     "pve",
     "season"
    ],
-   "faction": "",
+   "faction": "bear",
    "prerequisites": [
     "5edac020218d181e29451446",
     "63a9b229813bba58a50c9ee5",
@@ -13724,7 +13724,7 @@
     "pve",
     "season"
    ],
-   "faction": "",
+   "faction": "usec",
    "prerequisites": [
     "67af4c17f4f1fb58a907f8f6"
    ],
@@ -17135,7 +17135,7 @@
     "pve",
     "season"
    ],
-   "faction": "",
+   "faction": "usec",
    "prerequisites": [],
    "objectives": [
     {
@@ -18011,7 +18011,7 @@
     "pve",
     "season"
    ],
-   "faction": "",
+   "faction": "bear",
    "prerequisites": [
     "5a03153686f77442d90e2171",
     "5a27b9de86f77464e5044585",
@@ -19482,7 +19482,7 @@
     "pve",
     "season"
    ],
-   "faction": "",
+   "faction": "usec",
    "prerequisites": [
     "67af4c17f4f1fb58a907f8f6",
     "67af4c1d8c9482eca103e477"
@@ -23966,7 +23966,7 @@
     "pve",
     "season"
    ],
-   "faction": "",
+   "faction": "usec",
    "prerequisites": [
     "5ede55112c95834b583f052a",
     "60896bca6ee58f38c417d4f2",

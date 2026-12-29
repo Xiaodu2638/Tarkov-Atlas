@@ -30,9 +30,13 @@ python -m pip install --target tools/pyext pillow
 - **`Controls/MapCanvas.cs` 是性能关键路径**：每次整帧重绘，`DrawBitmapCropped` 只把视口内源矩形交给 Skia。楼层位图必须与底图共用同一 mip 阈值，不许给它加「缩得更小时绕过 mip」的豁免——5600² 的层是 113 MB 纹理，全尺寸采样就是「非地面层平移巨卡」的根因。
 - **重跑 `build_*.py` 后按字段 diff 产物**（`maps.<key>.<field>`）：曾有 12 空格的代码被 8 空格的 `for` 吞成循环体，静默清零 12 张图的 loot/caches，三套自检照样全绿。
 - **任务按模式隔离，改任务代码时容易漏一处**：`quests.json` 每条带 `modes`（pvp/pve/season），进度按模式分文件；`Apply()`/`BuildMarkers()`/`TotalCount` 全部要按 `QuestService.CurrentMode` 过滤，漏一处就是「勾了 PVE 的任务显示在 PVP」。
+- **三个模式名单互不包含，别把「PVP S」写成 `pvp ∪ season`**：站点 PVP / PVE / 赛季三张列表各有一批别人没有的任务（赛季名单有自己的同名变体「圣诞晚餐」，也缺约 30 条 PVP-zone 任务）。`QuestModes.Matches(Pvps)` 只认 `season` 标签；写成并集会把同一任务的 PVP 版和赛季版同时列出来（`tools/datacheck`、`tools/logiccheck` 有回归用例）。
 - **阵营（BEAR/USEC）是同一份数据的第二维过滤，且每个模式各有自己的角色**：任务带 `faction`（bear/usec/空=中立），`settings.json` 存 `questFaction: {mode -> bear|usec}`。`Apply()`/`BuildMarkers()`/`TotalCount`/`CompletedCount` 全部走 `QuestService.MatchesScope()`，漏一处就是「选了 BEAR 还看得见 USEC 的枪匠-M4A1」。`CurrentFaction == ""` 表示还没问过（旧数据/headless），此时**不过滤**，这是默认行为；`QuestFaction` 里缺失的模式键正是「首次启动要弹窗问」的判据，`Normalize()` 不许给缺失模式补默认值。
+- **阵营的唯一权威来源是 `research/eftarkov/task-tree.json`（`data-faction`），不是 `research/api/tasks.json`**：tarkov.dev 那份快照已冻结，缺少后来追加的约 10 条专属任务（猎虎行动 / Tigr Safari 等，导致 BEAR 也看得见），并对少数任务给了过期阵营。`build_data.py` 先读任务树，树里没有该 id 才回退到 tarkov.dev 的 `factionName`；别把优先级改回去。
 - **个人状态绝不进仓库或发布包**：进度与 `settings.json` 写在 `%APPDATA%\TarkovAtlas\`；`build.ps1` 打包前会扫 `dist`，命中直接 throw。
 - 地图数据以 `TarkovAtlas/Assets/maps/mapdata.json` 为准；`maps.json` 里的 affine 未经人工校正，两者不一致先查原因、不要直接覆盖。
+- **站点标记按模式区分，别只改任务名单**：`research/eftarkov/mapmarkers.json` 是 PVP / PVE / 赛季三个页面按 id 合并的结果（`fetch_maps` 用 `tarkov_mode=...` Cookie 抓三份并写 `modes`），`site-markers.json` 的每个 marker 带 `modes`（pvp / pve / season）。`SiteMarkerRules.IsVisible(..., mode)` / `MatchesMode` 里 `pvps` 映射到 `season`；`MapDisplayOptions.QuestMode` 必须由主图、悬浮地图、侧栏计数一起使用。站点给某些任务点 `mode_mask=7`，但任务本身只属于一个模式，所以 `modes` 要结合 `quests.json` 的任务模式取交集——只按 `mode_mask` 会把 PVP / PVE / 赛季三个同名变体的任务点同时画出来。构建门禁 `check_site_markers.py` 有赛季专属撤离点回归样例。
+- **任务看板详情面板的关闭**：`QuestBoardView` 在所属窗口的隧道阶段监听 `PointerPressed`，点详情外任意处（含其他卡片、地图、工具栏）会先 `CloseDetail()`；点击其他卡片后由 `BoardCanvas.TaskSelected` 重新打开新卡的详情。顶部「任务悬浮窗」开关 `HudCheck` / `HudAdjustButton` 依赖当前选中任务，必须从外部关闭规则中豁免，否则按下后选中被清空、按钮失效。
 - **不要绕过 `update_data.py` 直接跑 `fetch_eftarkov.py --tasks`**：后者无 `--refresh` 时会命中 `.tmp/eftarkov-cache/` 的旧列表页，漏掉上游新任务。`update_data.py` 已默认强制重抓；`--with-guides` 才会增量补新任务的攻略图，站点照片与图标由它自动同步。
 
 ## 验证 UI 时的坑

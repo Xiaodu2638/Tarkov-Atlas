@@ -101,7 +101,7 @@ def build():
         task_name[str(q["id"])] = str(q.get("name") or "")
         if slug:
             task_trader[str(q["id"])] = slug
-    out = {"version": 2, "maps": {}}
+    out = {"version": 3, "maps": {}}
     stats = {}
     used_icons = set()
     photo_urls = {}
@@ -251,6 +251,18 @@ def build():
                 row = {"id": str(m["id"]), "categoryId": cid,
                        "categoryPath": str(m.get("category_path") or ""),
                        "floor": fk, "title": str(m.get("title") or ""), "type": mtype}
+                # Game modes the pin exists in (pvp / pve / season), from the
+                # merged site snapshot. The app draws a pin only when the
+                # selected mode is listed (PVP S -> season). Older snapshots
+                # without the field fall back to every mode.
+                raw_modes = m.get("modes")
+                if raw_modes is None:
+                    raw_modes = [mode for mode, bit in (("pvp", 1), ("pve", 2), ("season", 4))
+                                 if int(m.get("mode_mask") or 7) & bit]
+                modes = [mode for mode in ("pvp", "pve", "season") if mode in raw_modes]
+                if not modes:
+                    raise SystemExit(f"{key}: marker {m.get('id')} has no game mode")
+                row["modes"] = modes
                 # Task ownership is what lets the app apply the user's task
                 # checkboxes to the real site points. Only the 任务相关 branch
                 # is task-controlled: story markers keep their own category

@@ -38,6 +38,7 @@ def main():
     # rename extract/transit pins (2026-12 added the End of the Line links);
     # dropping one while building the app bundle is still a hard failure.
     raw_site = json.loads(SITE_SNAP.read_text(encoding='utf-8'))
+    raw_by_id = {str(m['id']): m for raw in raw_site.values() for m in raw.get('markers', [])}
     raw_exit_names = raw_labels = raw_boss_portraits = 0
     for raw in raw_site.values():
         for m in raw.get('markers', []):
@@ -50,13 +51,18 @@ def main():
                 raw_labels += 1
             if len(parts) > 1 and parts[0] == '出生点' and parts[1] in boss_portraits:
                 raw_boss_portraits += 1
-    check(data.get('version') == 2, 'manifest version != 2')
+    check(data.get('version') == 3, 'manifest version != 3')
     site_maps = data.get('maps', {})
     keys = list(site_maps)
     check(len(keys) == 14, f'expected 14 maps, got {len(keys)}')
     icon_refs, photo_refs = set(), set()
     total_rows = total_markers = total_areas = total_attached = total_photos_refs = total_task_markers = total_labels = 0
     total_task_portraits = total_boss_portraits = total_exit_names = total_task_names = 0
+    mode_totals = {m: Counter() for m in ('pvp', 'pve', 'season')}
+    mode_exits = {m: 0 for m in ('pvp', 'pve', 'season')}
+    mode_exit_pmc = {m: 0 for m in ('pvp', 'pve', 'season')}
+    all_modes = {'pvp', 'pve', 'season'}
+    mode_markers = Counter()
     for key, sm in site_maps.items():
         md = next((x for x in maps.get('maps', []) if x.get('key') == key), None)
         check(md is not None, f'{key}: not in mapdata')
@@ -143,6 +149,21 @@ def main():
                       f'{key}/{mid}: extract/transit name is empty')
                 total_exit_names += 1
             if m.get('icon'): icon_refs.add(m['icon'])
+            # Game-mode tagging: every pin lists its modes and the bundle's
+            # list must equal the merged site snapshot's. PVP S reads "season".
+            modes = m.get('modes')
+            check(isinstance(modes, list) and len(modes) == len(set(modes)) and modes
+                  and all(x in all_modes for x in modes), f'{key}/{mid}: bad modes {modes!r}')
+            if isinstance(modes, list):
+                for x in modes: mode_totals[x][mid] += 1
+                raw_modes = raw_by_id.get(str(mid), {}).get('modes')
+                check(raw_modes is None or list(modes) == list(raw_modes),
+                      f'{key}/{mid}: modes {modes!r} != snapshot {raw_modes!r}')
+                if m['categoryPath'].startswith('撤离点'):
+                    for x in modes: mode_exits[x] += 1
+                    if m['categoryPath'].startswith('撤离点 - PMC'):
+                        for x in modes: mode_exit_pmc[x] += 1
+                mode_markers[tuple(modes)] += 1
             if m.get('photos'):
                 check(m['type'] in ('point','area'), f'{key}/{mid}: label has photos')
                 root = c
@@ -196,6 +217,32 @@ def main():
     print(f'task-owned markers {total_task_markers} (hidden until their task is checked)')
     print(f'task trader portraits {total_task_portraits} | boss portraits {total_boss_portraits} | extract/transit names {total_exit_names}')
     print(f'task name captions {total_task_names}')
+    print('per-mode bundled markers:', {m: sum(1 for _ in mode_totals[m]) for m in ('pvp','pve','season')})
+    print('per-mode bundle extract counts:', mode_exits,
+          'pmc:', mode_exit_pmc)
+    check(mode_markers.get(('season',), 0) >= 28, f'expected season-only pins, got {mode_markers.get(("season",), 0)}')
+    check(any(len(k) == 3 for k in mode_markers), 'expected all-mode pins')
+    check(all(mode_exits[m] > 0 for m in ('pvp','pve','season')), 'every mode needs extracts')
+    # Regression anchors for the reported bug: the season server uses its own
+    # extract set, PVP/PVE keep the legacy one. Both sets now coexist in the
+    # merged bundle and are selected at runtime by `modes`.
+    customs = site_maps.get('customs', {}).get('markers', [])
+    def has_exit(title, mode, path='撤离点'):
+        # Compare within one extract faction: SCAV exits with the same name
+        # stay available in every mode even when the PMC pin is season-only.
+        return any(m['categoryPath'].startswith(path) and m['title'] == title and mode in m.get('modes', [])
+                   for m in customs)
+    for title in ('UN 宿舍载具撤离点（150欧元）', 'ZB-1011（开局15分钟后）',
+                  '拖车停车场（携带GPS导航）', '通往储备站的铁路（单人开局10分钟后）'):
+        check(has_exit(title, 'season') and not has_exit(title, 'pvp') and not has_exit(title, 'pve'),
+              f'customs season-only extract missing or leaking: {title}')
+    for title in ('老加油站', '走私者的船', '走私者的地堡 (ZB-1012)', '宿舍载具撤离点'):
+        check(not has_exit(title, 'season', '撤离点 - PMC') and has_exit(title, 'pvp', '撤离点 - PMC')
+              and has_exit(title, 'pve', '撤离点 - PMC'),
+              f'customs legacy extract should be PVP/PVE only: {title}')
+    check(sum(1 for m in customs if m['categoryPath'].startswith('撤离点') and 'pvp' in m.get('modes', [])) == 29
+          and sum(1 for m in customs if m['categoryPath'].startswith('撤离点') and 'season' in m.get('modes', [])) == 25,
+          'customs extract counts must stay 29 (PVP/PVE) vs 25 (season)')
     check(total_task_markers > 0 and total_task_portraits == total_task_markers,
           f'expected every task marker to have a trader portrait, got {total_task_portraits}/{total_task_markers}')
     check(total_boss_portraits == raw_boss_portraits,

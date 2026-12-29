@@ -409,9 +409,11 @@ public sealed class Quest
     public List<string> Maps { get; set; } = new();
     /// <summary>
     /// Raid modes whose task list contains this task: "pvp", "pve", "season".
-    /// Most tasks belong to several (PVP and PVE share ~490), the season batch
-    /// is PVP plus its own ~34 tasks, and ~30 tasks exist in only one of PVP or
-    /// PVE. Empty means an old snapshot - treat as PVP so nothing disappears.
+    /// These are three lists published by the site; most tasks belong to
+    /// several (PVP and PVE share ~485), but a few dozen exist in only one of
+    /// PVP or PVE and the season list has its own variants plus ~30 PVP-zone
+    /// tasks missing from it. Empty means an old snapshot - treat as PVP so
+    /// nothing disappears.
     /// </summary>
     public List<string> Modes { get; set; } = new();
     /// <summary>
@@ -510,9 +512,15 @@ public sealed class ObjectiveZone
 /// The three raid modes the app exposes for the task system. They are a
 /// *filter* over one tagged task database, not three databases:
 ///
-///   pvp   - the site's PVP list (~519 tasks)
-///   pvps  - game-side "PVP S": PVP plus the season-only batch (~553)
-///   pve   - the site's PVE list (~518, ~30 tasks exclusive to PVE)
+    ///   pvp   - the site's PVP list (~515 tasks)
+    ///   pvps  - the site's 赛季 list (~500 tasks), shown as "PVP S"
+    ///   pve   - the site's PVE list (~515, ~30 tasks exclusive to PVE)
+    ///
+    /// The three lists overlap heavily but are *not* nested. In particular the
+    /// season list is not "PVP plus the season batch": it carries its own
+    /// variants (e.g. a 圣诞晚餐 that only exists there) and drops ~30
+    /// PVP-zone variants. Deriving PVP S as PVP ∪ season would put two
+    /// same-titled variants (one PVP, one season) in the same roster.
 ///
 /// Progress is stored per mode, so ticking a task in PVPS never touches the
 /// PVP checklist. Map/loot/overlay settings stay global - only the task
@@ -549,8 +557,9 @@ public static class QuestModes
 
         return Normalize(mode) switch
         {
-            // Season servers are PVP plus the season batch.
-            Pvps => tags.Contains("pvp") || tags.Contains("season"),
+            // PVP S is the season servers' own roster (the site's 赛季 list),
+            // not a union with PVP.
+            Pvps => tags.Contains("season"),
             Pve => tags.Contains("pve"),
             _ => tags.Contains("pvp"),
         };

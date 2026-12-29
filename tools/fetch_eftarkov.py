@@ -49,9 +49,9 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 HEADERS = {"User-Agent": UA, "Accept-Language": "zh-CN,zh;q=0.9"}
 # The site's own mode picker offers PVP / PVE / 赛季(season). "PVPS" is a
 # game-side matchmaking option, not a site mode: the site answers ?mode=pvps
-# with the plain PVP list, and the season list is PVP plus ~34 season-only
-# tasks. So the roster is tagged pvp / pve / season and PVPS is derived as
-# pvp ∪ season downstream instead of being crawled.
+# with the plain PVP list. The season list is NOT a superset of PVP - it has
+# its own variants and lacks ~30 PVP-zone tasks - so the roster is tagged
+# pvp / pve / season and the app's PVP S mode maps straight onto "season".
 MODES = ("pvp", "pve", "season")
 WORKERS = 6
 
@@ -69,8 +69,13 @@ def die(msg: str) -> None:
 
 
 def fetch(url: str, *, cache_name: str | None = None, refresh: bool = False,
-          cache_only: bool = False) -> str:
-    """GET with a local cache; retries transient failures."""
+          cache_only: bool = False, cookie: str | None = None) -> str:
+    """GET with a local cache; retries transient failures.
+
+    eftarkov serves one HTML page per mode and picks it from the
+    ``tarkov_mode`` cookie (a ``?mode=`` query is ignored), so callers that
+    want PVE / season data must pass ``cookie`` and use a per-mode cache
+    name. Without it the site answers as default PVP."""
     if cache_name:
         p = CACHE / cache_name
         if p.is_file() and not refresh:
@@ -80,7 +85,10 @@ def fetch(url: str, *, cache_name: str | None = None, refresh: bool = False,
     last: Exception | None = None
     for attempt in range(4):
         try:
-            req = urllib.request.Request(url, headers=HEADERS)
+            headers = dict(HEADERS)
+            if cookie:
+                headers["Cookie"] = cookie
+            req = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(req, timeout=90) as r:
                 html = r.read().decode("utf-8", "replace")
             if cache_name:
@@ -361,8 +369,9 @@ def task_list(refresh: bool, cache_only: bool) -> dict[str, list[str]]:
 
     A task can appear in more than one mode (most of PVP is also in PVE and in
     the season list), and that overlap is what lets the app filter a raid mode
-    without keeping three copies of the database. The season list is a superset
-    of PVP - the site adds its season-only tasks there.
+    without keeping three copies of the database. The three lists overlap but
+    are not nested: each mode, the season list included, has tasks the others'
+    lists lack, so membership must come from each list page itself.
     """
     modes_of: dict[str, list[str]] = {}
     for mode in MODES:
@@ -734,17 +743,40 @@ def fetch_maps(refresh: bool, cache_only: bool) -> int:
     research/eftarkov/mapmarkers.json: per map -> floors + all markers in site
     pixel space (categories 任务地点/地图标注/剧情地点/PMC/... ). This is the
     anchor corpus site_calibrate.py fits pixels against game coordinates with.
+
+    PVP, PVE and the season servers render different marker sets from the
+    same map URL, selected by the ``tarkov_mode`` cookie. All three pages are
+    fetched and merged by marker id so the offline bundle can answer each
+    mode; every marker carries ``modes`` (the site's mode_mask bits further
+    narrowed by the task's own modes in quests.json — the site gives some
+    task pins mode_mask 7 even though the task exists in only one mode).
     """
+    mode_cookies = {"pvp": "tarkov_mode=pvp", "pve": "tarkov_mode=pve",
+                    "season": "tarkov_mode=season"}
+    mode_bits = {"pvp": 1, "pve": 2, "season": 4}
+    quest_modes: dict[str, list[str]] = {}
+    quests_file = ROOT / "TarkovAtlas" / "Assets" / "quests.json"
+    if quests_file.is_file():
+        for q in json.loads(quests_file.read_text(encoding="utf-8")).get("quests", []):
+            quest_modes[str(q["id"])] = list(q.get("modes") or [])
     out: dict[str, dict] = {}
     for key, mid in EF_MAP_KEYS.items():
-        html = fetch(f"{BASE}/map/{mid}", cache_name=f"map-{mid}.html",
-                     refresh=refresh, cache_only=cache_only)
-        i = html.find('id="map-config"')
-        if i == -1:
-            die(f"{key}: 页面没有 map-config，站点结构可能变了")
-        j = html.find(">", i) + 1
-        k = html.find("</script>", j)
-        cfg = json.loads(html[j:k])
+        cfgs: dict[str, dict] = {}
+        pages: dict[str, str] = {}
+        for mode, cookie in mode_cookies.items():
+            html = fetch(f"{BASE}/map/{mid}", cache_name=f"map-{mid}-{mode}.html",
+                         refresh=refresh, cache_only=cache_only, cookie=cookie)
+            pages[mode] = html
+            i = html.find('id="map-config"')
+            if i == -1:
+                die(f"{key}/{mode}: 页面没有 map-config，站点结构可能变了")
+            j = html.find(">", i) + 1
+            k = html.find("</script>", j)
+            cfgs[mode] = json.loads(html[j:k])
+        cfg = cfgs["pvp"]
+        # Sidebar icons come from the PVP page's category rows; the three
+        # modes share the same category tree (asserted by the checker).
+        html = pages["pvp"]
         # Keep the original layered SVG artwork under research/. The new map
         # ships six complete plan-grid SVGs (not one SVG per named floor), so
         # losing them would make a refresh impossible to rebuild offline.
@@ -768,13 +800,37 @@ def fetch_maps(refresh: bool, cache_only: bool) -> int:
                     if 'viewBox="1000 1000 5200 6400"' not in svg:
                         die(f"{key}/{fname}: unexpected upstream viewBox")
                     target.write_text(svg, encoding="utf-8", newline="")
+        # Merge the three mode pages by marker id. The same id is identical
+        # on every page it appears on (verified upstream), so PVP is the base
+        # and only ids the PVP page lacks are appended from PVE / season.
+        merged: dict[str, tuple[dict, set[str]]] = {}
+        for mode in ("pvp", "pve", "season"):
+            for m in cfgs[mode].get("markers", []):
+                mid_str = str(m["id"])
+                if mid_str not in merged:
+                    merged[mid_str] = (m, set())
+                merged[mid_str][1].add(mode)
         markers = []
-        for m in cfg.get("markers", []):
+        for m, pages_have in merged.values():
+            mask = int(m.get("mode_mask") or 7)
+            bits = {mode for mode, bit in mode_bits.items() if mask & bit}
+            task_id = str(m.get("task_id") or "")
+            if task_id and task_id in quest_modes:
+                bits &= set(quest_modes[task_id])
+            # Trust the per-mode pages when the two disagree: the mask is a
+            # coarse hint (task pins can say 7 on the PVP page yet only be
+            # rendered for the task's own mode).
+            modes = [mode for mode in ("pvp", "pve", "season") if mode in bits]
+            if not modes and pages_have:
+                modes = [mode for mode in ("pvp", "pve", "season") if mode in pages_have]
+            if not modes:
+                die(f"{key}: marker {m['id']} ({m.get('title')}) is in no mode")
             # Keep the whole site record (type, colour, icon, photos, polygons,
             # attached areas, story links) for build_site_markers.py. The legacy
             # keys floor/x/y stay numeric/string at the top level so existing
             # consumers (site_calibrate.py, build_data.py) keep working.
             row = dict(m)
+            row["modes"] = modes
             row["floor"] = m.get("floor_key")
             row["x"] = float(m["x"]) if m.get("x") not in (None, "") else None
             row["y"] = float(m["y"]) if m.get("y") not in (None, "") else None
