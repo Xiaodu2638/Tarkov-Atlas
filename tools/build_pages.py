@@ -10,7 +10,7 @@ r"""生成 GitHub Pages 落地页用的演示素材（docs/demo/）。
 产物：
     docs/demo/customs.webp       压缩后的海关底图（2200px 宽）
     docs/demo/customs-data.js    图层数据（window.ATLAS_DEMO），file:// 也能直接打开
-    docs/demo/thumbs/*.webp      13 张地图的缩略图（网页地图目录用）
+    docs/demo/thumbs/*.webp      14 张地图的缩略图（网页地图目录用）
     docs/*.webp                  四张界面截图的网页用压缩版
 """
 from __future__ import annotations
@@ -159,7 +159,7 @@ def _social_card(main_shot) -> None:
     # 副标题行
     d.text((54, 268), "截一张图，坐标与朝向自动落在地图上。", font=_font(["msyh.ttc"], 20), fill=(57, 71, 62))
     # 数据行
-    stats = [("13", "张底图"), ("60", "个层条目"), ("540", "条任务"), ("1704", "张攻略图")]
+    stats = [("14", "张底图"), ("66", "个层条目"), ("559", "条任务"), ("1540", "张攻略图")]
     x = 54
     for num, label in stats:
         d.text((x, 344), num, font=_font(["bahnschrift.ttf"], 44), fill=ink)

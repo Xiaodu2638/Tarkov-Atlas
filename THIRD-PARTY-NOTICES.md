@@ -13,7 +13,7 @@ Tarkov Atlas 是玩家社区的非官方、非商业工具，与 Battlestate Gam
 
 - 来源：https://www.eftarkov.com （交互地图的完整分层 SVG；归档于
   `research/eftarkov/svg/<地图 key>/<站点楼层键>.svg`）
-- 用途：全部 13 张底图 `Assets/maps/*.jpg` 及全部非地面楼层
+- 用途：全部 14 张底图 `Assets/maps/*.jpg` 及全部非地面楼层
   `Assets/maps/layers/**/*.png`。底图为完整图面 JPEG，楼层为同尺寸、完全不透明的
   整图 PNG；不再使用 tarkov.dev 瓦片、矢量底图或分组叠加层。
 - 原样归档站点旧 locator 配置于 `research/eftarkov/locator.json`（12 图；

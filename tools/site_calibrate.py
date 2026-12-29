@@ -40,6 +40,7 @@ ASSETS = ROOT / "TarkovAtlas" / "Assets"
 sys.path.insert(0, str(TOOLS / "pylibs"))
 sys.path.insert(0, str(TOOLS))
 import numpy as np  # noqa: E402
+import site_catalog as catalog  # noqa: E402
 
 
 def load(p: pathlib.Path):
@@ -368,6 +369,43 @@ def main() -> int:
         out["maps"][key] = entry
         print(f"  {key:18} floors={info.get('floors', ['*'])} anchors={info['anchors']:3d} "
               f"{info['by']} loo med={info['looMedianM']:5.2f} m max={info['looMaxM']:5.2f} m")
+    # End of the Line: the six SVGs are redrawn on ONE 5200x6400 plan grid, so
+    # a single ('*') transform applies to every floor. The fit uses only the
+    # eight PMC spawn-zone centroids (official JSON API world points paired by
+    # proximity to the eight site floor-101 PMC markers). Extracts/transits on
+    # other floors are deliberately held out as an independent cross-floor
+    # test, never as fit anchors. Do not copy the floor-101 transform blindly:
+    # if the artwork stops sharing a grid, this wildcard must be removed.
+    eol_world = EF / "end-of-the-line-world.json"
+    if eol_world.is_file():
+        evidence = load(eol_world)
+        fit_anchors = [a for a in evidence["anchors"] if a.get("role") == "fit"]
+        held_out = [a for a in evidence["anchors"] if a.get("role") == "holdout"]
+        if (evidence.get("mapId") == catalog.SITE_IDS["end-of-the-line"]
+                and len(fit_anchors) >= 4):
+            esrc = [tuple(a["site"]) for a in fit_anchors]
+            edst = [tuple(a["world"]) for a in fit_anchors]
+            eaff = fit_affine(esrc, edst)
+            eerrs = loo_errors(fit_affine, esrc, edst)
+            holdout = []
+            for a in held_out:
+                ex, ez = apply_affine(eaff, *a["site"])
+                holdout.append({"kind": a["kind"],
+                                "errorM": round(float(((ex - a["world"][0]) ** 2 + (ez - a["world"][1]) ** 2) ** 0.5), 3)})
+            med, worst = float(np.median(eerrs)), float(max(eerrs))
+            if med <= 5.0 and worst <= 10.0:
+                out["maps"]["end-of-the-line"] = {
+                    "*": {k: round(float(v), 6) for k, v in eaff.items()},
+                    "stats": {"anchors": len(esrc), "by": {"pmc-spawn-zone-mean": len(esrc)},
+                              "floors": ["*"], "looMedianM": round(med, 2), "looMaxM": round(worst, 2),
+                              "kind": "shared-plan-grid", "grid": [5200, 6400],
+                              "holdout": holdout,
+                              "source": "research/eftarkov/end-of-the-line-world.json"},
+                }
+                print(f"  end-of-the-line    floors=['*'] anchors={len(esrc)} loo med={med:.2f} m max={worst:.2f} m; holdout {holdout}")
+            else:
+                missing.append(f"end-of-the-line:loo median={med:.2f} max={worst:.2f}")
+
     if missing:
         print("  no transform:", ", ".join(missing))
     print(f"anchors: story={stats['story']} label={stats['label']} zone={stats['zone']}")

@@ -11,7 +11,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ./build.ps1        # 发布�
 powershell -NoProfile -ExecutionPolicy Bypass -File ./tools/check.ps1  # 站点资源门禁 + 三套自检，提交前必须全绿
 python tools/build_all.py            # 离线全量重建（底图/楼层/数据/剧情），加 --check 连门禁一起跑
 python tools/update_data.py --with-guides  # 唯一联网入口：强制重拉 eftarkov.com -> build_all -> 补齐站点照片 -> 门禁，失败回滚快照
-python tools/check_map_coverage.py   # 13 张底图覆盖率自检，必须退出码 0
+python tools/check_map_coverage.py   # 14 张底图覆盖率自检，必须退出码 0
 ```
 
 `tools/*.py` 会自己把 `tools/pyext`、`tools/pylibs` 插到 `sys.path` 前面，用仓库内的依赖，不要往全局 pip 装。两者被 gitignore，首次或清理缓存后要补齐；`check_site_markers.py` 依赖 `tools/pyext` 里的 PIL：

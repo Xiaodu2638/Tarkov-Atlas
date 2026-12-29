@@ -174,25 +174,6 @@
     "looMaxM": 8.39
    }
   },
-  "the-labyrinth": {
-   "*": {
-    "a": -0.000292,
-    "b": 0.10159,
-    "c": -61.121873,
-    "d": 0.101598,
-    "e": 0.000261,
-    "f": -49.832041
-   },
-   "stats": {
-    "anchors": 5,
-    "by": {
-     "story": 5
-    },
-    "pool": 5,
-    "looMedianM": 0.01,
-    "looMaxM": 0.02
-   }
-  },
   "woods": {
    "*": {
     "a": -0.502665,
@@ -211,6 +192,47 @@
     "pool": 24,
     "looMedianM": 1.18,
     "looMaxM": 5.32
+   }
+  },
+  "end-of-the-line": {
+   "*": {
+    "a": 0.066812,
+    "b": -0.000105,
+    "c": -210.741952,
+    "d": -0.00016,
+    "e": -0.06283,
+    "f": 241.686818
+   },
+   "stats": {
+    "anchors": 8,
+    "by": {
+     "pmc-spawn-zone-mean": 8
+    },
+    "floors": [
+     "*"
+    ],
+    "looMedianM": 4.99,
+    "looMaxM": 9.08,
+    "kind": "shared-plan-grid",
+    "grid": [
+     5200,
+     6400
+    ],
+    "holdout": [
+     {
+      "kind": "extract:eol_water_exit",
+      "errorM": 8.353
+     },
+     {
+      "kind": "extract:secret_note_povod",
+      "errorM": 0.645
+     },
+     {
+      "kind": "transit:55",
+      "errorM": 3.932
+     }
+    ],
+    "source": "research/eftarkov/end-of-the-line-world.json"
    }
   }
  }

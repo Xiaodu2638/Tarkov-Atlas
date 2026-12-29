@@ -22,85 +22,6 @@
    "objectives": []
   },
   {
-   "id": "6afff81825e7cd0e1237ed7f",
-   "name": "No One Walks Away from This Business",
-   "nameEn": "No One Walks Away from This Business",
-   "trader": "5ac3b934156ae10c4430e83c",
-   "level": 1,
-   "wiki": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ed7f",
-   "maps": [
-    "customs",
-    "shoreline"
-   ],
-   "modes": [
-    "pvp",
-    "pve",
-    "season"
-   ],
-   "faction": "",
-   "prerequisites": [],
-   "objectives": [
-    {
-     "text": "在海关使用 MS2000 指示器标记 拖车停车场 撤离点",
-     "type": "",
-     "zones": [
-      {
-       "map": "customs",
-       "x": -330.15,
-       "z": -226.17,
-       "guidePages": [
-        0
-       ]
-      }
-     ]
-    },
-    {
-     "text": "在海岸线使用 MS2000 指示器标记 通往海关的路 撤离点",
-     "type": "",
-     "zones": [
-      {
-       "map": "shoreline",
-       "x": -848.93,
-       "z": 2.84,
-       "guidePages": [
-        1
-       ]
-      },
-      {
-       "map": "shoreline",
-       "x": 94.19,
-       "z": 112.32,
-       "guidePages": [
-        1
-       ]
-      }
-     ]
-    },
-    {
-     "text": "找到并获取由GPS标记的Ragman箱子",
-     "type": "",
-     "zones": [
-      {
-       "map": "shoreline",
-       "x": -848.93,
-       "z": 2.84,
-       "guidePages": [
-        2
-       ]
-      },
-      {
-       "map": "shoreline",
-       "x": 94.19,
-       "z": 112.32,
-       "guidePages": [
-        2
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
    "id": "5979f8bb86f7743ec214c7a6",
    "name": "Polikhim流浪汉",
    "nameEn": "Polikhim Hobo",
@@ -173,237 +94,6 @@
        "guidePages": [
         0,
         1
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "6afff81825e7cd0e1237ebe3",
-   "name": "The Guiding Hand - Blind Ones",
-   "nameEn": "The Guiding Hand - Blind Ones",
-   "trader": "5c0647fdd443bc2504c2d371",
-   "level": 1,
-   "wiki": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ebe3",
-   "maps": [
-    "woods",
-    "lighthouse",
-    "reserve"
-   ],
-   "modes": [
-    "pvp",
-    "pve",
-    "season"
-   ],
-   "faction": "",
-   "prerequisites": [
-    "6afff81825e7cd0e1237ebbb"
-   ],
-   "objectives": []
-  },
-  {
-   "id": "6afff81825e7cd0e1237ebb5",
-   "name": "The Guiding Hand - Failed Retreat",
-   "nameEn": "The Guiding Hand - Failed Retreat",
-   "trader": "5c0647fdd443bc2504c2d371",
-   "level": 1,
-   "wiki": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ebb5",
-   "maps": [
-    "reserve"
-   ],
-   "modes": [
-    "pvp",
-    "pve",
-    "season"
-   ],
-   "faction": "",
-   "prerequisites": [
-    "6afff81825e7cd0e1237ebbb"
-   ],
-   "objectives": []
-  },
-  {
-   "id": "6b15df609298d1d930024d69",
-   "name": "The Guiding Hand - In Beast's Skin",
-   "nameEn": "The Guiding Hand - In Beast's Skin",
-   "trader": "5c0647fdd443bc2504c2d371",
-   "level": 1,
-   "wiki": "https://www.eftarkov.com/task/6b15df609298d1d930024d69",
-   "maps": [],
-   "modes": [
-    "pvp",
-    "pve",
-    "season"
-   ],
-   "faction": "",
-   "prerequisites": [
-    "6afff81825e7cd0e1237ebbb",
-    "6afff81825e7cd0e1237ec0b"
-   ],
-   "objectives": []
-  },
-  {
-   "id": "6afff81825e7cd0e1237ec0b",
-   "name": "The Guiding Hand - Invitation",
-   "nameEn": "The Guiding Hand - Invitation",
-   "trader": "5c0647fdd443bc2504c2d371",
-   "level": 1,
-   "wiki": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ec0b",
-   "maps": [
-    "woods"
-   ],
-   "modes": [
-    "pvp",
-    "pve",
-    "season"
-   ],
-   "faction": "",
-   "prerequisites": [
-    "6b15df609298d1d930024d69"
-   ],
-   "objectives": []
-  },
-  {
-   "id": "6afff81825e7cd0e1237ebe4",
-   "name": "The Guiding Hand - Master of The Dark",
-   "nameEn": "The Guiding Hand - Master of The Dark",
-   "trader": "5c0647fdd443bc2504c2d371",
-   "level": 1,
-   "wiki": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ebe4",
-   "maps": [
-    "customs",
-    "woods",
-    "lighthouse",
-    "interchange"
-   ],
-   "modes": [
-    "pvp",
-    "pve",
-    "season"
-   ],
-   "faction": "",
-   "prerequisites": [
-    "6afff81825e7cd0e1237ebbb"
-   ],
-   "objectives": []
-  },
-  {
-   "id": "6afff81825e7cd0e1237ebd3",
-   "name": "The Guiding Hand - The Mark",
-   "nameEn": "The Guiding Hand - The Mark",
-   "trader": "5c0647fdd443bc2504c2d371",
-   "level": 1,
-   "wiki": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ebd3",
-   "maps": [
-    "lighthouse",
-    "shoreline",
-    "reserve"
-   ],
-   "modes": [
-    "pvp",
-    "pve",
-    "season"
-   ],
-   "faction": "",
-   "prerequisites": [
-    "6afff81825e7cd0e1237ebbb"
-   ],
-   "objectives": [
-    {
-     "text": "把杀手的刀埋藏在灯塔山间小路撤离点旁的沙袋上",
-     "type": "",
-     "zones": [
-      {
-       "map": "lighthouse",
-       "x": -179.37,
-       "z": -74.44,
-       "guidePages": [
-        0
-       ]
-      }
-     ]
-    },
-    {
-     "text": "把杀手的刀埋藏在海岸线攀岩者之路撤离点河对面的树上",
-     "type": "",
-     "zones": [
-      {
-       "map": "shoreline",
-       "x": -183.02,
-       "z": -371.1,
-       "guidePages": [
-        2
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "6afff81825e7cd0e1237ebbb",
-   "name": "The Guiding Hand - Trails",
-   "nameEn": "The Guiding Hand - Trails",
-   "trader": "5c0647fdd443bc2504c2d371",
-   "level": 1,
-   "wiki": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ebbb",
-   "maps": [
-    "lighthouse",
-    "woods",
-    "customs"
-   ],
-   "modes": [
-    "pvp",
-    "pve",
-    "season"
-   ],
-   "faction": "",
-   "prerequisites": [
-    "6afff81825e7cd0e1237ebb5",
-    "6afff81825e7cd0e1237ebe3",
-    "6afff81825e7cd0e1237ebe4",
-    "6afff81825e7cd0e1237ebd3",
-    "6b15df609298d1d930024d69"
-   ],
-   "objectives": [
-    {
-     "text": "在灯塔地图的海岸线转移点旁找到Povodoyr的痕迹",
-     "type": "",
-     "zones": [
-      {
-       "map": "lighthouse",
-       "x": -285.86,
-       "z": -144.49,
-       "guidePages": [
-        0
-       ]
-      }
-     ]
-    },
-    {
-     "text": "在森林地图的灯塔转移点旁找到Povodoyr的痕迹",
-     "type": "",
-     "zones": [
-      {
-       "map": "woods",
-       "x": 486.26,
-       "z": 324.82,
-       "guidePages": [
-        1
-       ]
-      }
-     ]
-    },
-    {
-     "text": "在海关地图的储备站转移点旁找到Povodoyr的痕迹",
-     "type": "",
-     "zones": [
-      {
-       "map": "customs",
-       "x": 659.34,
-       "z": 120.61,
-       "guidePages": [
-        2
        ]
       }
      ]
@@ -1329,7 +1019,8 @@
    "wiki": "https://www.eftarkov.com/task/675c1cf4a757ddd00404f0a3",
    "maps": [
     "the-labyrinth",
-    "customs"
+    "customs",
+    "end-of-the-line"
    ],
    "modes": [
     "pvp",
@@ -1378,6 +1069,11 @@
        "guidePages": [
         0
        ]
+      },
+      {
+       "map": "end-of-the-line",
+       "x": 7.13,
+       "z": 18.31
       }
      ]
     }
@@ -5633,6 +5329,27 @@
    "objectives": []
   },
   {
+   "id": "6afff81825e7cd0e1237ec7d",
+   "name": "可疑病史",
+   "nameEn": "Suspicious Med History",
+   "trader": "54cb57776803fa99248b456e",
+   "level": 1,
+   "wiki": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ec7d",
+   "maps": [
+    "end-of-the-line"
+   ],
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ],
+   "faction": "",
+   "prerequisites": [
+    "6afff81825e7cd0e1237ec0b"
+   ],
+   "objectives": []
+  },
+  {
    "id": "5edab736cc183c769d778bc2",
    "name": "同事",
    "nameEn": "Colleagues",
@@ -8328,7 +8045,7 @@
        "x": 15.6,
        "z": 19,
        "guidePages": [
-        0
+        1
        ]
       }
      ]
@@ -8342,7 +8059,8 @@
        "x": 9.2,
        "z": -14.8,
        "guidePages": [
-        0
+        2,
+        3
        ]
       }
      ]
@@ -9394,6 +9112,377 @@
    "faction": "",
    "prerequisites": [
     "66631489acf8442f8b05319f"
+   ],
+   "objectives": []
+  },
+  {
+   "id": "6afff81825e7cd0e1237ebbb",
+   "name": "引路之手 - 寻踪",
+   "nameEn": "The Guiding Hand - Trails",
+   "trader": "5c0647fdd443bc2504c2d371",
+   "level": 1,
+   "wiki": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ebbb",
+   "maps": [
+    "lighthouse",
+    "woods",
+    "customs"
+   ],
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ],
+   "faction": "",
+   "prerequisites": [
+    "6afff81825e7cd0e1237ebb5",
+    "6afff81825e7cd0e1237ebe3",
+    "6afff81825e7cd0e1237ebe4",
+    "6afff81825e7cd0e1237ebd3",
+    "6b15df609298d1d930024d69"
+   ],
+   "objectives": [
+    {
+     "text": "在灯塔与海岸线之间的转移区域寻找Povodyr的踪迹",
+     "type": "",
+     "zones": [
+      {
+       "map": "lighthouse",
+       "x": -285.86,
+       "z": -144.49,
+       "guidePages": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "text": "在森林与灯塔之间的转移区域寻找Povodyr的踪迹",
+     "type": "",
+     "zones": [
+      {
+       "map": "woods",
+       "x": 486.26,
+       "z": 324.82,
+       "guidePages": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "text": "在海关与储备站之间的转移区域寻找Povodyr的踪迹",
+     "type": "",
+     "zones": [
+      {
+       "map": "customs",
+       "x": 659.34,
+       "z": 120.61,
+       "guidePages": [
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6b15df609298d1d930024d69",
+   "name": "引路之手 - 披着狼皮的羊",
+   "nameEn": "The Guiding Hand - In Beast's Skin",
+   "trader": "5c0647fdd443bc2504c2d371",
+   "level": 1,
+   "wiki": "https://www.eftarkov.com/task/6b15df609298d1d930024d69",
+   "maps": [],
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ],
+   "faction": "",
+   "prerequisites": [
+    "6afff81825e7cd0e1237ebbb",
+    "6afff81825e7cd0e1237ec0b"
+   ],
+   "objectives": []
+  },
+  {
+   "id": "6afff81825e7cd0e1237ebb5",
+   "name": "引路之手 - 撤离失败",
+   "nameEn": "The Guiding Hand - Failed Retreat",
+   "trader": "5c0647fdd443bc2504c2d371",
+   "level": 1,
+   "wiki": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ebb5",
+   "maps": [
+    "reserve"
+   ],
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ],
+   "faction": "",
+   "prerequisites": [
+    "6afff81825e7cd0e1237ebbb"
+   ],
+   "objectives": []
+  },
+  {
+   "id": "6afff81825e7cd0e1237ebe3",
+   "name": "引路之手 - 盲目者",
+   "nameEn": "The Guiding Hand - Blind Ones",
+   "trader": "5c0647fdd443bc2504c2d371",
+   "level": 1,
+   "wiki": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ebe3",
+   "maps": [
+    "woods",
+    "lighthouse",
+    "reserve"
+   ],
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ],
+   "faction": "",
+   "prerequisites": [
+    "6afff81825e7cd0e1237ebbb"
+   ],
+   "objectives": []
+  },
+  {
+   "id": "6afff81825e7cd0e1237ec23",
+   "name": "引路之手 - 科学发现的代价",
+   "nameEn": "The Guiding Hand - Price of Scientific Discovery",
+   "trader": "5c0647fdd443bc2504c2d371",
+   "level": 1,
+   "wiki": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ec23",
+   "maps": [
+    "end-of-the-line"
+   ],
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ],
+   "faction": "",
+   "prerequisites": [
+    "6afff81825e7cd0e1237ec0b"
+   ],
+   "objectives": []
+  },
+  {
+   "id": "6afff81825e7cd0e1237ebd3",
+   "name": "引路之手 - 血腥印记",
+   "nameEn": "The Guiding Hand - The Mark",
+   "trader": "5c0647fdd443bc2504c2d371",
+   "level": 1,
+   "wiki": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ebd3",
+   "maps": [
+    "lighthouse",
+    "shoreline",
+    "reserve"
+   ],
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ],
+   "faction": "",
+   "prerequisites": [
+    "6afff81825e7cd0e1237ebbb"
+   ],
+   "objectives": [
+    {
+     "text": "在灯塔的山间小路撤离点附近的沙袋处藏匿一把杀手锋刃",
+     "type": "",
+     "zones": [
+      {
+       "map": "lighthouse",
+       "x": -179.37,
+       "z": -74.44,
+       "guidePages": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "text": "在海岸线的攀岩者之路撤离点旁的云杉树下藏匿一把杀手锋刃",
+     "type": "",
+     "zones": [
+      {
+       "map": "shoreline",
+       "x": -183.02,
+       "z": -371.1,
+       "guidePages": [
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6afff81825e7cd0e1237ec0b",
+   "name": "引路之手 - 邀约",
+   "nameEn": "The Guiding Hand - Invitation",
+   "trader": "5c0647fdd443bc2504c2d371",
+   "level": 1,
+   "wiki": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ec0b",
+   "maps": [
+    "woods",
+    "end-of-the-line"
+   ],
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ],
+   "faction": "",
+   "prerequisites": [
+    "6b15df609298d1d930024d69",
+    "6afff81825e7cd0e1237ed09",
+    "6afff81825e7cd0e1237ec7d",
+    "6afff81825e7cd0e1237eca6",
+    "6afff81825e7cd0e1237ecc8",
+    "6afff81825e7cd0e1237ec23"
+   ],
+   "objectives": [
+    {
+     "text": "使用转移功能从森林转移到末路",
+     "type": "",
+     "zones": [
+      {
+       "map": "woods",
+       "x": -152.52,
+       "z": -275.78,
+       "guidePages": [
+        0,
+        1
+       ]
+      },
+      {
+       "map": "woods",
+       "x": -268.1,
+       "z": -410.68,
+       "guidePages": [
+        0,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "text": "沿着符号指引的路线找到Boris",
+     "type": "",
+     "zones": [
+      {
+       "map": "end-of-the-line",
+       "x": 89.35,
+       "z": 2.56,
+       "guidePages": [
+        2
+       ]
+      },
+      {
+       "map": "end-of-the-line",
+       "x": 90.53,
+       "z": 9.78,
+       "guidePages": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "text": "找到Boris 的遗言",
+     "type": "",
+     "zones": [
+      {
+       "map": "end-of-the-line",
+       "x": 89.35,
+       "z": 2.56,
+       "guidePages": [
+        3
+       ]
+      },
+      {
+       "map": "end-of-the-line",
+       "x": 90.53,
+       "z": 9.78,
+       "guidePages": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "text": "找到并获取俄罗斯联邦技术监督局关于山体下方设施的调查报告",
+     "type": "",
+     "zones": [
+      {
+       "map": "end-of-the-line",
+       "x": 62.82,
+       "z": -0.52,
+       "guidePages": [
+        4
+       ]
+      },
+      {
+       "map": "end-of-the-line",
+       "x": 59.6,
+       "z": -1.1,
+       "guidePages": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "text": "找到并获取 TerraGroup 关于设施的内部资料",
+     "type": "",
+     "zones": [
+      {
+       "map": "end-of-the-line",
+       "x": 62.82,
+       "z": -0.52,
+       "guidePages": [
+        5
+       ]
+      },
+      {
+       "map": "end-of-the-line",
+       "x": 59.6,
+       "z": -1.1,
+       "guidePages": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6afff81825e7cd0e1237ebe4",
+   "name": "引路之手 - 黑暗主宰",
+   "nameEn": "The Guiding Hand - Master of The Dark",
+   "trader": "5c0647fdd443bc2504c2d371",
+   "level": 1,
+   "wiki": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ebe4",
+   "maps": [
+    "customs",
+    "woods",
+    "lighthouse",
+    "interchange"
+   ],
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ],
+   "faction": "",
+   "prerequisites": [
+    "6afff81825e7cd0e1237ebbb"
    ],
    "objectives": []
   },
@@ -11108,6 +11197,64 @@
     "63a9b229813bba58a50c9ee5"
    ],
    "objectives": []
+  },
+  {
+   "id": "6afff81825e7cd0e1237ed09",
+   "name": "战略储备 - 侦察",
+   "nameEn": "Strategic Reserve - Reconnaissance",
+   "trader": "54cb50c76803fa8b248b4571",
+   "level": 1,
+   "wiki": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ed09",
+   "maps": [
+    "end-of-the-line"
+   ],
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ],
+   "faction": "",
+   "prerequisites": [
+    "6afff81825e7cd0e1237ec0b"
+   ],
+   "objectives": [
+    {
+     "text": "上交在战局中找到物品：隧道地图 3 份",
+     "type": "",
+     "zones": [
+      {
+       "map": "end-of-the-line",
+       "x": -4.56,
+       "z": -19.37,
+       "guidePages": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "map": "end-of-the-line",
+       "x": 55.86,
+       "z": 5.17,
+       "guidePages": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "map": "end-of-the-line",
+       "x": 58.94,
+       "z": -5.67,
+       "guidePages": [
+        0,
+        1,
+        2
+       ]
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "657315df034d76585f032e01",
@@ -13369,6 +13516,85 @@
    ]
   },
   {
+   "id": "6afff81825e7cd0e1237ed7f",
+   "name": "无人全身而退",
+   "nameEn": "No One Walks Away from This Business",
+   "trader": "5ac3b934156ae10c4430e83c",
+   "level": 1,
+   "wiki": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ed7f",
+   "maps": [
+    "customs",
+    "shoreline"
+   ],
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ],
+   "faction": "",
+   "prerequisites": [],
+   "objectives": [
+    {
+     "text": "在海关使用 MS2000 标记器标记拖车停车场撤离点",
+     "type": "",
+     "zones": [
+      {
+       "map": "customs",
+       "x": -330.15,
+       "z": -226.17,
+       "guidePages": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "text": "在海岸线使用 MS2000 标记器标记通往海关的路撤离点",
+     "type": "",
+     "zones": [
+      {
+       "map": "shoreline",
+       "x": -848.93,
+       "z": 2.84,
+       "guidePages": [
+        1
+       ]
+      },
+      {
+       "map": "shoreline",
+       "x": 94.19,
+       "z": 112.32,
+       "guidePages": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "text": "找到并获取 GPS 标出的 Ragman 货箱",
+     "type": "",
+     "zones": [
+      {
+       "map": "shoreline",
+       "x": -848.93,
+       "z": 2.84,
+       "guidePages": [
+        2
+       ]
+      },
+      {
+       "map": "shoreline",
+       "x": 94.19,
+       "z": 112.32,
+       "guidePages": [
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "666314a50aa5c7436c00908a",
    "name": "旧情难却",
    "nameEn": "Old Patterns",
@@ -13648,6 +13874,43 @@
        "map": "lighthouse",
        "x": 136.9,
        "z": 47.89,
+       "guidePages": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6afff81825e7cd0e1237ecc8",
+   "name": "枢纽站点",
+   "nameEn": "Junction Station",
+   "trader": "5ac3b934156ae10c4430e83c",
+   "level": 1,
+   "wiki": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ecc8",
+   "maps": [
+    "end-of-the-line"
+   ],
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ],
+   "faction": "",
+   "prerequisites": [
+    "6afff81825e7cd0e1237ec0b",
+    "6afff81825e7cd0e1237ecdb"
+   ],
+   "objectives": [
+    {
+     "text": "上交在战局中找到物品：NODE-3物流枢纽的货运单据",
+     "type": "",
+     "zones": [
+      {
+       "map": "end-of-the-line",
+       "x": -76.67,
+       "z": 17.61,
        "guidePages": [
         0
        ]
@@ -14258,22 +14521,6 @@
        ]
       }
      ]
-    },
-    {
-     "text": "上交战局中找到的物品：Labrys研发记录 5 份",
-     "type": "",
-     "zones": [
-      {
-       "map": "the-labyrinth",
-       "x": -8.71,
-       "z": 29.29,
-       "guidePages": [
-        1,
-        2,
-        3
-       ]
-      }
-     ]
     }
    ]
   },
@@ -14315,6 +14562,27 @@
    "prerequisites": [
     "6740a2c17e3818d5bb0648b6",
     "6744a728352b4da8e003eda9"
+   ],
+   "objectives": []
+  },
+  {
+   "id": "6afff81825e7cd0e1237ecdb",
+   "name": "次世代装备",
+   "nameEn": "Next-Gen Gea",
+   "trader": "5ac3b934156ae10c4430e83c",
+   "level": 1,
+   "wiki": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ecdb",
+   "maps": [
+    "end-of-the-line"
+   ],
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ],
+   "faction": "",
+   "prerequisites": [
+    "6afff81825e7cd0e1237ecc8"
    ],
    "objectives": []
   },
@@ -22251,8 +22519,7 @@
        "x": 13.811146,
        "z": 3.1006217,
        "guidePages": [
-        0,
-        1
+        2
        ]
       },
       {
@@ -22260,8 +22527,7 @@
        "x": 12.337366,
        "z": 19.364975,
        "guidePages": [
-        0,
-        1
+        2
        ]
       },
       {
@@ -22269,8 +22535,7 @@
        "x": 12.568995,
        "z": 11.800928,
        "guidePages": [
-        0,
-        1
+        2
        ]
       },
       {
@@ -22278,8 +22543,7 @@
        "x": 17.567907,
        "z": 6.3015003,
        "guidePages": [
-        0,
-        1
+        2
        ]
       }
      ]
@@ -24377,6 +24641,27 @@
      ]
     }
    ]
+  },
+  {
+   "id": "6afff81825e7cd0e1237eca6",
+   "name": "风险管理",
+   "nameEn": "Risk Management",
+   "trader": "5935c25fb3acc3127c3d8cd9",
+   "level": 1,
+   "wiki": "https://www.eftarkov.com/task/6afff81825e7cd0e1237eca6",
+   "maps": [
+    "end-of-the-line"
+   ],
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ],
+   "faction": "",
+   "prerequisites": [
+    "6afff81825e7cd0e1237ec0b"
+   ],
+   "objectives": []
   },
   {
    "id": "5936d90786f7742b1420ba5b",

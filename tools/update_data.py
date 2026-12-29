@@ -12,7 +12,7 @@ r"""Data refresh entry point: pull from eftarkov.com, rebuild, gate.
 * research/eftarkov/tasks.json    任务名册 + 中文名 + 中文目标 + 前置 + 攻略图链接
                                   + 逐目标位置卡像素（tools/fetch_eftarkov.py，国内直连）
 * research/story/zh-raw.json      剧情章节/目标中文文本（同上）
-* research/eftarkov/mapmarkers.json 13 图交互地图 marker 全表（撤离/标注/剧情地点/任务
+* research/eftarkov/mapmarkers.json 14 图交互地图 marker 全表（撤离/标注/剧情地点/任务
                                   地点像素），site_calibrate.py 的锚点语料（同上）
 任务目标坐标优先用站点像素（eftarkov 逐目标给出，中文文本天然对齐）；只有站点拿不到
 的**标记几何**（撤离点/Boss/出生点/雷区/楼层表 + 站点没画的旧任务目标坐标）才需要

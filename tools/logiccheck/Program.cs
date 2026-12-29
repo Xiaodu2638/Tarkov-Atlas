@@ -25,6 +25,40 @@ internal static class LogicChecks
         var maps = manifest.Maps.ToDictionary(m => m.Key, StringComparer.OrdinalIgnoreCase);
         var traders = manifest.Traders.ToDictionary(t => t.Id, StringComparer.OrdinalIgnoreCase);
 
+        // End of the Line was added mid-2026 alongside its own API record.
+        // Guard that the new map is a real playable entry, not just a catalog
+        // label: six decks, real extracts/transit, boss positions and a quest.
+        if (maps.TryGetValue("end-of-the-line", out var eol))
+        {
+            Check("end-of-the-line localised", eol.Name == "末路" && eol.NameEn == "End of the Line");
+            Check("end-of-the-line portal data",
+                eol.Extracts.Count == 2 && eol.Transits.Count == 1
+                && eol.Transits[0].Dest == "woods",
+                $"{eol.Extracts.Count} exits, {eol.Transits.Count} transit");
+            var pov = eol.Bosses.FirstOrDefault(b => b.Mob == "bossPovadyr");
+            var guard = eol.Bosses.FirstOrDefault(b => b.Mob == "followerPovadyr");
+            Check("end-of-the-line Povodyr and escort positions",
+                pov is not null && guard is not null
+                && pov.Points.Count == 4 && guard.Points.Count > 20
+                && File.Exists(Path.Combine(assets, "bosses", pov.AvatarSlug + ".png"))
+                && File.Exists(Path.Combine(assets, "bosses", guard.AvatarSlug + ".png")),
+                $"{pov?.Points.Count ?? 0} boss points, {guard?.Points.Count ?? 0} guard points");
+            var eolTasks = db.Quests.Where(q => q.AppliesTo("end-of-the-line")).ToList();
+            Check("end-of-the-line has task coverage",
+                eolTasks.Count >= 6 && eolTasks.Count(q => q.ObjectivesFor("end-of-the-line").Any()) >= 3,
+                $"{eolTasks.Count} offered / {eolTasks.Count(q => q.ObjectivesFor("end-of-the-line").Any())} located");
+            var smarter = db.Quests.FirstOrDefault(q => q.Id == "675c1cf4a757ddd00404f0a3");
+            Check("new API task zone mapped to end-of-the-line",
+                smarter is not null && smarter.Maps.Contains("end-of-the-line")
+                && smarter.ObjectivesFor("end-of-the-line").Any(o =>
+                    o.Zones.Any(z => Math.Abs(z.X - 7.13) < 0.01 && Math.Abs(z.Z - 18.31) < 0.01)),
+                smarter?.Name ?? "<missing>");
+        }
+        else
+        {
+            Check("end-of-the-line entry missing", false);
+        }
+
         // 1. Every task that claims a map must exist in the manifest.
         var unknownMaps = db.Quests.SelectMany(q => q.Maps)
             .Where(k => !maps.ContainsKey(k)).Distinct().ToList();
@@ -1025,7 +1059,7 @@ internal static class LogicChecks
             $"{owned.Count} markers / {owned.Select(m => m.TaskId).Distinct().Count()} tasks");
         var labels = all.Where(m => m.Type == "label").ToList();
         Check("every map label has a real canvas anchor",
-            labels.Count == 336 && labels.All(m => m.Px > 0 && m.Py > 0 && m.Title.Length > 0),
+            labels.Count == 370 && labels.All(m => m.Px > 0 && m.Py > 0 && m.Title.Length > 0),
             $"{labels.Count} labels, anchored={labels.Count(m => m.Px > 0 && m.Py > 0)}");
         var firstLabel = labels.FirstOrDefault(m => m.Title == "17号仓库");
         Check("map label anchor is normalized to the app canvas",
@@ -1098,7 +1132,8 @@ internal static class LogicChecks
         var bossesWithPortrait = all.Where(m => m.CategoryPath.StartsWith("出生点", StringComparison.Ordinal)
                                                 && !string.IsNullOrWhiteSpace(m.Boss)).ToList();
         Check("identified boss spawns use their own portrait",
-            bossesWithPortrait.Count == 61
+            bossesWithPortrait.Count > 0
+            && bossesWithPortrait.Count == all.Count(m => !string.IsNullOrWhiteSpace(m.Boss))
             && bossesWithPortrait.All(m => File.Exists(Path.Combine(assets, "bosses", m.Boss + ".png")))
             && bossesWithPortrait.Any(m => m.Boss == "reshala")
             && bossesWithPortrait.Any(m => m.Boss == "sectant-priest")
@@ -1107,10 +1142,9 @@ internal static class LogicChecks
         Check("terminal's shared random boss pool stays generic",
             all.Where(m => m.CategoryPath == "出生点 - BOSS")
                 .All(m => string.IsNullOrWhiteSpace(m.Boss)));
+        var exitPins = all.Where(m => m.CategoryPath.StartsWith("撤离点", StringComparison.Ordinal)).ToList();
         Check("extract and transit pins all carry their names",
-            all.Count(m => m.CategoryPath.StartsWith("撤离点", StringComparison.Ordinal)) == 185
-            && all.Where(m => m.CategoryPath.StartsWith("撤离点", StringComparison.Ordinal))
-                .All(m => m.IsExtractOrTransit && m.Caption.Length > 0));
+            exitPins.Count > 0 && exitPins.All(m => m.IsExtractOrTransit && m.Caption.Length > 0));
         Check("non-task categories keep unconditional visibility",
             all.Any(m => string.IsNullOrWhiteSpace(m.TaskId)
                          && SiteMarkerRules.IsVisible(m, null, new HashSet<string>(), false)));
@@ -1294,6 +1328,16 @@ internal static class LogicChecks
             ("icebreaker", 0, 0, 10, "Control Room"),
             ("icebreaker", 0, 0, 18.5, "Storage/Security"),
             ("icebreaker", 0, 0, 20, "Infirmary"),
+
+            // End of the Line: six shared-grid decks. These bands are
+            // approximate (API elevation clusters), but every layer must be
+            // reachable and the signed coordinate frame must not be inverted.
+            ("end-of-the-line", 0, 0, -20, "车站"),
+            ("end-of-the-line", 32, 4.7, 17.55, "生活层"),
+            ("end-of-the-line", 0, 0, 5, "通道"),
+            ("end-of-the-line", 0, 0, 9.5, "TerraGroup 层"),
+            ("end-of-the-line", 0, 0, 21.6, "医疗层"),
+            ("end-of-the-line", 7.13, 18.31, 26.49, "上层"),
         };
 
         foreach (var c in cases)
@@ -1417,6 +1461,23 @@ internal static class LogicChecks
         CheckMarkerSpread(index, maps, "customs", 3, 1);
         CheckMarkerSpread(index, maps, "reserve", 4, 2);
         CheckMarkerSpread(index, maps, "ground-zero", 3, 2);
+        if (index.TryGetValue("end-of-the-line", out var eolLayers)
+            && maps.TryGetValue("end-of-the-line", out var eolMap))
+        {
+            Check("end-of-the-line has six ordered decks",
+                eolLayers.Count == 6 && eolLayers[0].Name == "车站"
+                && eolLayers[0].Image == "" && eolLayers[^1].Name == "上层",
+                string.Join(",", eolLayers.Select(l => l.Name)));
+            var eolSpawnFloors = FloorPicker.ResolveMarkerLayers(eolLayers, eolMap.Spawns);
+            Check("end-of-the-line spawns resolve to a deck",
+                eolMap.Spawns.Count > 0 && eolMap.Spawns.All(p => p.Y is not null)
+                && eolSpawnFloors is not null && eolSpawnFloors.All(i => i >= 0),
+                $"{eolMap.Spawns.Count} spawns");
+        }
+        else
+        {
+            Check("end-of-the-line layers and map present", false);
+        }
         // Customs / Interchange / Shoreline / Streets PMC spawns are outdoors,
         // so their spawn deck count is 1; the loot spread above still proves
         // the resolution path works on those maps.

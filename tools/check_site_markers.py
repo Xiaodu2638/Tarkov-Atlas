@@ -10,6 +10,7 @@ from PIL import Image
 ASSETS = ROOT / 'TarkovAtlas' / 'Assets'
 SIDE = ASSETS / 'maps' / 'site-markers.json'
 MAPDATA = ASSETS / 'maps' / 'mapdata.json'
+SITE_SNAP = ROOT / 'research' / 'eftarkov' / 'mapmarkers.json'
 ICONS = ASSETS / 'mapicons'
 PHOTOS = ASSETS / 'sitemedia'
 ALLOWED_PHOTO_ROOTS = {'撤离点', '钥匙刷新点', '任务相关', '剧情相关'}
@@ -32,10 +33,27 @@ def main():
     boss_portraits = build_site_markers.BOSS_PORTRAITS
     boss_pngs = {p.stem for p in (ASSETS / 'bosses').glob('*.png')}
     trader_pngs = {p.stem for p in (ASSETS / 'traders').glob('*.png')}
+    # Anchor derived counts to the freshly fetched site snapshot instead of a
+    # monthly-maintained magic number. Upstream may legitimately add, retire or
+    # rename extract/transit pins (2026-12 added the End of the Line links);
+    # dropping one while building the app bundle is still a hard failure.
+    raw_site = json.loads(SITE_SNAP.read_text(encoding='utf-8'))
+    raw_exit_names = raw_labels = raw_boss_portraits = 0
+    for raw in raw_site.values():
+        for m in raw.get('markers', []):
+            parts = str(m.get('category_path') or '').split(' - ')
+            if any('玩偶' in p or '通行证文件' in p for p in parts):
+                continue
+            if parts[0] == '撤离点':
+                raw_exit_names += 1
+            if str(m.get('marker_type') or 'point') == 'label':
+                raw_labels += 1
+            if len(parts) > 1 and parts[0] == '出生点' and parts[1] in boss_portraits:
+                raw_boss_portraits += 1
     check(data.get('version') == 2, 'manifest version != 2')
     site_maps = data.get('maps', {})
     keys = list(site_maps)
-    check(len(keys) == 13, f'expected 13 maps, got {len(keys)}')
+    check(len(keys) == 14, f'expected 14 maps, got {len(keys)}')
     icon_refs, photo_refs = set(), set()
     total_rows = total_markers = total_areas = total_attached = total_photos_refs = total_task_markers = total_labels = 0
     total_task_portraits = total_boss_portraits = total_exit_names = total_task_names = 0
@@ -180,12 +198,14 @@ def main():
     print(f'task name captions {total_task_names}')
     check(total_task_markers > 0 and total_task_portraits == total_task_markers,
           f'expected every task marker to have a trader portrait, got {total_task_portraits}/{total_task_markers}')
-    check(total_boss_portraits == 61, f'expected 61 boss portrait markers, got {total_boss_portraits}')
-    check(total_exit_names == 185, f'expected 185 extract/transit names, got {total_exit_names}')
+    check(total_boss_portraits == raw_boss_portraits,
+          f'expected {raw_boss_portraits} boss portrait markers from the site snapshot, got {total_boss_portraits}')
+    check(total_exit_names == raw_exit_names,
+          f'expected {raw_exit_names} extract/transit names from the site snapshot, got {total_exit_names}')
     check(total_task_markers > 0 and total_task_names == total_task_markers,
           f'expected every task marker to have a task name caption, got {total_task_names}/{total_task_markers}')
     print(f'anchored map labels {total_labels}')
-    check(total_labels == 336, f'expected 336 map labels, got {total_labels}')
+    check(total_labels == raw_labels, f'expected {raw_labels} map labels from the site snapshot, got {total_labels}')
     print(f'icons referenced=present: {len(packaged_icons)} | unique photo refs={len(photo_refs)} with refs={total_photos_refs} | photos present={len(packaged_photos)} | max {maxw}x{maxh} | {total_out/1048576:.1f} MB')
     if errors:
         print(f'FAILED: {len(errors)} error(s)')

@@ -62,6 +62,7 @@ KEY_TO_ID = {
     "the-labyrinth": "6733700029c367a3d40b02af",
     "terminal": "65cc8f81a9aac3e77d0cfd3e",
     "icebreaker": "69af492a4819ea4ba10a69c5",
+    "end-of-the-line": "6abfb97d7cf98258c40ebf11",
 }
 
 # English display names for the interactive map keys
@@ -71,6 +72,7 @@ META_EN = {
     "reserve": "Reserve", "the-lab": "The Lab", "lighthouse": "Lighthouse",
     "streets-of-tarkov": "Streets of Tarkov", "the-labyrinth": "The Labyrinth",
     "terminal": "Terminal", "icebreaker": "Icebreaker",
+    "end-of-the-line": "End of the Line",
 }
 
 # Chinese meta (official map name comes from the zh translation table)
@@ -88,6 +90,7 @@ META = {
     "the-labyrinth": ("迷宫", "地下迷宫 · 高危", "极高", "古老迷宫，陷阱与高价值战利品并存。"),
     "terminal": ("码头", "港口终端 · 新区域", "高", "港口终端站及周边区域。"),
     "icebreaker": ("破冰船", "极地船只 · 多层室内", "极高", "冰封海域的巨型破冰船，垂直战场。"),
+    "end-of-the-line": ("末路", "废弃车站 · 六层立体战场", "极高", "末路是一座纵深六层的地下设施，从车站、通道延伸至 TerraGroup 层、生活层、医疗层与上层。"),
 }
 
 # Landmark label translations (community/official Chinese usage)
@@ -257,6 +260,10 @@ EXTRACT_ZH = {
     "ex_customs_pmc_zb1013": "ZB-1013",
     # woods
     "RUAF Gate": "RUAF 大门",
+    # end-of-the-line: names confirmed by the interactive site's exit labels
+    # and their independently calibrated positions (six-layer artwork).
+    "eol_water_exit": "被淹的地下室",
+    "secret_note_povod": "引路人之路",
     # reserve / others keep their official alphanumeric names
     "EXFIL_Bunker_D2": "D-2",
     "ZB-014": "ZB-014",
@@ -337,6 +344,8 @@ BOSS_ZH = {
     "bossBoar": "Kaban",
     "bossKnight": "三狗",
     "bossWedge": "Wedge",
+    "bossPovadyr": "Povodyr",
+    "followerPovadyr": "Povodyr 护卫",
     "bossWedgeLab": "Wedge",
     "sectantPriest": "邪教徒祭司",
     "blackDivision": "黑色军团",
@@ -568,6 +577,26 @@ def main() -> None:
     tasks_zh = load("tasks.zh.json")
     traders = load("traders.json")
     loot_containers = api_root.get("lootContainers") or {}
+    # The frozen GraphQL task snapshot predates End of the Line. Keep its
+    # still-valid objectives, and merge only the *new-map* zones from the
+    # regular JSON API using objective identity (not translated descriptions
+    # that are still placeholders upstream).
+    eol_task_zones = json.loads(
+        (RES / "eftarkov" / "end-of-the-line-tasks.json").read_text(encoding="utf-8")
+    )["tasks"]
+    eol_task_zones = {t["id"]: t for t in eol_task_zones}
+
+    def eol_extra_points(td_obj: dict, task_id: str) -> list:
+        """New-map zones keyed by the objective's stable API identity."""
+        out = []
+        for obj in (eol_task_zones.get(task_id) or {}).get("objectives", []):
+            if obj.get("id") != td_obj.get("id"):
+                continue
+            for z in obj.get("zones", []) or []:
+                pos = z.get("position") or {}
+                if z.get("map") and "x" in pos:
+                    out.append((z["map"], pos["x"], pos.get("z", 0)))
+        return out
 
     id_to_key = {v: k for k, v in KEY_TO_ID.items()}
 
@@ -613,6 +642,11 @@ def main() -> None:
         key = entry["key"]
         mid = KEY_TO_ID.get(key)
         api = api_maps.get(mid) if mid else None
+        if api is None and key == "end-of-the-line":
+            # The frozen legacy GraphQL snapshot predates this map. Consume
+            # the trimmed regular JSON API record instead (same positions,
+            # factions, categories and raid metadata; no hand-made pins).
+            api = json.loads((RES / "eftarkov" / "end-of-the-line-api.json").read_text(encoding="utf-8"))["map"]
         img_path = MAPS / entry["image"]
         with Image.open(img_path) as im:
             w, h = im.size
@@ -1079,11 +1113,12 @@ def main() -> None:
             # (validated for a year); where it has nothing for this objective,
             # fall back to the site location card for that same objective index.
             j = match_index.get(i)
-            if j is not None and td_points(td_objs[j]):
+            td_here = (td_points(td_objs[j]) + eol_extra_points(td_objs[j], eq["id"])) if j is not None else []
+            if j is not None and td_here:
                 used_td.add(j)
                 # The site card for this objective is 1-based; pass it so a map
                 # without a validated transform can still resolve its pictures.
-                add_zones(td_points(td_objs[j]), td_objs[j].get("type", ""), text,
+                add_zones(td_here, td_objs[j].get("type", ""), text,
                           match_pages=True, objective=i + 1)
                 continue
             sp = site.get(i + 1)      # site cards are 1-based
@@ -1093,9 +1128,10 @@ def main() -> None:
         # (eftarkov merges/splits some hand-ins): keep them with the td Chinese
         # description so map pins never regress.
         for j, td in enumerate(td_objs):
-            if j in used_td or not td_points(td):
+            td_here = td_points(td) + eol_extra_points(td, eq["id"])
+            if j in used_td or not td_here:
                 continue
-            add_zones(td_points(td), td.get("type", ""), td_descs[j], match_pages=True)
+            add_zones(td_here, td.get("type", ""), td_descs[j], match_pages=True)
 
         map_keys = list(maps_touched)
         for zh_name in eq.get("maps") or []:

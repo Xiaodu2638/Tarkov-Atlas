@@ -27,7 +27,7 @@ internal static class DataChecks
         Check("quest db parsed", quests is not null);
         if (manifest is null || quests is null) return 1;
 
-        Check("13 maps", manifest.Maps.Count == 13, manifest.Maps.Count.ToString());
+        Check("14 maps", manifest.Maps.Count == 14, manifest.Maps.Count.ToString());
         Check("traders listed", manifest.Traders.Count >= 10, manifest.Traders.Count.ToString());
         Check("tasks loaded", quests.Quests.Count > 400, quests.Quests.Count.ToString());
 

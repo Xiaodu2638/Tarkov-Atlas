@@ -694,6 +694,7 @@ EF_MAP_KEYS = {
     "the-labyrinth": "6733700029c367a3d40b02af",
     "terminal": "65cc8f81a9aac3e77d0cfd3e",
     "icebreaker": "69af492a4819ea4ba10a69c5",
+    "end-of-the-line": "6abfb97d7cf98258c40ebf11",
 }
 
 
@@ -744,6 +745,29 @@ def fetch_maps(refresh: bool, cache_only: bool) -> int:
         j = html.find(">", i) + 1
         k = html.find("</script>", j)
         cfg = json.loads(html[j:k])
+        # Keep the original layered SVG artwork under research/. The new map
+        # ships six complete plan-grid SVGs (not one SVG per named floor), so
+        # losing them would make a refresh impossible to rebuild offline.
+        # Existing maps are already vendored; only the new map's art is pulled
+        # on refresh, and any missing floor SVG is repaired from the site.
+        if key == "end-of-the-line":
+            for floor in cfg.get("floors", []):
+                src = str(floor.get("src") or "")
+                if not src.startswith(f"/assets/maps/{mid}/") or not src.endswith(".svg"):
+                    die(f"{key}: unexpected floor artwork path {src!r}")
+                fname = src.rsplit("/", 1)[-1]
+                target = EF / "svg" / key / fname
+                if refresh or not target.exists():
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    svg = fetch(f"{BASE}{src}", cache_name=f"svg-{mid}-{fname}", refresh=True)
+                    if "<svg" not in svg[:1000]:
+                        die(f"{key}: {fname} is not SVG artwork")
+                    # Keep the upstream SVG verbatim. Its viewBox origin
+                    # (1000,1000) is the Inkscape page offset that maps artwork
+                    # onto the site marker frame; stripping it shifts the art.
+                    if 'viewBox="1000 1000 5200 6400"' not in svg:
+                        die(f"{key}/{fname}: unexpected upstream viewBox")
+                    target.write_text(svg, encoding="utf-8", newline="")
         markers = []
         for m in cfg.get("markers", []):
             # Keep the whole site record (type, colour, icon, photos, polygons,
@@ -774,7 +798,7 @@ def fetch_maps(refresh: bool, cache_only: bool) -> int:
     (EF / "mapmarkers.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     n = sum(len(v["markers"]) for v in out.values())
-    log(f"mapmarkers.json: 13 图 / {n} 标记")
+    log(f"mapmarkers.json: {len(out)} 图 / {n} 标记")
     return n
 
 
@@ -874,7 +898,7 @@ def main() -> int:
     ap.add_argument("--tasks", action="store_true", help="只拉任务快照")
     ap.add_argument("--tree", action="store_true", help="只拉任务树快照")
     ap.add_argument("--story", action="store_true", help="只拉剧情快照")
-    ap.add_argument("--maps", action="store_true", help="只拉 13 张地图页的 marker 表")
+    ap.add_argument("--maps", action="store_true", help="只拉 14 张地图页的 marker 表")
     ap.add_argument("--guides", action="store_true", help="只下载攻略配图")
     ap.add_argument("--refresh", action="store_true", help="忽略 .tmp 缓存，重新下载")
     ap.add_argument("--cache-only", action="store_true", help="只解析 .tmp 缓存，不联网")

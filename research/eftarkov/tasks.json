@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28",
+ "generatedAt": "2026-12-29",
  "source": "https://www.eftarkov.com/task (PVP + PVE + 赛季 任务列表)",
  "tasks": [
   {
@@ -24,104 +24,6 @@
    "locations": [],
    "description": "想象一下，当初 Ultra 的商店街可是热闹非凡，挤满了带着孩子的妈妈，相亲相爱的夫妇。就算什么都不买，也有充分的自由四处闲逛，不用担心下一顿吃什么，街角的窗户里有没有藏着狙击手……我们所习以为常的日常生活，现在已经变成了令人嫉妒的遥远回忆。啊，我扯得太远了，还是长话短说，直接聊生意吧。\n\n\n\n近来 Ultra 商场里走动的可不是些什么善茬，我不喜欢那些 Scav 打砸抢的样子，更不喜欢他们四处污损整个地方，践踏我们的美好时光。帮这个世界一个忙，给这些混混一个教训，让他们知道这里容不得这些人渣撒野——我可是早就警告过这些拾荒的如果不离开会怎样的。在你完事之后，我会让我的小弟进去接手，把整个地方打理得更有人样一点。",
    "updated": "2026-12-16",
-   "modes": [
-    "pvp",
-    "pve",
-    "season"
-   ]
-  },
-  {
-   "id": "6afff81825e7cd0e1237ed7f",
-   "source": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ed7f",
-   "name": "No One Walks Away from This Business",
-   "nameEn": "No One Walks Away from This Business",
-   "trader": "5ac3b934156ae10c4430e83c",
-   "traderName": "Ragman",
-   "level": 1,
-   "maps": [
-    "海关",
-    "海岸线"
-   ],
-   "objectives": [
-    "在海关使用 MS2000 指示器标记 拖车停车场 撤离点",
-    "在海岸线使用 MS2000 指示器标记 通往海关的路 撤离点",
-    "找到并获取由GPS标记的Ragman箱子",
-    "上交箱子",
-    "在海岸线村庄或豪宅击杀 Scva 10名"
-   ],
-   "prerequisites": [],
-   "prereqGroups": [],
-   "tier": "ll2",
-   "guideImages": [
-    "https://www.eftarkov.com/uploads/infoImg/202612271040417696.webp",
-    "https://www.eftarkov.com/uploads/infoImg/202612271042415827.webp",
-    "https://www.eftarkov.com/uploads/infoImg/202612271044198901.webp"
-   ],
-   "cover": "https://www.eftarkov.com/uploads/task/6afff81825e7cd0e1237ed7f.webp",
-   "locations": [
-    {
-     "obj": 1,
-     "map": "56f40101d2720b2a4d8b45d6",
-     "floor": "1",
-     "w": 2400.0,
-     "h": 1200.0,
-     "x": 2258.606,
-     "y": 147.421,
-     "images": [
-      0
-     ]
-    },
-    {
-     "obj": 2,
-     "map": "5704e554d2720bac5b8b456e",
-     "floor": "1",
-     "w": 1700.0,
-     "h": 1100.0,
-     "x": 1420.055,
-     "y": 453.683,
-     "images": [
-      1
-     ]
-    },
-    {
-     "obj": 2,
-     "map": "5704e554d2720bac5b8b456e",
-     "floor": "1",
-     "w": 1700.0,
-     "h": 1100.0,
-     "x": 474.779,
-     "y": 563.682,
-     "images": [
-      1
-     ]
-    },
-    {
-     "obj": 3,
-     "map": "5704e554d2720bac5b8b456e",
-     "floor": "1",
-     "w": 1700.0,
-     "h": 1100.0,
-     "x": 1420.055,
-     "y": 453.683,
-     "images": [
-      2
-     ]
-    },
-    {
-     "obj": 3,
-     "map": "5704e554d2720bac5b8b456e",
-     "floor": "1",
-     "w": 1700.0,
-     "h": 1100.0,
-     "x": 474.779,
-     "y": 563.682,
-     "images": [
-      2
-     ]
-    }
-   ],
-   "description": "I value you for your reliability, bro. But something rather fucking unpleasant has just happened!\n\n\n\nI've set up a whole GPs tracking system across Tarkov for my guys and mercs like you. It's meant to keep better track of things and make sure squads don't get lost.\n\n\n\nBut instead of showing some gratitude, a few ungrateful vochkhars decided to rip me off right along my own route! And they played it clever,too,making it look like they'd lost their way and come under attack. Imagine that! But I was expecting something like this, so I slipped another tracker right into the case with the goods.Now I know their whole little scheme.\n\n\n\nThey followed my route from the customs zone all the way to the shore,destroying the trackers along the way. Then, instead of heading to the smugglers' camp, they went off to Sanitar to sell him my goodsl And they're still hiding somewhere around there.\n\n\n\nPeople need to pay for this sort of thing.Will you help me out? Get the goods back,teach those backstabbers a lesson, and replace the GPS trackers along the route.",
-   "updated": "2026-12-28",
    "modes": [
     "pvp",
     "pve",
@@ -251,535 +153,6 @@
    ],
    "description": "你好，雇佣兵，我希望你心情不错，因为今天真的是个好日子。事实证明我之前的预感没错，本地新出现的各种针剂的确和 TerraGroup 有关系。Mechanic 查到了一些 Sanitar 的个人信息，有用的部分不算太多，而且他开的价也不便宜，但总比什么都没有好。Sanitar 曾为 TerraGroup 工作，而且还不是普通员工，医科专业出身，主攻传染病方面，离过婚……好吧，我们了解到的就这么多了。\n\n再给我弄点情报来吧，我的朋友，我对他到底是从哪搞来这么多医疗资源的非常感兴趣。想办法找到他工作的地方——多半在集团的秘密实验室里——看看能不能从那儿再挖点料出来。",
    "updated": "2026-12-22",
-   "modes": [
-    "pvp",
-    "pve",
-    "season"
-   ]
-  },
-  {
-   "id": "6afff81825e7cd0e1237ebe3",
-   "source": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ebe3",
-   "name": "The Guiding Hand - Blind Ones",
-   "nameEn": "The Guiding Hand - Blind Ones",
-   "trader": "5c0647fdd443bc2504c2d371",
-   "traderName": "Jaeger",
-   "level": 1,
-   "maps": [
-    "森林",
-    "灯塔",
-    "储备站"
-   ],
-   "objectives": [
-    "在森林、灯塔或储备站一命消灭 PMC 2 名而不死亡"
-   ],
-   "prerequisites": [
-    {
-     "id": "6afff81825e7cd0e1237ebbb",
-     "name": "(完成任务)\nThe Guiding Hand - Trails",
-     "status": ""
-    }
-   ],
-   "prereqGroups": [
-    {
-     "kind": "complete",
-     "need": 1,
-     "tasks": [
-      "6afff81825e7cd0e1237ebbb"
-     ]
-    }
-   ],
-   "tier": "ll2",
-   "guideImages": [],
-   "cover": "https://www.eftarkov.com/uploads/task/6afff81825e7cd0e1237ebe3.webp",
-   "locations": [],
-   "description": "\"Pluck out the eyes of the blind ones\". Right. The question is, who does he consider blind?\n\n\n\nJudging by the ambush on my people, he's hunting PMCs. Ordinary scavengers aren't what he's after.\n\n\n\nActually, I've heard before that some of your loner mercs linger around the area of operations and then go missing. I never thought someone was deliberately driving them into a trap like game.\n\n\n\nI doubt you'll have any trouble with this kind of hunt. Just work nearby so Povodyr notices you, and remember the main objective: get into their base beneath the mountain and bring Boris back.",
-   "updated": "2026-12-28",
-   "modes": [
-    "pvp",
-    "pve",
-    "season"
-   ]
-  },
-  {
-   "id": "6afff81825e7cd0e1237ebb5",
-   "source": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ebb5",
-   "name": "The Guiding Hand - Failed Retreat",
-   "nameEn": "The Guiding Hand - Failed Retreat",
-   "trader": "5c0647fdd443bc2504c2d371",
-   "traderName": "Jaeger",
-   "level": 1,
-   "maps": [
-    "储备站"
-   ],
-   "objectives": [
-    "在储备站调查森林转移点",
-    "在储备站调查第一营房",
-    "在储备站调查第二营房"
-   ],
-   "prerequisites": [
-    {
-     "id": "6afff81825e7cd0e1237ebbb",
-     "name": "(完成解锁)\nThe Guiding Hand - Trails",
-     "status": ""
-    }
-   ],
-   "prereqGroups": [],
-   "tier": "ll2",
-   "guideImages": [
-    "https://www.eftarkov.com/uploads/infoImg/202612271057306027.webp",
-    "https://www.eftarkov.com/uploads/infoImg/202612271100014098.webp",
-    "https://www.eftarkov.com/uploads/infoImg/202612271100413038.webp"
-   ],
-   "cover": "https://www.eftarkov.com/uploads/task/6afff81825e7cd0e1237ebb5.webp",
-   "locations": [
-    {
-     "obj": 1,
-     "map": "5704e5fad2720bc05b8b4567",
-     "floor": "1",
-     "w": 1200.0,
-     "h": 1000.0,
-     "x": 87.305,
-     "y": 206.17,
-     "images": [
-      0
-     ]
-    },
-    {
-     "obj": 1,
-     "map": "5704e5fad2720bc05b8b4567",
-     "floor": "1",
-     "w": 1200.0,
-     "h": 1000.0,
-     "x": 120.938,
-     "y": 196.268,
-     "images": [
-      0
-     ]
-    },
-    {
-     "obj": 1,
-     "map": "5704e5fad2720bc05b8b4567",
-     "floor": "1",
-     "w": 1200.0,
-     "h": 1000.0,
-     "x": 176.366,
-     "y": 145.695,
-     "images": [
-      0
-     ]
-    },
-    {
-     "obj": 2,
-     "map": "5704e5fad2720bc05b8b4567",
-     "floor": "1",
-     "w": 1200.0,
-     "h": 1000.0,
-     "x": 87.305,
-     "y": 206.17,
-     "images": [
-      1
-     ]
-    },
-    {
-     "obj": 2,
-     "map": "5704e5fad2720bc05b8b4567",
-     "floor": "1",
-     "w": 1200.0,
-     "h": 1000.0,
-     "x": 120.938,
-     "y": 196.268,
-     "images": [
-      1
-     ]
-    },
-    {
-     "obj": 2,
-     "map": "5704e5fad2720bc05b8b4567",
-     "floor": "1",
-     "w": 1200.0,
-     "h": 1000.0,
-     "x": 176.366,
-     "y": 145.695,
-     "images": [
-      1
-     ]
-    },
-    {
-     "obj": 3,
-     "map": "5704e5fad2720bc05b8b4567",
-     "floor": "1",
-     "w": 1200.0,
-     "h": 1000.0,
-     "x": 87.305,
-     "y": 206.17,
-     "images": [
-      2
-     ]
-    },
-    {
-     "obj": 3,
-     "map": "5704e5fad2720bc05b8b4567",
-     "floor": "1",
-     "w": 1200.0,
-     "h": 1000.0,
-     "x": 120.938,
-     "y": 196.268,
-     "images": [
-      2
-     ]
-    },
-    {
-     "obj": 3,
-     "map": "5704e5fad2720bc05b8b4567",
-     "floor": "1",
-     "w": 1200.0,
-     "h": 1000.0,
-     "x": 176.366,
-     "y": 145.695,
-     "images": [
-      2
-     ]
-    }
-   ],
-   "description": "Come in, kid. Tell me, you never knew this nature reserve back when people still lived in nearby villages, did you? Generations of people lived there, and they even rebuilt everything after the Germans... But in the 2000s, the fish disappeared, and people started getting sick. So they all left.\n\n\n\nAnd I think I know what caused it. After the war, a secret facility was built beneath the mountain, maybe even military. It seems to have fallen into disrepair and was later partially handed over to TerraGroup.\n\n\n\nNot long after that, everything started going wrong. I tried to find out what kind of facility it was and what work was being done there, but they always turned me away. Journalists were given the same treatment, and environmental inspections were shut down under state secrecy laws.\n\n\n\nI found out that one of those classified reports was left in a bunker at the Reserve base, so I sent some reliable people to retrieve it. They found the folder and took it, but they still haven't come back. Can you check the extraction point from the military base?",
-   "updated": "2026-12-28",
-   "modes": [
-    "pvp",
-    "pve",
-    "season"
-   ]
-  },
-  {
-   "id": "6b15df609298d1d930024d69",
-   "source": "https://www.eftarkov.com/task/6b15df609298d1d930024d69",
-   "name": "The Guiding Hand - In Beast's Skin",
-   "nameEn": "The Guiding Hand - In Beast's Skin",
-   "trader": "5c0647fdd443bc2504c2d371",
-   "traderName": "Jaeger",
-   "level": 1,
-   "maps": [],
-   "objectives": [
-    "完成所有三项Povodyr试验\n就是完成这三个任务：Blind Ones、Master of The Dark、The Mark"
-   ],
-   "prerequisites": [
-    {
-     "id": "6afff81825e7cd0e1237ebbb",
-     "name": "(完成任务)\nThe Guiding Hand - Trails",
-     "status": ""
-    },
-    {
-     "id": "6afff81825e7cd0e1237ec0b",
-     "name": "(完成解锁)\nThe Guiding Hand - Invitation",
-     "status": ""
-    }
-   ],
-   "prereqGroups": [
-    {
-     "kind": "complete",
-     "need": 1,
-     "tasks": [
-      "6afff81825e7cd0e1237ebbb"
-     ]
-    }
-   ],
-   "tier": "ll2",
-   "guideImages": [],
-   "cover": "https://www.eftarkov.com/uploads/task/6b15df609298d1d930024d69.webp",
-   "locations": [],
-   "description": "Three bodies and three messages, each marked with Povodyr's symbol. Cultist or not, there's clearly something wrong with the man if he tortures people like that and stuffs letters inside them like they're damn mailboxes.\n\n\n\nIf Boris wasn't among the victims, then he's still at Povodyr's base. And judging by the notes, that bunker beneath the mountain must be where this sick bastard is holed up. There's no time to look for some underground passage, and we don't even know if one exists...\n\n\n\nThat leaves us with one option: get inside by playing along. You'll have to go through all his trials and hope he opens the doors for you. After that, you and Boris can figure things out yourselves. You're both capable enough.",
-   "updated": "2026-12-28",
-   "modes": [
-    "pvp",
-    "pve",
-    "season"
-   ]
-  },
-  {
-   "id": "6afff81825e7cd0e1237ec0b",
-   "source": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ec0b",
-   "name": "The Guiding Hand - Invitation",
-   "nameEn": "The Guiding Hand - Invitation",
-   "trader": "5c0647fdd443bc2504c2d371",
-   "traderName": "Jaeger",
-   "level": 1,
-   "maps": [
-    "森林",
-    "末路"
-   ],
-   "objectives": [
-    "从森林地图转移前往末路",
-    "按照符号找到 Boris",
-    "查找 Boris 的最后一条消息",
-    "找到并获取山下设施的 Rostekhnadzor 报告",
-    "上交报告",
-    "找到并获取设施的 TerraGroup 内部数据",
-    "上交数据"
-   ],
-   "prerequisites": [
-    {
-     "id": "6b15df609298d1d930024d69",
-     "name": "(完成任务)\nThe Guiding Hand - In Beast's Skin",
-     "status": ""
-    }
-   ],
-   "prereqGroups": [
-    {
-     "kind": "complete",
-     "need": 1,
-     "tasks": [
-      "6b15df609298d1d930024d69"
-     ]
-    }
-   ],
-   "tier": "ll2",
-   "guideImages": [],
-   "cover": "https://www.eftarkov.com/uploads/task/6afff81825e7cd0e1237ec0b.webp",
-   "locations": [],
-   "description": "So, time to try knocking on Povodyr's door at his own base. There are several bunker entrances in the mountain, so you can try going in through any of them.\n\n\n\nAfter that, you're on your own. If it's an abandoned military bunker under Povodyr's control, it'll be difficult to find your way around. And don't expect him to welcome you peacefully.\n\n\n\nA maniac like that might try to strangle you, torture you, or come up with something even worse as his next little test. He's clearly got a twisted imagination...\n\n\n\nJust remember the mission. Find Boris, and if something's already happened to him, at least bring back the Rostekhnadzor report I sent them after. And while you're there, look around and try to find out more about the facility.",
-   "updated": "2026-12-28",
-   "modes": [
-    "pvp",
-    "pve",
-    "season"
-   ]
-  },
-  {
-   "id": "6afff81825e7cd0e1237ebe4",
-   "source": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ebe4",
-   "name": "The Guiding Hand - Master of The Dark",
-   "nameEn": "The Guiding Hand - Master of The Dark",
-   "trader": "5c0647fdd443bc2504c2d371",
-   "traderName": "Jaeger",
-   "level": 1,
-   "maps": [
-    "海关",
-    "森林",
-    "灯塔",
-    "立交桥"
-   ],
-   "objectives": [
-    "在 森林 22:00 至 06:00 期间击杀任意目标 3 名",
-    "在 立交桥 22:00 至 06:00 期间击杀任意目标 3 名",
-    "在 灯塔 22:00 至 06:00 期间击杀任意目标 3 名",
-    "在 海关 22:00 至 06:00 期间击杀任意目标 3 名"
-   ],
-   "prerequisites": [
-    {
-     "id": "6afff81825e7cd0e1237ebbb",
-     "name": "(完成任务)\nThe Guiding Hand - Trails",
-     "status": ""
-    }
-   ],
-   "prereqGroups": [
-    {
-     "kind": "complete",
-     "need": 1,
-     "tasks": [
-      "6afff81825e7cd0e1237ebbb"
-     ]
-    }
-   ],
-   "tier": "ll2",
-   "guideImages": [],
-   "cover": "https://www.eftarkov.com/uploads/task/6afff81825e7cd0e1237ebe4.webp",
-   "locations": [],
-   "description": "Looks like this Povodyr has forgotten how to speak properly... To become one of them, you have to \"become the master of the dark\". Well, we've been through that already.\n\n\n\nI've always said a true hunter isn't afraid of the night. You can plan a short morning excursion, but you must always be prepared to spend the night on someone else's turf and fight from an unfavorable position.\n\n\n\nThe only thing that's unclear is where exactly Povodyr wants you to complete this task. Better to be safe than sorry. We're short on time, and this may be our only chance to pass you off as one of them and get you inside that facility.",
-   "updated": "2026-12-28",
-   "modes": [
-    "pvp",
-    "pve",
-    "season"
-   ]
-  },
-  {
-   "id": "6afff81825e7cd0e1237ebd3",
-   "source": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ebd3",
-   "name": "The Guiding Hand - The Mark",
-   "nameEn": "The Guiding Hand - The Mark",
-   "trader": "5c0647fdd443bc2504c2d371",
-   "traderName": "Jaeger",
-   "level": 1,
-   "maps": [
-    "灯塔",
-    "海岸线",
-    "储备站"
-   ],
-   "objectives": [
-    "把杀手的刀埋藏在灯塔山间小路撤离点旁的沙袋上",
-    "把杀手的刀埋藏在储备站峭壁斜坡撤离点旁的红色箱子上",
-    "把杀手的刀埋藏在海岸线攀岩者之路撤离点河对面的树上"
-   ],
-   "prerequisites": [
-    {
-     "id": "6afff81825e7cd0e1237ebbb",
-     "name": "(完成任务)\nThe Guiding Hand - Trails",
-     "status": ""
-    }
-   ],
-   "prereqGroups": [
-    {
-     "kind": "complete",
-     "need": 1,
-     "tasks": [
-      "6afff81825e7cd0e1237ebbb"
-     ]
-    }
-   ],
-   "tier": "ll2",
-   "guideImages": [
-    "https://www.eftarkov.com/uploads/infoImg/202612271143312100.webp",
-    "https://www.eftarkov.com/uploads/infoImg/202612271145195591.webp",
-    "https://www.eftarkov.com/uploads/infoImg/202612271146094485.webp"
-   ],
-   "cover": "https://www.eftarkov.com/uploads/task/6afff81825e7cd0e1237ebd3.webp",
-   "locations": [
-    {
-     "obj": 1,
-     "map": "5704e4dad2720bb55b8b4567",
-     "floor": "1",
-     "w": 1100.0,
-     "h": 1700.0,
-     "x": 729.468,
-     "y": 975.363,
-     "images": [
-      0
-     ]
-    },
-    {
-     "obj": 2,
-     "map": "5704e5fad2720bc05b8b4567",
-     "floor": "1",
-     "w": 1200.0,
-     "h": 1000.0,
-     "x": 705.297,
-     "y": 903.162,
-     "images": [
-      1
-     ]
-    },
-    {
-     "obj": 3,
-     "map": "5704e554d2720bac5b8b456e",
-     "floor": "1",
-     "w": 1700.0,
-     "h": 1100.0,
-     "x": 752.239,
-     "y": 78.213,
-     "images": [
-      2
-     ]
-    }
-   ],
-   "description": "And how does he expect candidates for his cult to understand anything from such notes? Well, let's see what we can figure out. Looks like by \"the mark\" he means a knife with the dogtags of dead PMC soldiers, just like the one shown on the back of the note.\n\n\n\nAnd it's no ordinary knife, it's one of our army knives. The good old 6Kh5 was first used back in Afghanistan, though initially they were only issued to our special forces for field testing.\n\n\n\nI don't like any of this, but we can't just leave Boris and the report behind. So take care of it. You can get suitable knives from Prapor, and as for the dogtags... A hunter like you must have a few trophies lying around already.\n\n\n\nIf you run into trouble, I can help you make them. Try leaving them near the exits to the mountain trails. Quite a few people get caught out there without their gear.",
-   "updated": "2026-12-28",
-   "modes": [
-    "pvp",
-    "pve",
-    "season"
-   ]
-  },
-  {
-   "id": "6afff81825e7cd0e1237ebbb",
-   "source": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ebbb",
-   "name": "The Guiding Hand - Trails",
-   "nameEn": "The Guiding Hand - Trails",
-   "trader": "5c0647fdd443bc2504c2d371",
-   "traderName": "Jaeger",
-   "level": 1,
-   "maps": [
-    "海关",
-    "森林",
-    "灯塔"
-   ],
-   "objectives": [
-    "在灯塔地图的海岸线转移点旁找到Povodoyr的痕迹",
-    "在森林地图的灯塔转移点旁找到Povodoyr的痕迹",
-    "在海关地图的储备站转移点旁找到Povodoyr的痕迹"
-   ],
-   "prerequisites": [
-    {
-     "id": "6afff81825e7cd0e1237ebb5",
-     "name": "(完成任务)\nThe Guiding Hand - Failed Retreat",
-     "status": ""
-    },
-    {
-     "id": "6afff81825e7cd0e1237ebe3",
-     "name": "(完成解锁)\nThe Guiding Hand - Blind Ones",
-     "status": ""
-    },
-    {
-     "id": "6afff81825e7cd0e1237ebe4",
-     "name": "(完成解锁)\nThe Guiding Hand - Master of The Dark",
-     "status": ""
-    },
-    {
-     "id": "6afff81825e7cd0e1237ebd3",
-     "name": "(完成解锁)\nThe Guiding Hand - The Mark",
-     "status": ""
-    },
-    {
-     "id": "6b15df609298d1d930024d69",
-     "name": "(完成解锁)\nThe Guiding Hand - In Beast's Skin",
-     "status": ""
-    }
-   ],
-   "prereqGroups": [
-    {
-     "kind": "complete",
-     "need": 1,
-     "tasks": [
-      "6afff81825e7cd0e1237ebb5"
-     ]
-    }
-   ],
-   "tier": "ll2",
-   "guideImages": [
-    "https://www.eftarkov.com/uploads/infoImg/202612271113446594.webp",
-    "https://www.eftarkov.com/uploads/infoImg/202612271115244790.webp",
-    "https://www.eftarkov.com/uploads/infoImg/202612271115312837.webp"
-   ],
-   "cover": "https://www.eftarkov.com/uploads/task/6afff81825e7cd0e1237ebbb.webp",
-   "locations": [
-    {
-     "obj": 1,
-     "map": "5704e4dad2720bb55b8b4567",
-     "floor": "1",
-     "w": 1100.0,
-     "h": 1700.0,
-     "x": 835.359,
-     "y": 905.347,
-     "images": [
-      0
-     ]
-    },
-    {
-     "obj": 2,
-     "map": "5704e3c2d2720bac5b8b4567",
-     "floor": "1",
-     "w": 2800.0,
-     "h": 2800.0,
-     "x": 235.689,
-     "y": 2484.979,
-     "images": [
-      1
-     ]
-    },
-    {
-     "obj": 3,
-     "map": "56f40101d2720b2a4d8b45d6",
-     "floor": "1",
-     "w": 2400.0,
-     "h": 1200.0,
-     "x": 284.05,
-     "y": 842.415,
-     "images": [
-      2
-     ]
-    }
-   ],
-   "description": "The more I look into it, the more I think Borya and the report were taken by some sick bastards, maybe even those \"witnesses\". I've never seen markings like that at their usual spots, though, and the symbols you described are different too.\n\n\n\nEither way, we need to get into these freaks' lair and bring Boris and his folder back. What was written in that bloodied message, again? \"Povodoyr will find you on the trail\"?\n\n\n\nWell, then we'll start with the trails. Look for traces of this Povodoyr in the outdoors paths and report anything you find.",
-   "updated": "2026-12-28",
    "modes": [
     "pvp",
     "pve",
@@ -13782,6 +13155,48 @@
    ]
   },
   {
+   "id": "6afff81825e7cd0e1237ec7d",
+   "source": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ec7d",
+   "name": "可疑病史",
+   "nameEn": "Suspicious Med History",
+   "trader": "54cb57776803fa99248b456e",
+   "traderName": "Therapist",
+   "level": 1,
+   "maps": [
+    "末路"
+   ],
+   "objectives": [
+    "上交在战局中找到的物品：NODE-3患者病历档案 6 份"
+   ],
+   "prerequisites": [
+    {
+     "id": "6afff81825e7cd0e1237ec0b",
+     "name": "(完成任务)\n引路之手 - 邀约",
+     "status": ""
+    }
+   ],
+   "prereqGroups": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6afff81825e7cd0e1237ec0b"
+     ]
+    }
+   ],
+   "tier": "core",
+   "guideImages": [],
+   "cover": "https://www.eftarkov.com/uploads/task/6afff81825e7cd0e1237ec7d.webp",
+   "locations": [],
+   "description": "你好，小伙子。据我所知，你摸进了Priozersk森林保护区里的某个TerraGroup地下实验室。我们在此之前就已经发现了一批可疑的设备清单，上面显示有一批物资被运往城里的一处不明设施...我想应该就是你刚刚发现的那个地方了。\n\n\n\n如果清单记录的情况是真的，那么那座地下实验室的医疗区显然是全塔科夫设备最先进、维持能力最高的医疗设施之一。但我不明白为什么一处普通的地下设施会需要这种程度的设备。\n\n\n\n地堡里留存的医疗档案或许能解释他们为什么要配备全套医疗设备。我想了解那些工作人员的疾病诊断结果及死亡原因。你愿意帮我收集这些资料吗？",
+   "updated": "2026-12-28",
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ]
+  },
+  {
    "id": "5edab736cc183c769d778bc2",
    "source": "https://www.eftarkov.com/task/5edab736cc183c769d778bc2",
    "name": "同事",
@@ -15090,7 +14505,7 @@
    "guideImages": [],
    "cover": "https://www.eftarkov.com/uploads/task/6b23950e626dbe7e720e00a7.webp",
    "locations": [],
-   "description": "How's it going my friend! Not cold, are you? Well, here's the thing... We're going to arrange a feast with our comrades-in-arms at the base, it's Christmas after all!\n\n\n\nBut you know how it is in inventory warehouses. According to the records everything is there, but in reality there's only tushonka and a shitload of potatoes. We wanted to make olivier salad, maybe two bowls. And we need some booze, too.\n\n\n\nCan you get it? Just don't bring the potatoes, we have enough of it.",
+   "description": "战友，最近怎么样！不冷吧？呃，是这样的..我们打算和基地里的战友们一起办个聚餐，毕竟是圣诞节嘛！\n\n\n\n不过你知道仓库里是什么情况。按记录上说什么都有，可实际上只有罐头肉和一大堆土豆。我们想做点俄式沙拉，大概两碗。还得弄点酒来。\n\n\n\n你能搞定吗？就是别带土豆来，我们这儿已经够多了。",
    "updated": "2026-12-28",
    "modes": [
     "season"
@@ -15125,7 +14540,7 @@
    "guideImages": [],
    "cover": "https://www.eftarkov.com/uploads/task/6b25cc79c2a8fe1c4a0c3054.webp",
    "locations": [],
-   "description": "How's it going my friend! Not cold, are you? Well, here's the thing... We're going to arrange a feast with our comrades-in-arms at the base, it's Christmas after all!\n\n\n\nBut you know how it is in inventory warehouses. According to the records everything is there, but in reality there's only tushonka and a shitload of potatoes. We wanted to make olivier salad, maybe two bowls. And we need some booze, too.\n\n\n\nCan you get it? Just don't bring the potatoes, we have enough of it.",
+   "description": "战友，最近怎么样！不冷吧？呃，是这样的..我们打算和基地里的战友们一起办个聚餐，毕竟是圣诞节嘛！\n\n\n\n不过你知道仓库里是什么情况。按记录上说什么都有，可实际上只有罐头肉和一大堆土豆。我们想做点俄式沙拉，大概两碗。还得弄点酒来。\n\n\n\n你能搞定吗？就是别带土豆来，我们这儿已经够多了。",
    "updated": "2026-12-28",
    "modes": [
     "pvp",
@@ -24405,6 +23820,736 @@
    ]
   },
   {
+   "id": "6afff81825e7cd0e1237ebbb",
+   "source": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ebbb",
+   "name": "引路之手 - 寻踪",
+   "nameEn": "The Guiding Hand - Trails",
+   "trader": "5c0647fdd443bc2504c2d371",
+   "traderName": "Jaeger",
+   "level": 1,
+   "maps": [
+    "海关",
+    "森林",
+    "灯塔"
+   ],
+   "objectives": [
+    "在灯塔与海岸线之间的转移区域寻找Povodyr的踪迹",
+    "在森林与灯塔之间的转移区域寻找Povodyr的踪迹",
+    "在海关与储备站之间的转移区域寻找Povodyr的踪迹"
+   ],
+   "prerequisites": [
+    {
+     "id": "6afff81825e7cd0e1237ebb5",
+     "name": "(完成任务)\n引路之手 - 撤离失败",
+     "status": ""
+    },
+    {
+     "id": "6afff81825e7cd0e1237ebe3",
+     "name": "(完成解锁)\n引路之手 - 盲目者",
+     "status": ""
+    },
+    {
+     "id": "6afff81825e7cd0e1237ebe4",
+     "name": "(完成解锁)\n引路之手 - 黑暗主宰",
+     "status": ""
+    },
+    {
+     "id": "6afff81825e7cd0e1237ebd3",
+     "name": "(完成解锁)\n引路之手 - 血腥印记",
+     "status": ""
+    },
+    {
+     "id": "6b15df609298d1d930024d69",
+     "name": "(完成解锁)\n引路之手 - 披着狼皮的羊",
+     "status": ""
+    }
+   ],
+   "prereqGroups": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6afff81825e7cd0e1237ebb5"
+     ]
+    }
+   ],
+   "tier": "ll2",
+   "guideImages": [
+    "https://www.eftarkov.com/uploads/infoImg/202612271113446594.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202612271115244790.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202612271115312837.webp"
+   ],
+   "cover": "https://www.eftarkov.com/uploads/task/6afff81825e7cd0e1237ebbb.webp",
+   "locations": [
+    {
+     "obj": 1,
+     "map": "5704e4dad2720bb55b8b4567",
+     "floor": "1",
+     "w": 1100.0,
+     "h": 1700.0,
+     "x": 835.359,
+     "y": 905.347,
+     "images": [
+      0
+     ]
+    },
+    {
+     "obj": 2,
+     "map": "5704e3c2d2720bac5b8b4567",
+     "floor": "1",
+     "w": 2800.0,
+     "h": 2800.0,
+     "x": 235.689,
+     "y": 2484.979,
+     "images": [
+      1
+     ]
+    },
+    {
+     "obj": 3,
+     "map": "56f40101d2720b2a4d8b45d6",
+     "floor": "1",
+     "w": 2400.0,
+     "h": 1200.0,
+     "x": 284.05,
+     "y": 842.415,
+     "images": [
+      2
+     ]
+    }
+   ],
+   "description": "越是深入调查，我就越觉得Borya是被一群丧心病狂的家伙带走的，甚至就是那些所谓的“见证者”抢走了我的人和报告。不过我从来没在邪教徒经常出没的地方见过那种符号，至少和你描述的情况完全不一样。\n\n\n\n不管怎样，我们必须找到这群疯子的老巢，把Boris救回来，还有他手里的那份文件。那条带血的留言上写的是什么来着？“Povodyr会在小路上找到你的”—这是什么疯话？\n\n\n\n既然如此，我们就从那些小路查起吧。沿着野外小径搜寻这个Povodyr留下的踪迹，有任何发现都务必告诉我。",
+   "updated": "2026-12-28",
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ]
+  },
+  {
+   "id": "6b15df609298d1d930024d69",
+   "source": "https://www.eftarkov.com/task/6b15df609298d1d930024d69",
+   "name": "引路之手 - 披着狼皮的羊",
+   "nameEn": "The Guiding Hand - In Beast's Skin",
+   "trader": "5c0647fdd443bc2504c2d371",
+   "traderName": "Jaeger",
+   "level": 1,
+   "maps": [],
+   "objectives": [
+    "完成 Povodyr 的全部三项试炼\n就是完成这三个任务：盲目者、黑暗主宰、血腥印记"
+   ],
+   "prerequisites": [
+    {
+     "id": "6afff81825e7cd0e1237ebbb",
+     "name": "(完成任务)\n引路之手 - 寻踪",
+     "status": ""
+    },
+    {
+     "id": "6afff81825e7cd0e1237ec0b",
+     "name": "(完成解锁)\n引路之手 - 邀约",
+     "status": ""
+    }
+   ],
+   "prereqGroups": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6afff81825e7cd0e1237ebbb"
+     ]
+    }
+   ],
+   "tier": "ll2",
+   "guideImages": [],
+   "cover": "https://www.eftarkov.com/uploads/task/6b15df609298d1d930024d69.webp",
+   "locations": [],
+   "description": "三具尸体，三封信，Povodyr在每封信上都留下了那个恶心的符号。不管他是不是邪教徒，能把人折磨成那样，还把信塞进人的身体里，拿人当他妈的邮箱使，这家伙脑子肯定有问题。\n\n\n\n如果那些受害者里没有Boris的踪影，那他应该还被困在Povodyr的老巢里。从这些字条来看，山底下的那座地堡应该就是这个变态的藏身之处。我们已经没时间去找什么地下通道了，更何况我们根本不知道是不是真有通道能下到地堡里...\n\n\n\n现在只剩一个办法：顺着他的意思来，装成是他的追随者，想办法混进去。你必须通过他的所有试炼，希望他到时候会为你打开大门。进去之后，就靠你和Boris随机应变了。你们俩都有这个本事。",
+   "updated": "2026-12-28",
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ]
+  },
+  {
+   "id": "6afff81825e7cd0e1237ebb5",
+   "source": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ebb5",
+   "name": "引路之手 - 撤离失败",
+   "nameEn": "The Guiding Hand - Failed Retreat",
+   "trader": "5c0647fdd443bc2504c2d371",
+   "traderName": "Jaeger",
+   "level": 1,
+   "maps": [
+    "储备站"
+   ],
+   "objectives": [
+    "调查储备站通往森林的转移点区域",
+    "调查储备站外围的第一处警卫营房",
+    "调查储备站外围的第二处警卫营房"
+   ],
+   "prerequisites": [
+    {
+     "id": "6afff81825e7cd0e1237ebbb",
+     "name": "(完成解锁)\n引路之手 - 寻踪",
+     "status": ""
+    }
+   ],
+   "prereqGroups": [],
+   "tier": "ll2",
+   "guideImages": [
+    "https://www.eftarkov.com/uploads/infoImg/202612271057306027.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202612271100014098.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202612271100413038.webp"
+   ],
+   "cover": "https://www.eftarkov.com/uploads/task/6afff81825e7cd0e1237ebb5.webp",
+   "locations": [
+    {
+     "obj": 1,
+     "map": "5704e5fad2720bc05b8b4567",
+     "floor": "1",
+     "w": 1200.0,
+     "h": 1000.0,
+     "x": 87.305,
+     "y": 206.17,
+     "images": [
+      0
+     ]
+    },
+    {
+     "obj": 1,
+     "map": "5704e5fad2720bc05b8b4567",
+     "floor": "1",
+     "w": 1200.0,
+     "h": 1000.0,
+     "x": 120.938,
+     "y": 196.268,
+     "images": [
+      0
+     ]
+    },
+    {
+     "obj": 1,
+     "map": "5704e5fad2720bc05b8b4567",
+     "floor": "1",
+     "w": 1200.0,
+     "h": 1000.0,
+     "x": 176.366,
+     "y": 145.695,
+     "images": [
+      0
+     ]
+    },
+    {
+     "obj": 2,
+     "map": "5704e5fad2720bc05b8b4567",
+     "floor": "1",
+     "w": 1200.0,
+     "h": 1000.0,
+     "x": 87.305,
+     "y": 206.17,
+     "images": [
+      1
+     ]
+    },
+    {
+     "obj": 2,
+     "map": "5704e5fad2720bc05b8b4567",
+     "floor": "1",
+     "w": 1200.0,
+     "h": 1000.0,
+     "x": 120.938,
+     "y": 196.268,
+     "images": [
+      1
+     ]
+    },
+    {
+     "obj": 2,
+     "map": "5704e5fad2720bc05b8b4567",
+     "floor": "1",
+     "w": 1200.0,
+     "h": 1000.0,
+     "x": 176.366,
+     "y": 145.695,
+     "images": [
+      1
+     ]
+    },
+    {
+     "obj": 3,
+     "map": "5704e5fad2720bc05b8b4567",
+     "floor": "1",
+     "w": 1200.0,
+     "h": 1000.0,
+     "x": 87.305,
+     "y": 206.17,
+     "images": [
+      2
+     ]
+    },
+    {
+     "obj": 3,
+     "map": "5704e5fad2720bc05b8b4567",
+     "floor": "1",
+     "w": 1200.0,
+     "h": 1000.0,
+     "x": 120.938,
+     "y": 196.268,
+     "images": [
+      2
+     ]
+    },
+    {
+     "obj": 3,
+     "map": "5704e5fad2720bc05b8b4567",
+     "floor": "1",
+     "w": 1200.0,
+     "h": 1000.0,
+     "x": 176.366,
+     "y": 145.695,
+     "images": [
+      2
+     ]
+    }
+   ],
+   "description": "进来吧，孩子。来和我说说，你也许知道自然保护区的事情，可你见识过林子周围的村子里还有人烟的时候，这里是什么样的地方吗？那里曾经世世代代都有人生活，就连当年我们把德国人赶跑之后，回来的人照样重建了家园...可到了2000年代，河里的鱼群开始消失，村民也一个接一个染上了怪病。最后大家都搬走了。\n\n\n\n而现在，我想我知道这一切背后的原因了。战争结束后，国家在山底下建造了一座秘密设施，可能还是军用的。后来这座设施逐渐没人打理，最终就荒废了，其中的一部分落到了TerraGroup手里。\n\n\n\n没过多久，一切就开始变得不对劲了。我曾试图弄清楚那究竞是什么设施，里面又在进行什么研究，但每次都被拒之门外。记者也遭到了同样的待遇，就连环保部门的调查也以涉及国家机密为由被叫停了。\n\n\n\n后来，我得知其中一份机密报告被留在了储备站军事基地的一座地堡里，于是派了几个可靠的人去取回报告。我的人找到了那份文件，也成功把东西带了出来，但他们直到现在都没有回来。你能去看看储备站的撤离点到底出了什么状况吗？",
+   "updated": "2026-12-28",
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ]
+  },
+  {
+   "id": "6afff81825e7cd0e1237ebe3",
+   "source": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ebe3",
+   "name": "引路之手 - 盲目者",
+   "nameEn": "The Guiding Hand - Blind Ones",
+   "trader": "5c0647fdd443bc2504c2d371",
+   "traderName": "Jaeger",
+   "level": 1,
+   "maps": [
+    "森林",
+    "灯塔",
+    "储备站"
+   ],
+   "objectives": [
+    "在森林、灯塔或储备站消灭PMC行动人员 2 名，任务期间不得阵亡"
+   ],
+   "prerequisites": [
+    {
+     "id": "6afff81825e7cd0e1237ebbb",
+     "name": "(完成任务)\n引路之手 - 寻踪",
+     "status": ""
+    }
+   ],
+   "prereqGroups": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6afff81825e7cd0e1237ebbb"
+     ]
+    }
+   ],
+   "tier": "ll2",
+   "guideImages": [],
+   "cover": "https://www.eftarkov.com/uploads/task/6afff81825e7cd0e1237ebe3.webp",
+   "locations": [],
+   "description": "“刚出盲目者的双眼”。好吧，但问题是在这个疯子眼里，谁才是所谓的盲目者？\n\n\n\n从我的人遭到伏击的情况来看，他专门盯着PMC下手，至于普通的拾荒者并不是他的目标。\n\n\n\n其实，我以前就听说过类似的故事，你们当中有些独来独往的雇佣兵在作战区域逗留时莫名其妙地就人间蒸发了。我从没想过，竟然有人像驱赶猎物一样故意将他们引入陷阱。\n\n\n\n这种狩猎对你来说应该不是什么难事。在附近搞出点动静来，让Povodyr注意到你。但千万别忘了我们的首要目标：潜入他们位于山体下方的老巢，把Boris救出来。",
+   "updated": "2026-12-28",
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ]
+  },
+  {
+   "id": "6afff81825e7cd0e1237ec23",
+   "source": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ec23",
+   "name": "引路之手 - 科学发现的代价",
+   "nameEn": "The Guiding Hand - Price of Scientific Discovery",
+   "trader": "5c0647fdd443bc2504c2d371",
+   "traderName": "Jaeger",
+   "level": 1,
+   "maps": [
+    "末路"
+   ],
+   "objectives": [
+    "消灭 Povodyr 的追随者 5 名",
+    "搜查末路区域的实验室大厅",
+    "搜查末路区域的实验室检查站",
+    "搜查末路区域的实验室手术室",
+    "找到并获取关于文件所在位置的线索"
+   ],
+   "prerequisites": [
+    {
+     "id": "6afff81825e7cd0e1237ec0b",
+     "name": "(完成任务)\n引路之手 - 邀约",
+     "status": ""
+    }
+   ],
+   "prereqGroups": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6afff81825e7cd0e1237ec0b"
+     ]
+    }
+   ],
+   "tier": "core",
+   "guideImages": [],
+   "cover": "https://www.eftarkov.com/uploads/task/6afff81825e7cd0e1237ec23.webp",
+   "locations": [],
+   "description": "我已经读完了那些报告。联邦技术监督局的人来视察的确事出有因，他们对这儿的情况了如指掌。地堡里有一座旧核反应堆，TerraGroup的人不仅把手伸到了这里，还在地下建起了他们自已的设施。\n\n\n\n看样子地堡里进行的肮脏研究正是自然保护区走向衰亡的罪魁祸首局里的人原本打算关闭保护区，但不知怎的最终却没有这么做。又或许，他们真的来不及了。\n\n\n\n第二个文件夹里装着来自实验室管理层的某种内部指示，显然在契约战争刚开打之后就签发了。集团想把除了工程师以外的所有人都撤走，封闭所有防爆门，然后把反应堆切到最低功率低速运行。\n\n\n\n如果反应堆实打实的快休眠了，那么森林保护区自然就不会再有危险了。但我不会就此罢休。我们必须查明那些科学家究竞是为了什么居然想把自己工作的地方给一起毁掉。\n\n\n\n去彻底搜查那个地下实验室综合体，看看科学家离开后有没有留下什么文件记录。要是你遇上了Povodyr的那群追随者，千万不要手下留情。",
+   "updated": "2026-12-28",
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ]
+  },
+  {
+   "id": "6afff81825e7cd0e1237ebd3",
+   "source": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ebd3",
+   "name": "引路之手 - 血腥印记",
+   "nameEn": "The Guiding Hand - The Mark",
+   "trader": "5c0647fdd443bc2504c2d371",
+   "traderName": "Jaeger",
+   "level": 1,
+   "maps": [
+    "灯塔",
+    "海岸线",
+    "储备站"
+   ],
+   "objectives": [
+    "在灯塔的山间小路撤离点附近的沙袋处藏匿一把杀手锋刃",
+    "在储备站的峭壁斜坡撤离点附近的红色沙箱处藏匿一把杀手锋刃",
+    "在海岸线的攀岩者之路撤离点旁的云杉树下藏匿一把杀手锋刃"
+   ],
+   "prerequisites": [
+    {
+     "id": "6afff81825e7cd0e1237ebbb",
+     "name": "(完成任务)\n引路之手 - 寻踪",
+     "status": ""
+    }
+   ],
+   "prereqGroups": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6afff81825e7cd0e1237ebbb"
+     ]
+    }
+   ],
+   "tier": "ll2",
+   "guideImages": [
+    "https://www.eftarkov.com/uploads/infoImg/202612271143312100.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202612271145195591.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202612271146094485.webp"
+   ],
+   "cover": "https://www.eftarkov.com/uploads/task/6afff81825e7cd0e1237ebd3.webp",
+   "locations": [
+    {
+     "obj": 1,
+     "map": "5704e4dad2720bb55b8b4567",
+     "floor": "1",
+     "w": 1100.0,
+     "h": 1700.0,
+     "x": 729.468,
+     "y": 975.363,
+     "images": [
+      0
+     ]
+    },
+    {
+     "obj": 2,
+     "map": "5704e5fad2720bc05b8b4567",
+     "floor": "1",
+     "w": 1200.0,
+     "h": 1000.0,
+     "x": 705.297,
+     "y": 903.162,
+     "images": [
+      1
+     ]
+    },
+    {
+     "obj": 3,
+     "map": "5704e554d2720bac5b8b456e",
+     "floor": "1",
+     "w": 1700.0,
+     "h": 1100.0,
+     "x": 752.239,
+     "y": 78.213,
+     "images": [
+      2
+     ]
+    }
+   ],
+   "description": "这家伙留下这种字条，难道指望赶着加入自己教派的可怜虫看懂不成？好吧，让我们看看能有什么发现。看来，他所谓的“印记”，指的是挂着阵亡PMC干员身份牌的刀，就像字条背面画着的那样。\n\n\n\n而且不是随便什么刀都行，必须是军队里的制式刺刀一—经典的6Kh5。这款刺刀最早在阿富汗投入使用，但一开始只配发给我们的特种部队，用来实战测试。\n\n\n\n我一点都不喜欢这些把戏，但我们不能就这么丢下Boris和那份报告不管。所以，这件事就交给你了。你可以从Prapor那里弄到合适的刺刀，至于身份牌嘛像你这样的猎手，手头应该已经攒了不少战利品吧。\n\n\n\n要是你摆弄不来的话，我可以帮你制作这些“印记”。试着把这些刀子留在山间小径的出口附近吧，有不少人在毫无防备的情况下被逮了个正着。",
+   "updated": "2026-12-28",
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ]
+  },
+  {
+   "id": "6afff81825e7cd0e1237ec0b",
+   "source": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ec0b",
+   "name": "引路之手 - 邀约",
+   "nameEn": "The Guiding Hand - Invitation",
+   "trader": "5c0647fdd443bc2504c2d371",
+   "traderName": "Jaeger",
+   "level": 1,
+   "maps": [
+    "森林",
+    "末路"
+   ],
+   "objectives": [
+    "使用转移功能从森林转移到末路",
+    "沿着符号指引的路线找到Boris",
+    "找到Boris 的遗言",
+    "找到并获取俄罗斯联邦技术监督局关于山体下方设施的调查报告",
+    "上交报告",
+    "找到并获取 TerraGroup 关于设施的内部资料",
+    "上交数据"
+   ],
+   "prerequisites": [
+    {
+     "id": "6b15df609298d1d930024d69",
+     "name": "(完成任务)\n引路之手 - 披着狼皮的羊",
+     "status": ""
+    },
+    {
+     "id": "6afff81825e7cd0e1237ed09",
+     "name": "(完成解锁)\n战略储备 - 侦察",
+     "status": ""
+    },
+    {
+     "id": "6afff81825e7cd0e1237ec7d",
+     "name": "(完成解锁)\n可疑病史",
+     "status": ""
+    },
+    {
+     "id": "6afff81825e7cd0e1237eca6",
+     "name": "(完成解锁)\n风险管理",
+     "status": ""
+    },
+    {
+     "id": "6afff81825e7cd0e1237ecc8",
+     "name": "(完成解锁)\n枢纽站点",
+     "status": ""
+    },
+    {
+     "id": "6afff81825e7cd0e1237ec23",
+     "name": "(完成解锁)\n引路之手 - 科学发现的代价",
+     "status": ""
+    }
+   ],
+   "prereqGroups": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6b15df609298d1d930024d69"
+     ]
+    }
+   ],
+   "tier": "ll2",
+   "guideImages": [
+    "https://www.eftarkov.com/uploads/infoImg/202612290229179370.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202612290228495971.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202612290841043564.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202612290841456120.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202612290845289192.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202612290846035756.webp"
+   ],
+   "cover": "https://www.eftarkov.com/uploads/task/6afff81825e7cd0e1237ec0b.webp",
+   "locations": [
+    {
+     "obj": 1,
+     "map": "5704e3c2d2720bac5b8b4567",
+     "floor": "1",
+     "w": 2800.0,
+     "h": 2800.0,
+     "x": 1503.926,
+     "y": 1287.102,
+     "images": [
+      0,
+      1
+     ]
+    },
+    {
+     "obj": 1,
+     "map": "5704e3c2d2720bac5b8b4567",
+     "floor": "-1",
+     "w": 2800.0,
+     "h": 2800.0,
+     "x": 1733.28,
+     "y": 1018.115,
+     "images": [
+      0,
+      1
+     ]
+    },
+    {
+     "obj": 2,
+     "map": "6abfb97d7cf98258c40ebf11",
+     "floor": "101",
+     "w": 5200.0,
+     "h": 6400.0,
+     "x": 4497.493,
+     "y": 3794.554,
+     "images": [
+      2
+     ]
+    },
+    {
+     "obj": 2,
+     "map": "6abfb97d7cf98258c40ebf11",
+     "floor": "101",
+     "w": 5200.0,
+     "h": 6400.0,
+     "x": 4514.991,
+     "y": 3679.564,
+     "images": [
+      2
+     ]
+    },
+    {
+     "obj": 3,
+     "map": "6abfb97d7cf98258c40ebf11",
+     "floor": "101",
+     "w": 5200.0,
+     "h": 6400.0,
+     "x": 4497.493,
+     "y": 3794.554,
+     "images": [
+      3
+     ]
+    },
+    {
+     "obj": 3,
+     "map": "6abfb97d7cf98258c40ebf11",
+     "floor": "101",
+     "w": 5200.0,
+     "h": 6400.0,
+     "x": 4514.991,
+     "y": 3679.564,
+     "images": [
+      3
+     ]
+    },
+    {
+     "obj": 4,
+     "map": "6abfb97d7cf98258c40ebf11",
+     "floor": "102",
+     "w": 5200.0,
+     "h": 6400.0,
+     "x": 4100.506,
+     "y": 3844.51,
+     "images": [
+      4
+     ]
+    },
+    {
+     "obj": 4,
+     "map": "6abfb97d7cf98258c40ebf11",
+     "floor": "102",
+     "w": 5200.0,
+     "h": 6400.0,
+     "x": 4052.385,
+     "y": 3853.885,
+     "images": [
+      4
+     ]
+    },
+    {
+     "obj": 6,
+     "map": "6abfb97d7cf98258c40ebf11",
+     "floor": "102",
+     "w": 5200.0,
+     "h": 6400.0,
+     "x": 4100.506,
+     "y": 3844.51,
+     "images": [
+      5
+     ]
+    },
+    {
+     "obj": 6,
+     "map": "6abfb97d7cf98258c40ebf11",
+     "floor": "102",
+     "w": 5200.0,
+     "h": 6400.0,
+     "x": 4052.385,
+     "y": 3853.885,
+     "images": [
+      5
+     ]
+    }
+   ],
+   "description": "好了，是时候找上Povodyr的老巢敲敲门了。山里有好几个地堡入口，你可以试着从其中任何一个进去。\n\n\n\n进去之后，就只能靠你自己了。如果下面真的有一座被PovOdyr控制的废弃军事地堡，里面的路恐怕没那么好找。也别指望他会客客气气地迎接你。\n\n\n\n像他这样的疯子，说不定会试图掐死你、折磨你，甚至想出更加残忍的手段，作为下一场试炼。显然，这家伙的想象力已经扭曲到了极点...\n\n\n\n记住你的任务。找到Boris，如果他已经遭遇不测，至少也要把我让他们去找的技术监督局报告带回来，完成他们最后的使命。另外，趁这个机会仔细调查一下那座设施，尽可能弄清楚里面的情况。",
+   "updated": "2026-12-29",
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ]
+  },
+  {
+   "id": "6afff81825e7cd0e1237ebe4",
+   "source": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ebe4",
+   "name": "引路之手 - 黑暗主宰",
+   "nameEn": "The Guiding Hand - Master of The Dark",
+   "trader": "5c0647fdd443bc2504c2d371",
+   "traderName": "Jaeger",
+   "level": 1,
+   "maps": [
+    "海关",
+    "森林",
+    "灯塔",
+    "立交桥"
+   ],
+   "objectives": [
+    "在森林于 22:00 至 06:00 期间消灭任意目标 3 名",
+    "在立交桥于 22:00 至 06:00 期间消灭任意目标 3 名",
+    "在灯塔于 22:00 至 06:00 期间消灭任意目标 3 名",
+    "在海关于 22:00 至 06:00 期间消灭任意目标 3 名"
+   ],
+   "prerequisites": [
+    {
+     "id": "6afff81825e7cd0e1237ebbb",
+     "name": "(完成任务)\n引路之手 - 寻踪",
+     "status": ""
+    }
+   ],
+   "prereqGroups": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6afff81825e7cd0e1237ebbb"
+     ]
+    }
+   ],
+   "tier": "ll2",
+   "guideImages": [],
+   "cover": "https://www.eftarkov.com/uploads/task/6afff81825e7cd0e1237ebe4.webp",
+   "locations": [],
+   "description": "看来这个Povodyr已经忘了该怎么好好说话了.按照这家伙的说法，想要成为他们的一员，就必须“成为黑暗的主宰”。好吧，这种考验我们以前也不是没经历过。\n\n\n\n我一真说，真正的猎人并不惧怕黑夜。你可以早做计划，利用早晨的太阳速战速决，但同样该为最坏的情况做好准备，无论是在充满敌意的地盘上过夜，还是在不利处境下杀出血路。\n\n\n\n我唯一没弄明白的是，POvOdyr到底想让你在哪里完成这项试炼。最好还是防患于未然，我们的时间已经不多了，这可能是你伪装成他们的一员悄悄潜入那座地堡的最后机会。",
+   "updated": "2026-12-28",
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ]
+  },
+  {
    "id": "675c3507a06634b5110e3c18",
    "source": "https://www.eftarkov.com/task/675c3507a06634b5110e3c18",
    "name": "引路先驱",
@@ -28840,6 +28985,95 @@
    "locations": [],
    "description": "雇佣兵，来借一步说话。我接到了一份命令，要求清剿当地多支 PMC 小队，这些人身经百战，都是些难缠的老兵。派我手下的士兵去执行这项任务简直就是送死，因此我提议由你出面来解决这个麻烦。你意下如何？为了验证战果，在解决目标后你必须把他们的狗牌带来，两个阵营的都要。",
    "updated": "2026-12-22",
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ]
+  },
+  {
+   "id": "6afff81825e7cd0e1237ed09",
+   "source": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ed09",
+   "name": "战略储备 - 侦察",
+   "nameEn": "Strategic Reserve - Reconnaissance",
+   "trader": "54cb50c76803fa8b248b4571",
+   "traderName": "Prapor",
+   "level": 1,
+   "maps": [
+    "末路"
+   ],
+   "objectives": [
+    "上交在战局中找到物品：隧道地图 3 份"
+   ],
+   "prerequisites": [
+    {
+     "id": "6afff81825e7cd0e1237ec0b",
+     "name": "(完成任务)\n引路之手 - 邀约",
+     "status": ""
+    }
+   ],
+   "prereqGroups": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6afff81825e7cd0e1237ec0b"
+     ]
+    }
+   ],
+   "tier": "core",
+   "guideImages": [
+    "https://www.eftarkov.com/uploads/infoImg/202612290937045080.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202612290939215537.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202612290939583001.webp"
+   ],
+   "cover": "https://www.eftarkov.com/uploads/task/6afff81825e7cd0e1237ed09.webp",
+   "locations": [
+    {
+     "obj": 1,
+     "map": "6abfb97d7cf98258c40ebf11",
+     "floor": "101",
+     "w": 5200.0,
+     "h": 6400.0,
+     "x": 3092.592,
+     "y": 4147.171,
+     "images": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "obj": 1,
+     "map": "6abfb97d7cf98258c40ebf11",
+     "floor": "102",
+     "w": 5200.0,
+     "h": 6400.0,
+     "x": 3996.289,
+     "y": 3754.221,
+     "images": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "obj": 1,
+     "map": "6abfb97d7cf98258c40ebf11",
+     "floor": "102",
+     "w": 5200.0,
+     "h": 6400.0,
+     "x": 4042.535,
+     "y": 3926.705,
+     "images": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "description": "你好啊，大兵！有人告诉我，你想办法溜进了森林里头的那座老地堡。这种地方肯定是苏联时期就建在那了，至于其中一部分设施后来被TerraGroup买了下来，就不是我要关心的事情了。\n\n\n\n我了解到的情况是，那座地下设施里有一整个火车站，还有隧道通往四面八方。如果真是这样，那座地堡很可能通过铁路线连接着其他有着战略意义的重要设施。\n\n\n\n所以，我需要你帮我弄一份隧道的设计图或者布局图。说不定你手头已经有一份了，嗯？当然，我不会让你白干的。",
+   "updated": "2026-12-29",
    "modes": [
     "pvp",
     "pve",
@@ -34975,6 +35209,104 @@
    ]
   },
   {
+   "id": "6afff81825e7cd0e1237ed7f",
+   "source": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ed7f",
+   "name": "无人全身而退",
+   "nameEn": "No One Walks Away from This Business",
+   "trader": "5ac3b934156ae10c4430e83c",
+   "traderName": "Ragman",
+   "level": 1,
+   "maps": [
+    "海关",
+    "海岸线"
+   ],
+   "objectives": [
+    "在海关使用 MS2000 标记器标记拖车停车场撤离点",
+    "在海岸线使用 MS2000 标记器标记通往海关的路撤离点",
+    "找到并获取 GPS 标出的 Ragman 货箱",
+    "上交箱子",
+    "在海岸线的别墅区和疗养院内消灭 Scav 10 名"
+   ],
+   "prerequisites": [],
+   "prereqGroups": [],
+   "tier": "ll2",
+   "guideImages": [
+    "https://www.eftarkov.com/uploads/infoImg/202612271040417696.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202612271042415827.webp",
+    "https://www.eftarkov.com/uploads/infoImg/202612271044198901.webp"
+   ],
+   "cover": "https://www.eftarkov.com/uploads/task/6afff81825e7cd0e1237ed7f.webp",
+   "locations": [
+    {
+     "obj": 1,
+     "map": "56f40101d2720b2a4d8b45d6",
+     "floor": "1",
+     "w": 2400.0,
+     "h": 1200.0,
+     "x": 2258.606,
+     "y": 147.421,
+     "images": [
+      0
+     ]
+    },
+    {
+     "obj": 2,
+     "map": "5704e554d2720bac5b8b456e",
+     "floor": "1",
+     "w": 1700.0,
+     "h": 1100.0,
+     "x": 1420.055,
+     "y": 453.683,
+     "images": [
+      1
+     ]
+    },
+    {
+     "obj": 2,
+     "map": "5704e554d2720bac5b8b456e",
+     "floor": "1",
+     "w": 1700.0,
+     "h": 1100.0,
+     "x": 474.779,
+     "y": 563.682,
+     "images": [
+      1
+     ]
+    },
+    {
+     "obj": 3,
+     "map": "5704e554d2720bac5b8b456e",
+     "floor": "1",
+     "w": 1700.0,
+     "h": 1100.0,
+     "x": 1420.055,
+     "y": 453.683,
+     "images": [
+      2
+     ]
+    },
+    {
+     "obj": 3,
+     "map": "5704e554d2720bac5b8b456e",
+     "floor": "1",
+     "w": 1700.0,
+     "h": 1100.0,
+     "x": 474.779,
+     "y": 563.682,
+     "images": [
+      2
+     ]
+    }
+   ],
+   "description": "兄弟，我最欣赏的就是你办事靠谱。不过刚刚发生了一件他妈的让人很不爽的事！\n\n\n\n我在整个塔科夫布置了一套GPS追踪系统，供我的手下还有像你这样的雇佣兵使用，方便掌握动向，也能防止各个小队迷路。\n\n\n\n可有几个忘恩负义的混蛋，不但不知道感恩，居然还敢在我自己的运输路线上黑我的货！这帮家伙还挺会要花招，故意制造迷路和遭遇袭击的假象。你敢信？不过我早就料到可能会有这种事，所以偷偷在货箱里多放了一个追踪器。现在他们那点小把戏，我全都知道了。\n\n\n\n他们沿着我规划的路线，从海关一路走到海岸线，途中还摧毁了沿途的追踪器。结果他们根本没去走私者营地，而是跑去找Sanitar，想把我的货卖给他！现在这帮家伙还藏在那附近。\n\n\n\n干出这种事，就必须付出代价。能帮我个忙吗？把货拿回来，给那些叛徒一点教训，再把沿途被毁的GPS追踪器换掉。",
+   "updated": "2026-12-28",
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ]
+  },
+  {
    "id": "666314a50aa5c7436c00908a",
    "source": "https://www.eftarkov.com/task/666314a50aa5c7436c00908a",
    "name": "旧情难却",
@@ -36261,6 +36593,68 @@
    ],
    "description": "我的人在疗养院地下室的一堵墙后面找到了 TerraGroup 藏匿起来的一批货物，但情况和我们掌握的货运清单不太能对的上。至于这批货物是从哪发到疗养院来的我们已经有了一些推测，但目前还没能掌握进一步证据，这帮集团混蛋的保密措施做得太好了。\n\n\n\n你接下来的任务是在 Dalniy 海角的沙滩上寻找 TerraGroup 货物相关的线索。我建议你最好先从塌方隧道那里开始，沿着海滩一路搜索。\n\n\n\n还有，清理储备站和灯塔周边区域，用我给你的美式装备好好震慑一下周围的人渣。记得保持联系，朋友。",
    "updated": "2026-12-22",
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ]
+  },
+  {
+   "id": "6afff81825e7cd0e1237ecc8",
+   "source": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ecc8",
+   "name": "枢纽站点",
+   "nameEn": "Junction Station",
+   "trader": "5ac3b934156ae10c4430e83c",
+   "traderName": "Ragman",
+   "level": 1,
+   "maps": [
+    "末路"
+   ],
+   "objectives": [
+    "上交在战局中找到物品：NODE-3物流枢纽的货运单据"
+   ],
+   "prerequisites": [
+    {
+     "id": "6afff81825e7cd0e1237ec0b",
+     "name": "(完成任务)\n引路之手 - 邀约",
+     "status": ""
+    },
+    {
+     "id": "6afff81825e7cd0e1237ecdb",
+     "name": "(完成解锁)\n次世代装备",
+     "status": ""
+    }
+   ],
+   "prereqGroups": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6afff81825e7cd0e1237ec0b"
+     ]
+    }
+   ],
+   "tier": "core",
+   "guideImages": [
+    "https://www.eftarkov.com/uploads/infoImg/202612290851486162.webp"
+   ],
+   "cover": "https://www.eftarkov.com/uploads/task/6afff81825e7cd0e1237ecc8.webp",
+   "locations": [
+    {
+     "obj": 1,
+     "map": "6abfb97d7cf98258c40ebf11",
+     "floor": "101",
+     "w": 5200.0,
+     "h": 6400.0,
+     "x": 2012.301,
+     "y": 3561.29,
+     "images": [
+      0
+     ]
+    }
+   ],
+   "description": "你好啊！最近怎么样，兄弟？又在森林里找到个地堡？好消息啊，这么好的机会咱们可不能错过。既然下面有一整座TerraGroup的实验室，那里头各种各样的花哨装备肯定肯定少不了！\n\n\n\n你应该明自老哥我的意思吧？咱Ragman的商业嗅觉可是顶尖的！得弄清楚他们都往里面运了些什么、后续的货物有哪些，又是拿来干什么的。只要是用得上的装备，我都感兴趣，哪怕不是军用的也行。\n\n\n\n你之前提到，地堡最底层好像有个火车站。他们肯定就是在那里卸货的。去搜搜那些列车，机车头也别放过。如果有物流办公室，也进去看看。那里肯定还留着一些货运清单。",
+   "updated": "2026-12-29",
    "modes": [
     "pvp",
     "pve",
@@ -38422,6 +38816,48 @@
    "locations": [],
    "description": "又是为 BTR 司机的事情来的吗？听着，这事没那么简单，但是事情在你的帮助下已经开始慢慢推进了。顺便一提，我的士兵最面对的 Scav 压力骤然上升。\n\n\n\n我不知道到底是 Skier 听说了我们之间合作的风声，或者又是有什么新的帮派在招募混混，但是现在这样子没法做生意。如果你想要你的司机同志和我合作，你得先把这块绊脚石挪开才行。",
    "updated": "2026-12-15",
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ]
+  },
+  {
+   "id": "6afff81825e7cd0e1237ecdb",
+   "source": "https://www.eftarkov.com/task/6afff81825e7cd0e1237ecdb",
+   "name": "次世代装备",
+   "nameEn": "Next-Gen Gea",
+   "trader": "5ac3b934156ae10c4430e83c",
+   "traderName": "Ragman",
+   "level": 1,
+   "maps": [
+    "末路"
+   ],
+   "objectives": [
+    "上交在战局中找到物品：HM-V2防护服套件"
+   ],
+   "prerequisites": [
+    {
+     "id": "6afff81825e7cd0e1237ecc8",
+     "name": "(完成任务)\n枢纽站点",
+     "status": ""
+    }
+   ],
+   "prereqGroups": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6afff81825e7cd0e1237ecc8"
+     ]
+    }
+   ],
+   "tier": "core",
+   "guideImages": [],
+   "cover": "https://www.eftarkov.com/uploads/task/6afff81825e7cd0e1237ecdb.webp",
+   "locations": [],
+   "description": "那么，说回那些化学防护服。如果地堡里真的有核反应堆，那一切就说得通了：TerraGroup怎么可能放着这么得天独厚的条件，不弄点原型装备来做测试呢！\n\n\n\n你也知道给集团供货的标准有多夸张。从面料、接缝处理，再到防护性能一一每一样都是最顶尖的，不惜工本。我需要弄到那些防护服，就算这些稀有的装备不能整套卖个好价钱，拆开来也能弄到不少有用的材料。\n\n\n\n根据货运清单，这批防护服只运送过一次，其中一部分还留在枢纽站。工作人员已经取走的那部分肯定还留在实验室里。\n\n\n\n报酬方面我绝对不会亏欠你的，你只管帮我找到这些宝贝装备，好吗？这些防护服都装在箱子里，就跟你藏身处用来存放装备的箱子差不多。",
+   "updated": "2026-12-29",
    "modes": [
     "pvp",
     "pve",
@@ -61362,6 +61798,48 @@
    ],
    "description": "我们浪费的时间已经够多了，再等下去 BTR 迟早会抛锚在路上。就在你去外头瞎晃悠，找些卡车轮子来糊弄我的时候，我认真做了点调查，找到了哪里可能有真正的军用负重轮。去军事储备基地，我要的轮子就在那里。\n\n\n\n我要的是带轮毂的那种，而且尺寸也和 BTR 的一样。这次别再搞砸了，时限真的快要到了。",
    "updated": "2026-10-29",
+   "modes": [
+    "pvp",
+    "pve",
+    "season"
+   ]
+  },
+  {
+   "id": "6afff81825e7cd0e1237eca6",
+   "source": "https://www.eftarkov.com/task/6afff81825e7cd0e1237eca6",
+   "name": "风险管理",
+   "nameEn": "Risk Management",
+   "trader": "5935c25fb3acc3127c3d8cd9",
+   "traderName": "Peacekeeper",
+   "level": 1,
+   "maps": [
+    "末路"
+   ],
+   "objectives": [
+    "上交在战局中找到物品：NODE-3设施服务器 2 个"
+   ],
+   "prerequisites": [
+    {
+     "id": "6afff81825e7cd0e1237ec0b",
+     "name": "(完成任务)\n引路之手 - 邀约",
+     "status": ""
+    }
+   ],
+   "prereqGroups": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6afff81825e7cd0e1237ec0b"
+     ]
+    }
+   ],
+   "tier": "core",
+   "guideImages": [],
+   "cover": "https://www.eftarkov.com/uploads/task/6afff81825e7cd0e1237eca6.webp",
+   "locations": [],
+   "description": "你好。根据我掌握的情报，你已经进入了TerraGroup在自然保护区内的一处封存设施。你可能还不清楚地堡里储存的数据究竟有多大的价值。\n\n\n\n我们的一位重要合作伙伴要求，在其他拾荒者或雇佣兵进入地堡之前尽可能多地将数据转移出来。我需要那些标有“NODE-3”字样的服务器设备。\n\n\n\n你应该去TerraGroup在地堡里的研发区域寻找这些服务器。老规矩，如果你试图破解服务器，或是走漏消息引来不必要的关注，雇主有权拒绝支付报酬。这项任务我只能交给专业的承包商，你应该明白我的意思。",
+   "updated": "2026-12-28",
    "modes": [
     "pvp",
     "pve",

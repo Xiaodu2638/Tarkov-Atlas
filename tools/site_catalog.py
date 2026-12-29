@@ -9,7 +9,7 @@ from __future__ import annotations
 MAPS = [
     "ground-zero", "customs", "factory", "woods", "interchange", "shoreline",
     "reserve", "the-lab", "lighthouse", "streets-of-tarkov", "the-labyrinth",
-    "terminal", "icebreaker",
+    "terminal", "icebreaker", "end-of-the-line",
 ]
 
 SITE_IDS = {
@@ -26,6 +26,7 @@ SITE_IDS = {
     "the-labyrinth": "6733700029c367a3d40b02af",
     "terminal": "65cc8f81a9aac3e77d0cfd3e",
     "icebreaker": "69af492a4819ea4ba10a69c5",
+    "end-of-the-line": "6abfb97d7cf98258c40ebf11",
 }
 
 # name, subtitle, difficulty, players, raid minutes, description (sidebar order).
@@ -43,6 +44,7 @@ META = {
     "the-labyrinth": ("迷宫", "地下迷宫 · 高危", "极高", "?–?", 30, "塔科夫下方的古老迷宫，陷阱、Boss 与高价值战利品并存。"),
     "terminal": ("航站楼", "机场终端 · 新区域", "高", "?–?", 40, "塔科夫国际机场航站楼及周边区域，最新加入的战术地图之一。"),
     "icebreaker": ("破冰船", "极地船只 · 多层室内", "极高", "?–?", 35, "冰封海域中的巨型破冰船，多层船舱与狭窄通道构成垂直战场。"),
+    "end-of-the-line": ("末路", "废弃车站 · 六层立体战场", "极高", "4–8", 40, "末路是一座纵深六层的地下设施，从车站、通道延伸至 TerraGroup 层、生活层、医疗层与上层。"),
 }
 
 # (site floor key, old/app display name, is_base). Base is always first.
@@ -62,6 +64,7 @@ _LAYERS = {
     # Keep all 17 existing logical levels. Shared site artwork deliberately is
     # not deduplicated: changing that list is a product decision.
     "icebreaker": [("1", "Deck", True), ("1", "Infirmary", False), ("2", "Helipad", False), ("3", "Gym/Canteen", False), ("4", "Accommodation (lower)", False), ("5", "Accommodation (mid)", False), ("6", "Accommodation (upper)", False), ("7", "Officers' Deck", False), ("8", "Stairs (blocked)", False), ("9", "Bridge", False), ("10", "Bridge Roof", False), ("-4", "Control Room", False), ("-3", "Engine Room", False), ("-3", "Engine Room (upper)", False), ("-2", "Fuel Pumps (lower)", False), ("-2", "Fuel Pumps", False), ("-1", "Storage/Security", False)],
+    "end-of-the-line": [("101", "车站", True), ("102", "通道", False), ("103", "TerraGroup 层", False), ("104", "生活层", False), ("105", "医疗层", False), ("106", "上层", False)],
 }
 
 

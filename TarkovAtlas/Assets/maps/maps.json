@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27",
+  "generatedAt": "2026-12-29",
   "maps": [
     {
       "key": "ground-zero",
@@ -550,6 +550,44 @@
       ],
       "source": "eftarkov.com site SVG artwork; official legacy locator",
       "order": 12
+    },
+    {
+      "key": "end-of-the-line",
+      "name": "end-of-the-line",
+      "nameZh": "末路",
+      "subtitle": "废弃车站 · 六层立体战场",
+      "description": "末路是一座纵深六层的地下设施，从车站、通道延伸至 TerraGroup 层、生活层、医疗层与上层。",
+      "difficulty": "极高",
+      "players": "4–8",
+      "raidMinutes": 40,
+      "image": "end-of-the-line.jpg",
+      "width": 4550,
+      "height": 5600,
+      "affine": [
+        13.096397326498515,
+        -0.02188638738313456,
+        2765.2499880780238,
+        -0.033350685536205044,
+        -13.92641251278082,
+        3358.801937798942
+      ],
+      "correctionPoints": [],
+      "correctionPower": null,
+      "correctionRadius": null,
+      "bounds": [
+        -211.41395200000002,
+        -161.25718199999994,
+        136.68044799999996,
+        241.686818
+      ],
+      "content": [
+        208.0,
+        352.0,
+        4352.0,
+        5216.0
+      ],
+      "source": "eftarkov.com site SVG artwork; shared-grid affine calibrated from world-space anchors",
+      "order": 13
     }
   ]
 }

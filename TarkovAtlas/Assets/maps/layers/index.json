@@ -1676,5 +1676,91 @@
     }
    ]
   }
+ ],
+ "end-of-the-line": [
+  {
+   "name": "车站",
+   "image": "",
+   "order": 0,
+   "floorKey": "101",
+   "minHeight": -10000.0,
+   "maxHeight": -3.26,
+   "extents": []
+  },
+  {
+   "name": "通道",
+   "image": "layers/end-of-the-line/1_.png",
+   "order": 1,
+   "floorKey": "102",
+   "minHeight": -3.26,
+   "maxHeight": 7.48,
+   "extents": [
+    {
+     "minHeight": -3.26,
+     "maxHeight": 7.48,
+     "bounds": []
+    }
+   ]
+  },
+  {
+   "name": "TerraGroup 层",
+   "image": "layers/end-of-the-line/2_terragroup.png",
+   "order": 2,
+   "floorKey": "103",
+   "minHeight": 7.48,
+   "maxHeight": 12.575,
+   "extents": [
+    {
+     "minHeight": 7.48,
+     "maxHeight": 12.575,
+     "bounds": []
+    }
+   ]
+  },
+  {
+   "name": "生活层",
+   "image": "layers/end-of-the-line/3_.png",
+   "order": 3,
+   "floorKey": "104",
+   "minHeight": 12.575,
+   "maxHeight": 19.57,
+   "extents": [
+    {
+     "minHeight": 12.575,
+     "maxHeight": 19.57,
+     "bounds": []
+    }
+   ]
+  },
+  {
+   "name": "医疗层",
+   "image": "layers/end-of-the-line/4_.png",
+   "order": 4,
+   "floorKey": "105",
+   "minHeight": 19.57,
+   "maxHeight": 23.55,
+   "extents": [
+    {
+     "minHeight": 19.57,
+     "maxHeight": 23.55,
+     "bounds": []
+    }
+   ]
+  },
+  {
+   "name": "上层",
+   "image": "layers/end-of-the-line/5_.png",
+   "order": 5,
+   "floorKey": "106",
+   "minHeight": 23.55,
+   "maxHeight": 10000.0,
+   "extents": [
+    {
+     "minHeight": 23.55,
+     "maxHeight": 10000.0,
+     "bounds": []
+    }
+   ]
+  }
  ]
 }

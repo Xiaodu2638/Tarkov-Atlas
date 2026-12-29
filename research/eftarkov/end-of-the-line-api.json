@@ -1,0 +1,2217 @@
+{
+ "source": "https://json.tarkov.dev/regular/maps",
+ "fetched": "2026-12-29",
+ "note": "Trimmed new regular JSON API map record (old tarkov.dev GraphQL snapshots predate this map). No translations substituted.",
+ "map": {
+  "id": "6abfb97d7cf98258c40ebf11",
+  "name": "6abfb97d7cf98258c40ebf11 Name",
+  "normalizedName": "end-of-the-line",
+  "description": "6abfb97d7cf98258c40ebf11 Description",
+  "raidDuration": 40,
+  "players": "4-8",
+  "bosses": [
+   {
+    "spawnChance": 1,
+    "spawnLocations": [
+     {
+      "name": "BotZoneUpper",
+      "chance": 1,
+      "spawnKey": "BotZoneUpper",
+      "positions": [
+       {
+        "x": 31.26,
+        "y": 17.5500031,
+        "z": 4.72
+       },
+       {
+        "x": 23.89,
+        "y": 17.5500031,
+        "z": 25.28
+       },
+       {
+        "x": -3.72,
+        "y": 17.59274,
+        "z": 27.88
+       },
+       {
+        "x": -2.96,
+        "y": 17.554203,
+        "z": 10
+       }
+      ]
+     }
+    ],
+    "escorts": [
+     {
+      "amount": [
+       {
+        "chance": 1,
+        "count": 2
+       }
+      ],
+      "mob": "followerPovadyr"
+     },
+     {
+      "amount": [
+       {
+        "chance": 1,
+        "count": 5
+       }
+      ],
+      "mob": "followerPovadyrPhantom"
+     }
+    ],
+    "supports": [],
+    "spawnTime": 3,
+    "spawnTimeRandom": false,
+    "spawnTrigger": null,
+    "mob": "bossPovadyr"
+   },
+   {
+    "spawnChance": 1,
+    "spawnLocations": [
+     {
+      "name": "BotZoneEol_spawn1",
+      "chance": 1,
+      "spawnKey": "BotZoneEol_spawn1",
+      "positions": [
+       {
+        "x": -2.70000076,
+        "y": 5.35000229,
+        "z": 42.2
+       },
+       {
+        "x": 6.9088254,
+        "y": 5.35000229,
+        "z": 66.78529
+       },
+       {
+        "x": -31.6999931,
+        "y": 5.35000229,
+        "z": 72.6
+       },
+       {
+        "x": 30.5999928,
+        "y": 5.35000229,
+        "z": 10.5000019
+       },
+       {
+        "x": 5.40000057,
+        "y": 5.415501,
+        "z": -7.699996
+       },
+       {
+        "x": -29.39999,
+        "y": 5.35000229,
+        "z": 47.6
+       },
+       {
+        "x": 28.1999989,
+        "y": 5.38775969,
+        "z": 52.6
+       },
+       {
+        "x": 38.09999,
+        "y": 5.47000027,
+        "z": 33
+       },
+       {
+        "x": 15.9999971,
+        "y": 4.63059235,
+        "z": 32.6
+       },
+       {
+        "x": 8,
+        "y": 5.35000229,
+        "z": 52.9
+       }
+      ]
+     }
+    ],
+    "escorts": [
+     {
+      "amount": [
+       {
+        "chance": 1,
+        "count": 4
+       }
+      ],
+      "mob": "followerPovadyr"
+     }
+    ],
+    "supports": [],
+    "spawnTime": 2,
+    "spawnTimeRandom": false,
+    "spawnTrigger": null,
+    "mob": "followerPovadyr"
+   },
+   {
+    "spawnChance": 1,
+    "spawnLocations": [
+     {
+      "name": "BotZoneEol_spawn2",
+      "chance": 1,
+      "spawnKey": "BotZoneEol_spawn2",
+      "positions": [
+       {
+        "x": 26.3,
+        "y": 9.5,
+        "z": 17.9
+       },
+       {
+        "x": 21.3551712,
+        "y": 9.549999,
+        "z": 1.76206946
+       },
+       {
+        "x": 11.9,
+        "y": 9.5,
+        "z": 9.4
+       },
+       {
+        "x": 21.7,
+        "y": 9.5,
+        "z": -12.4000006
+       },
+       {
+        "x": 20.1,
+        "y": 9.501199,
+        "z": 31.7999973
+       },
+       {
+        "x": -0.499391556,
+        "y": 9.544054,
+        "z": 1.47621942
+       }
+      ]
+     }
+    ],
+    "escorts": [
+     {
+      "amount": [
+       {
+        "chance": 1,
+        "count": 2
+       }
+      ],
+      "mob": "followerPovadyr"
+     }
+    ],
+    "supports": [],
+    "spawnTime": 9999,
+    "spawnTimeRandom": false,
+    "spawnTrigger": null,
+    "mob": "followerPovadyr"
+   },
+   {
+    "spawnChance": 1,
+    "spawnLocations": [
+     {
+      "name": "BotZoneEol_spawn3",
+      "chance": 1,
+      "spawnKey": "BotZoneEol_spawn3",
+      "positions": [
+       {
+        "x": 25.1,
+        "y": 17.5500031,
+        "z": 18.3
+       },
+       {
+        "x": 22.5911789,
+        "y": 17.5500031,
+        "z": -7.21470737
+       },
+       {
+        "x": 0.807107,
+        "y": 17.5500031,
+        "z": 10.6
+       },
+       {
+        "x": 34.3,
+        "y": 17.5500031,
+        "z": 7.70000029
+       }
+      ]
+     }
+    ],
+    "escorts": [
+     {
+      "amount": [
+       {
+        "chance": 1,
+        "count": 1
+       }
+      ],
+      "mob": "followerPovadyr"
+     }
+    ],
+    "supports": [],
+    "spawnTime": 2,
+    "spawnTimeRandom": false,
+    "spawnTrigger": null,
+    "mob": "followerPovadyr"
+   },
+   {
+    "spawnChance": 1,
+    "spawnLocations": [
+     {
+      "name": "BotZoneEol_spawn4",
+      "chance": 1,
+      "spawnKey": "BotZoneEol_spawn4",
+      "positions": [
+       {
+        "x": -28.3000011,
+        "y": 15.5500031,
+        "z": 10.000001
+       },
+       {
+        "x": 1.00000024,
+        "y": 21.5500031,
+        "z": 21
+       }
+      ]
+     }
+    ],
+    "escorts": [],
+    "supports": [],
+    "spawnTime": 2,
+    "spawnTimeRandom": false,
+    "spawnTrigger": null,
+    "mob": "followerPovadyr"
+   },
+   {
+    "spawnChance": 1,
+    "spawnLocations": [
+     {
+      "name": "BotZoneEol_spawn5",
+      "chance": 1,
+      "spawnKey": "BotZoneEol_spawn5",
+      "positions": [
+       {
+        "x": 11.240119,
+        "y": 25.6098824,
+        "z": 2.79940629
+       },
+       {
+        "x": 1.50000572,
+        "y": 25.5500031,
+        "z": 18.4000015
+       },
+       {
+        "x": 7.599999,
+        "y": 25.6999969,
+        "z": 33.1
+       }
+      ]
+     }
+    ],
+    "escorts": [
+     {
+      "amount": [
+       {
+        "chance": 1,
+        "count": 1
+       }
+      ],
+      "mob": "followerPovadyr"
+     }
+    ],
+    "supports": [],
+    "spawnTime": 2,
+    "spawnTimeRandom": false,
+    "spawnTrigger": null,
+    "mob": "followerPovadyr"
+   },
+   {
+    "spawnChance": 0.75,
+    "spawnLocations": [
+     {
+      "name": "BotZoneDepotTopLadder1",
+      "chance": 1,
+      "spawnKey": "BotZoneDepotTopLadder1",
+      "positions": [
+       {
+        "x": -55.5253372,
+        "y": 6.155397,
+        "z": 6.928
+       }
+      ]
+     }
+    ],
+    "escorts": [],
+    "supports": [],
+    "spawnTime": -1,
+    "spawnTimeRandom": false,
+    "spawnTrigger": null,
+    "mob": "followerPovadyr"
+   },
+   {
+    "spawnChance": 1,
+    "spawnLocations": [
+     {
+      "name": "BotZoneDepotEnter3",
+      "chance": 1,
+      "spawnKey": "BotZoneDepotEnter3",
+      "positions": [
+       {
+        "x": 1.96,
+        "y": -20.85,
+        "z": 9.5
+       },
+       {
+        "x": 10.14,
+        "y": -20.9,
+        "z": -18.42
+       }
+      ]
+     }
+    ],
+    "escorts": [
+     {
+      "amount": [
+       {
+        "chance": 0.2,
+        "count": 0
+       },
+       {
+        "chance": 0.6,
+        "count": 1
+       },
+       {
+        "chance": 0.2,
+        "count": 2
+       }
+      ],
+      "mob": "followerPovadyr"
+     }
+    ],
+    "supports": [],
+    "spawnTime": -1,
+    "spawnTimeRandom": false,
+    "spawnTrigger": null,
+    "mob": "followerPovadyr"
+   },
+   {
+    "spawnChance": 1,
+    "spawnLocations": [
+     {
+      "name": "BotZoneDepotLadderGuard",
+      "chance": 1,
+      "spawnKey": "BotZoneDepotLadderGuard",
+      "positions": [
+       {
+        "x": -40.94,
+        "y": -20.85,
+        "z": 5.86
+       }
+      ]
+     }
+    ],
+    "escorts": [],
+    "supports": [],
+    "spawnTime": -1,
+    "spawnTimeRandom": false,
+    "spawnTrigger": null,
+    "mob": "followerPovadyr"
+   },
+   {
+    "spawnChance": 1,
+    "spawnLocations": [
+     {
+      "name": "BotZoneDepotAmbushCrate",
+      "chance": 1,
+      "spawnKey": "BotZoneDepotAmbushCrate",
+      "positions": [
+       {
+        "x": 23.29,
+        "y": -27.2258949,
+        "z": 200.12
+       },
+       {
+        "x": -70.9,
+        "y": -27.1805325,
+        "z": 157.29
+       },
+       {
+        "x": 37.56,
+        "y": -27.1999989,
+        "z": 216.08
+       },
+       {
+        "x": -41.82,
+        "y": -27.1999989,
+        "z": 215.6
+       },
+       {
+        "x": -70.773,
+        "y": -27.25,
+        "z": 182.997
+       }
+      ]
+     }
+    ],
+    "escorts": [
+     {
+      "amount": [
+       {
+        "chance": 0.25,
+        "count": 1
+       },
+       {
+        "chance": 0.75,
+        "count": 2
+       }
+      ],
+      "mob": "followerPovadyr"
+     }
+    ],
+    "supports": [],
+    "spawnTime": 9999,
+    "spawnTimeRandom": false,
+    "spawnTrigger": null,
+    "mob": "followerPovadyr"
+   }
+  ],
+  "spawns": [
+   {
+    "position": {
+     "x": 84.387,
+     "y": -22.02,
+     "z": -25.4839973
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "032ce7b6-5439-4897-bc97-099cbe2138d9"
+   },
+   {
+    "position": {
+     "x": 82.15,
+     "y": -22.1519279,
+     "z": -25.89
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "083dde2b-11ff-445c-8e41-63ce4e7f9704"
+   },
+   {
+    "position": {
+     "x": 3.775,
+     "y": -20.796,
+     "z": -80.537
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "0b0b898a-34ec-4fd4-b5d2-099e55e3384b"
+   },
+   {
+    "position": {
+     "x": -2.70000076,
+     "y": 5.35000229,
+     "z": 42.2
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneEol_spawn1"
+   },
+   {
+    "position": {
+     "x": 23.29,
+     "y": -27.2258949,
+     "z": 200.12
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "botpmc",
+     "boss"
+    ],
+    "zoneName": "BotZoneDepotAmbushCrate"
+   },
+   {
+    "position": {
+     "x": -125.496,
+     "y": -27.2216988,
+     "z": 65.851
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "1780dcd1-a1f3-4408-afa0-385f51463107"
+   },
+   {
+    "position": {
+     "x": 76.04,
+     "y": -22.09,
+     "z": 18.21
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "1a2d1959-8708-4938-af6f-8a64a2710ae9"
+   },
+   {
+    "position": {
+     "x": 31.26,
+     "y": 17.5500031,
+     "z": 4.72
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneUpper"
+   },
+   {
+    "position": {
+     "x": 26.3,
+     "y": 9.5,
+     "z": 17.9
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneEol_spawn2"
+   },
+   {
+    "position": {
+     "x": 23.89,
+     "y": 17.5500031,
+     "z": 25.28
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneUpper"
+   },
+   {
+    "position": {
+     "x": 5.61500025,
+     "y": -20.796,
+     "z": -80.717
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "398e6d01-6bcf-453e-b8cc-b3c8a2639c08"
+   },
+   {
+    "position": {
+     "x": 80.0320053,
+     "y": -22.1519279,
+     "z": -23.8689976
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "3a369d5c-287c-40f0-a873-ff3e86c293c8"
+   },
+   {
+    "position": {
+     "x": 6.545,
+     "y": -20.796,
+     "z": -81.68301
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "40d9324b-9301-4202-99d0-cad0ace5d3a6"
+   },
+   {
+    "position": {
+     "x": 79.119,
+     "y": -21.865,
+     "z": 16.852
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "41e784c5-95c3-498d-a4a6-d631e17c4098"
+   },
+   {
+    "position": {
+     "x": 10.018,
+     "y": -26.44,
+     "z": 89.304
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "437b3f92-d0c9-41c2-b030-5e6965700330"
+   },
+   {
+    "position": {
+     "x": 6.763,
+     "y": -20.85,
+     "z": -28.66
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "botpmc"
+    ],
+    "zoneName": "BotZonePmc6"
+   },
+   {
+    "position": {
+     "x": 1.96,
+     "y": -20.85,
+     "z": 9.5
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "botpmc",
+     "boss"
+    ],
+    "zoneName": "BotZoneDepotEnter3"
+   },
+   {
+    "position": {
+     "x": 21.3551712,
+     "y": 9.549999,
+     "z": 1.76206946
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneEol_spawn2"
+   },
+   {
+    "position": {
+     "x": -43.98,
+     "y": -20.8487988,
+     "z": -92.62
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "49497b9e-80ce-424f-9ba2-301c07738326"
+   },
+   {
+    "position": {
+     "x": 79.8540039,
+     "y": -22.127,
+     "z": -25.487
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "4a8b1be0-a242-44e7-b0c7-733f3928d362"
+   },
+   {
+    "position": {
+     "x": 43.66,
+     "y": -20.8502045,
+     "z": 59.11
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "4a91faf6-0228-4eeb-ae5d-c54d597ede73"
+   },
+   {
+    "position": {
+     "x": 6.9088254,
+     "y": 5.35000229,
+     "z": 66.78529
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneEol_spawn1"
+   },
+   {
+    "position": {
+     "x": -70.9,
+     "y": -27.1805325,
+     "z": 157.29
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "botpmc",
+     "boss"
+    ],
+    "zoneName": "BotZoneDepotAmbushCrate"
+   },
+   {
+    "position": {
+     "x": 11.240119,
+     "y": 25.6098824,
+     "z": 2.79940629
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneEol_spawn5"
+   },
+   {
+    "position": {
+     "x": -189.11,
+     "y": -22.151989,
+     "z": -28.44
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "51feb013-db1c-4b8b-9743-5d7cd8fcab8a"
+   },
+   {
+    "position": {
+     "x": -28.3000011,
+     "y": 15.5500031,
+     "z": 10.000001
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneEol_spawn4"
+   },
+   {
+    "position": {
+     "x": 25.1,
+     "y": 17.5500031,
+     "z": 18.3
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneEol_spawn3"
+   },
+   {
+    "position": {
+     "x": 22.5911789,
+     "y": 17.5500031,
+     "z": -7.21470737
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneEol_spawn3"
+   },
+   {
+    "position": {
+     "x": 16.45,
+     "y": 9.597755,
+     "z": 21.82
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneUpperLabs"
+   },
+   {
+    "position": {
+     "x": 6.83400249,
+     "y": -26.255,
+     "z": 88.554
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "67ba2432-723f-4605-8160-1b795a93d739"
+   },
+   {
+    "position": {
+     "x": 34.4400635,
+     "y": -20.8822422,
+     "z": 40.75
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "botpmc"
+    ],
+    "zoneName": "BotZonePmc5"
+   },
+   {
+    "position": {
+     "x": -31.6999931,
+     "y": 5.35000229,
+     "z": 72.6
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneEol_spawn1"
+   },
+   {
+    "position": {
+     "x": 57.735,
+     "y": -20.8502045,
+     "z": 69.467
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "6c7f365c-073f-4129-8174-bb4cd9d87b66"
+   },
+   {
+    "position": {
+     "x": 30.5999928,
+     "y": 5.35000229,
+     "z": 10.5000019
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneEol_spawn1"
+   },
+   {
+    "position": {
+     "x": -100.309,
+     "y": -22.186554,
+     "z": 21.68
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "botpmc"
+    ],
+    "zoneName": "BotZonePmc4"
+   },
+   {
+    "position": {
+     "x": 16.71,
+     "y": 17.5538826,
+     "z": 20.34
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneUpperLiving"
+   },
+   {
+    "position": {
+     "x": -126.16,
+     "y": -27.2216988,
+     "z": 68.61
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "74769bf9-d020-4783-ad81-dd67ea7f55b7"
+   },
+   {
+    "position": {
+     "x": 78.926,
+     "y": -21.865,
+     "z": 18.826
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "74c420e1-4d8b-4e7f-8e3e-9f2c096f04d5"
+   },
+   {
+    "position": {
+     "x": 0.807107,
+     "y": 17.5500031,
+     "z": 10.6
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneEol_spawn3"
+   },
+   {
+    "position": {
+     "x": 1.57,
+     "y": -20.9,
+     "z": -56.82
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "botpmc"
+    ],
+    "zoneName": "BotZonePmc1"
+   },
+   {
+    "position": {
+     "x": 10.0840006,
+     "y": -25.9502659,
+     "z": 86.804
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "86616ae4-833a-432a-a8e5-d6f6cafb95e0"
+   },
+   {
+    "position": {
+     "x": -42.95,
+     "y": -20.8487968,
+     "z": -91.87
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "89db15cc-e461-4b42-bf14-5a03f956df48"
+   },
+   {
+    "position": {
+     "x": 56.53,
+     "y": -20.8502045,
+     "z": 68.26
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "8a8b2704-55f6-4b1e-ac5c-ce988112715a"
+   },
+   {
+    "position": {
+     "x": 2.3,
+     "y": -20.9,
+     "z": 45.6
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "botpmc"
+    ],
+    "zoneName": "BotZonePmc2"
+   },
+   {
+    "position": {
+     "x": 19.18,
+     "y": 9.56826,
+     "z": 46.88
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneUpperLabs"
+   },
+   {
+    "position": {
+     "x": 84.39,
+     "y": -22.15193,
+     "z": -24.0299988
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "8f97127d-62a5-493e-816a-e752e438d157"
+   },
+   {
+    "position": {
+     "x": 76.328,
+     "y": -22.139,
+     "z": 20.185
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "913c43fb-c7b1-4b60-9e63-0a5e47464345"
+   },
+   {
+    "position": {
+     "x": 11.9,
+     "y": 9.5,
+     "z": 9.4
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneEol_spawn2"
+   },
+   {
+    "position": {
+     "x": -3.72,
+     "y": 17.59274,
+     "z": 27.88
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneUpper"
+   },
+   {
+    "position": {
+     "x": -188.181,
+     "y": -22.1519871,
+     "z": -27.437
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "96b4fe6b-79e6-4af7-aa75-3df5b67737a8"
+   },
+   {
+    "position": {
+     "x": -22.0604782,
+     "y": -11.1499977,
+     "z": -20.032
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "botpmc"
+    ],
+    "zoneName": "BotZoneDepotParapet2"
+   },
+   {
+    "position": {
+     "x": 45.72,
+     "y": -20.8502045,
+     "z": 65.47
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "9c0e31a8-2008-41ef-b42b-b8888cc523ba"
+   },
+   {
+    "position": {
+     "x": 5.40000057,
+     "y": 5.415501,
+     "z": -7.699996
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneEol_spawn1"
+   },
+   {
+    "position": {
+     "x": 1.50000572,
+     "y": 25.5500031,
+     "z": 18.4000015
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneEol_spawn5"
+   },
+   {
+    "position": {
+     "x": 7.83400249,
+     "y": -25.97,
+     "z": 86.554
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "a628bb96-1890-4092-b2cf-b58aa4d9c339"
+   },
+   {
+    "position": {
+     "x": 30.248,
+     "y": 5.38658047,
+     "z": 20.37
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneUpperLiving"
+   },
+   {
+    "position": {
+     "x": -29.39999,
+     "y": 5.35000229,
+     "z": 47.6
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneEol_spawn1"
+   },
+   {
+    "position": {
+     "x": -3.07,
+     "y": 5.35000229,
+     "z": -1.61
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneUpperLiving"
+   },
+   {
+    "position": {
+     "x": 34.25,
+     "y": 5.35000229,
+     "z": 39.29
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneUpperLiving"
+   },
+   {
+    "position": {
+     "x": -43.835,
+     "y": -20.843,
+     "z": -90.532
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "b08f77f4-2ea3-4e33-a214-b6d2ed431c68"
+   },
+   {
+    "position": {
+     "x": -122.95,
+     "y": -27.2216988,
+     "z": 66.41
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "b1355b49-f4d7-4012-bfcb-eca12f0b8e45"
+   },
+   {
+    "position": {
+     "x": 36.9,
+     "y": 5.37650156,
+     "z": 6.87
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneUpperLiving"
+   },
+   {
+    "position": {
+     "x": -2.96,
+     "y": 17.554203,
+     "z": 10
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneUpper"
+   },
+   {
+    "position": {
+     "x": -124.75,
+     "y": -27.2216988,
+     "z": 67.85
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "b4a4324f-036e-4744-9ed5-683ee666999e"
+   },
+   {
+    "position": {
+     "x": 76.17,
+     "y": -22.09,
+     "z": 16.83
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "b67f27bc-1d30-4e46-a373-d85bef84deeb"
+   },
+   {
+    "position": {
+     "x": 28.1999989,
+     "y": 5.38775969,
+     "z": 52.6
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneEol_spawn1"
+   },
+   {
+    "position": {
+     "x": 36.16,
+     "y": 5.35000229,
+     "z": 47.67
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneUpperLiving"
+   },
+   {
+    "position": {
+     "x": -45.68,
+     "y": -20.8488045,
+     "z": -93.35
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "c13251ee-d58f-4d16-8fa5-602a83577294"
+   },
+   {
+    "position": {
+     "x": -55.5253372,
+     "y": 6.155397,
+     "z": 6.928
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "botpmc",
+     "boss"
+    ],
+    "zoneName": "BotZoneDepotTopLadder1"
+   },
+   {
+    "position": {
+     "x": -126.525,
+     "y": -27.2216988,
+     "z": 67.217
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "c3b01ade-a458-47b4-9b4a-b5a13591ccae"
+   },
+   {
+    "position": {
+     "x": -185.49,
+     "y": -22.1519871,
+     "z": -29.185
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "c700fe3d-804c-453e-9c8c-cc37a7cf6836"
+   },
+   {
+    "position": {
+     "x": -187.251,
+     "y": -22.151989,
+     "z": -29.335
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "c9230626-85a4-4181-a1c3-bc96493c9948"
+   },
+   {
+    "position": {
+     "x": 38.09999,
+     "y": 5.47000027,
+     "z": 33
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneEol_spawn1"
+   },
+   {
+    "position": {
+     "x": 4.755,
+     "y": -20.796,
+     "z": -81.5470047
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "cccd4077-1f51-4458-8286-29ef22f3e019"
+   },
+   {
+    "position": {
+     "x": -43.66,
+     "y": -20.8487968,
+     "z": -94.2
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "cf9c1917-03e5-4339-bd53-853603a08493"
+   },
+   {
+    "position": {
+     "x": -104.06,
+     "y": -22.1999989,
+     "z": -42.1
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "botpmc"
+    ],
+    "zoneName": "BotZonePmc3"
+   },
+   {
+    "position": {
+     "x": 37.56,
+     "y": -27.1999989,
+     "z": 216.08
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "botpmc",
+     "boss"
+    ],
+    "zoneName": "BotZoneDepotAmbushCrate"
+   },
+   {
+    "position": {
+     "x": 21.7,
+     "y": 9.5,
+     "z": -12.4000006
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneEol_spawn2"
+   },
+   {
+    "position": {
+     "x": -3.55,
+     "y": 8.799999,
+     "z": -5.69
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneUpperLabs"
+   },
+   {
+    "position": {
+     "x": 20.1,
+     "y": 9.501199,
+     "z": 31.7999973
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneEol_spawn2"
+   },
+   {
+    "position": {
+     "x": 15.9999971,
+     "y": 4.63059235,
+     "z": 32.6
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneEol_spawn1"
+   },
+   {
+    "position": {
+     "x": 8,
+     "y": 5.35000229,
+     "z": 52.9
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneEol_spawn1"
+   },
+   {
+    "position": {
+     "x": 5.36,
+     "y": -25.61,
+     "z": 83.73
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "e23e9633-b79a-4004-9ca6-6b1b47a0ceab"
+   },
+   {
+    "position": {
+     "x": 29,
+     "y": 5.35000229,
+     "z": 69.57
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneUpperLiving"
+   },
+   {
+    "position": {
+     "x": 10.14,
+     "y": -20.9,
+     "z": -18.42
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "botpmc",
+     "boss"
+    ],
+    "zoneName": "BotZoneDepotEnter3"
+   },
+   {
+    "position": {
+     "x": 34.3,
+     "y": 17.5500031,
+     "z": 7.70000029
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneEol_spawn3"
+   },
+   {
+    "position": {
+     "x": 5.8,
+     "y": -20.796,
+     "z": -82.4
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "e86176c3-7cd3-4486-8372-621df702fc01"
+   },
+   {
+    "position": {
+     "x": 1.00000024,
+     "y": 21.5500031,
+     "z": 21
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneEol_spawn4"
+   },
+   {
+    "position": {
+     "x": 33.12,
+     "y": 9.5,
+     "z": 32.07
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneUpperLabs"
+   },
+   {
+    "position": {
+     "x": -40.94,
+     "y": -20.85,
+     "z": 5.86
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "botpmc",
+     "boss"
+    ],
+    "zoneName": "BotZoneDepotLadderGuard"
+   },
+   {
+    "position": {
+     "x": -41.82,
+     "y": -27.1999989,
+     "z": 215.6
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "botpmc",
+     "boss"
+    ],
+    "zoneName": "BotZoneDepotAmbushCrate"
+   },
+   {
+    "position": {
+     "x": 20.28,
+     "y": 9.549999,
+     "z": -9.44
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneUpperLabs"
+   },
+   {
+    "position": {
+     "x": -70.773,
+     "y": -27.25,
+     "z": 182.997
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "botpmc",
+     "boss"
+    ],
+    "zoneName": "BotZoneDepotAmbushCrate"
+   },
+   {
+    "position": {
+     "x": -184.078,
+     "y": -22.151989,
+     "z": -27.842
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "f71ada7b-f6e8-4962-91bb-5fc66261f4bc"
+   },
+   {
+    "position": {
+     "x": -0.499391556,
+     "y": 9.544054,
+     "z": 1.47621942
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneEol_spawn2"
+   },
+   {
+    "position": {
+     "x": 7.599999,
+     "y": 25.6999969,
+     "z": 33.1
+    },
+    "sides": [
+     "scav"
+    ],
+    "categories": [
+     "bot",
+     "boss"
+    ],
+    "zoneName": "BotZoneEol_spawn5"
+   },
+   {
+    "position": {
+     "x": 44.54,
+     "y": -20.8502045,
+     "z": 60.838
+    },
+    "sides": [
+     "all"
+    ],
+    "categories": [
+     "player"
+    ],
+    "zoneName": "fdbbea4e-240d-4b96-bfb8-f63d346f3a30"
+   }
+  ],
+  "extracts": [
+   {
+    "id": "40a2db97ab6a665514501c17b5a942b76cd268b0",
+    "name": "eol_water_exit",
+    "faction": "shared",
+    "switch": false,
+    "switches": [],
+    "position": {
+     "x": -124.57,
+     "y": -30.7,
+     "z": 54.69
+    },
+    "outline": [
+     {
+      "x": -122.42,
+      "y": -31.54,
+      "z": 53.03
+     },
+     {
+      "x": -122.42,
+      "y": -31.54,
+      "z": 56.35
+     },
+     {
+      "x": -126.71,
+      "y": -31.54,
+      "z": 56.35
+     },
+     {
+      "x": -126.71,
+      "y": -31.54,
+      "z": 53.03
+     }
+    ],
+    "top": -29.85,
+    "bottom": -31.54
+   },
+   {
+    "id": "e7b016f0303429f8c294783ac74c5eb8c4ef0010",
+    "name": "secret_note_povod",
+    "faction": "pmc",
+    "switch": false,
+    "switches": [],
+    "transferItem": {
+     "item": "6b1054ec890e372afd0ae56f",
+     "count": 1
+    },
+    "position": {
+     "x": 7.13,
+     "y": 26.49,
+     "z": 18.31
+    },
+    "outline": [
+     {
+      "x": 6.19,
+      "y": 25.49,
+      "z": 17.26
+     },
+     {
+      "x": 6.07,
+      "y": 25.49,
+      "z": 19.25
+     },
+     {
+      "x": 8.06,
+      "y": 25.49,
+      "z": 19.37
+     },
+     {
+      "x": 8.19,
+      "y": 25.49,
+      "z": 17.38
+     }
+    ],
+    "top": 27.49,
+    "bottom": 25.49
+   }
+  ],
+  "transits": [
+   {
+    "id": "55",
+    "description": "tr_eol_woods_DESC",
+    "map": "5704e3c2d2720bac5b8b4567",
+    "position": {
+     "x": 9.92,
+     "y": 26.44,
+     "z": 38.27
+    },
+    "outline": [
+     {
+      "x": 5.82,
+      "y": 25.44,
+      "z": 35.62
+     },
+     {
+      "x": 6.4,
+      "y": 25.44,
+      "z": 41.66
+     },
+     {
+      "x": 14.03,
+      "y": 25.44,
+      "z": 40.93
+     },
+     {
+      "x": 13.44,
+      "y": 25.44,
+      "z": 34.88
+     }
+    ],
+    "top": 27.44,
+    "bottom": 25.44
+   }
+  ],
+  "locks": [
+   {
+    "id": "2ee8120a76d9e305372b3306386cbd72a3b24640",
+    "lockType": "door",
+    "key": "6b0cdddbc894c2293f00fe40",
+    "needsPower": false,
+    "position": {
+     "x": 26.79,
+     "y": 26.61,
+     "z": 2.18
+    }
+   }
+  ],
+  "padlocks": [
+   {
+    "id": "135c09d9f752cb1588f734d0f8c1d5e4a792de00",
+    "position": {
+     "x": 46.6,
+     "y": -26.91,
+     "z": 109.22
+    }
+   },
+   {
+    "id": "5700fd15cec9a8adc76ad0da3f188dfb758a461e",
+    "position": {
+     "x": -22.77,
+     "y": 10.97,
+     "z": -4.04
+    }
+   },
+   {
+    "id": "27142e903f8f2f163d23d119ca66e4713b752b9e",
+    "position": {
+     "x": 61.05,
+     "y": -21.87,
+     "z": 24.16
+    }
+   },
+   {
+    "id": "b4f0d0922a4e97aa8ad77b82355c7d10ea322a95",
+    "position": {
+     "x": 44.03,
+     "y": -20.55,
+     "z": 37.67
+    }
+   },
+   {
+    "id": "cfc39d88e639ffaeddb000b450d86be0fd20857e",
+    "position": {
+     "x": -35.86,
+     "y": -26.91,
+     "z": 216.77
+    }
+   },
+   {
+    "id": "1b89d4c34749215f095afacb9c3572750c45a96b",
+    "position": {
+     "x": 18.77,
+     "y": -20.56,
+     "z": -18.44
+    }
+   },
+   {
+    "id": "c0c934af0a426a10ff85201116470f0f75d3b16f",
+    "position": {
+     "x": -70.88,
+     "y": -26.7,
+     "z": 218.89
+    }
+   },
+   {
+    "id": "030fe42f63bd166dc515e27d25827af3c911d89a",
+    "position": {
+     "x": 19.3,
+     "y": 1.52,
+     "z": -20.87
+    }
+   },
+   {
+    "id": "3e5cb2836a65a5d30ce0b0954f9bd24a57913af9",
+    "position": {
+     "x": -56.24,
+     "y": -20.57,
+     "z": -51.27
+    }
+   },
+   {
+    "id": "0bef7a28dee30cfdf47aeff3fc8b3e31065d2ea7",
+    "position": {
+     "x": -69.46,
+     "y": -26.7,
+     "z": 220.58
+    }
+   },
+   {
+    "id": "f6a416336f0f29fcca3db34dd0187d23ad25a8e8",
+    "position": {
+     "x": 4.17,
+     "y": 9.83,
+     "z": 4.15
+    }
+   },
+   {
+    "id": "e42a91744addb6f06195786ece493505e8e9e73d",
+    "position": {
+     "x": 3.12,
+     "y": 6.27,
+     "z": 27.93
+    }
+   },
+   {
+    "id": "d2db27a49ddef2372ac51318b65c03c6e4359082",
+    "position": {
+     "x": -59.58,
+     "y": -26.2,
+     "z": 166.13
+    }
+   },
+   {
+    "id": "5195acecb4264dd498c21974bcffd9cdeb0007de",
+    "position": {
+     "x": -34.28,
+     "y": 6.29,
+     "z": 39.17
+    }
+   },
+   {
+    "id": "5ee1ee4f0a22de3a9039f43e76a026eddfac6b63",
+    "position": {
+     "x": -66.1,
+     "y": -19.94,
+     "z": -47.65
+    }
+   },
+   {
+    "id": "2a6ef4d32329be1a60ff2979ca9445122ae8a752",
+    "position": {
+     "x": -23.79,
+     "y": 16.49,
+     "z": 11.25
+    }
+   },
+   {
+    "id": "205ae5d64695a7108e9307b3aff6574e1adfe4f7",
+    "position": {
+     "x": -23.96,
+     "y": 16.49,
+     "z": 10.15
+    }
+   },
+   {
+    "id": "ca061f8023e4f90f7cbc162e201d763b70ea73e5",
+    "position": {
+     "x": 80.79,
+     "y": -21.25,
+     "z": 64
+    }
+   },
+   {
+    "id": "91556ebb07d59225727b00dad71d5841ede70dcf",
+    "position": {
+     "x": -58.88,
+     "y": -26.1,
+     "z": 222.91
+    }
+   },
+   {
+    "id": "f850377f2a0610286cbce276ea316012d4c50678",
+    "position": {
+     "x": 62.24,
+     "y": 3.47,
+     "z": -11.07
+    }
+   },
+   {
+    "id": "2867bf7b6716754c99d18d7af37ccffd57155348",
+    "position": {
+     "x": 13.4,
+     "y": 2.14,
+     "z": -20.62
+    }
+   },
+   {
+    "id": "53d26d47af87d0bf30e91d73367ff54adc0fff19",
+    "position": {
+     "x": 24.68,
+     "y": 6.31,
+     "z": 40.06
+    }
+   },
+   {
+    "id": "0446814f9964bb8896b9e4413478e97a4587da54",
+    "position": {
+     "x": 27.8,
+     "y": 4.27,
+     "z": -17.68
+    }
+   },
+   {
+    "id": "9e423f7f01202028a3049266e74da6104c66b490",
+    "position": {
+     "x": 1.84,
+     "y": -26.29,
+     "z": 178.45
+    }
+   }
+  ],
+  "hazards": [],
+  "lootContainers": [],
+  "lootLoose": [],
+  "btrStops": [],
+  "minPlayerLevel": 0,
+  "maxPlayerLevel": 99,
+  "accessKeys": [
+   "6b0845d2e75ad38c4d093c41"
+  ],
+  "accessKeysMinPlayerLevel": 0
+ }
+}

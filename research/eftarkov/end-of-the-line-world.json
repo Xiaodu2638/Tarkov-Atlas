@@ -1,0 +1,504 @@
+{
+ "schema": 1,
+ "source": "https://json.tarkov.dev/regular/maps",
+ "fetched": "2026-12-29",
+ "mapId": "6abfb97d7cf98258c40ebf11",
+ "normalizedName": "end-of-the-line",
+ "note": "World-space anchors paired with eftarkov site pixels. Spawn anchors are zone centroids (not individual spawns); exit/transit are official point positions. All six SVGs share one plan grid.",
+ "anchors": [
+  {
+   "kind": "pmc-spawn-zone-mean",
+   "site": [
+    4404.7,
+    4182.994
+   ],
+   "world": [
+    82.1626,
+    -24.952
+   ],
+   "members": 5,
+   "yRange": [
+    -22.15193,
+    -22.02
+   ],
+   "role": "fit"
+  },
+  {
+   "kind": "pmc-spawn-zone-mean",
+   "site": [
+    3221.813,
+    5135.921
+   ],
+   "world": [
+    5.298,
+    -81.3768
+   ],
+   "members": 5,
+   "yRange": [
+    -20.796,
+    -20.796
+   ],
+   "role": "fit"
+  },
+  {
+   "kind": "pmc-spawn-zone-mean",
+   "site": [
+    1296.989,
+    2805.625
+   ],
+   "world": [
+    -125.1762,
+    67.1876
+   ],
+   "members": 5,
+   "yRange": [
+    -27.2216988,
+    -27.2216988
+   ],
+   "role": "fit"
+  },
+  {
+   "kind": "pmc-spawn-zone-mean",
+   "site": [
+    4304.709,
+    3539.302
+   ],
+   "world": [
+    77.3166,
+    18.1806
+   ],
+   "members": 5,
+   "yRange": [
+    -22.139,
+    -21.865
+   ],
+   "role": "fit"
+  },
+  {
+   "kind": "pmc-spawn-zone-mean",
+   "site": [
+    3220.386,
+    2477.239
+   ],
+   "world": [
+    8.026,
+    86.9892
+   ],
+   "members": 5,
+   "yRange": [
+    -26.44,
+    -25.61
+   ],
+   "role": "fit"
+  },
+  {
+   "kind": "pmc-spawn-zone-mean",
+   "site": [
+    2506.254,
+    5376.525
+   ],
+   "world": [
+    -44.021,
+    -92.5144
+   ],
+   "members": 5,
+   "yRange": [
+    -20.8488045,
+    -20.843
+   ],
+   "role": "fit"
+  },
+  {
+   "kind": "pmc-spawn-zone-mean",
+   "site": [
+    3882.872,
+    2850.301
+   ],
+   "world": [
+    44.64,
+    61.806
+   ],
+   "members": 3,
+   "yRange": [
+    -20.8502045,
+    -20.8502045
+   ],
+   "role": "fit"
+  },
+  {
+   "kind": "pmc-spawn-zone-mean",
+   "site": [
+    370.225,
+    4237.274
+   ],
+   "world": [
+    -186.822,
+    -28.4478
+   ],
+   "members": 5,
+   "yRange": [
+    -22.151989,
+    -22.1519871
+   ],
+   "role": "fit"
+  },
+  {
+   "kind": "extract:eol_water_exit",
+   "site": [
+    1314.3,
+    3104.2
+   ],
+   "world": [
+    -124.57,
+    54.69
+   ],
+   "role": "holdout"
+  },
+  {
+   "kind": "extract:secret_note_povod",
+   "site": [
+    3270.9,
+    3537.8
+   ],
+   "world": [
+    7.13,
+    18.31
+   ],
+   "role": "holdout"
+  },
+  {
+   "kind": "transit:55",
+   "site": [
+    3366.0,
+    3238.4
+   ],
+   "world": [
+    9.92,
+    38.27
+   ],
+   "role": "holdout"
+  }
+ ],
+ "bosses": [
+  {
+   "mob": "bossPovadyr",
+   "locations": [
+    {
+     "name": "BotZoneUpper",
+     "positions": [
+      {
+       "x": 31.26,
+       "y": 17.5500031,
+       "z": 4.72
+      },
+      {
+       "x": 23.89,
+       "y": 17.5500031,
+       "z": 25.28
+      },
+      {
+       "x": -3.72,
+       "y": 17.59274,
+       "z": 27.88
+      },
+      {
+       "x": -2.96,
+       "y": 17.554203,
+       "z": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "mob": "followerPovadyr",
+   "locations": [
+    {
+     "name": "BotZoneEol_spawn1",
+     "positions": [
+      {
+       "x": -2.70000076,
+       "y": 5.35000229,
+       "z": 42.2
+      },
+      {
+       "x": 6.9088254,
+       "y": 5.35000229,
+       "z": 66.78529
+      },
+      {
+       "x": -31.6999931,
+       "y": 5.35000229,
+       "z": 72.6
+      },
+      {
+       "x": 30.5999928,
+       "y": 5.35000229,
+       "z": 10.5000019
+      },
+      {
+       "x": 5.40000057,
+       "y": 5.415501,
+       "z": -7.699996
+      },
+      {
+       "x": -29.39999,
+       "y": 5.35000229,
+       "z": 47.6
+      },
+      {
+       "x": 28.1999989,
+       "y": 5.38775969,
+       "z": 52.6
+      },
+      {
+       "x": 38.09999,
+       "y": 5.47000027,
+       "z": 33
+      },
+      {
+       "x": 15.9999971,
+       "y": 4.63059235,
+       "z": 32.6
+      },
+      {
+       "x": 8,
+       "y": 5.35000229,
+       "z": 52.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "mob": "followerPovadyr",
+   "locations": [
+    {
+     "name": "BotZoneEol_spawn2",
+     "positions": [
+      {
+       "x": 26.3,
+       "y": 9.5,
+       "z": 17.9
+      },
+      {
+       "x": 21.3551712,
+       "y": 9.549999,
+       "z": 1.76206946
+      },
+      {
+       "x": 11.9,
+       "y": 9.5,
+       "z": 9.4
+      },
+      {
+       "x": 21.7,
+       "y": 9.5,
+       "z": -12.4000006
+      },
+      {
+       "x": 20.1,
+       "y": 9.501199,
+       "z": 31.7999973
+      },
+      {
+       "x": -0.499391556,
+       "y": 9.544054,
+       "z": 1.47621942
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "mob": "followerPovadyr",
+   "locations": [
+    {
+     "name": "BotZoneEol_spawn3",
+     "positions": [
+      {
+       "x": 25.1,
+       "y": 17.5500031,
+       "z": 18.3
+      },
+      {
+       "x": 22.5911789,
+       "y": 17.5500031,
+       "z": -7.21470737
+      },
+      {
+       "x": 0.807107,
+       "y": 17.5500031,
+       "z": 10.6
+      },
+      {
+       "x": 34.3,
+       "y": 17.5500031,
+       "z": 7.70000029
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "mob": "followerPovadyr",
+   "locations": [
+    {
+     "name": "BotZoneEol_spawn4",
+     "positions": [
+      {
+       "x": -28.3000011,
+       "y": 15.5500031,
+       "z": 10.000001
+      },
+      {
+       "x": 1.00000024,
+       "y": 21.5500031,
+       "z": 21
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "mob": "followerPovadyr",
+   "locations": [
+    {
+     "name": "BotZoneEol_spawn5",
+     "positions": [
+      {
+       "x": 11.240119,
+       "y": 25.6098824,
+       "z": 2.79940629
+      },
+      {
+       "x": 1.50000572,
+       "y": 25.5500031,
+       "z": 18.4000015
+      },
+      {
+       "x": 7.599999,
+       "y": 25.6999969,
+       "z": 33.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "mob": "followerPovadyr",
+   "locations": [
+    {
+     "name": "BotZoneDepotTopLadder1",
+     "positions": [
+      {
+       "x": -55.5253372,
+       "y": 6.155397,
+       "z": 6.928
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "mob": "followerPovadyr",
+   "locations": [
+    {
+     "name": "BotZoneDepotEnter3",
+     "positions": [
+      {
+       "x": 1.96,
+       "y": -20.85,
+       "z": 9.5
+      },
+      {
+       "x": 10.14,
+       "y": -20.9,
+       "z": -18.42
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "mob": "followerPovadyr",
+   "locations": [
+    {
+     "name": "BotZoneDepotLadderGuard",
+     "positions": [
+      {
+       "x": -40.94,
+       "y": -20.85,
+       "z": 5.86
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "mob": "followerPovadyr",
+   "locations": [
+    {
+     "name": "BotZoneDepotAmbushCrate",
+     "positions": [
+      {
+       "x": 23.29,
+       "y": -27.2258949,
+       "z": 200.12
+      },
+      {
+       "x": -70.9,
+       "y": -27.1805325,
+       "z": 157.29
+      },
+      {
+       "x": 37.56,
+       "y": -27.1999989,
+       "z": 216.08
+      },
+      {
+       "x": -41.82,
+       "y": -27.1999989,
+       "z": 215.6
+      },
+      {
+       "x": -70.773,
+       "y": -27.25,
+       "z": 182.997
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sides": [
+  "all",
+  "scav"
+ ],
+ "floorBands": [
+  {
+   "floor": "101",
+   "maxY": -3.26
+  },
+  {
+   "floor": "102",
+   "maxY": 7.48
+  },
+  {
+   "floor": "103",
+   "maxY": 12.575
+  },
+  {
+   "floor": "104",
+   "maxY": 19.57
+  },
+  {
+   "floor": "105",
+   "maxY": 23.55
+  },
+  {
+   "floor": "106"
+  }
+ ],
+ "floorBandNote": "Ascending levels, boundaries at midpoints of observed API boss/escort elevation clusters. No official zone polygons are published; app bands are approximations, not pixel-exact walkable footprints."
+}

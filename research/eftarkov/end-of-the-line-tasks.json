@@ -1,0 +1,54 @@
+{
+ "source": "https://json.tarkov.dev/regular/tasks",
+ "fetched": "2026-12-29",
+ "note": "Only new-map geographic zones, with typed objective identity. Display names/descriptions from old GraphQL snapshot are placeholders and are not treated as translations.",
+ "tasks": [
+  {
+   "id": "675c1cf4a757ddd00404f0a3",
+   "trader": "5c0647fdd443bc2504c2d371",
+   "map": "56f40101d2720b2a4d8b45d6",
+   "objectives": [
+    {
+     "id": "675c1cf4a757ddd00404f0a6",
+     "type": "visit",
+     "description": "675c1cf4a757ddd00404f0a6",
+     "zones": [
+      {
+       "id": "exit777",
+       "map": "6abfb97d7cf98258c40ebf11",
+       "position": {
+        "x": 7.13,
+        "y": 26.49,
+        "z": 18.31
+       },
+       "outline": [
+        {
+         "x": 6.19,
+         "y": 25.49,
+         "z": 17.26
+        },
+        {
+         "x": 6.07,
+         "y": 25.49,
+         "z": 19.25
+        },
+        {
+         "x": 8.06,
+         "y": 25.49,
+         "z": 19.37
+        },
+        {
+         "x": 8.19,
+         "y": 25.49,
+         "z": 17.38
+        }
+       ],
+       "top": 27.49,
+       "bottom": 25.49
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

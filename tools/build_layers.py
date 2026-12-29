@@ -90,8 +90,8 @@ def layer_extents(key: str, raw: dict) -> tuple[dict[str, list[dict]], tuple[flo
             hi_raw = band.get("maxY")
             hi = POS if hi_raw is None else float(hi_raw)
             fkey = str(band.get("floor"))
-            if fkey == "1":
-                # The website floor "1" is our opaque base artwork. Its band
+            if fkey == str(cat[0][0]):
+                # The catalog's first floor is our opaque base artwork. Its band
                 # anchors FloorPicker's whole-map trust heuristic. Icebreaker
                 # also keeps an old non-base alias (Infirmary) on site floor 1;
                 # share that band with the base so the alias stays selectable.
@@ -215,9 +215,16 @@ def main() -> int:
                            "floorKey": floor_key, "minHeight": NEG, "maxHeight": POS,
                            "extents": []}]
             continue
-        if key not in raws:
+        raw_layer_source = raws.get(key)
+        if raw_layer_source is None and key == "end-of-the-line":
+            # No legacy locator exists for this map yet. Use the audited JSON
+            # API elevation clusters recorded with the calibration evidence;
+            # height bands only, with no invented horizontal footprints.
+            evidence = ROOT / "research" / "eftarkov" / "end-of-the-line-world.json"
+            raw_layer_source = json.loads(evidence.read_text(encoding="utf-8"))
+        if raw_layer_source is None:
             raise RuntimeError(f"{key}: site locator missing for layered map")
-        by_name, (base_lo, base_hi) = layer_extents(key, raws[key])
+        by_name, (base_lo, base_hi) = layer_extents(key, raw_layer_source)
         api_entry = api.get(catalog.SITE_IDS[key])
         hz = collect_hazards(api_entry)
         if hz:

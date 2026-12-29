@@ -65,8 +65,8 @@ def svg_size(kind: str, floor: str = "1") -> tuple[float, float]:
     return float(root.attrib["width"].removesuffix("px")), float(root.attrib["height"].removesuffix("px"))
 
 
-def stage_size(kind: str) -> tuple[int, int]:
-    w, h = svg_size(kind)
+def stage_size(kind: str, floor: str = "1") -> tuple[int, int]:
+    w, h = svg_size(kind, floor)
     k = 5600 / max(w, h)
     return round(w * k), round(h * k)
 
@@ -160,10 +160,13 @@ def _bounds_site(stage: dict, width: int, height: int) -> list[float]:
 
 
 def build_map(key: str, raw_locator: dict | None, old_manifest: dict) -> dict:
-    sw, sh = svg_size(key)
-    width, height = stage_size(key)
+    # The base artwork is the catalog's first floor; new layered maps are not
+    # forced to name their lowest/base drawing "1.svg".
+    base_floor = str(catalog.layers(key)[0][0])
+    sw, sh = svg_size(key, base_floor)
+    width, height = stage_size(key, base_floor)
     k = 5600 / max(sw, sh)
-    src = SVG_ROOT / key / "1.svg"
+    src = SVG_ROOT / key / f"{base_floor}.svg"
     png = SCRATCH / f"site-base-{key}.png"
     render_site_svg(src, width, height, png)
     with Image.open(png) as raster:
@@ -188,7 +191,29 @@ def build_map(key: str, raw_locator: dict | None, old_manifest: dict) -> dict:
                 float(min(width, box[2] * 16)), float(min(height, box[3] * 16))]
                if box else [])
 
-    if raw_locator is not None:
+    if key == "end-of-the-line" and raw_locator is None:
+        # New map: the site publishes no legacy locator yet. Its six SVGs share
+        # one plan grid, calibrated in site_calibrate.py from actual world-space
+        # spawn anchors. Convert raw SVG pixels -> app canvas before exposing
+        # the canvas -> world affine expected by MapDefinition.
+        pxa = json.loads((RESEARCH / "eftarkov" / "pxaffine.json").read_text(encoding="utf-8"))
+        fitted = (pxa.get("maps", {}).get(key) or {}).get("*")
+        if not fitted:
+            raise RuntimeError(f"{key}: missing validated shared-grid calibration")
+        fa, fb, fc = float(fitted["a"]), float(fitted["b"]), float(fitted["c"])
+        fd, fe, ff = float(fitted["d"]), float(fitted["e"]), float(fitted["f"])
+        det = fa * fe - fb * fd
+        if abs(det) < 1e-12:
+            raise RuntimeError(f"{key}: singular shared-grid calibration")
+        # Manifest affine maps WORLD (x,z) -> app canvas (u,v), unlike pxaffine
+        # which maps raw SVG pixel -> world. Invert and absorb raw->stage k.
+        i00, i01, i10, i11 = fe / det, -fb / det, -fd / det, fa / det
+        aff = [k * i00, k * i01, -k * (i00 * fc + i01 * ff),
+               k * i10, k * i11, -k * (i10 * fc + i11 * ff)]
+        correction_points, power, radius = [], None, None
+        bounds = _bounds_linear(aff, width, height)
+        source = "eftarkov.com site SVG artwork; shared-grid affine calibrated from world-space anchors"
+    elif raw_locator is not None:
         fresh = geo.canvas_config(raw_locator, k)
         ax, az, bx, bz = _linear(fresh)
         ox, oy = float(raw_locator.get("originX", 0)) * k, float(raw_locator.get("originY", 0)) * k
@@ -253,11 +278,13 @@ def main() -> None:
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         fresh = list(pool.map(lambda j: build_map(*j), jobs))
     fresh_by_key = {e["key"]: e for e in fresh}
+    # Keep the existing order, replacing refreshed entries by key; append only
+    # genuinely new catalog maps. (Appending the whole catalog after preserved
+    # prior entries duplicated every map on an --only rebuild.)
+    ordered_keys = list(prior)
+    ordered_keys += [k for k in catalog.MAPS if k not in ordered_keys]
     manifest = []
-    for order, entry in enumerate(prior.values()):
-        if entry["key"] not in fresh_by_key:
-            manifest.append(entry)
-    for key in catalog.MAPS:
+    for key in ordered_keys:
         entry = fresh_by_key.get(key) or prior.get(key)
         if entry is None:
             continue

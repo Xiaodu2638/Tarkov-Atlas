@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28",
+ "generatedAt": "2026-12-29",
  "source": "eftarkov.com task pages + task-tree",
  "tasks": {
   "5936d90786f7742b1420ba5b": {
@@ -7025,6 +7025,84 @@
      "need": 1,
      "tasks": [
       "6b15df609298d1d930024d69"
+     ]
+    }
+   ]
+  },
+  "6afff81825e7cd0e1237ec23": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6afff81825e7cd0e1237ec0b"
+     ]
+    }
+   ]
+  },
+  "6afff81825e7cd0e1237ec7d": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6afff81825e7cd0e1237ec0b"
+     ]
+    }
+   ]
+  },
+  "6afff81825e7cd0e1237eca6": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6afff81825e7cd0e1237ec0b"
+     ]
+    }
+   ]
+  },
+  "6afff81825e7cd0e1237ecc8": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6afff81825e7cd0e1237ec0b"
+     ]
+    }
+   ]
+  },
+  "6afff81825e7cd0e1237ecdb": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6afff81825e7cd0e1237ecc8"
+     ]
+    }
+   ]
+  },
+  "6afff81825e7cd0e1237ed09": {
+   "tier": "core",
+   "faction": "",
+   "prerequisites": [
+    {
+     "kind": "complete",
+     "need": 1,
+     "tasks": [
+      "6afff81825e7cd0e1237ec0b"
      ]
     }
    ]
