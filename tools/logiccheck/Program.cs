@@ -1248,6 +1248,23 @@ internal static class LogicChecks
             && Math.Abs(CompactLabelRules.MaxCaptionWidth(true, 260) - 260 * 0.42) < 0.001
             && CompactLabelRules.MaxCaptionWidth(true, 120) == CompactLabelRules.MinCaptionWidth
             && CompactLabelRules.MaxCaptionWidth(true, 260) > CompactLabelRules.MapCaptionFontSize * 2);
+        // A 260 DIP overlay draws compact extract pins only ~14 DIP tall while
+        // the player marker reserves a 32 DIP square. Standing on Terminal's
+        // only extract therefore used to block all four hugging label slots.
+        var exitCandidates = CompactLabelRules.ExitCaptionCandidates(130, 130, 53.0, 14.43, 14.31, 5.72);
+        var playerReserve = new Avalonia.Rect(114, 114, 32, 32);
+        Avalonia.Rect ExitCaptionBox((double X, double Y) p) => new(p.X - 2, p.Y - 1, 57.0, 16.43);
+        var huggingSlotsBlocked = exitCandidates.Take(4).All(p => ExitCaptionBox(p).Intersects(playerReserve));
+        var firstFreeExitSlot = exitCandidates.Select((p, i) => (p, i)).First(x => !ExitCaptionBox(x.p).Intersects(playerReserve));
+        Check("compact extract names keep looking outward when the player covers all four near slots",
+            exitCandidates.Length == 16 && huggingSlotsBlocked
+            && firstFreeExitSlot.i == 5
+            && firstFreeExitSlot.p.X == 130 - 53.0 / 2 && firstFreeExitSlot.p.Y == 130 + 3 + 16
+            && !ExitCaptionBox(exitCandidates[7]).Intersects(playerReserve) // nearer above slot is also clear
+            && ExitCaptionBox(firstFreeExitSlot.p).X >= 1
+            && ExitCaptionBox(firstFreeExitSlot.p).Right <= 260 - 1
+            && ExitCaptionBox(firstFreeExitSlot.p).Y >= 1
+            && ExitCaptionBox(firstFreeExitSlot.p).Bottom <= 260 - 1);
         var sampleCaption = owned.First(m => m.TaskName.Contains('【')).TaskName;
         Check("long task names are wider than the compact text budget at 9 DIP",
             sampleCaption.Length > 14 && CompactLabelRules.TaskCaptionFontSize == 9.0

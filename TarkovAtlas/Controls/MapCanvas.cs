@@ -1965,15 +1965,15 @@ public sealed class MapCanvas : Control
                 var w = text.Width + 8;
                 var th = text.Height + 3;
                 // Prefer under the pin; alternate below/above/right/left when
-                // rooms are dense. Every candidate is resolved in screen space
-                // against the already occupied label boxes.
-                var candidates = new[]
-                {
-                    new Point(s.X - w / 2, s.Y + 3),
-                    new Point(s.X - w / 2, s.Y - h - th - 1),
-                    new Point(s.X + R + 4, s.Y - th / 2),
-                    new Point(s.X - R - 4 - w, s.Y - th / 2),
-                };
+                // rooms are dense. Compact pins are shorter than the player
+                // marker's reserved square, so the four hugging slots can all
+                // be blocked when the player stands on the extract. The shared
+                // rule keeps extending those directions outward in that case.
+                // Every candidate is still collision-tested in screen space.
+                var origins = CompactLabelRules.ExitCaptionCandidates(s.X, s.Y, w, th, h, R);
+                var candidates = new Point[origins.Length];
+                for (var i = 0; i < origins.Length; i++)
+                    candidates[i] = new Point(origins[i].X, origins[i].Y);
                 Point? chosen = null;
                 foreach (var cand in candidates)
                 {

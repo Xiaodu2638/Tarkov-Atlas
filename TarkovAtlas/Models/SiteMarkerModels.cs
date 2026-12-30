@@ -168,6 +168,44 @@ public static class CompactLabelRules
     public static double MaxCaptionWidth(bool compact, double controlWidth) =>
         compact ? Math.Max(MinCaptionWidth, controlWidth * MaxCaptionWidthFraction)
                 : double.PositiveInfinity;
+
+    // Compact pins are only ~10-14 DIP tall, while the player arrow reserves
+    // a 32 DIP square. When the player stands on an extract, the four slots
+    // hugging the pin all touch that square, so keep looking in the same four
+    // directions at increasing clearance instead of dropping the name.
+    private static readonly double[] CaptionEscapeGaps = { 8.0, 16.0, 24.0 };
+
+    /// <summary>Caption origins for an extract/transit pin, in screen space.
+    /// The first four entries are the preferred below/above/right/left slots;
+    /// the rest push outward in the same directions in small, predictable steps.
+    /// Callers still collision-test every entry before using it.</summary>
+    public static (double X, double Y)[] ExitCaptionCandidates(
+        double pinX, double pinY, double width, double textHeight, double iconHeight, double radius)
+    {
+        var result = new (double X, double Y)[4 + 4 * CaptionEscapeGaps.Length];
+        result[0] = (pinX - width / 2, pinY + 3);
+        result[1] = (pinX - width / 2, pinY - iconHeight - textHeight - 1);
+        result[2] = (pinX + radius + 4, pinY - textHeight / 2);
+        result[3] = (pinX - radius - 4 - width, pinY - textHeight / 2);
+        var index = 4;
+        // Keep the same below/above/right/left preference at every clearance:
+        // a farther below slot beats a nearer above one, so the fallback never
+        // jumps to the opposite side of the pin while a near side clears.
+        for (var direction = 0; direction < 4; direction++)
+        {
+            foreach (var gap in CaptionEscapeGaps)
+            {
+                result[index++] = direction switch
+                {
+                    0 => (result[0].X, result[0].Y + gap),
+                    1 => (result[1].X, result[1].Y - gap),
+                    2 => (result[2].X + gap, result[2].Y),
+                    _ => (result[3].X - gap, result[3].Y),
+                };
+            }
+        }
+        return result;
+    }
 }
 
 public sealed class SiteMapData
