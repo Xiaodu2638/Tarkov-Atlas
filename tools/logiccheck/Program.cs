@@ -1243,6 +1243,25 @@ internal static class LogicChecks
             && !CompactLabelRules.ShowsMapCaptions(true, 1.0)
             && CompactLabelRules.ShowsMapCaptions(true, CompactLabelRules.MapCaptionMinZoom)
             && CompactLabelRules.MapCaptionMinZoom >= CompactLabelRules.ExitNameMinZoom);
+        // Woods' ZB-014/ZB-016 are bunker extracts whose markers live on the
+        // underground (-1) deck; the overlay sits on the ground deck by
+        // default. Their dimmed pins stayed visible but the compact-only
+        // active-floor filter dropped the names, so the mini-map showed an
+        // anonymous pin. Extract/transit names are navigation captions and
+        // must survive the compact floor filter; task names and geographic
+        // captions still stay on the active floor only.
+        var woodsMarkers = manifest.Maps["woods"].Markers;
+        bool IsWoodsBunkerExtract(SiteMarker m, string title) =>
+            m.Title == title && m.IsExtractOrTransit && m.Floor == "-1"
+            && SiteMarkerRules.MatchesMode(m, "pvp");
+        Check("compact extract names are not dropped on other floors (woods ZB-014/ZB-016)",
+            IsWoodsBunkerExtract(woodsMarkers.First(m => m.Title == "ZB-016"), "ZB-016")
+            && IsWoodsBunkerExtract(woodsMarkers.First(m => m.Title == "ZB-014"), "ZB-014")
+            && CompactLabelRules.ShowsFloorPass(true, true, navigationCaption: true)
+            && CompactLabelRules.ShowsFloorPass(false, true, navigationCaption: true)
+            && !CompactLabelRules.ShowsFloorPass(true, true, navigationCaption: false)
+            && CompactLabelRules.ShowsFloorPass(true, false, navigationCaption: false)
+            && CompactLabelRules.ShowsFloorPass(false, true, navigationCaption: false));
         Check("compact captions are capped by window width",
             CompactLabelRules.MaxCaptionWidth(true, 260) < 120
             && Math.Abs(CompactLabelRules.MaxCaptionWidth(true, 260) - 260 * 0.42) < 0.001

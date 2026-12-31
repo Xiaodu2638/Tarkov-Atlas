@@ -163,6 +163,16 @@ public static class CompactLabelRules
     public static bool ShowsMapCaptions(bool compact, double zoom) =>
         !compact || zoom >= MapCaptionMinZoom;
 
+    /// <summary>Whether a caption pass for the other floors should run. The
+    /// mini-map keeps only the active floor's task names and geographic
+    /// captions (two decks of those would stack in a tiny window), but extract
+    /// and transit names are navigation captions: their off-floor pins are
+    /// still drawn dimmed, and a pin without its name cannot be identified.
+    /// Woods is the common case: ZB-014/ZB-016 are ground-floor bunker
+    /// entrances whose markers live on the underground (-1) deck.</summary>
+    public static bool ShowsFloorPass(bool compact, bool otherFloor, bool navigationCaption) =>
+        !compact || !otherFloor || navigationCaption;
+
     /// <summary>Width budget for a caption before the caller adds chip padding.
     /// Infinite on the main map, where captions are never truncated.</summary>
     public static double MaxCaptionWidth(bool compact, double controlWidth) =>

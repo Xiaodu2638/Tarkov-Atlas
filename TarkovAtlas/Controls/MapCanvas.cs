@@ -1785,9 +1785,10 @@ public sealed class MapCanvas : Control
         var dimmedLabels = new List<(SiteMarker Label, string Caption, FormattedText Text, Point Position)>();
         for (var otherPass = false; showMapCaptions; otherPass = true)
         {
-            // Mini-map shows only the active floor's text (other-floor pins
-            // stay dimmed), so two decks of names never stack in a tiny window.
-            if (Compact && otherPass) break;
+            // Mini-map shows only the active floor's geographic captions
+            // (other-floor pins stay dimmed), so two decks of names never
+            // stack in a tiny window.
+            if (!CompactLabelRules.ShowsFloorPass(Compact, otherPass, navigationCaption: false)) break;
             foreach (var label in site.Markers)
             {
                 if (!label.IsLabel || label.Title.Length == 0 || !SiteVisible(label)
@@ -1829,8 +1830,9 @@ public sealed class MapCanvas : Control
         var R = h * 0.40;
         foreach (var pass in new[] { false, true })
         {
-            // Mini-map: only active-floor names; the dim pins remain.
-            if (Compact && pass) continue;
+            // Mini-map: task names stay on the active floor only; the dim
+            // pins of other floors remain (extract names are the exception).
+            if (!CompactLabelRules.ShowsFloorPass(Compact, pass, navigationCaption: false)) continue;
             foreach (var m in site.Markers)
             {
                 if (string.IsNullOrWhiteSpace(m.TaskId) || !SiteVisible(m)
@@ -1942,8 +1944,13 @@ public sealed class MapCanvas : Control
         var R = h * 0.40;
         foreach (var pass in new[] { false, true })
         {
-            // Mini-map: only active-floor names; the dim pins remain.
-            if (Compact && pass) continue;
+            // Active-floor chips get first pick. Unlike task names and
+            // geographic captions, extract/transit names are navigation
+            // captions and also stay on the mini-map for other floors: the
+            // off-floor pin is still drawn dimmed, and without its chip it
+            // cannot be identified (Woods' ZB-014/ZB-016 live on the bunker
+            // deck but are read from the ground-floor overlay).
+            if (!CompactLabelRules.ShowsFloorPass(Compact, pass, navigationCaption: true)) continue;
             foreach (var m in site.Markers)
             {
                 if (!m.IsExtractOrTransit || !SiteVisible(m) || SiteIsOtherFloor(m.Floor) != pass) continue;
